@@ -1,6 +1,6 @@
 # Tillegg til planen: WP11–13 i CellScaffold
 
-Dato 2026-11-24. Status: venter på Kjetils godkjenning (G2-tillegg).
+Dato 2026-11-24. Status: godkjent av Kjetil 2026-11-23 22:30Z (G2-tillegg, hele tillegget).
 
 CellProtocol 2026.9.18 inneholder organisasjonsmodellen (WP1–10). Før cellene og flatene bygges i CellScaffold har jeg lest koden på begge sider. Sju ting i planen holder ikke som skrevet. Hver har et forslag under.
 
