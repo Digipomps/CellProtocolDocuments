@@ -1,0 +1,30 @@
+{
+  "contract": "GroupMembershipCell",
+  "version": 1,
+  "status": "proposal (G2)",
+  "owner": "the group's identity (organization anchor), never the scaffold owner",
+  "state": {
+    "membership.state": "the requester's own view: phase (choose|consent|pending|rejected|duplicate|member), credential summary, limits",
+    "moderation.state": "moderators only: requests, notices, members with admittedVia; no pseudonyms, no numbers"
+  },
+  "actions": {
+    "membership.moderator.request": {"who": "any authenticated identity", "effect": "creates a pending request"},
+    "membership.moderator.withdraw": {"who": "the requester", "effect": "removes own pending request"},
+    "membership.eid.start": {"who": "any authenticated identity", "effect": "issues a consent ticket (EIDConsentTickets); stores nothing"},
+    "membership.eid.consent": {"who": "holder of the ticket", "effect": "starts OIDC; on success the group pseudonym is computed in the eID call"},
+    "membership.eid.move": {"who": "holder of a fresh eID proof whose pseudonym is already registered", "effect": "revokes old credential, issues new, notifies moderators; membershipID unchanged"},
+    "membership.eid.cancel": {"who": "requester", "effect": "drops ticket"},
+    "membership.leave": {"who": "the member", "effect": "revokes credential, deletes pseudonym immediately"},
+    "membership.credential.show": {"who": "the member", "effect": "returns the signed credential"},
+    "moderation.admit": {"who": "moderator, approver != subject", "effect": "membership.admit proposal signed by the vault"},
+    "moderation.reject": {"who": "moderator", "effect": "rejects with reason"},
+    "moderation.revoke": {"who": "moderator", "effect": "membership.revoke; status list republished"}
+  },
+  "negative": [
+    "moderator issuing role researcher -> denied (scope)",
+    "moderator admitting own request -> denied",
+    "unknown purpose / wrong keypath / foreign requester -> denied",
+    "eID from issuer not in TrustedIssuer for this purpose -> denied",
+    "test IdP on non-staging configuration -> denied"
+  ]
+}
