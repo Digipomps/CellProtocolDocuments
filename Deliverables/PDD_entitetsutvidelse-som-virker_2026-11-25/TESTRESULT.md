@@ -267,8 +267,9 @@ OUTSIDE   HavenAgentD client default: entity.same
 scopes outside the list: 11
 ```
 
-Binding rettes i WP10. Standardordet `entity.same` i CellBase kan ikke rettes uten å endre en eksisterende test
-(`IdentityLinkClientTests`, linje 46). Spurt Kjetil.
+Oppdatert 2026-11-30 etter Kjetils «Ja, bytt og endre testen»: `IdentityLinkClient.defaultScopes` i CellBase er nå
+listen selv, og `IdentityLinkClientTests` forventer `same_entity`. Skriptet viser nå 10 ord utenfor: Binding og
+kopien i CellScaffold (WP10), `same_entity_link` i scaffold-oppsettet og `entity.same` i HavenAgentD sin egen klient.
 
 ## Kjøringer
 
