@@ -22,3 +22,5 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-11-25: G1-GUI godkjent av Kjetil 15:14 («G1-GUI Godkjent. 1 ja 2 ja.»). Bekreftelse før «Trekk tilbake», tre ord beholdes. Kjetil: felles funksjonalitet for alle scaffolds, ført som C3.
 - 2026-11-25: PLAN.md skrevet (WP0–WP11, tre leveranser). G2 spurt.
 - 2026-11-25: G2 godkjent av Kjetil 16:47 («G2 godkjent»). WP0 startet.
+- 2026-11-25: WP0–WP3 grønne på Linux. WP4 bygget, ikke committet (stoppregel: fire egne tester ble røde). To valg lagt fram for Kjetil.
+- 2026-11-30: Kjetil valgte «Ja, endre testene» (09:15) og «To åpne innganger i ankercellen» (09:16). De fire testene fra WP2 viser nå fersk statusliste. `identityLinks.admissionChallenge` og `identityLinks.admit` er åpne for enhver nøkkel, ingenting annet. Statuslisten kan følge med i samme konvolutt som lenkebeviset, så enheten klarer seg med de to inngangene.

@@ -1,8 +1,7 @@
 # TESTRESULT — Entitetsutvidelse som virker
 
-Ført 2026-11-25. Alt under er kjørt på Linux i skyen (Docker `swift:6.1-noble`), mot
-CellProtocol-grenen `claude/entitetsutvidelse-leveranse-1` (tre commits oppå `origin/main` `80f87ce`, pluss WP4 og
-prøvesettet fra WP5 som ikke er committet), og mot lokale grener med samme navn i PyCellProtocol og gocellprotocol.
+Ført 2026-11-25, sist oppdatert 2026-11-30. Alt under er kjørt på Linux i skyen (Docker `swift:6.1-noble`), mot
+CellProtocol-grenen `claude/entitetsutvidelse-leveranse-1` (fire commits oppå `origin/main` `80f87ce`), og mot lokale grener med samme navn i PyCellProtocol og gocellprotocol.
 **Ikke kjørt på Mac ennå.** CellApple bygges ikke på Linux, så ankercellen i CellApple er skrevet,
 men ikke kompilert. På Linux står CellVapor-ankeret inn for begge i ankertestene.
 Grenen er ikke pushet og har ingen PR. Lappene ligger i prosjektfilene under
@@ -16,8 +15,8 @@ Grenen er ikke pushet og har ingen PR. Lappene ligger i prosjektfilene under
 | test.utvidelse.portable-negative | B1 | grønn på Linux | [#portable-negative](#portable-negative) |
 | test.utvidelse.fresh-passkey | B2 | grønn på Linux | [#fresh-passkey](#fresh-passkey) |
 | test.utvidelse.host-sets-audience | B2 | grønn på Linux | [#host-sets-audience](#host-sets-audience) |
-| test.utvidelse.revoke-propagates | B3 | grønn på Linux, ikke committet | [#revoke-propagates](#revoke-propagates) |
-| test.utvidelse.stale-status-denied | B3 | grønn på Linux, ikke committet | [#stale-status-denied](#stale-status-denied) |
+| test.utvidelse.revoke-propagates | B3 | grønn på Linux | [#revoke-propagates](#revoke-propagates) |
+| test.utvidelse.stale-status-denied | B3 | grønn på Linux | [#stale-status-denied](#stale-status-denied) |
 | test.utvidelse.parity-fixtures | C1 | grønn i Swift, Python og Go | [#parity-fixtures](#parity-fixtures) |
 | test.utvidelse.vocabulary, any-scaffold | C2, C3 | venter | — |
 
@@ -65,9 +64,21 @@ igjen etter omstart uten at beviset vises på nytt. Samme konvolutt en gang til 
 tilbake ved å vise beviset igjen. Utfordringen brukes én gang, lever fem minutter, og verten
 holder høyst 256 ubesvarte.
 
-**Åpent:** de to inngangene (`identityLinks.admissionChallenge`, `identityLinks.admit`) kan i dag
-bare kalles av en nøkkel verten alt kjenner som entiteten. Hvordan en ukjent enhet når dem, er
-spurt Kjetil 2026-11-25. Testene leverer beviset inn fra eierens økt.
+**Avgjort 2026-11-30:** Kjetil valgte «To åpne innganger i ankercellen». `identityLinks.admissionChallenge` og
+`identityLinks.admit` kan kalles av enhver nøkkel. I ankertesten ber telefonen selv om utfordringen og leverer
+beviset, uten at en nøkkel verten kjenner er med:
+
+```
+ENTITY-EXTENSION portable-admit cloud phone alone: allowed=true code=linked_identity_proof
+```
+
+Statuslisten kan ligge i samme konvolutt som beviset, så enheten trenger bare de to inngangene.
+`testOnlyTheTwoAdmissionEntriesAreOpenToAKeyTheHostDoesNotKnow` viser at alt annet under `identityLinks` er lukket
+for en fremmed, både for lesing og skriving, at et bevis og en liste fra en annen entitet ikke endrer noe i
+ankeret, og at én nøkkel får høyst fire ventende utfordringer.
+
+**Grense:** taket per nøkkel stopper én nøkkel. Mange nøkler sammen kan fortsatt fylle de 256 plassene og holde
+andre ute i inntil fem minutter. Vern mot det hører til verten (takt per tilkobling), og er ikke bygget.
 
 ## portable-negative
 
@@ -146,9 +157,10 @@ fra eiernøkkelen, `identityLinks.statusList` gir en signert liste, tilbakekalli
 **Antakelser:** listen signeres av en egen statusnøkkel i vertens nøkkelhvelv, pekt ut av eiernøkkelen én gang.
 Hvordan listen kommer fra vert til vert er ikke bygget; etter G1 bærer entitetens egen klient den.
 
-**Ikke committet:** fire av mine egne tester fra WP2 blir røde av denne pakken, fordi en lenke på neste vert nå
-også trenger en fersk liste: `EntityLinkAdmissionTests` (3) og `EntityAnchorLinkAdmissionTests` (1). Etter
-stoppregelen i PLAN.md er de ikke rørt. Kjetil er spurt 2026-11-25.
+**Testene fra WP2 er endret 2026-11-30**, etter Kjetils «Ja, endre testene»: tre i `EntityLinkAdmissionTests` og
+én i `EntityAnchorLinkAdmissionTests` gir nå neste vert en fersk liste, og viser at lenken avvises med
+`linked_identity_status_list_stale` før listen er kommet. En statusliste overlever ikke omstart; etter omstart
+kjenner verten lenken, men bruker den først når en ny liste er levert.
 
 ## stale-status-denied
 
@@ -188,7 +200,6 @@ venter. `test.utvidelse.vocabulary` venter også; de to ordene for hel lenke st�
 |---|---|---|
 | CellBase, filter `EntityLink\|EntityExtensionAgreement\|IdentityLink` | 52 | 0 |
 | Ankertester (CellVapor-ankeret) | 30 | 0 |
-| Etter WP4: `EntityLinkStatusListTests` | 4 | 0 |
-| Etter WP4: ankertester | 32 | 6 påstander i 1 test fra WP2, som ventet |
-| Etter WP4: CellBase, samme filter som over | 56 | 3 tester fra WP2 røde, som ventet |
-| `EntityLinkParityFixturesTests` | 3 (1 hoppet over) | 0 |
+| 2026-11-30, alt til og med WP4 og prøvesettet: CellBase, samme filter | 59 (1 hoppet over) | 0 |
+| 2026-11-30: ankertester | 33 | 0 |
+| 2026-11-30: hele Linux-riggen | 1515 | de samme 27 testtilfellene som på `main`, ingen nye |
