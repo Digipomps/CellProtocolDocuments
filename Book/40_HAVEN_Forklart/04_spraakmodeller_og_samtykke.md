@@ -1,6 +1,6 @@
 # Språkmodeller og samtykke
 
-Status: batch 1 · godkjent av Kjetil 2026-10-16 · kildegrunnlag: snapshot 2026-10-07, ankre kontrollert ordrett 2026-10-15 · godkjenner: Kjetil (per batch)
+Status: batch 1 · godkjent av Kjetil 2026-10-16 · kildegrunnlag: snapshot 2026-10-07, ankre kontrollert ordrett 2026-10-15 · godkjenner: Kjetil (per batch) · batch 3 (rettelser) godkjent av Kjetil 2026-11-30
 
 ## Er Kallimachos et menneske?
 
@@ -11,23 +11,23 @@ Kilder:
 
 ## Sendes spørsmålet mitt til en ekstern språkmodell?
 
-**[kan sies] HF-04-02.** Ja, i dag som standard. Når rådgiveren Kallimachos svarer, brukes en kapabel ekstern modell (OpenAI eller Anthropic) med mindre noen aktivt har valgt noe annet. Spørsmålet og de utvalgte offentlige utdragene forlater da maskinen. At ekstern behandling skjer, opplyses i svaret.
+**[kan sies] HF-04-02.** Nei, ikke som standard. Standard er svar uten språkmodell, og da sendes ingenting til noen modell. Velger du en ekstern modell, sendes spørsmålet og de utvalgte offentlige utdragene først etter at du har gitt samtykke.
 
-*Begrensning:* Gjelder koden per 2026-10-07. Rådgiverne anbefaler å gjøre svar uten modell til standard (beslutning B1), men det er ikke bygget.
+*Begrensning:* Gjelder koden på CellScaffold main. Instanser som var lagret før endringen, beholder det trinnet de hadde.
 
 Kilder:
-- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 296: «var modelTier = KallimachosModelTier.capable.rawValue»
-- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 114: «the question and the selected public excerpts leave this machine»
-- `CellScaffold/Tests/AppTests/KallimachosAdvisorCellTests.swift` linje 251: «testCapableRoutePlanUsesApprovedRemoteEndpointAndDisclosesExternalProcessing»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 479: «var modelTier = KallimachosModelTier.native.rawValue»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 684: «`native` (default; the librarian's deterministic answer is the answer and nothing is sent to any model)»
 
 ## Blir jeg spurt om samtykke før noe sendes til modellen?
 
-**[med forbehold] HF-04-03.** Nei, ikke i dag. Det opplyses at en ekstern modell brukes, men du blir ikke bedt om samtykke før spørsmålet sendes.
+**[kan sies] HF-04-03.** Ja. Uten registrert samtykke for relasjonen, trinnet og mottakeren sendes ingenting. Du får se hva som ville blitt sendt og til hvem.
 
-*Forbehold:* Fraværet av et samtykkesteg er rapportert av rådgiversvermen etter kodelesing (R6), ikke vist med en egen test. Samtykke før sending er foreslått i bølge 0.
+*Begrensning:* Kontrollert mot koden, ikke klikket gjennom i en kjørende flate.
 
 Kilder:
-- `RAPPORT_Kallimachos_raadgiversverm_2026-10-07.md` linje 15 (intern rådgiverrapport, ikke offentlig kilde): «og uten samtykke før sending (R6).»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 818: «Nothing is sent to a model before this consent exists.»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 17: «returns `consent-required`, says what would be sent and to whom, and sends»
 
 ## Hva får modellen se og gjøre?
 
@@ -41,13 +41,13 @@ Kilder:
 
 ## Blir modellsvaret kontrollert mot kildene?
 
-**[kan sies] HF-04-05.** Ikke ennå. Påstandene i modellsvaret kontrolleres ikke mot kildene som ble sendt, og hvis modellsvaret ikke kan leses som forventet, kan den rå modellteksten vises. Les derfor modellteksten som en formulering, og sjekk sitatene.
+**[med forbehold] HF-04-05.** Delvis. Påstander må vise til kilder som ble sendt, og «verifisert» krever et ordrett sitat. Svar som ikke kan leses, vises ikke.
 
-*Begrensning:* Retting er foreslått som bølge 0 (vis aldri rå modelltekst, valider påstander).
+*Forbehold:* Det korte sammendraget er fortsatt modellens egen tekst når minst én påstand holder, og et ordrett sitat verifiserer sitatet, ikke at det er sant.
 
 Kilder:
-- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 894: «let summary = Self.nonEmptyString(adviceBody["summary"]) ?? persistedState.adviceRaw»
-- `raadgivere/O2_konsistens.md` linje 131 (intern rådgiverrapport, ikke offentlig kilde): «'projectedClaims' sjekker ikke 'evidenceIds' mot E1…En»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 1975: «Uten ordrett sitat blir påstanden aldri merket verifisert.»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 52: «static let statusContractViolation = "contract-violation"»
 
 ## Er modellleverandørene godkjent for personopplysninger?
 
@@ -58,20 +58,24 @@ Kilder:
 
 ## Finnes det en lokal modell?
 
-**[med forbehold] HF-04-07.** Det finnes en lokal modellrute i koden (Qwen3-8B på samme maskin), men den er ikke standard, og du kan ikke velge den selv i dag.
+**[med forbehold] HF-04-07.** Ja, flaten har en knapp for lokal modell. Om den svarer, avhenger av at noen har startet modellen på maskinen som kjører tjenesten.
 
-*Forbehold:* Lokal rute er satt per celle av den som drifter tjenesten, ikke av sluttbrukeren.
-
-Kilder:
-- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 48: «static let localModel = "Qwen3-8B-Q4_K_M.gguf"»
-- `raadgivere/O1_opponent.md` linje 30 (intern rådgiverrapport, ikke offentlig kilde): «Tieren settes per celle med 'advisor.setModelTier'.»
-
-## Kan jeg velge språkmodell eller bruke min egen nøkkel?
-
-**[ikke ennå] ARG-L5.** Ikke ennå. Som sluttbruker kan du i dag ikke velge modell eller koble til din egen nøkkel i Kallimachos. Modellkatalogen i Book er et utkast fra juni og inneholder ikke rutene Kallimachos faktisk bruker.
-
-*Skal ikke sies:* «Du kan velge språkmodell.» · «Du kan bruke din egen API-nøkkel i Kallimachos.»
+*Forbehold:* Sjekket 2026-11-30: ingen lokal modell var startet. Ellers får du bibliotekarens svar.
 
 Kilder:
-- `raadgivere/O1_opponent.md` linje 30 (intern rådgiverrapport, ikke offentlig kilde): «Påstanden er feil for sluttbrukeren i dag.»
-- `Book/24_Model_Providers_Credentials_And_Selection.md` linje 3: «Status: draft operational contract.»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 82: «static let localBaseURL = "http://127.0.0.1:8083"»
+
+## Kan jeg velge språkmodell og se hva jeg har valgt?
+
+**[med forbehold] ARG-L5.** Ja, delvis. Du blir spurt før noe sendes til en modell. På flaten kan du bytte mellom tre trinn: bare bibliotekaren, lokal modell og kapabel modell. Teksten over spørsmålsfeltet sier hva det valgte trinnet innebærer.
+
+*Forbehold:* Det finnes ikke en egen linje som sier «Valgt: …». Under Grunnlaget vises trinnet som en kode, og egen nøkkel er ikke mulig i denne flaten.
+
+*Skal ikke sies:* «Du kan bruke din egen API-nøkkel i Kallimachos.»
+
+Kilder:
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift` linje 530: «label: "Bare bibliotekaren"»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift` linje 537: «label: "Bytt til lokal modell"»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift` linje 544: «label: "Bytt til kapabel modell"»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift` linje 437: «label: "Gi samtykke og send"»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift` linje 634: «labelled("Modelltrinn", "»
