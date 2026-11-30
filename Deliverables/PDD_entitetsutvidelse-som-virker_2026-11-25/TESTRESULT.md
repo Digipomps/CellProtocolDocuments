@@ -188,11 +188,87 @@ Filen er kopiert uendret til PyCellProtocol (`tests/fixtures/entity-link/v1/`) o
 | Python (`tests/test_link_admission_fixtures.py`) | 22 | 22 |
 | Go (`interop/link_admission_test.go`) | 22 | 22 |
 
-Hele Python-suiten: 352 bestått, 1 hoppet over. Hele Go-suiten: ok.
+**Rekkevidde, sagt rett ut:** radene prøver avgjørelsene som funksjoner. At cellene bruker dem, står under
+`#any-scaffold` nedenfor.
 
-**Rekkevidde, sagt rett ut:** Python og Go har avgjørelsene som funksjoner (`interop/link_admission.py`,
-`interop/link_admission.go`). Cellene i de to scaffoldene bruker dem ikke ennå, så `test.utvidelse.any-scaffold`
-venter. `test.utvidelse.vocabulary` venter også; de to ordene for hel lenke står i dag ett sted i hvert språk.
+## any-scaffold
+
+Lenkede nøkler virker nå i alle celler i Python og Go, med de samme avgjørelsene som `GeneralCell` i Swift. Reglene
+ligger i protokollbibliotekene (`link_registry.py`, `general_cell.py`, `cells/entity_anchor.py`; `link_registry.go`,
+`general_cell.go`, `entity_anchor.go`). Python-scaffolden fikk ingen tilgangsregel: testen
+`test_the_python_scaffold_gets_linked_keys_without_one_access_rule_of_its_own` bygger scaffoldens egen resolver og
+viser at en lenket nøkkel leser eierens celle der.
+
+| Hva som vises | Python (`tests/test_linked_keys.py`) | Go (`linked_keys_test.go`) |
+|---|---|---|
+| Hel lenket nøkkel leser det eieren eier. Avgrenset, fremmed, tilbakekalt og feil domene avvises | grønn | grønn |
+| Avtale gitt til én nøkkel gjelder for alle hele nøkler, begge veier, og faller når lenken eller avtalen trekkes | grønn | grønn |
+| Lenker skrives bare av de navngitte handlingene. Ingen godkjenner sin egen lenke | grønn | grønn |
+| Verten sier selv hvem den er | grønn | grønn |
+| En annen nøkkel under eierens UUID er en annen entitet | grønn | grønn |
+| Neste vert slipper inn på lenkebeviset, bruker lenken i ti minutter, og tar ikke imot en eldre liste | grønn | grønn |
+| En lenke tilbakekalt på verten kommer ikke tilbake ved å vise beviset på nytt | grønn | grønn |
+| En tilbakekalt nøkkel kan ikke lage en lenke hjemmet aldri så | grønn | grønn |
+| Bare de to inngangene er åpne, og én nøkkel kan ikke fylle verten med utfordringer | grønn | grønn |
+| Fersk passkey kreves der verten krever det | grønn | ikke skrevet i Go |
+| Scaffolden uten egen tilgangsregel | grønn | ikke skrevet i Go |
+
+Hele Python-suiten: 363 bestått, 1 hoppet over. Hele Go-suiten: ok. Reglene er prøvd ved å ta dem bort én om gangen:
+i Python falt minst én test for hver regel unntatt den siste kontrollen etter beviset (et kappløp testene ikke kan
+framkalle). I Go falt en test for 8 av 10. De to som sto, dekker hverandre: nøkkelen sammenlignes både i registeret
+og i cellen, og testene blir røde først når begge tas bort.
+
+**Det som ikke er vist:** over broen har en nøkkel ikke noe hvelv i Python og Go, så «les eierens egen celle» krever
+at nøkkelen kan signere lokalt. Det gjelder eieren også, og var slik fra før. Avtaleveien virker over broen.
+I Python og Go nektes alle rå skriv under `identityLinks`. Swift tillater eieren én hel post på verter som ikke
+krever fersk passkey.
+
+## Sikkerhetsfunn 2026-11-30: anker under en annens UUID
+
+**Funnet.** Registeret over lenker i Swift var ordnet etter eierens UUID alene. En UUID er et navn alle kan skrive
+ned. Et anker laget for en annen nøkkel under samme UUID erstattet eierens lenker, og den andre nøkkelen og en
+nøkkel lenket til den slapp inn som eier i eierens celler og i eierens anker. Eierens egen telefon mistet lenken.
+Dette fantes på `main` før dette arbeidet. Prøvd i ankerriggen før rettelsen: begge slapp inn med
+`linked_identity_proof`.
+
+**Rettet.** Anker og celler arkiverer og spør nå under UUID og signeringsnøkkel sammen, i Swift, Python og Go.
+`EntityAnchorOwnerKeyBindingTests` (4 tester, mot begge ankercellene) viser at et anker for en annen nøkkel ikke
+åpner noe hos eieren, heller ikke når det kom først, og at en vert som har eiernøkkelen bare får den eierens lenker.
+Samme scenario er egen test i Python og Go. Ingen eksisterende test er endret.
+
+**Det som står igjen, og som trenger en avgjørelse:**
+
+1. Celler der eieren er lagret uten nøkkel (bare UUID) slår fortsatt opp på UUID. En eksisterende test krever det
+   (`IdentityLinkGenesisClassificationTests.testF2GenesisRemainsAvailableToResolverEvidence`).
+2. CellScaffold spør `activeLinks(ownerUUID:)` seks steder (`EntityScaffoldEnrollmentCell`,
+   `PersonEntityLinkEvidenceStore`). Der har koden eierens identitet for hånden. CellBase har nå
+   `activeLinks(owner:)`. Byttet hører til koblingen i CellScaffold.
+3. En navngitt celle som finnes én per identitet («EntityAnchor») slås opp per nøkkel som spør, i Swift og Python.
+   En lenket nøkkel som spør etter navnet får sitt eget anker, ikke entitetens. Ruting til entitetens anker er
+   ikke bygget og står ikke i spesifikasjonen.
+
+Go: `entity.batchPersist` skrev tidligere også under `identityLinks`. Uten register ga det ingen tilgang. Nå avvises
+det (`identity_links_not_entity_data`), som i Python.
+
+## vocabulary
+
+CellBase har nå én liste: `IdentityLinkScope.enforced` (`same_entity`). `tests/vocabulary.py` leser hva flatene og
+klientene kan be om, og sammenligner. **Rød i dag, 11 ord utenfor listen:**
+
+```
+CellBase enforces: same_entity
+OUTSIDE   CellBase client default: entity.same
+OUTSIDE   Binding «Utvid entiteten»: agreement.sign, entity.read, entity.write, invite.issue
+OUTSIDE   CellScaffold interop copy of the Binding cell: agreement.sign, entity.read, entity.write, invite.issue
+OK        web /link approval: same_entity
+OK        FlowPlacement home: same_entity
+OUTSIDE   scaffold setup: same_entity_link
+OUTSIDE   HavenAgentD client default: entity.same
+scopes outside the list: 11
+```
+
+Binding rettes i WP10. Standardordet `entity.same` i CellBase kan ikke rettes uten å endre en eksisterende test
+(`IdentityLinkClientTests`, linje 46). Spurt Kjetil.
 
 ## Kjøringer
 
@@ -203,3 +279,7 @@ venter. `test.utvidelse.vocabulary` venter også; de to ordene for hel lenke st�
 | 2026-11-30, alt til og med WP4 og prøvesettet: CellBase, samme filter | 59 (1 hoppet over) | 0 |
 | 2026-11-30: ankertester | 33 | 0 |
 | 2026-11-30: hele Linux-riggen | 1515 | de samme 27 testtilfellene som på `main`, ingen nye |
+| 2026-11-30, etter eiernøkkel-rettelsen: ankertester | 37 | 0 |
+| 2026-11-30, etter eiernøkkel-rettelsen: hele Linux-riggen | 1515 | de samme 27 testtilfellene som på `main`, ingen nye |
+| 2026-11-30: PyCellProtocol, hele suiten | 363 (1 hoppet over) | 0 |
+| 2026-11-30: gocellprotocol, `go test ./...` | alle pakker | 0 |
