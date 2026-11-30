@@ -1,6 +1,6 @@
 # Hva koster det, og hvem betaler?
 
-Status: batch 1 · godkjent av Kjetil 2026-10-16 · kildegrunnlag: snapshot 2026-10-07, ankre kontrollert ordrett 2026-10-15 · godkjenner: Kjetil (per batch)
+Status: batch 1 · godkjent av Kjetil 2026-10-16 · kildegrunnlag: snapshot 2026-10-07, ankre kontrollert ordrett 2026-10-15 · godkjenner: Kjetil (per batch) · batch 3 (rettelser) godkjent av Kjetil 2026-11-30
 
 ## Hvem betaler for Kallimachos i dag?
 
@@ -12,12 +12,12 @@ Kilder:
 
 ## Hvorfor står kostnaden som 0?
 
-**[kan sies] HF-05-02.** Når driftsoperatøren ikke har lagt inn listepriser, kan kostnadsfeltet vise 0. Det betyr «pris ikke satt», ikke at svaret var gratis.
+**[kan sies] HF-05-02.** Når driftsoperatøren ikke har lagt inn priser, vises «pris ikke konfigurert» og målt antall token i stedet for 0.
 
-*Begrensning:* Feilen er kjent og foreslått rettet i bølge 0 (vis «pris ikke konfigurert» i stedet for 0).
+*Begrensning:* Gjelder nye kjøringer; eldre lagrede tall er ikke kontrollert.
 
 Kilder:
-- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 148: «Provider list prices are not known to the code. Ticks stay zero unless an»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 221: «static let priceNotConfiguredLabel = "pris ikke konfigurert"»
 
 ## Hva koster ett råd med språkmodell?
 
@@ -50,10 +50,11 @@ Kilder:
 
 ## Kan jeg få modellbruk dekket av stiftelsen eller DiMy?
 
-**[ikke ennå] HF-05-06.** Ikke ennå. Ingen slik ordning finnes. Rekkefølgen for finansiering (svar uten modell, så egen nøkkel eller lokal modell, så allmenningskvote, DiMy senere) er et forslag som venter på beslutning.
+**[ikke ennå] HF-05-06.** Ikke ennå som en generell ordning. Rekkefølgen er besluttet: svar uten modell, så egen nøkkel eller lokal modell, så allmenningskvote. DiMy kommer senere.
+
+*Forbehold:* Besluttet av Kjetil 2026-11-30 («Gjør B1–B8»); beslutningsnotatet er ikke en offentlig kilde. En studentmodell med tak er merget (CellScaffold #493) og gjelder bare staging. Om den er aktivert der, er ikke kontrollert.
 
 *Skal ikke sies:* «Modellbruken er gratis for deg.» · «DiMy betaler for språkmodellen.»
 
 Kilder:
-- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 1051: «Ingen inntektskilde er koblet i denne kjøringen.»
-- `RAPPORT_Kallimachos_raadgiversverm_2026-10-07.md` linje 142 (intern rådgiverrapport, ikke offentlig kilde): «| B7 | Finansieringsrekkefølge |»
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 1657: «Ingen inntektskilde er koblet i denne kjøringen.»

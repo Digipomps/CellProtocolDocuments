@@ -1,6 +1,6 @@
 # Hvorfor HAVEN? Argumenter med motargumenter
 
-Status: batch 1 · godkjent av Kjetil 2026-10-16 · kildegrunnlag: snapshot 2026-10-07, ankre kontrollert ordrett 2026-10-15 · godkjenner: Kjetil (per batch)
+Status: batch 1 · godkjent av Kjetil 2026-10-16 · kildegrunnlag: snapshot 2026-10-07, ankre kontrollert ordrett 2026-10-15 · godkjenner: Kjetil (per batch) · batch 3 (rettelser) godkjent av Kjetil 2026-11-30
 
 Dette er de tolv argumentene rådgiversvermen merket «kan sies i dag», etter rettelser fra opponentene. Hvert argument har et motargument og et ærlig svar. Når et argument brukes i et svar om nytte, skal minst én begrensning (B1–B4 eller argumentets eget motargument) være med eller tilbys.
 
@@ -53,14 +53,15 @@ Kilder:
 
 ## Trenger katalogsvar en språkmodell?
 
-**[med forbehold] ARG-L6.** Når bibliotekaren svarer rett fra katalogen, kalles ingen språkmodell og ingen nettverkstjeneste, og det finnes en navngitt test for det. Rådgiveren Kallimachos kaller i dag likevel en modell for hvert spørsmål som slipper gjennom evidensporten.
+**[med forbehold] ARG-L6.** Når bibliotekaren svarer rett fra katalogen, kalles ingen språkmodell. Rådgiveren svarer nå som standard uten modell.
 
-*Forbehold:* Gjelder katalogsvar fra bibliotekaren, ikke rådgiversvar. Blir riktig også for rådgiveren først når svar uten modell er eget nivå og standard.
+*Forbehold:* Gjelder standardtrinnet. Andelen gode svar uten modell er lav i egen måling (se ARG-B3).
 
 *Motargument:* «Deterministiske svar er dårligere enn modellsvar.»  
 *Ærlig svar:* De er smalere. Til gjengjeld er de reproduserbare og sitert ordrett.
 
 Kilder:
+- `CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift` linje 479: «var modelTier = KallimachosModelTier.native.rawValue»
 - `CellScaffold/Tests/AppTests/CommonsLibrarianCellTests.swift` linje 213: «testQueryEmitsRedactedAuditFlowAndNeverInvokesProviderOrNetworkPath»
 - `raadgivere/O1_opponent.md` linje 29 (intern rådgiverrapport, ikke offentlig kilde): «Argumentene er sanne for 'CommonsLibrarianCell', men ikke for Kallimachos-rådgiveren som brukeren snakker med.»
 

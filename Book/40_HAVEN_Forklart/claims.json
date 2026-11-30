@@ -40,11 +40,11 @@
     "01_hva_er_haven.md": "2eed82635d8c827b90d8d315f821fe2512a3fb31df51b08f69195fd606b0b21e",
     "02_hvem_staar_bak.md": "2ec21e839779293fb1d54e60bff52351d9691f1630ecb847ee36ee526592d7fd",
     "03_personvern_og_egne_data.md": "e1bf81cbecd264badcf44c458a4ecf12a30cc5e3e90ba0c4154760a96343fe7c",
-    "04_spraakmodeller_og_samtykke.md": "8b5e9c18b7f07a9df6be811cfc3046368beacb1b2da3e047f9e08b2551dd5631",
-    "05_kostnad.md": "caeeee8919ff7b4a2392636e43d0eb8c60ed67b8b781819813ff54aa286afae2",
+    "04_spraakmodeller_og_samtykke.md": "5da8f4bb19ed7d96c6255da292e462fe178d408d9e405fbf5468f606e96a617a",
+    "05_kostnad.md": "a583cdceeb67a0e487a81c75894dec4fc3531fba02ffd8bafa602a85e0810569",
     "06_hva_kallimachos_ikke_kan.md": "e1cc27faae956dc944f4c894d6cccfc889b349f61b96ca608541ef6bd184cc66",
     "07_modenhet_og_prototype.md": "b7b8ac20d5dba81ff1d42861916f96fba56371a8045a1906c11cce1d40ad1c4b",
-    "08_hvorfor_haven_argumenter.md": "50be45f866b34987ca1f445c0faf600c53bf0a3dbd08cf0948da3213d77a6ef0"
+    "08_hvorfor_haven_argumenter.md": "1ae048621e2f9e603acae1b368980ab9b56eab6309702c30985cb635b6a8d162"
   },
   "claims": [
     {
@@ -739,91 +739,94 @@
       "status": "kan sies",
       "statusCode": "kan-sies",
       "r2DisclosureClass": "say_now",
-      "text": "Ja, i dag som standard. Når rådgiveren Kallimachos svarer, brukes en kapabel ekstern modell (OpenAI eller Anthropic) med mindre noen aktivt har valgt noe annet. Spørsmålet og de utvalgte offentlige utdragene forlater da maskinen. At ekstern behandling skjer, opplyses i svaret.",
+      "text": "Nei, ikke som standard. Standard er svar uten språkmodell, og da sendes ingenting til noen modell. Velger du en ekstern modell, sendes spørsmålet og de utvalgte offentlige utdragene først etter at du har gitt samtykke.",
       "evidenceKind": "kode-lest",
       "anchors": [
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
           "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
-          "line": 296,
-          "quote": "var modelTier = KallimachosModelTier.capable.rawValue",
+          "line": 479,
+          "quote": "var modelTier = KallimachosModelTier.native.rawValue",
           "quoteChecked": true,
           "occurrences": 1,
-          "inSnapshot": true,
+          "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         },
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
           "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
-          "line": 114,
-          "quote": "the question and the selected public excerpts leave this machine",
-          "quoteChecked": true,
-          "occurrences": 2,
-          "inSnapshot": true,
-          "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
-        },
-        {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Tests/AppTests/KallimachosAdvisorCellTests.swift",
-          "repoPath": "CellScaffold/Tests/AppTests/KallimachosAdvisorCellTests.swift",
-          "line": 251,
-          "quote": "testCapableRoutePlanUsesApprovedRemoteEndpointAndDisclosesExternalProcessing",
+          "line": 684,
+          "quote": "`native` (default; the librarian's deterministic answer is the answer and nothing is sent to any model)",
           "quoteChecked": true,
           "occurrences": 1,
-          "inSnapshot": true,
+          "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
-      "limitation": "Gjelder koden per 2026-10-07. Rådgiverne anbefaler å gjøre svar uten modell til standard (beslutning B1), men det er ikke bygget.",
-      "correctionsApplied": [],
+      "correctionsApplied": [
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
+      ],
       "anchorsOutsideSnapshot": [],
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "limitation": "Gjelder koden på CellScaffold main. Instanser som var lagret før endringen, beholder det trinnet de hadde."
     },
     {
       "id": "HF-04-03",
       "topic": "04",
       "heading": "Blir jeg spurt om samtykke før noe sendes til modellen?",
-      "status": "med forbehold",
-      "statusCode": "med-forbehold",
-      "r2DisclosureClass": "say_with_caveat",
-      "text": "Nei, ikke i dag. Det opplyses at en ekstern modell brukes, men du blir ikke bedt om samtykke før spørsmålet sendes.",
+      "status": "kan sies",
+      "statusCode": "kan-sies",
+      "r2DisclosureClass": "say_now",
+      "text": "Ja. Uten registrert samtykke for relasjonen, trinnet og mottakeren sendes ingenting. Du får se hva som ville blitt sendt og til hvem.",
       "evidenceKind": "slutning-fra-rapport",
       "anchors": [
         {
-          "kind": "advisory-internal",
-          "path": "RAPPORT_Kallimachos_raadgiversverm_2026-10-07.md",
-          "repoPath": null,
-          "line": 15,
-          "quote": "og uten samtykke før sending (R6).",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "line": 818,
+          "quote": "Nothing is sent to a model before this consent exists.",
           "quoteChecked": true,
           "occurrences": 1,
           "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon",
-          "note": "intern rådgiverrapport, utenfor snapshot"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
+        },
+        {
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "line": 17,
+          "quote": "returns `consent-required`, says what would be sent and to whom, and sends",
+          "quoteChecked": true,
+          "occurrences": 1,
+          "inSnapshot": false,
+          "sourceAuditStatus": "text_only_not_audited",
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
-      "caveat": "Fraværet av et samtykkesteg er rapportert av rådgiversvermen etter kodelesing (R6), ikke vist med en egen test. Samtykke før sending er foreslått i bølge 0.",
-      "correctionsApplied": [],
+      "correctionsApplied": [
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
+      ],
       "anchorsOutsideSnapshot": [
         "RAPPORT_Kallimachos_raadgiversverm_2026-10-07.md"
       ],
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "limitation": "Kontrollert mot koden, ikke klikket gjennom i en kjørende flate."
     },
     {
       "id": "HF-04-04",
@@ -897,49 +900,50 @@
       "id": "HF-04-05",
       "topic": "04",
       "heading": "Blir modellsvaret kontrollert mot kildene?",
-      "status": "kan sies",
-      "statusCode": "kan-sies",
-      "r2DisclosureClass": "say_now",
-      "text": "Ikke ennå. Påstandene i modellsvaret kontrolleres ikke mot kildene som ble sendt, og hvis modellsvaret ikke kan leses som forventet, kan den rå modellteksten vises. Les derfor modellteksten som en formulering, og sjekk sitatene.",
+      "status": "med forbehold",
+      "statusCode": "med-forbehold",
+      "r2DisclosureClass": "say_with_caveat",
+      "text": "Delvis. Påstander må vise til kilder som ble sendt, og «verifisert» krever et ordrett sitat. Svar som ikke kan leses, vises ikke.",
       "evidenceKind": "kode-lest",
       "anchors": [
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
           "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
-          "line": 894,
-          "quote": "let summary = Self.nonEmptyString(adviceBody[\"summary\"]) ?? persistedState.adviceRaw",
-          "quoteChecked": true,
-          "occurrences": 1,
-          "inSnapshot": true,
-          "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
-        },
-        {
-          "kind": "advisory-internal",
-          "path": "raadgivere/O2_konsistens.md",
-          "repoPath": null,
-          "line": 131,
-          "quote": "`projectedClaims` sjekker ikke `evidenceIds` mot E1…En",
+          "line": 1975,
+          "quote": "Uten ordrett sitat blir påstanden aldri merket verifisert.",
           "quoteChecked": true,
           "occurrences": 1,
           "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon",
-          "note": "intern opponentrapport, utenfor snapshot"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
+        },
+        {
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "line": 52,
+          "quote": "static let statusContractViolation = \"contract-violation\"",
+          "quoteChecked": true,
+          "occurrences": 1,
+          "inSnapshot": false,
+          "sourceAuditStatus": "text_only_not_audited",
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
-      "limitation": "Retting er foreslått som bølge 0 (vis aldri rå modelltekst, valider påstander).",
-      "correctionsApplied": [],
+      "correctionsApplied": [
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
+      ],
       "anchorsOutsideSnapshot": [
         "raadgivere/O2_konsistens.md"
       ],
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "caveat": "Det korte sammendraget er fortsatt modellens egen tekst når minst én påstand holder, og et ordrett sitat verifiserer sitatet, ikke at det er sant."
     },
     {
       "id": "HF-04-06",
@@ -980,91 +984,115 @@
       "status": "med forbehold",
       "statusCode": "med-forbehold",
       "r2DisclosureClass": "say_with_caveat",
-      "text": "Det finnes en lokal modellrute i koden (Qwen3-8B på samme maskin), men den er ikke standard, og du kan ikke velge den selv i dag.",
+      "text": "Ja, flaten har en knapp for lokal modell. Om den svarer, avhenger av at noen har startet modellen på maskinen som kjører tjenesten.",
       "evidenceKind": "kode-lest",
       "anchors": [
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
           "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
-          "line": 48,
-          "quote": "static let localModel = \"Qwen3-8B-Q4_K_M.gguf\"",
-          "quoteChecked": true,
-          "occurrences": 1,
-          "inSnapshot": true,
-          "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
-        },
-        {
-          "kind": "advisory-internal",
-          "path": "raadgivere/O1_opponent.md",
-          "repoPath": null,
-          "line": 30,
-          "quote": "Tieren settes per celle med `advisor.setModelTier`.",
+          "line": 82,
+          "quote": "static let localBaseURL = \"http://127.0.0.1:8083\"",
           "quoteChecked": true,
           "occurrences": 1,
           "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon",
-          "note": "intern opponentrapport, utenfor snapshot"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
-      "caveat": "Lokal rute er satt per celle av den som drifter tjenesten, ikke av sluttbrukeren.",
-      "correctionsApplied": [],
+      "correctionsApplied": [
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
+      ],
       "anchorsOutsideSnapshot": [
         "raadgivere/O1_opponent.md"
       ],
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "caveat": "Sjekket 2026-11-30: ingen lokal modell var startet. Ellers får du bibliotekarens svar."
     },
     {
       "id": "ARG-L5",
       "topic": "04",
-      "heading": "Kan jeg velge språkmodell eller bruke min egen nøkkel?",
-      "status": "ikke ennå",
-      "statusCode": "ikke-enna",
-      "r2DisclosureClass": "not_yet",
-      "text": "Ikke ennå. Som sluttbruker kan du i dag ikke velge modell eller koble til din egen nøkkel i Kallimachos. Modellkatalogen i Book er et utkast fra juni og inneholder ikke rutene Kallimachos faktisk bruker.",
+      "heading": "Kan jeg velge språkmodell og se hva jeg har valgt?",
+      "status": "med forbehold",
+      "statusCode": "med-forbehold",
+      "r2DisclosureClass": "say_with_caveat",
+      "text": "Ja, delvis. Du blir spurt før noe sendes til en modell. På flaten kan du bytte mellom tre trinn: bare bibliotekaren, lokal modell og kapabel modell. Teksten over spørsmålsfeltet sier hva det valgte trinnet innebærer.",
       "evidenceKind": "verifisert-tekst",
       "anchors": [
         {
-          "kind": "advisory-internal",
-          "path": "raadgivere/O1_opponent.md",
-          "repoPath": null,
-          "line": 30,
-          "quote": "Påstanden er feil for sluttbrukeren i dag.",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "line": 530,
+          "quote": "label: \"Bare bibliotekaren\"",
           "quoteChecked": true,
           "occurrences": 1,
           "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon",
-          "note": "intern opponentrapport, utenfor snapshot"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         },
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/book/24_Model_Providers_Credentials_And_Selection.md",
-          "repoPath": "Book/24_Model_Providers_Credentials_And_Selection.md",
-          "line": 3,
-          "quote": "Status: draft operational contract.",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "line": 537,
+          "quote": "label: \"Bytt til lokal modell\"",
           "quoteChecked": true,
           "occurrences": 1,
-          "inSnapshot": true,
+          "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
+        },
+        {
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "line": 544,
+          "quote": "label: \"Bytt til kapabel modell\"",
+          "quoteChecked": true,
+          "occurrences": 1,
+          "inSnapshot": false,
+          "sourceAuditStatus": "text_only_not_audited",
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
+        },
+        {
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "line": 437,
+          "quote": "label: \"Gi samtykke og send\"",
+          "quoteChecked": true,
+          "occurrences": 1,
+          "inSnapshot": false,
+          "sourceAuditStatus": "text_only_not_audited",
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
+        },
+        {
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+          "line": 634,
+          "quote": "labelled(\"Modelltrinn\", \"",
+          "quoteChecked": true,
+          "occurrences": 1,
+          "inSnapshot": false,
+          "sourceAuditStatus": "text_only_not_audited",
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
       "assertion": "Du kan velge språkmodell selv, også lokal (R2 L5: «Kallimachos er ikke låst til én språkmodell …»).",
       "forbiddenPhrasings": [
-        "Du kan velge språkmodell.",
         "Du kan bruke din egen API-nøkkel i Kallimachos."
       ],
       "argCode": "L5",
       "correctionsApplied": [
-        "O1 M6: påstanden er feil for sluttbrukeren i dag; nedgradert fra say_with_caveat til «ikke ennå» til egen nøkkel/lokal modell per bruker finnes (R6 P1-3)."
+        "O1 M6: påstanden er feil for sluttbrukeren i dag; nedgradert fra say_with_caveat til «ikke ennå» til egen nøkkel/lokal modell per bruker finnes (R6 P1-3).",
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
       ],
       "anchorsOutsideSnapshot": [
         "raadgivere/O1_opponent.md"
@@ -1072,9 +1100,10 @@
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "caveat": "Det finnes ikke en egen linje som sier «Valgt: …». Under Grunnlaget vises trinnet som en kode, og egen nøkkel er ikke mulig i denne flaten."
     },
     {
       "id": "HF-05-01",
@@ -1127,31 +1156,33 @@
       "status": "kan sies",
       "statusCode": "kan-sies",
       "r2DisclosureClass": "say_now",
-      "text": "Når driftsoperatøren ikke har lagt inn listepriser, kan kostnadsfeltet vise 0. Det betyr «pris ikke satt», ikke at svaret var gratis.",
+      "text": "Når driftsoperatøren ikke har lagt inn priser, vises «pris ikke konfigurert» og målt antall token i stedet for 0.",
       "evidenceKind": "kode-lest",
       "anchors": [
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
           "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
-          "line": 148,
-          "quote": "Provider list prices are not known to the code. Ticks stay zero unless an",
+          "line": 221,
+          "quote": "static let priceNotConfiguredLabel = \"pris ikke konfigurert\"",
           "quoteChecked": true,
           "occurrences": 1,
-          "inSnapshot": true,
+          "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
-      "limitation": "Feilen er kjent og foreslått rettet i bølge 0 (vis «pris ikke konfigurert» i stedet for 0).",
-      "correctionsApplied": [],
+      "correctionsApplied": [
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
+      ],
       "anchorsOutsideSnapshot": [],
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "limitation": "Gjelder nye kjøringer; eldre lagrede tall er ikke kontrollert."
     },
     {
       "id": "HF-05-03",
@@ -1318,33 +1349,20 @@
       "status": "ikke ennå",
       "statusCode": "ikke-enna",
       "r2DisclosureClass": "not_yet",
-      "text": "Ikke ennå. Ingen slik ordning finnes. Rekkefølgen for finansiering (svar uten modell, så egen nøkkel eller lokal modell, så allmenningskvote, DiMy senere) er et forslag som venter på beslutning.",
+      "text": "Ikke ennå som en generell ordning. Rekkefølgen er besluttet: svar uten modell, så egen nøkkel eller lokal modell, så allmenningskvote. DiMy kommer senere.",
       "evidenceKind": "kode-lest",
       "anchors": [
         {
-          "kind": "snapshot",
-          "path": "kilde/kbundle/cellscaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
           "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
-          "line": 1051,
+          "line": 1657,
           "quote": "Ingen inntektskilde er koblet i denne kjøringen.",
-          "quoteChecked": true,
-          "occurrences": 1,
-          "inSnapshot": true,
-          "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon"
-        },
-        {
-          "kind": "advisory-internal",
-          "path": "RAPPORT_Kallimachos_raadgiversverm_2026-10-07.md",
-          "repoPath": null,
-          "line": 142,
-          "quote": "| B7 | Finansieringsrekkefølge |",
           "quoteChecked": true,
           "occurrences": 1,
           "inSnapshot": false,
           "sourceAuditStatus": "text_only_not_audited",
-          "checkedBy": "E (Claude), maskinell ordrett-kontroll 2026-10-15; ikke uavhengig revisjon",
-          "note": "intern rådgiverrapport, utenfor snapshot"
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
         }
       ],
       "assertion": "Stiftelsen eller DiMy dekker modellbruk for brukere (allmenningskvote eller modell via DiMy).",
@@ -1352,16 +1370,19 @@
         "Modellbruken er gratis for deg.",
         "DiMy betaler for språkmodellen."
       ],
-      "correctionsApplied": [],
+      "correctionsApplied": [
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
+      ],
       "anchorsOutsideSnapshot": [
         "RAPPORT_Kallimachos_raadgiversverm_2026-10-07.md"
       ],
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "caveat": "Besluttet av Kjetil 2026-11-30 («Gjør B1–B8»); beslutningsnotatet er ikke en offentlig kilde. En studentmodell med tak er merget (CellScaffold #493) og gjelder bare staging. Om den er aktivert der, er ikke kontrollert."
     },
     {
       "id": "HF-06-01",
@@ -2072,9 +2093,21 @@
       "status": "med forbehold",
       "statusCode": "med-forbehold",
       "r2DisclosureClass": "say_with_caveat",
-      "text": "Når bibliotekaren svarer rett fra katalogen, kalles ingen språkmodell og ingen nettverkstjeneste, og det finnes en navngitt test for det. Rådgiveren Kallimachos kaller i dag likevel en modell for hvert spørsmål som slipper gjennom evidensporten.",
+      "text": "Når bibliotekaren svarer rett fra katalogen, kalles ingen språkmodell. Rådgiveren svarer nå som standard uten modell.",
       "evidenceKind": "test-navn-lest-ikke-kjort",
       "anchors": [
+        {
+          "kind": "code",
+          "path": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+          "line": 479,
+          "quote": "var modelTier = KallimachosModelTier.native.rawValue",
+          "quoteChecked": true,
+          "occurrences": 1,
+          "inSnapshot": false,
+          "sourceAuditStatus": "text_only_not_audited",
+          "checkedBy": "Claude, ordrett kontroll 2026-11-30 mot CellScaffold 3e49e7a9"
+        },
         {
           "kind": "snapshot",
           "path": "kilde/kbundle/cellscaffold/Tests/AppTests/CommonsLibrarianCellTests.swift",
@@ -2101,7 +2134,6 @@
           "note": "intern opponentrapport, utenfor snapshot"
         }
       ],
-      "caveat": "Gjelder katalogsvar fra bibliotekaren, ikke rådgiversvar. Blir riktig også for rådgiveren først når svar uten modell er eget nivå og standard.",
       "argCode": "L6",
       "kind": "egenskap",
       "counterargument": {
@@ -2110,7 +2142,8 @@
         "honestAnswer": "De er smalere. Til gjengjeld er de reproduserbare og sitert ordrett."
       },
       "correctionsApplied": [
-        "O1 M5: say_now → «med forbehold» til native-nivået (R6 P0-1) finnes."
+        "O1 M5: say_now → «med forbehold» til native-nivået (R6 P0-1) finnes.",
+        "batch3 2026-11-30: rettet mot CellScaffold 3e49e7a9"
       ],
       "anchorsOutsideSnapshot": [
         "raadgivere/O1_opponent.md"
@@ -2118,9 +2151,10 @@
       "review": {
         "state": "approved",
         "approvedBy": "Kjetil",
-        "approvedAt": "2026-10-16",
-        "decisionOwner": "Kjetil (B5, per batch)"
-      }
+        "approvedAt": "2026-11-30",
+        "decisionOwner": "Kjetil (B5, batch 3)"
+      },
+      "caveat": "Gjelder standardtrinnet. Andelen gode svar uten modell er lav i egen måling (se ARG-B3)."
     },
     {
       "id": "ARG-V1",
@@ -2849,6 +2883,29 @@
         "med forbehold": 1,
         "ikke ennå": 1
       }
+    }
+  },
+  "batch3Corrections": {
+    "status": "approved-batch3",
+    "approvedBy": "Kjetil",
+    "approvedAt": "2026-11-30",
+    "decisionRef": "Kjetil i prosjekttråden «Kallimachos», 2026-11-30 13:31Z: «2. ja legg de åtte rettelsene i book»",
+    "sourceRevision": "3e49e7a9dc15f3566d3eed50c5e865ac7439e5cc",
+    "claims": [
+      "HF-04-02",
+      "HF-04-03",
+      "HF-04-05",
+      "HF-05-02",
+      "HF-05-06",
+      "ARG-L6",
+      "ARG-L5",
+      "HF-04-07"
+    ],
+    "note": "Retter påstander i batch 1 som ikke lenger stemte etter CellScaffold #310. Filhashene for 04, 05 og 08 er oppdatert; counts over gjelder batch 1 slik den ble godkjent.",
+    "countsAllClaimsNow": {
+      "kan sies": 35,
+      "med forbehold": 17,
+      "ikke ennå": 7
     }
   }
 }
