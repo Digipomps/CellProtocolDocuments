@@ -15,6 +15,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 -
 
 ## Logg
+- 2026-11-30: WP0–WP7 og WP12 implementert på grener; TESTRESULT.md skrevet. Full Swift-test på Macen gjenstår
 - 2026-11-30: G2 godkjent (A: egen test-OIDC). Implementering startet med WP0
 - 2026-11-30: G1-GUI godkjent. PLAN.md, dataflow.md og contract/ skrevet, G2 spurt
 - 2026-11-25: G1 godkjent av Kjetil. G1-GUI-bilder rendret, G1-GUI spurt
