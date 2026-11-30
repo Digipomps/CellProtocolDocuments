@@ -6,7 +6,7 @@
 ## Porter
 - G1: godkjent 2026-11-25 (Kjetil 08:40Z «G1 godkjent», iterasjon 2; §6-forslagene tatt som valgt, se FORMAALSSPEC §7)
 - G1-GUI: godkjent 2026-11-30 (Kjetil 08:39Z «G1-GUI godkjent.»; 18 bilder i images/)
-- G2: venter        (PLAN.md spurt 2026-11-30)
+- G2: godkjent 2026-11-30 (Kjetil 13:43Z, beslutningskort: «G2 ok, egen test-OIDC (A)»)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -15,6 +15,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 -
 
 ## Logg
+- 2026-11-30: G2 godkjent (A: egen test-OIDC). Implementering startet med WP0
 - 2026-11-30: G1-GUI godkjent. PLAN.md, dataflow.md og contract/ skrevet, G2 spurt
 - 2026-11-25: G1 godkjent av Kjetil. G1-GUI-bilder rendret, G1-GUI spurt
 - 2026-11-24: opprettet; iterasjon 1 av FORMAALSSPEC, G1 spurt

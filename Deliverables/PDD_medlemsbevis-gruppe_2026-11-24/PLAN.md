@@ -1,6 +1,6 @@
 # PLAN — Signert medlemsbevis i en gruppeentitet
 
-G1 godkjent 2026-11-25 · G1-GUI godkjent 2026-11-30 · **G2: venter**
+G1 godkjent 2026-11-25 · G1-GUI godkjent 2026-11-30 · G2 godkjent 2026-11-30 (test-IdP: A, egen test-OIDC)
 
 Én arbeidspakke per bladformål i FORMAALSSPEC §1, i rekkefølgen de avhenger av hverandre. Swift (CellBase,
 CellScaffold, Binding) bygges først i hver pakke. Python og Go porteres fra Swift-genererte fixtures i
