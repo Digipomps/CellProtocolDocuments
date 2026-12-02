@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — Informasjonssystemer som gruppeentitet
 
-Oppgavemappe: `PDD_informasjonssystemer-gruppeentitet_2026-11-17` · Opprettet 2026-11-17 · Iterasjon 4 (G1 godkjent 2026-11-18) · Iterasjon 5 (2026-12-02): kandidat, venter på Kjetils godkjenning
+Oppgavemappe: `PDD_informasjonssystemer-gruppeentitet_2026-11-17` · Opprettet 2026-11-17 · Iterasjon 4 (G1 godkjent 2026-11-18 for iterasjon 4) · Iterasjon 5 (2026-12-02): kandidat, venter på Kjetils godkjenning
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -382,7 +382,7 @@ Lærdommer som former dette treet (sitert fra `purpose_dev.py lookup`):
 | test.ge.status-offline | status-offline | Swift, Py, Go: speil ferskt → godtatt; speil eldre enn grensen → avvist med `role_status_unknown`; tell nettverkskall til gruppa = 0 per vilkårssjekk | TESTRESULT.md#status-offline | venter |
 | test.ge.condition-interop | condition | Matrise 3 språk × {positiv, fremmed, feil rolle, tilbaketrukket, utløpt}: 15 rader, likt utfall | TESTRESULT.md#condition-interop | venter |
 | test.ge.issuer-not-trusted | trust-anchor | Gyldig rolle-VC fra gruppa uten TrustedIssuer-oppføring: avvist i alle tre | TESTRESULT.md#condition-interop | venter |
-| test.ge.owns-cells | owns-cells | XCTest + Py + Go: gruppecellen har gruppas identitet som eier på en scaffold med annen eier; scaffold-eierens `roles.issue` avvises; stopp fra scaffold-eier lykkes | TESTRESULT.md#owns-cells | venter |
+| test.ge.owns-cells | owns-cells | XCTest (hvelvet vertes bare i Swift; Py og Go etter paritetstrinn A–C i PLAN-TILLEGG): gruppecellen har gruppas eieridentitet, ikke nøkkelforvalteren, som eier på en scaffold med annen eier; scaffold-eierens `role.issue` avvises; stopp og gjenopptak fra scaffold-eier lykkes; en gjenopprettet cellefil fra før stoppen er fortsatt stoppet *(endret 2026-12-02: kandidat, venter på Kjetils godkjenning)* | TESTRESULT.md#owns-cells | venter |
 | test.ge.many-groups | many-groups | CellProtocol `GroupCoexistenceTests`, `GroupBindingTests` og den migrerte herdingssuiten: to grupper, én nektet og én klar; duplikater nektes; feil binding gir `group_binding_mismatch` | TESTRESULT.md#many-groups | venter (kandidat) |
 | test.ge.cellbase-build | cellbase-feature | Linux-CI for CellProtocol med Swift 6.1 og 6.4, macOS-workflowen, ingen Vapor-import i CellBase, CellScaffold `Sources/App` kompilerer | TESTRESULT.md#build | venter (kandidat) |
 | test.ge.generic-consumer | generic-consumer | `GroupTrustListingTests`, `GroupStatusMirrorTests`: feiler til gruppa er ført opp, så godtatt; to kontekster; status over to resolvere | TESTRESULT.md#condition-interop | venter (kandidat) |

@@ -4,7 +4,7 @@
 - tags: access, agreement, identity, organization
 
 ## Porter
-- G1: godkjent 2026-11-18 (Kjetil, beslutningskort 20:04Z: «Godkjenn G1», med rollene student (kull), researcher, supervisor)
+- G1: godkjent 2026-11-18 (Kjetil, beslutningskort 20:04Z: «Godkjenn G1», med rollene student (kull), researcher, supervisor; gjelder iterasjon 4. Iterasjon 5 (2026-12-02: many-groups, cellbase-feature, generic-consumer og fire endrede formål) er kandidat og venter på Kjetil)
 - G1-GUI: godkjent 2026-11-18 (Kjetil 21:20Z: «G1-GUI godkjent», bildene images/*-v1.png)
 - G2: godkjent 2026-11-18 (Kjetil 22:50Z: «G2 godkjent», PLAN.md WP0–WP20)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
@@ -22,12 +22,12 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
     4. Regel-id-ene `roller` og `styring` får nøytrale navn (roles/governance).
     5. Eier matches uten visningsnavn.
     6. Rollekatalogen er gruppetilstand.
-  - I tillegg bygget som forvalg, venter på Kjetils svar på et beslutningskort: nonce utstedt av verten i godkjenningsutfordringen, og vilkåret `groupRole` bundet til nodeeierens `trust.list`.
+  - I tillegg bygget som forvalg, venter på Kjetils svar på et beslutningskort: nonce utstedt av gruppecellen i godkjenningsutfordringen (cellen sjekker den), og vilkåret `groupRole` bundet til nodeeierens `trust.list`.
   - Grener (ingen PR finnes ennå for noen av dem):
     - CellProtocol `claude/cellbase-group-entity-stage1-integration`: trinn 1. Mac grønn bortsett fra to CellScaffold-feil, som siden er rettet.
     - CellProtocol `claude/cellbase-group-entity`: trinn 2–3. Linux 914 tester grønne med Swift 6.1 og 6.4; Mac venter.
     - CellScaffold `claude/cellprotocol-pin-1d07a40` og `claude/gruppeentitet-vertskobling`: trinn 4. App ikke bygget; Mac venter.
-    - CellScaffold `claude/informasjonssystemer-wp11` er lukket uten merge.
+    - CellScaffold `claude/informasjonssystemer-wp11` er forlatt: ingen PR, grenen står på origin (5a20e355, etter 767c1aa2 i loggen under).
 
 ## Logg
 - 2026-11-17: opprettet

@@ -544,16 +544,16 @@ Admission to the directory by creation policy:
 17. `GroupEntityCell` with its suites: instance binding, message table, catalogue from the definition.
 18. `GroupEntityHost.start` complete, `GroupOperatorControl`, and the stage-2 suites in §10.
 19. Workflow: stage-2 suite list, subfolder copy, Swift 6.1 and 6.4 jobs, the stack test.
-20. Merge and tag `2026.10.0`.
+20. Merge. No tag: the scaffold pins by revision (§0).
 
 **Stage 3: the directory and the consumer pieces (CP)**
 21. `GroupDirectoryCell`: describe, declare, genesis window, stop and resume, `trust.list`, `groups.mine`, `groups.verify`. Creation is implemented and tested, and ships `.closed`.
 22. `status.list`, `GroupStatusMirror`, `credentials.mine`, `catalogue.propose`.
 23. `GroupSurfaceConfiguration`, held equal to the approved skeleton for Informasjonssystemer.
-24. Tag `2026.10.1`. Py, Go: parity step A.
+24. Merge, and record the merge commit SHA. No tag is needed. `2026.10.1` and `2026.10.2` already exist on origin on commits without the group entity, so if a tag is wanted later it takes the next free number. Py, Go: parity step A.
 
 **Stage 4: the scaffold switches over (CS, new branch from main after step 5)**
-25. Pin to the `2026.10.1` revision. The WP12 verifier and recipient resolver come over in their own target with their tests, against the CellBase protocols. At no commit does the tree hold both the old ScaffoldKit group types and the new CellBase ones.
+25. Pin CellProtocol by `revision:` to the merge commit SHA from step 24. The WP12 verifier and recipient resolver come over in their own target with their tests, against the CellBase protocols. At no commit does the tree hold both the old ScaffoldKit group types and the new CellBase ones.
 26. Host wiring in `configure.swift`, bindings from definition files with a digest test, the name authority.
 27. The rewritten App wiring suite and the file-level restart suite.
 28. The Informasjonssystemer definition file in staging configuration.
