@@ -1,3 +1,5 @@
+> **Erstattet 2026-12-02** av [GRUPPEENTITET-I-CELLBASE-DESIGN.md](GRUPPEENTITET-I-CELLBASE-DESIGN.md) (gruppeentiteten flyttes til CellBase). §3 (forseglingsfesting), §5 (stopp) og §6 (identiteter) føres videre der de er sitert. §7 (oppstart feiler hardt) gjelder fortsatt for konfigurasjonsfeil; for lagringsfeil erstattes den av rapporten per gruppe. Resten av dokumentet er historikk.
+
 # WP11 implementation design: `OrganizationVaultCell` and `GroupEntityCell` in ScaffoldKit
 
 Revision 2, 2026-11-30. Read-only work: nothing was built or run. Every signature is a proposal, and every "unverified" mark is real.
