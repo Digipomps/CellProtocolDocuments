@@ -19,14 +19,14 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
     1. Grupper kan erklæres mens noden kjører; opprettelse er lukket som forvalg.
     2. To identiteter per gruppe (cellenes eier og nøkkelforvalter), og stopp får gjenopptak.
     3. Python og Go: samme kontrakt, hasher og verdikter; vertskap i Swift.
-    4. Regel-id-ene `roller` og `styring` får nøytrale navn (roles/governance).
+    4. Regel-id-ene `roller`, `styring` og `medlemskap` får nøytrale navn (roles/governance/membership); norsk tekst kommer fra meldingene `rule.*`.
     5. Eier matches uten visningsnavn.
     6. Rollekatalogen er gruppetilstand.
   - I tillegg bygget som forvalg, venter på Kjetils svar på et beslutningskort: nonce utstedt av gruppecellen i godkjenningsutfordringen (cellen sjekker den), og vilkåret `groupRole` bundet til nodeeierens `trust.list`.
   - Grener (ingen PR finnes ennå for noen av dem):
     - CellProtocol `claude/cellbase-group-entity-stage1-integration`: trinn 1. Mac grønn bortsett fra to CellScaffold-feil, som siden er rettet.
-    - CellProtocol `claude/cellbase-group-entity`: trinn 2–3. Linux 914 tester grønne med Swift 6.1 og 6.4; Mac venter.
-    - CellScaffold `claude/cellprotocol-pin-1d07a40` og `claude/gruppeentitet-vertskobling`: trinn 4. App ikke bygget; Mac venter.
+    - CellProtocol `claude/cellbase-group-entity` (724302e, med main 32673b3 og #120 flettet inn): trinn 2–3. Linux 933 tester grønne med Swift 6.1 og 6.4; Mac venter. Python og Go: 96 av 96 gruppetilfeller.
+    - CellScaffold `claude/cellprotocol-pin-1d07a40` og `claude/gruppeentitet-vertskobling` (pin flyttet til 724302e): trinn 4. App ikke bygget; Mac venter.
     - CellScaffold `claude/informasjonssystemer-wp11` er forlatt: ingen PR, grenen står på origin (5a20e355, etter 767c1aa2 i loggen under).
 
 ## Logg
