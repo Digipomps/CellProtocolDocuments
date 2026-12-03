@@ -57,6 +57,27 @@ Kilder:
 Kilder:
 - `CellProtocol/Sources/CellApple/EntityRadar/ScannerAdmission.swift` linje 7: «a Sybil can exhaust the global cap» (koden kjenner problemet, men løser det ikke)
 
+## Kan en gruppe gi medlemsbevis, og hindre at ett fødselsnummer blir medlem to ganger?
+
+**[med forbehold] HF-09-07.** Det er bygget, men ikke tatt i bruk. En gruppe kan gi et signert medlemsbevis på to måter: en moderator godtar medlemmet, eller medlemmet beviser et norsk fødselsnummer eller d-nummer med eID. Ved eID lagrer gruppa ikke nummeret, bare et pseudonym av det, regnet med en nøkkel bare gruppa har. Samme nummer gir samme pseudonym i samme gruppe, så gruppa kan nekte et nytt medlemskap for et nummer som allerede er medlem. To grupper får ulike pseudonymer for samme nummer. Medlemsbeviset sier hvordan medlemmet ble godtatt, men inneholder ikke pseudonymet.
+
+*Forbehold:*
+- Koden er slått sammen i CellProtocol, PyCellProtocol og GoCellProtocol (2.12.2026). eID-delen i CellScaffold ligger fortsatt på en gren. Ingen gruppe på staging bruker dette ennå, og staging skal bruke en test-eID med syntetiske numre, ikke ID-porten.
+- Det er ett medlemskap per **nummer**, ikke per **person**. En person med dobbelt statsborgerskap har to identifikatorer, og gruppa godtar bare norske numre. Et d-nummer og et fødselsnummer er to ulike numre. Endrer en person juridisk kjønn, endres fødselsnummeret (folkeregisterloven, slik Store norske leksikon gjengir den), og det nye nummeret gir et nytt pseudonym.
+- Fra 1. januar 2032 tildeles kjønnsnøytrale numre, fortsatt med elleve siffer, og eksisterende numre beholdes (Skatteetaten). Pseudonymet bryr seg ikke om strukturen, bare om at nummeret har elleve siffer.
+- Den som har gruppas nøkkel (i praksis den som driver noden), kan regne ut pseudonymet for ethvert nummer. Det finnes så få numre at alle kan prøves. Pseudonymet beskytter derfor bare så lenge nøkkelen holdes hemmelig.
+- Moderator-godtatte medlemmer har ingen slik kontroll: samme person kan bli godtatt to ganger under to identiteter.
+- Personopplysningsloven § 12 sier at fødselsnummer bare kan behandles når det er saklig behov for sikker identifisering og metoden er nødvendig. Om en gruppe har et slikt behov, må vurderes for hver gruppe. Det er ikke gjort noen personvernkonsekvensvurdering (DPIA).
+
+*Skal ikke sies:* «HAVEN har sybil-motstand.» · «Én person, én stemme i HAVEN-grupper.» · «Medlemsbeviset er anonymt.»
+
+Kilder:
+- `CellProtocol/Sources/CellBase/Organization/GroupMembership.swift` linje 41: «public static let domain = "haven.group-national-id-pseudonym.v1"» (proveniens, ikke offentlig Book-kilde)
+- `CellProtocol/Sources/CellBase/Organization/GroupMembership.swift` linje 23: «Numbers are few enough to try them» (proveniens)
+- Skatteetaten, «Nye fødselsnummer og d-nummer fra 2032» (https://www.skatteetaten.no/deling/opplysninger/folkeregisteropplysninger/pid/): «Nytt fødselsnummer og d-nummer vil fremdeles ha elleve siffer.»
+- Store norske leksikon, «juridisk kjønn» (https://snl.no/juridisk_kj%C3%B8nn): «fødselsnummeret skal endres når kjønn endres»
+- Personopplysningsloven § 12, Lovvedtak 54 (2017–2018) (https://stortinget.no/no/Saker-og-publikasjoner/Vedtak/Beslutninger/Lovvedtak/2017-2018/vedtak-201718-054/): «kan bare behandles når det er saklig behov for sikker identifisering»
+
 ## Hvor du kan begynne
 
 - `Book/03_Identity_Model.md`: identitet, domener og nøkler.
