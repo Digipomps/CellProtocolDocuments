@@ -80,6 +80,25 @@ The vocabulary grows only through the lessons register, when a pilot shows a wor
 missing (decided by Kjetil 2026-11-08, PDD `formaal-som-gui-test`). An `observable`
 never grants a right; it says what a test may expect to see.
 
+### Acceptance through the user's normal entry point
+
+The executor derives acceptance conditions from the user's intent. Someone asking to “keep the bridge up” need not know the protocol or the diagnostic commands. Use this rule when defining a job and when a failed dependency changes the work required to complete it.
+
+1. **Name the outcome.** Identify the actor and role, their starting state, their normal entry point, their action and the effect they or the intended recipient can observe. Record any required route, authority or data constraint.
+2. **Define the evidence before choosing a fix.** Identify the environment and shipped versions that must work together. Pick an observation that distinguishes success from the reported failure. For a continuing service, include a relevant transition such as idle time, lease renewal or a second participant joining. Choose a duration that crosses it. Record which thresholds come from the requester and which the executor derived.
+3. **Challenge the test.** Could it pass with the original defect present? Use an old version, a safe negative control or a recorded failing trace where useful. Tighten the test if the wrong account, a cached value, a service health check or a fresh connection could produce the same evidence. An isolated reproducer can establish cause. Acceptance uses the agreed user path.
+4. **Own the dependency.** When a required step fails, record the failure and take repairing its cause as a subgoal of the original job. Trace the first failing boundary, repair it within the granted authority, repeat the failed step, then repeat the original user journey. Count interrupted operations even when a retry succeeds. Work that depends on the failed step waits for verification. When further progress requires an owner's consent, access or scope decision, request the specific item and continue independent work. Keep the original purpose open.
+5. **Give a checkable receipt.** Record the versions, role, entry point, observation period, expected and observed effect, and evidence location. Preserve the product’s privacy guarantees in the receipt. Distinguish reproduction, repair tested in isolation and verification in the intended environment. Missing evidence leaves that criterion open. The requester retains the G3 acceptance decision.
+
+A compact specification is “As **[actor in starting state]**, I can **[act through the real entry point]** and **[observe the intended effect]**, including **[relevant transition]**. The executor owns failures in the necessary steps. Verify with **[evidence that would fail for the original defect]**.”
+
+| Worked case | Observable acceptance | What would wrongly pass a weaker test |
+|---|---|---|
+| Binding and BridgeCell | With the existing pairing, open the installed app and read a cell through its single or multiplexed bridge. On the original open surface, observe a fresh update after idle time and after each signed renewal, with the physical connection and existing subscription intact. Confirm that each renewal advanced the expiry. For the five-minute lease in this incident, use three cold starts and one continuous run of at least ten minutes covering two renewals. Require zero unexpected disconnects and zero duplicated writes. | The agent process stays alive, HTTP returns 200, or a newly opened bridge reads a cell while the original subscription has stopped. |
+| A poll in a conversation with an invited participant | An authorized test participant accepts the invitation, opens the poll through the conversation and votes. The participant gets the permitted confirmation. When results are released, an authorized viewer sees one additional ballot in the same poll. Use controlled starting totals and preserve voter anonymity where required. | The organizer votes with their own account, the UI displays a poll, or a fixture already contains a vote. |
+
+This section is the common rule. Project instructions, templates and Deploy handoffs link here. Task records hold the local thresholds and results.
+
 ### 2.3 Purpose package (`haven.purpose-package-set.v0`)
 
 `Book/haven_purpose_packages_v0.json`. A package is a reusable bundle:
