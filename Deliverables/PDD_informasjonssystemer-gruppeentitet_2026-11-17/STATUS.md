@@ -5,8 +5,8 @@
 
 ## Porter
 - G1: godkjent 2026-12-03 (Kjetil 15:54Z: «6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»; gjelder FORMAALSSPEC ved 3dde14e, iterasjon 5 og 6). Tidligere: godkjent 2026-11-18 (beslutningskort 20:04Z, iterasjon 4)
-- G1-GUI: godkjent 2026-11-18 (Kjetil 21:20Z: «G1-GUI godkjent», bildene images/*-v1.png. Iterasjon 6: eierbildene og gi-rolle-bildene viser rå rolle-id-er og regelnavn og må rendres på nytt; G1-GUI spørres på nytt for dem etter G1)
-- G2: godkjent 2026-11-18 (Kjetil 22:50Z: «G2 godkjent», PLAN.md WP0–WP20. Planen må utvides etter G1 for iterasjon 6: kode og fixtures i tre språk, CellScaffold-malen, pr527, trust.list-oppføringer og porten «ingen ekte genesis»)
+- G1-GUI: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», bildene images/*-v2.png for iterasjon 6). Tidligere: godkjent 2026-11-18 (images/*-v1.png)
+- G2: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», PLAN-TILLEGG_ITERASJON6.md I6-0 til I6-10). Tidligere: godkjent 2026-11-18 (PLAN.md WP0–WP20)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -43,3 +43,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-02: designet for gruppeentitet i CellBase lagt i mappen; FORMAALSSPEC (iterasjon 5), PLAN, PLAN-TILLEGG oppdatert som kandidat; WP11-DESIGN.md merket erstattet. Scaffolden pinner CellProtocol på revisjon, ikke tag.
 - 2026-12-03: iterasjon 6 (rolle som node) skrevet og revidert etter kritikk; kandidat, venter på Kjetils G1
 - 2026-12-03: G1 godkjent for iterasjon 5 og 6 (rolle som node). Svar på §6 spm. 6–11: alle anbefalinger. Neste: eierbildene v2 (G1-GUI) og planutvidelse (G2)
+- 2026-12-03: G1-GUI (v2-bildene) og G2 (PLAN-TILLEGG_ITERASJON6.md) godkjent av Kjetil 20:47Z. I6-0 startet

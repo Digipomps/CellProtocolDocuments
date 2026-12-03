@@ -1,6 +1,6 @@
 # Tillegg til planen: iterasjon 6, rolle som node
 
-Dato 2026-12-03. Status: **kandidat, venter på Kjetils G2.** G1 for iterasjon 6 ble godkjent 2026-12-03 15:54Z («6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»). Ingen kode endres før G2.
+Dato 2026-12-03. Status: **kandidat, G2 godkjent 2026-12-03.** G1 for iterasjon 6 ble godkjent 2026-12-03 15:54Z («6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»). Ingen kode endres før G2.
 
 Grunnlag: `ROLLE-SOM-NODE.md` (a til i), FORMAALSSPEC §1 (radene merket iterasjon 6), §3, §5 og §6 svar 6 til 11.
 
