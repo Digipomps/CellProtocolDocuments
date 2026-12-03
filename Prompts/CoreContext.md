@@ -7,6 +7,7 @@ This file is the shared source of truth for architecture concepts and collaborat
 - Project-specific status and roadmap belongs in each project's local `Prompts/CurrentState.md`.
 
 ## Authoritative References
+- For every HAVEN development job, apply the [common acceptance method in Chapter 35](../Book/35_Purpose_Driven_Development_Workflow.md#acceptance-through-the-users-normal-entry-point) when defining the purpose, repairing failed dependencies and verifying delivery.
 - `Book/10_Quickstart.md`
 - `Book/11_Developer_Guide_Cell.md`
 - `Book/12_Skeleton_Spec.md`
