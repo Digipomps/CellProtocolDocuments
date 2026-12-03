@@ -16,6 +16,8 @@ kan bære planen.
 
 ## §1 Formålstre
 
+Bruk [felles krav til akseptanse gjennom brukerens inngang](../Book/35_Purpose_Driven_Development_Workflow.md#acceptance-through-the-users-normal-entry-point) når du skriver mål og avleder tester.
+
 | purposeRef | Tittel | Forelder | Goal (outcome) | Verifier | Status |
 
 - Velg først fra `Book/haven_purpose_knowledge_base_v0.json` og pakkene. Nye noder heter
