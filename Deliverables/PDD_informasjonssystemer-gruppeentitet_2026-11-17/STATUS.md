@@ -4,9 +4,9 @@
 - tags: access, agreement, identity, organization
 
 ## Porter
-- G1: godkjent 2026-11-18 (Kjetil, beslutningskort 20:04Z: «Godkjenn G1», med rollene student (kull), researcher, supervisor; gjelder iterasjon 4. Iterasjon 5 (2026-12-02: many-groups, cellbase-feature, generic-consumer og fire endrede formål) er kandidat og venter på Kjetil)
-- G1-GUI: godkjent 2026-11-18 (Kjetil 21:20Z: «G1-GUI godkjent», bildene images/*-v1.png)
-- G2: godkjent 2026-11-18 (Kjetil 22:50Z: «G2 godkjent», PLAN.md WP0–WP20)
+- G1: godkjent 2026-11-18 (Kjetil, beslutningskort 20:04Z: «Godkjenn G1», med rollene student (kull), researcher, supervisor; gjelder iterasjon 4. Iterasjon 5 (2026-12-02: many-groups, cellbase-feature, generic-consumer og fire endrede formål) er kandidat og venter på Kjetil. Iterasjon 6 (2026-12-03) er kandidat og venter på Kjetil)
+- G1-GUI: godkjent 2026-11-18 (Kjetil 21:20Z: «G1-GUI godkjent», bildene images/*-v1.png. Iterasjon 6: eierbildene og gi-rolle-bildene viser rå rolle-id-er og regelnavn og må rendres på nytt; G1-GUI spørres på nytt for dem etter G1)
+- G2: godkjent 2026-11-18 (Kjetil 22:50Z: «G2 godkjent», PLAN.md WP0–WP20. Planen må utvides etter G1 for iterasjon 6: kode og fixtures i tre språk, CellScaffold-malen, pr527, trust.list-oppføringer og porten «ingen ekte genesis»)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -19,7 +19,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
     1. Grupper kan erklæres mens noden kjører; opprettelse er lukket som forvalg.
     2. To identiteter per gruppe (cellenes eier og nøkkelforvalter), og stopp får gjenopptak.
     3. Python og Go: samme kontrakt, hasher og verdikter; vertskap i Swift.
-    4. Regel-id-ene `roller`, `styring` og `medlemskap` får nøytrale navn (roles/governance/membership); norsk tekst kommer fra meldingene `rule.*`.
+    4. Regel-id-ene `roller`, `styring` og `medlemskap` får nøytrale navn (roles/governance/membership); norsk tekst kommer fra meldingene `rule.*`. *(Foreslås erstattet 2026-12-03 av iterasjon 6, kandidat; se under.)*
     5. Eier matches uten visningsnavn.
     6. Rollekatalogen er gruppetilstand.
   - I tillegg bygget som forvalg, venter på Kjetils svar på et beslutningskort: nonce utstedt av gruppecellen i godkjenningsutfordringen (cellen sjekker den), og vilkåret `groupRole` bundet til nodeeierens `trust.list`.
@@ -28,6 +28,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
     - CellProtocol `claude/cellbase-group-entity` (724302e, med main 32673b3 og #120 flettet inn): trinn 2–3. Linux 933 tester grønne med Swift 6.1 og 6.4; Mac venter. Python og Go: 96 av 96 gruppetilfeller.
     - CellScaffold `claude/cellprotocol-pin-1d07a40` og `claude/gruppeentitet-vertskobling` (pin flyttet til 724302e): trinn 4. App ikke bygget; Mac venter.
     - CellScaffold `claude/informasjonssystemer-wp11` er forlatt: ingen PR, grenen står på origin (5a20e355, etter 767c1aa2 i loggen under).
+- 2026-12-03: Iterasjon 6 «rolle som node» (`ROLLE-SOM-NODE.md`, FORMAALSSPEC §1 seks nye formål og approve endret, §6 spm. 6–11, revidert samme dag etter kritikk) er kandidat og venter på Kjetils G1. Grunn: Kjetil 3.12: en rolle er «en samling av tilganger og eventuelt kontekst i form av formål», med lokalisert merkelapp, og «Ja, jeg er veldig enig i det» til at tilgangen blir i hver celles Agreement-vilkår. Foreslås å erstatte beslutning 4 (nøytrale regel-id-er) (kandidat, Kjetil enig i retningen 3.12): regel-, rolle- og mal-id-er skal ikke bety noe, og kravene henger på handlingsklassene. Må lande før første ekte genesis, fordi id-ene går inn i policy-hashen. At ingen ekte genesis finnes ennå, er ikke verifisert; det er en port før flettingen. Ingen kodeendring før Kjetil har godkjent.
 
 ## Logg
 - 2026-11-17: opprettet
@@ -39,3 +40,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-11-30: CellProtocol #119 (lagring og gjenoppretting i hvelvet) flettet, main 0a0c138.
 - 2026-11-30: WP11 steg 1–11 og 13 bygget på CellScaffold-grenen claude/informasjonssystemer-wp11 (767c1aa2): 113 tester grønne på Linux (Swift 6.1), bygger med Swift 6.4. Gjenstår: steg 12 (kobling inn i appen), paritetsmatrisen for ny pin, Mac-kjøring, tag-pin.
 - 2026-12-02: designet for gruppeentitet i CellBase lagt i mappen; FORMAALSSPEC (iterasjon 5), PLAN, PLAN-TILLEGG oppdatert som kandidat; WP11-DESIGN.md merket erstattet. Scaffolden pinner CellProtocol på revisjon, ikke tag.
+- 2026-12-03: iterasjon 6 (rolle som node) skrevet og revidert etter kritikk; kandidat, venter på Kjetils G1
