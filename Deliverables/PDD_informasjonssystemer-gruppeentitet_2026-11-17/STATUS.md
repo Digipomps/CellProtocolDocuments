@@ -4,7 +4,7 @@
 - tags: access, agreement, identity, organization
 
 ## Porter
-- G1: godkjent 2026-11-18 (Kjetil, beslutningskort 20:04Z: «Godkjenn G1», med rollene student (kull), researcher, supervisor; gjelder iterasjon 4. Iterasjon 5 (2026-12-02: many-groups, cellbase-feature, generic-consumer og fire endrede formål) er kandidat og venter på Kjetil. Iterasjon 6 (2026-12-03) er kandidat og venter på Kjetil)
+- G1: godkjent 2026-12-03 (Kjetil 15:54Z: «6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»; gjelder FORMAALSSPEC ved 3dde14e, iterasjon 5 og 6). Tidligere: godkjent 2026-11-18 (beslutningskort 20:04Z, iterasjon 4)
 - G1-GUI: godkjent 2026-11-18 (Kjetil 21:20Z: «G1-GUI godkjent», bildene images/*-v1.png. Iterasjon 6: eierbildene og gi-rolle-bildene viser rå rolle-id-er og regelnavn og må rendres på nytt; G1-GUI spørres på nytt for dem etter G1)
 - G2: godkjent 2026-11-18 (Kjetil 22:50Z: «G2 godkjent», PLAN.md WP0–WP20. Planen må utvides etter G1 for iterasjon 6: kode og fixtures i tre språk, CellScaffold-malen, pr527, trust.list-oppføringer og porten «ingen ekte genesis»)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
@@ -41,3 +41,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-11-30: WP11 steg 1–11 og 13 bygget på CellScaffold-grenen claude/informasjonssystemer-wp11 (767c1aa2): 113 tester grønne på Linux (Swift 6.1), bygger med Swift 6.4. Gjenstår: steg 12 (kobling inn i appen), paritetsmatrisen for ny pin, Mac-kjøring, tag-pin.
 - 2026-12-02: designet for gruppeentitet i CellBase lagt i mappen; FORMAALSSPEC (iterasjon 5), PLAN, PLAN-TILLEGG oppdatert som kandidat; WP11-DESIGN.md merket erstattet. Scaffolden pinner CellProtocol på revisjon, ikke tag.
 - 2026-12-03: iterasjon 6 (rolle som node) skrevet og revidert etter kritikk; kandidat, venter på Kjetils G1
+- 2026-12-03: G1 godkjent for iterasjon 5 og 6 (rolle som node). Svar på §6 spm. 6–11: alle anbefalinger. Neste: eierbildene v2 (G1-GUI) og planutvidelse (G2)

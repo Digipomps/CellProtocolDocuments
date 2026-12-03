@@ -2,7 +2,7 @@
 
 Oppgavemappe: `PDD_informasjonssystemer-gruppeentitet_2026-11-17` · Skrevet 2026-12-03, revidert samme dag etter kritikk · Grunnlag for iterasjon 6 av FORMAALSSPEC.
 
-**Status: kandidat. Venter på Kjetils G1. Ingen kodeendring før han har godkjent.**
+**Status: G1 godkjent 2026-12-03 (Kjetil, svar på spm. 6–11 som anbefalt). Kode endres etter G2.**
 
 Notatet foreslås å erstatte beslutning 4 i `GRUPPEENTITET-I-CELLBASE-DESIGN.md` (:581). Det er kandidat; Kjetil er enig i retningen 3.12. Beslutning 4 ga regel-id-ene nøytrale engelske navn. Forslaget nå er at id-ene ikke skal bety noe i det hele tatt.
 
@@ -246,3 +246,7 @@ Samme nummer som FORMAALSSPEC §6. Hvert har et forslag. De tekniske ordene stå
 
 11. **Kan de faste kodene for handlinger (for eksempel «gi rolle», «endre policy», «ta opp medlem») beholde sine lesbare navn i protokollen?**
     Forslag: Ja. Handlingsklassene (`role.issue`, `policy.amend`, `membership.admit` og de andre), meldingskodene (`agreement.template.*`, `rule.*`), `admittedVia`-verdiene og term-id-er som `role.investor` beholdes som faste protokoll-id-er. De er verb og koder i protokollen i tre språk, ikke noe en gruppe navngir. Flatene viser alltid et lokalisert navn for dem, aldri koden. Rolle-, regel- og mal-id-er som en gruppe lager, får id uten mening.
+
+## Svar fra Kjetil
+
+2026-12-03 15:54Z: «6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.» Alle spørsmålene er besvart som anbefalt.
