@@ -2,7 +2,7 @@
 
 Et eksempel for masterstudenter på tema A (unik representasjon): hvordan en gruppe i HAVEN kan gi medlemmer et signert bevis, og hvordan den kan hindre at samme fødselsnummer blir medlem to ganger. Løsningen virker ganske godt i Norge, men ikke 100 %, og andre steder i verden finnes ikke et slikt nummer å bygge på. Nettopp derfor er den et godt eksempel å kritisere.
 
-*Skrevet 30.11.2026 fra grenene `claude/medlemsbevis-gruppe` i CellProtocol, PyCellProtocol og GoCellProtocol og `claude/medlemsbevis-gruppe-eid` i CellScaffold. Ingenting av dette er slått sammen eller kjører på staging ennå. Spesifikasjonen ligger i CellProtocolDocuments, `Deliverables/PDD_medlemsbevis-gruppe_2026-11-24/`.*
+*Skrevet 30.11.2026, oppdatert 3.12.2026. Medlemsbevis, moderator og pseudonym er slått sammen i CellProtocol, PyCellProtocol og GoCellProtocol (2.12.2026). eID-delen i CellScaffold ligger på grenen `claude/medlemsbevis-gruppe-eid` og er ikke slått sammen. Ingenting av dette kjører på staging ennå. Spesifikasjonen ligger i CellProtocolDocuments, `Deliverables/PDD_medlemsbevis-gruppe_2026-11-24/`.*
 
 ## Kort fortalt
 
