@@ -7,7 +7,7 @@
 - G1: godkjent 2026-12-03 (Kjetil 15:54Z: «6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»; gjelder FORMAALSSPEC ved 3dde14e, iterasjon 5 og 6). Tidligere: godkjent 2026-11-18 (beslutningskort 20:04Z, iterasjon 4)
 - G1-GUI: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», bildene images/*-v2.png for iterasjon 6). Tidligere: godkjent 2026-11-18 (images/*-v1.png)
 - G2: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», PLAN-TILLEGG_ITERASJON6.md I6-0 til I6-10). Tidligere: godkjent 2026-11-18 (PLAN.md WP0–WP20)
-- G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
+- G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne). ACCEPT.md levert 2026-12-04: ikke klar; §3 0 av 8 oppfylt, §5 18 av 41 oppfylt (bare Linux)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
 
@@ -44,3 +44,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-03: iterasjon 6 (rolle som node) skrevet og revidert etter kritikk; kandidat, venter på Kjetils G1
 - 2026-12-03: G1 godkjent for iterasjon 5 og 6 (rolle som node). Svar på §6 spm. 6–11: alle anbefalinger. Neste: eierbildene v2 (G1-GUI) og planutvidelse (G2)
 - 2026-12-03: G1-GUI (v2-bildene) og G2 (PLAN-TILLEGG_ITERASJON6.md) godkjent av Kjetil 20:47Z. I6-0 startet
+- 2026-12-04: ACCEPT.md (G3) levert med side-om-side-bilder i images/accept/. G3 venter.
