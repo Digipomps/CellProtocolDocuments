@@ -310,6 +310,7 @@ Lærdommer som styrer denne oppgaven:
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-04 | Opprettet | Losen |
+| 4 | 2026-12-04 | Måling med PDD-nodene (732 noder i matcheren): top1 51,9 % uten scope, 65,6 % med scope som rangering. Falske treff på negativer øker fra 16,7 % til 20–23 %, så terskelen 0,160 må settes på nytt på et eget utviklingssett før registeret tas i bruk (tas i F). Refs som bare står i kode uten PDD, f.eks. `candidate.film-og-medie-scaffold.lagring.betales` i CellScaffold-tester, gir `unknown` etter migreringen og må få node eller rettes. | Losen |
 | 3 | 2026-12-04 | Felles behov får scope commons (contact.invitation var domain/conference). Blad G for PDD-formålene lagt til. Måling på tørrkjørt register (kartleggingstråden): top1 51,4 % uten scope og 64,6 % med scope som rangering, mot 53,3 % og 67,5 % på deres eget register. Forskjellen er innenfor usikkerheten, så skrivemåten koster ikke noe målbart. | Losen |
 | 2 | 2026-12-04 | Tørrkjøring i `migrering/`: 153 forslag + uttrykk → 147 kandidater og 6 sammenslåtte; samlet register 287 noder med 0 skrivemåtefeil utenom 11 runtime-noder uten uttrykk. Spørsmål 2–3 lagt til. | Losen |
 | 1 | 2026-12-04 | §0–§3, §5–§6 skrevet; utkast til regel, fixtures og Python-referanse pushet så de andre trådene kan lese regelen | Losen |
