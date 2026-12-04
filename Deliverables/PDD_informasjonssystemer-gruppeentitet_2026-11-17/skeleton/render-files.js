@@ -5,7 +5,12 @@
 //   writes <out-images>/<state>-{laptop,iphone}-<version>.png
 // Optional <skeleton-dir>/sjekk.<version>.json: { "<state>": { "must": [...], "mustNot": [...] }, "*": { "mustNot": [...], "mustNotRegex": [...] } }
 // The run also fails when the selected text of a <select> or the value of an <input> is wider than the
-// visible box (a label cut on screen), measured with the element's own font.
+// visible box (a label cut on screen), measured with the element's own font, and when any visible text
+// node reaches outside the box of an element it is in (horizontally; vertically too where that element
+// clips with overflow other than visible), or sits in an element whose content is wider than it while
+// it clips (ellipsis, overflow hidden), or reaches past the right edge of the page.
+// At laptop width it also warns (without failing) when a time stamp («03.12 09:11», a journal «when»)
+// renders on more than one line: v2 never wraps one there (ACCEPT.md §3, trenger ditt ja).
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -54,7 +59,58 @@ async function shot(width, file, skeleton, state) {
       const need = ctx.measureText(text).width;
       return need > room || el.scrollWidth > el.clientWidth ? [`«${text}» (${Math.ceil(need)} > ${Math.floor(room)} px)`] : [];
     });
-    return { text: [root.innerText, ...sel, ...inputs].join('\n'), cut };
+    // Every visible text node must lie inside every element box it is in.
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const pageRight = document.documentElement.clientWidth;
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const text = n.nodeValue.replace(/\s+/g, ' ').trim();
+      const el = n.parentElement;
+      if (!text || !el || el.closest('select, option, script, style, template')) continue;
+      const own = getComputedStyle(el);
+      if (own.display === 'none' || own.visibility === 'hidden' || !el.getClientRects().length) continue;
+      // Word by word, so a space the line hangs past its edge does not count.
+      const rects = [];
+      for (const m of n.nodeValue.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(n, m.index);
+        range.setEnd(n, m.index + m[0].length);
+        rects.push(...[...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0));
+      }
+      const label = text.length > 60 ? `${text.slice(0, 57)}…` : text;
+      let bad = '';
+      for (const r of rects) {
+        if (r.right > pageRight + 1 || r.left < -1) { bad = `past the page edge (${Math.ceil(r.right)} > ${pageRight} px)`; break; }
+        for (let a = el; a; a = a.parentElement) {
+          const b = a.getBoundingClientRect();
+          const cs = getComputedStyle(a);
+          const clips = cs.overflowX !== 'visible' || cs.overflowY !== 'visible' || cs.textOverflow === 'ellipsis';
+          if (r.left < b.left - 1 || r.right > b.right + 1) { bad = `outside <${a.tagName.toLowerCase()}${a.className ? '.' + String(a.className).split(' ')[0] : ''}> (${Math.ceil(r.right - r.left)} px text, box ${Math.floor(b.left)}–${Math.floor(b.right)}, text ${Math.floor(r.left)}–${Math.ceil(r.right)})`; break; }
+          if (clips && (r.top < b.top - 1 || r.bottom > b.bottom + 1)) { bad = `clipped vertically by <${a.tagName.toLowerCase()}>`; break; }
+          if (a === root) break;
+        }
+        if (bad) break;
+      }
+      const ecs = own;
+      if (!bad && (ecs.overflowX !== 'visible' || ecs.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1)
+        bad = `wider than its clipping box (${el.scrollWidth} > ${el.clientWidth} px)`;
+      if (bad) cut.push(`text «${label}» ${bad}`);
+    }
+    // A time stamp on more than one line (its words on different line tops).
+    const wrapped = [];
+    const times = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = times.nextNode(); n; n = times.nextNode()) {
+      const text = n.nodeValue.replace(/\s+/g, ' ').trim();
+      if (!/^\d{2}\.\d{2}(\.\d{4})? \d{2}:\d{2}$/.test(text)) continue;
+      const tops = new Set();
+      for (const m of n.nodeValue.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(n, m.index);
+        range.setEnd(n, m.index + m[0].length);
+        for (const r of range.getClientRects()) if (r.width > 0 && r.height > 0) tops.add(Math.round(r.top));
+      }
+      if (tops.size > 1) wrapped.push(`time «${text}» wraps onto ${tops.size} lines`);
+    }
+    return { text: [root.innerText, ...sel, ...inputs].join('\n'), cut, wrapped };
   });
   await page.locator('#root').screenshot({ path: path.join(outImages, file) });
   await browser.close();
@@ -69,8 +125,9 @@ async function shot(width, file, skeleton, state) {
     for (const [w, dev] of [[1280, 'laptop'], [390, 'iphone']])
       for (const [name, st] of Object.entries(states)) {
         const file = `${name}-${dev}-${ver}.png`;
-        const { text: t, cut } = await shot(w, file, skeleton, st);
+        const { text: t, cut, wrapped } = await shot(w, file, skeleton, st);
         if (cut.length) throw new Error(`${file}: cut on screen: ${cut.join('; ')}`);
+        if (dev === 'laptop') for (const m of wrapped) console.log('warn', `${file}: ${m}`);
         const c = checks[name] || {}, all = checks['*'] || {};
         for (const m of c.must || []) if (!t.includes(m)) throw new Error(`${file}: missing «${m}»`);
         for (const m of [...(c.mustNot || []), ...(all.mustNot || [])]) if (t.includes(m)) throw new Error(`${file}: «${m}» must not appear`);

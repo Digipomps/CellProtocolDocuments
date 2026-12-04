@@ -42,9 +42,9 @@ Den hoppede Swift-testen er `InteropFixturesV1Tests.testWriteInteropFixturesV1` 
 
 Venstre side i hvert bilde er det godkjente v2-bildet, høyre side er det den ekte gruppecellen viser. Cellens egne skjeletter er byte-like med `skeleton/gruppe.v2.json` og `skeleton/gi-rolle.v2.json` (`cmp`, `images/accept/README.md` punkt 5), så alle forskjeller kommer fra tilstanden cellen lager. Tidene er testklokkas (start 2026-12-02 12:00 UTC).
 
-Merking: **rettes** betyr at jeg vil gjøre flaten lik v2. **trenger ditt ja** betyr at avviket enten ikke kan gjøres likt, eller at jeg foreslår å beholde det.
+Merking: **rettes** betyr at jeg vil gjøre flaten lik v2. **trenger ditt ja** betyr at avviket enten ikke kan gjøres likt, eller at jeg foreslår å beholde det. **rettet** betyr at det er gjort, med bevis i `TESTRESULT.md` #g3-rettinger og bildene laget på nytt fra CellProtocol `4b8d851` (etter gjennomgangen av `df93642`; avsnittet «Etter gjennomgangen» i #g3-rettinger).
 
-`render-files.js` sjekker bare kutt i nedtrekkslister og felt. At did-ene kuttes på iPhone, er sett på bildene, ikke fanget av sjekken (`images/accept/README.md` punkt 6). Ingen forbudt tekst fra `sjekk.v2.json` ble funnet (`images/accept/tilstander/sjekk-v2-mot-faktisk.json`).
+`render-files.js` stopper nå også når en tekstnode går utenfor boksen sin, blir klippet eller går forbi sidekanten (`images/accept/README.md` punkt 6). Alle 10 faktiske bilder går gjennom. Den varsler også (uten å stoppe) når et tidspunkt brytes over to linjer på laptop; det skjer i ett faktisk bilde og i ingen v2-bilder (gruppe-eier-fylt under). Ingen forbudt tekst fra `sjekk.v2.json` ble funnet (`images/accept/tilstander/sjekk-v2-mot-faktisk.json`).
 
 ### gruppe-forslag
 
@@ -52,16 +52,19 @@ Bilder: `images/accept/gruppe-forslag-laptop-side-om-side.png`, `images/accept/g
 
 | Forskjell | Merking |
 |---|---|
-| Tittel: v2 «Legg til Petter Nielsen som eier (policy v2)», faktisk «Endre policy (v2)». Krever en tittelkode per type policyendring (TESTRESULT.md:404). | rettes |
-| Sammendrag: «Sammendraget hvelvet har laget, vist på norsk:», «(identitet …7c41)» og «fra i dag» mangler; rekkefølgen er en annen. Sammendraget er signert innhold og ligger også i PY- og GO-fixturene (TESTRESULT.md:405). | rettes |
-| Setningen «Endrer hvem som bestemmer: Endre policy eller eiere.» står ikke i v2. Den kommer fordi kvorumet «alle eiere» regnes om fra 1 til 2 (TESTRESULT.md:405). | trenger ditt ja (beholde eller ta ut) |
+| Tittel: var «Endre policy (v2)». Nå «Legg til Petter Nielsen som eier (policy v2)», som v2. Egne tittelkoder for eier lagt til, eier fjernet og avtale byttet (`proposal.title.owner-add`, `owner-remove`, `agreement`), med `proposal.title.policy-amend-version` som reserve. | rettet |
+| Sammendrag: nå «Sammendraget hvelvet har laget, vist på norsk: Petter Nielsen (identitet …V7JA) får rollen «Eier» fra i dag. Policy v1 blir v2. … Ref. ccab·37.», i v2-rekkefølgen. Det signerte sammendraget er uendret (kode med id-er); bare visningen er endret, lik i CP, PY og GO (nye fixturer `role-revoke.one`, `policy-amend.today`, `policy-amend.journal`). | rettet |
+| Setningen «Endrer hvem som bestemmer: Endre policy eller eiere.» står ikke i v2. Den kommer fordi kvorumet «alle eiere» regnes om fra 1 til 2. | trenger ditt ja (beholde eller ta ut) |
 | Fingeravtrykk: faktisk «Ref. ccab·37.», v2 «Ref. 7f3a·c2.». v2-verdien er oppdiktet; en ekte verdi kan aldri bli lik. `sjekk.v2.json` krever den oppdiktede. | trenger ditt ja (sjekken bør godta mønsteret «Ref. xxxx·xx.») |
 | Utløp 09.12.2026 mot 25.11.2026: sju dager fra testklokka. | trenger ditt ja (godta testklokkas datoer) |
-| Policy og eier står «siden 01.12» selv om gruppa ble opprettet 02.12 12:00 UTC på testklokka. Årsaken er uten bevis. | rettes (årsaken må finnes først) |
-| Innehaver vises som `did:key:z6MktQQa…` i stedet for «Sara Nilsen». | rettes |
-| På iPhone er did-en bredere enn kortet og kuttes til høyre. | rettes |
-| Journal: fem rader mot tre. Tre rader per rolle (sammendrag, «Forslag:», «Godkjent av …:»), mottaker som «identitet …pHLJ», og raden «Gruppa opprettet med policy v1» finnes ikke. | rettes |
-| `sjekk.v2` mangler «Policy v1 blir v2. Ref. 7f3a·c2.» og «Rollen «Forsker» gitt». | følger av radene over |
+| «Policy v1 · siden 01.12» og «eier siden 01.12»: årsaken er funnet, og det er ikke en feil. Policy v1 gjelder fra definisjonens `sealedAt` (2026-12-01T00:00Z, 01:00 i Oslo); hvelvet fører opprettelsen i journalen på samme tid. Testklokka starter etterpå (02.12). | rettet (ingen feil; forklart) |
+| Innehaver vises som «Sara Nilsen», ikke `did:key`. Navnet kommer bare fra det eierne har vedtatt: medlemmene i policyen, og mottakerbeskrivelsen i et forslag hvelvet har signert (beskrivelsen vertens mottakeroppslag ga, eller den forslaget ble sendt med). Beviset har ikke noe visningsnavn. Et avvist, utløpt, feilet eller ventende forslag gir ingen navn andre steder; senere vedtak går foran tidligere, og policyen går foran. Uten navn vises «identitet …xxxx». (Før gjennomgangen sto det «visningsnavnet i beviset», og navn ble tatt fra alle forslag, første vinner.) Bevis: `testANameFromAProposalTheOwnersTurnedDownNamesNobody`, CP `4b8d851`. | rettet |
+| Ett suffiks per identitet: de fire siste tegnene i nøkkelens `did:key`, overalt (mottakerlinja i Gi rolle, sammendraget godkjenneren ser, rollerader, journal, eiere). Før viste policy-sammendrag uuid-suffiks og rolle-sammendrag DID-suffiks, så samme person fikk to suffiks mellom skjema og godkjenning. Petter er nå «…V7JA» (var «…0006»). Bevis: `testTheRecipientLineAndThePendingSummaryShowTheSameIdentitySuffix`; fixturene `group.summary-text.policy-amend*` like i CP, PY og GO. | rettet |
+| «fra i dag» også dagen etter forslaget: et sammendrag sier at noen får en rolle fra den seneste av `validFrom` (tiden forslaget ble laget) og tiden det leses, som «eier siden» som sier signeringsdagen. Før sa kortet «fra 02.12.2026» når Kjetil leste det 03.12. Bevis: ny fixtur `group.summary-text.policy-amend.after` (CP=PY=GO) og testen i `GroupEntityCellSurfaceTests` som leser kortet 20 timer senere. | rettet |
+| Ingenting kuttes på iPhone (bilde og ny sjekk). | rettet |
+| Journal: tre rader som v2: «Gruppa opprettet med policy v1 (Kjetil eneste eier)», «Rollen «Forsker» gitt til Sara Nilsen, godkjent av Kjetil», «Forslag: Legg til Petter Nielsen som eier (policy v2)». | rettet |
+| Den siste journalraden bruker forslagets tittel: «Forslag: Legg til Petter Nielsen som eier (policy v2)» mot v2 «Forslag: Petter Nielsen som eier». | trenger ditt ja (ny ordlyd) |
+| `sjekk.v2` mangler nå bare «Policy v1 blir v2. Ref. 7f3a·c2.» (setningen og fingeravtrykket over). | følger av radene over |
 
 ### gruppe-eier-fylt
 
@@ -69,15 +72,19 @@ Bilder: `images/accept/gruppe-eier-fylt-laptop-side-om-side.png`, `images/accept
 
 | Forskjell | Merking |
 |---|---|
-| Alle fire innehavere vises som `did:key:…`, og alle kuttes på iPhone. | rettes |
-| Rekkefølge: nyeste aktive rolle først og den trukne sist; v2 har eldste først. | rettes |
+| Innehaverne vises som Sara Nilsen, Sara Nilsen, Ola Student, Testkonto 3; ingen kuttes på iPhone. | rettet |
+| Rekkefølge: eldste først, som v2 (rekkefølgen i journalen). | rettet |
 | «gitt av Petter Nielsen» mot «gitt av Petter» (fullt visningsnavn). | trenger ditt ja (fullt navn eller fornavn) |
-| Trukket rad: status «trukket» uten dato, og detaljlinja sier «gitt av Petter Nielsen». v2 har «trukket 19.11» og «trukket av Petter». | rettes |
-| Policy v2 står «siden 02.12.2026», men ble godkjent 03.12 08:11 UTC på testklokka. Årsaken er uten bevis. | rettes (årsaken må finnes først) |
-| Journal: 19 rader mot 3, hele historien med tre rader per hendelse. | rettes |
-| Tilbaketrekkingen står som «… trekker tilbake 1 rolle(r) … Statusliste nr. 2.», så «rolle(r)» står på skjermen (`fixtures/interop/v1/group-labels.v1.json:749` i CP). | rettes |
-| Høyde: laptop 3438 px mot 2158, iPhone 4448 px mot 2528, nesten bare på grunn av journalen. | rettes (følger journalen) |
-| `sjekk.v2` mangler «trukket 19.11» og «Rollen «Student» trukket». | følger av radene over |
+| Trukket rad: «trukket 03.12» og «Student · MasterHAVEN26 · trukket av Petter Nielsen», som v2 bortsett fra dato og fullt navn. | rettet |
+| Policy v2 sto «siden 02.12.2026»: en feil. Datoen var tiden forslaget ble laget. Nå er det tiden hvelvet signerte policyen («siden 03.12.2026»), og Petter «eier siden 03.12». | rettet |
+| Journal: sju rader, én per vedtak, med hvem som godkjente; v2 viser tre. | rettet |
+| «rolle(r)» står ikke lenger: én rolle sies «trekker tilbake rollen …», flere «trekker tilbake {count} roller …»; journalen sier «Rollen «Student» trukket for Testkonto 3, godkjent av Petter Nielsen». | rettet |
+| Policy-raden: «Policy v2: Petter Nielsen får rollen «Eier». Endrer hvem som bestemmer: Endre policy eller eiere. Godkjent av Kjetil.» mot v2 «Policy v2: Petter Nielsen får rollen «Eier», godkjent av Kjetil». | trenger ditt ja (følger setningen om kvorum, og ny ordlyd) |
+| Laptop: tidspunktet i policy-raden brytes på to linjer («03.12» / «09:11»), og tekstkolonnen i den raden starter lenger til venstre enn i de andre. I v2 brytes aldri et tidspunkt på laptop. Tekstsjekken stoppet ikke fordi teksten brytes, ikke klippes; `render-files.js` varsler nå om det. Rettingen er en endring i skjelettet (fast bredde eller ingen bryting for «when»), altså G1-GUI. Samme ujevne kolonne på iPhone. | trenger ditt ja (skjelettendring) |
+| Journalrader for forslag som ikke ble signert (venter, avvist, utløpt, ikke signert) sier hvem og hvilken rolle: tittel uten verdier («Gi rolle», «Trekk tilbake rolle») er byttet med sammendraget i journalform, f.eks. «Avvist av petter: Informasjonssystemer gir rollen «Forsker» til …». Opptak og fjerning av medlem har egne titler («Ta opp medlem», «Fjern medlem»), ikke «Endre policy». Ikke synlig i bildene (scenarioet har ingen slike rader). Bevis: `testANameFromAProposalTheOwnersTurnedDownNamesNobody`, `testAModeratorAdmitsAMemberThroughTheGroupsLogAndVault`. | rettet |
+| Godkjenninger som er registrert på et forslag som fortsatt venter, står ikke i journalen (endret i `df93642`, som v2). | trenger ditt ja (bekreft at de ikke skal vises) |
+| Høyde: følger journalen (sju rader mot tre). | følger journalen |
+| `sjekk.v2` mangler bare «trukket 19.11» (testklokka). | trenger ditt ja (godta testklokkas datoer) |
 
 ### gi-rolle
 
@@ -87,17 +94,23 @@ Likt: feltene, valgene, regellinja og knappene. Ingen tekst er kuttet.
 
 | Forskjell | Merking |
 |---|---|
-| Mottakerlinja mangler «, har akseptert invitasjonen». | rettes |
-| Mottakerens suffiks er «…0002» (testidentiteten) mot «…19ae». | trenger ditt ja (godta testidentitetens suffiks) |
-| Forhåndsvisningen har gruppenavnet «Informasjonssystemer (Ifi, UiO)», v2 «Informasjonssystemer». | rettes |
-| Mottakeren har «(identitet …0002)» i forhåndsvisningen; v2 har bare navnet der. | rettes |
-| Fingeravtrykket «Ref. …» mangler, fordi tilstanden for utkastet ikke har noe slikt felt (TESTRESULT.md:408). | rettes |
-| iPhone-bildet er 1312 px høyt mot 1344, fordi mottakerlinja er kortere. | følger av mottakerlinja |
+| Mottakerlinja sier «, har akseptert invitasjonen» når vertens mottakeroppslag vet det (`invitationAccepted`, ny kode `recipient.resolved-accepted`). CellScaffold sitt oppslag vet det ikke ennå og viser linja uten. | rettet (i cellen; verten gjenstår) |
+| Mottakerens suffiks er «…VDdu» mot «…19ae». Det er nå de fire siste tegnene i Olas `did:key`, det samme suffikset godkjenneren ser i sammendraget (før: uuid-suffikset «…0002», som ikke var det godkjenneren så). | trenger ditt ja (godta testidentitetens suffiks) |
+| Mottaker uten visningsnavn: linja sier «identitet …xxxx» (ny kode `recipient.resolved-unnamed`) og forhåndsvisningen «… bekrefter at identitet …xxxx har rollen …». Før kunne vertens «Uten navn» stå i den signerte forhåndsvisningen; CellScaffold-oppslaget gir nå tom etikett, og cellen bruker aldri etiketten som navn. Bevis: `testARecipientWithoutANameIsShownByTheirSuffixNotTheHostsLabel` (CP), `testGiRolleResolvesAnIdentityIDThroughTheHostsResolver` (CS `5e172462`). | rettet |
+| Forhåndsvisningen sier «Informasjonssystemer bekrefter at Ola Student …», som v2. | rettet |
+| Fingeravtrykket står: «Ref. d60c·ca.», av det sammendraget som blir signert (`previewFingerprint`; testen sjekker at det er likt forslagets). | rettet |
 | `sjekk.v2` mangler «Ref. 2b9e·41.». | trenger ditt ja (samme som for forslaget: mønster i stedet for oppdiktet verdi) |
 
 ### Mine roller (gyldig og trukket)
 
-Ingen bilder. Cellen har ingen slik flate og ingen tilstand under `myRole.*`. `credentials.mine` gir Sara 2 bevis, begge gyldige, og Testkonto 3 1 trukket bevis (`images/accept/tilstander/credentials-mine.faktisk.json`). Ingen tekst er oppdiktet. Flaten må bygges: **rettes**.
+Bilder: `images/accept/min-rolle-gyldig-laptop-side-om-side.png`, `-iphone-`, `images/accept/min-rolle-trukket-laptop-side-om-side.png`, `-iphone-`.
+
+| Forskjell | Merking |
+|---|---|
+| Tilstanden finnes nå: `credentials.mine` i gruppecellen (CellBase, der designet legger innehaverens tilgang) svarer med `state` som skjelettet leser (tittel, status, utsteder, gyldighet, merknad om trukket rolle), alt fra meldingskoder. `sjekk.v2` er ok for begge. | rettet |
+| Linja «Brukes av: …» mangler: ingen kilde vet hvilke celler som bruker en rolle. Ingen tekst er diktet opp. | trenger ditt ja (ta ut av v2 eller vente på en kilde) |
+| Ingen celle binder ennå navnet `myRole`, som skjelettet leser fra. Bildene er laget med svaret lagt under `myRole`. | trenger ditt ja (hvor flaten skal bo: egen innehavercelle eller referanse i CellScaffold) |
+| Datoer fra testklokka (03.12 mot 19.11). | trenger ditt ja (godta testklokkas datoer) |
 
 ## 4. Avledede tester (§5)
 

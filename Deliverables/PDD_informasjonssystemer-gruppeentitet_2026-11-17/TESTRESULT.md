@@ -407,3 +407,93 @@ Gjenstående forskjeller mot v2-tilstandene (sjekket mot det CP-cellen rendrer f
 4. **Utstedte roller:** trukket rolle har status «trukket» i CP, «trukket 19.11» i v2; detaljlinja sier «gitt av …» i CP, «trukket av Petter» i v2; innehaver vises som `credentialSubject.id`, ikke navn.
 5. **gi-rolle:** forhåndsvisningen mangler «Ref. 2b9e·41.» (fingeravtrykket av det som skal signeres; krever at sammendraget bygges ved utkast), og `{group}` er visningsnavnet «Informasjonssystemer (Ifi, UiO)», ikke «Informasjonssystemer». `recipientResolved` er «Ola Student (identitet …19ae)» uten «, har akseptert invitasjonen».
 6. **min-rolle (gyldig/trukket):** ingen flate i CP eller CS rendrer «Mine roller» ennå; ikke sammenlignet.
+
+<a id="g3-rettinger"></a>
+## G3-rettinger: flatene mot v2 (2026-12-04)
+
+Det som var merket «rettes» i ACCEPT.md §3. Det som er merket «trenger ditt ja», er ikke endret.
+
+Commits (pushet):
+- CP `claude/cellbase-group-entity` (fra `a6cbdfc`): `3dc8d32` (meldingskoder), `cf395b8` (labels, visning, fixturer), `df93642` (cellen: journal, roller, titler, forhåndsvisning, datoer, `credentials.mine`-tilstand).
+- PY `claude/group-entity-parity-a` (fra `9675bba`): `183f4c1` (koder), `74a679a` (labels og fixturer).
+- GO (fra `6c5f95a`): `1bacafb` (koder), `a496ff6` (labels og fixturer; telleren for gruppecaser 121 → 124).
+- CS `claude/gruppeentitet-vertskobling` (fra `a4624f42`): `2e1e9a6b` (mal og fixturkopi, ny kontrollsum), `f98c8d9d` (pin CP `df93642b4e1ee87760cb24abc7c9c370b9dfe5db` i `Package.swift`, `Package.resolved`, `ci/check_package_releases.py` («policy passed»), paritetsmatrisen og malens README; `GroupPasskeyApprovalTests` leser navn med identitetssuffiks og innledningen i tilstanden). Riggen `sk919` er pinnet på samme revisjon (`Package.swift`, `Package.resolved`; checkout `df93642`).
+
+| Kjøring | Revisjon | Resultat | Logg |
+|---|---|---|---|
+| CP Linux-porten, Swift 6.1, `ge-filter-full.txt` | CP df93642 | 601 tester, 2 hoppet over, 0 feil; bygg exit 0, test exit 0 | `/home/user/cpwt/ge-gate/test61-full-g3r.log` |
+| CP Linux-porten, Swift 6.4, samme filter | CP df93642 | 601 / 2 / 0; exit 0 / 0 | `test64-full-g3r.log` |
+| CP hele porten (filter `.`), Swift 6.1 | CP df93642 | 991 / 2 / 0; exit 0 / 0 | `test61-whole-g3r.log` |
+| CP hele porten (filter `.`), Swift 6.4 | CP df93642 | 991 / 2 / 0; exit 0 / 0 | `test64-whole-g3r.log` |
+| CP tilstandsskriver (`HAVEN_WRITE_ACCEPT_STATES=1`, 6.1) | CP df93642 | 1 test, 0 feil | `test61-accept-states-g3r.log` (kopi i `images/accept/tilstander/`) |
+| PY `pytest` (venv med CI-avhengigheter) | PY 74a679a | 571 bestått, 0 feil | – |
+| GO `go test -count=1 ./...` og `go vet ./...` | GO a496ff6 | 121 PASS, 1 SKIP (`TestCloudBridgeStagingSmoke`), 0 FAIL; vet rent | – |
+| CS-riggen, Swift 6.1 | CS f98c8d9d, CP df93642 | 85 tester, 0 feil | `/home/user/orgrig/g3r-t61.log` |
+| CS-riggen, Swift 6.4 (`--scratch-path .build64`) | samme | 85 tester (79 + 6), 0 feil | `/home/user/orgrig/g3r-t64.log` |
+| `diff -r` fixturer CP mot PY og mot GO | CP df93642 | ingen forskjell; 224 filer i alle tre | – |
+| `skeleton/render-files.js` med ny tekstsjekk, v2 | – | 10 bilder ok | – |
+| samme, faktisk | CP df93642 | 10 bilder ok, ingen tekst kuttet | – |
+| samme, negativ kontroll (v2 med `did:key` i stedet for et navn) | – | stopper: «past the page edge (583 > 390 px)» på `gruppe-forslag-iphone` | – |
+
+Hoppet over (Swift) = `testWriteInteropFixturesV1` og `testWriteAcceptStates` (begge styrt av miljøvariabler). 599 → 601 (filter) og 989 → 991 (hele): ny `testTheOwnerSurfaceSaysWhatTheApprovedV2Says` og skrivertesten fra `a6cbdfc`. PY 568 → 571: de tre nye fixturene. Nye fixturer: `group.summary-text.role-revoke.one`, `policy-amend.today`, `policy-amend.journal`; endret: `group-labels.v1.json`, `group.contract.json`, `group.definition-validate.host-template.json`, de sju `group.summary-text.*`, `manifest.json`.
+
+Hva som er laget:
+- **Innehaver:** navnet fra det gruppa har (eiernes navn i policyen, mottakeroppslaget i loggen, visningsnavnet i beviset), ellers «identitet …xxxx». Aldri `did:key`. I sammendrag for godkjenning står navnet med suffiks («Petter Nielsen (identitet …0006)», label `identity.named`); i journalen uten.
+- **Journal:** én rad per vedtak: `journal.genesis(-one-owner)` fra opprettelsen, `journal.role-issued`/`journal.role-revoked` per bevis med hvem som godkjente, `journal.policy-amended` (sammendraget i journalform, uten «Policy vX blir vY.»), `journal.signed` for resten; fra loggen bare forslag som venter (med tittel), avvist, utløpt og feilet.
+- **«rolle(r)»** er borte: `summary.role-revoke-one` for én, `summary.role-revoke` sier «{count} roller».
+- **Tittel per type policyendring:** `proposal.title.owner-add`, `owner-remove`, `agreement`, med reserve `proposal.title.policy-amend-version`.
+- **Trukket rad:** `role.status.revoked-on` («trukket 03.12») og `role.revoked-by` («trukket av …»), dato og godkjenner fra journalen.
+- **Rekkefølge:** utstedte roller eldste først (journalens rekkefølge).
+- **gi-rolle:** forhåndsvisningen har «Ref. …» (`previewFingerprint`, fingeravtrykket av sammendraget som blir signert, sjekket mot forslagets i testen), gruppens korte navn står i malens tekst, og `recipient.resolved-accepted` når vertens oppslag svarer `invitationAccepted == true` (ny metode på `GroupRecipientResolving`, standard nil).
+- **Datoene:** «Policy v1 · siden 01.12» er riktig: policy v1 gjelder fra definisjonens `sealedAt` (2026-12-01T00:00Z), og hvelvet fører opprettelsen på samme tid; testklokka starter 02.12. «Policy v2 · siden 02.12» var en feil: `validFrom` i neste policy er tiden forslaget ble laget. Flaten bruker nå tiden hvelvet signerte policyen (raden `policy.amend` i journalen med policyens hash), og «eier siden» tiden eieren ble lagt til.
+- **Mine roller:** `credentials.mine` svarer også med `state` (roller med tittel, status, utsteder, gyldighet; merknad om trukket rolle), fra kodene `my-role.*`. Den ligger i CellBase fordi designet (GRUPPEENTITET-I-CELLBASE-DESIGN) legger innehaverens tilgang der; PLAN.md WP13 nevnte CellScaffold.
+- **Signert innhold er uendret:** `payloadSummary` er fortsatt en kode med id-er; endringene er i visningen, med samme bytes i CP, PY og GO (fixturene over).
+- **`render-files.js`:** stopper når en synlig tekstnode (ord for ord) går utenfor boksen til et element den ligger i, blir klippet, eller går forbi sidekanten.
+
+**Til Kjetils gjennomgang (ordlyd jeg har funnet på):** norsk i malen for `journal.*`, `proposal.title.owner-add/owner-remove/agreement`, `role.status.revoked-on`, `role.revoked-by`, `recipient.resolved-accepted` og `my-role.*`; engelsk nøytral tekst for alle nye koder; labels `identity.named`, `summary.intro`, `summary.policy.role-granted-from/-today`, `summary.role-revoke-one` (merket `approved` i labelsfila fordi teksten er v2-bildets, men ordlyden for engelsk og for flere roller er min).
+
+Gjenstående forskjeller mot v2 (ACCEPT.md §3, alle «trenger ditt ja»):
+1. Setningen «Endrer hvem som bestemmer: Endre policy eller eiere.» i sammendraget og i journalens policy-rad.
+2. Policy-raden: «Policy v2: … Godkjent av Kjetil.» mot «…, godkjent av Kjetil».
+3. Ventende forslag i journalen: «Forslag: Legg til Petter Nielsen som eier (policy v2)» mot «Forslag: Petter Nielsen som eier».
+4. Fullt visningsnavn («Petter Nielsen») mot fornavn («Petter»).
+5. Testklokkas datoer, testidentitetenes suffiks og ekte fingeravtrykk (`sjekk.v2.json` krever de oppdiktede).
+6. Mine roller: «Brukes av: …» mangler (ingen kilde); ingen celle binder `myRole` ennå.
+7. CellScaffold sitt mottakeroppslag (`GroupRecipientDirectoryResolver`) svarer ikke på `invitationAccepted`, så «har akseptert invitasjonen» vises ikke på staging før verten gjør det.
+
+### Etter gjennomgangen av `df93642` (2026-12-04)
+
+Seks funn fra en gjennomgang av rettingene over. Fem er rettet. Ett er en skjelettendring og er lagt i ACCEPT.md §3 som «trenger ditt ja».
+
+Commits (pushet, ikke slått sammen):
+- CP `claude/cellbase-group-entity`: `40448e2` (meldingskoder `proposal.title.membership-admit/-revoke`, `recipient.resolved-unnamed(-accepted)`; norsk i fixtur og mal; `group.contract` og `host-template` på nytt), `ea37538` (labels: ett suffiks fra nøkkelen, dato aldri før nå; ny fixtur `policy-amend.after`), `4b8d851` (cellen: navn bare fra vedtak, samme suffiks på skjema og kort, journalrader som sier hvem, titler for medlemskap; nye tester).
+- PY `claude/group-entity-parity-a`: `b8bcfe1`. GO `claude/group-entity-parity-a`: `a292e24` (telleren for gruppecaser 124 → 125).
+- CS `claude/gruppeentitet-vertskobling`: `c7b908b5` (pin CP `4b8d85149e9716e15d51ff14809a0e071245b489` i `Package.swift`, `Package.resolved`, `ci/check_package_releases.py`, paritetsmatrisen og malens README; norsk for de nye kodene i mal og fixturkopi; ny kontrollsum `5baf1a3d…`), `5e172462` (mottakeroppslaget gir tom etikett i stedet for «Uten navn»; testene leser suffikset fra `did:key`). Riggen `sk919` er pinnet på samme revisjon.
+
+| Kjøring | Revisjon | Resultat | Logg |
+|---|---|---|---|
+| CP Linux-porten, Swift 6.1, `ge-filter-full.txt` | CP 4b8d851 | 604 tester, 2 hoppet over, 0 feil; bygg exit 0, test exit 0 | `/home/user/cpwt/ge-gate/rev-test61-filtered.log:1423` |
+| CP Linux-porten, Swift 6.4, samme filter | CP 4b8d851 | 604 / 2 / 0; exit 0 / 0 | `rev-test64-filtered.log:1422` |
+| CP hele porten (filter `.`), Swift 6.1 | CP 4b8d851 | 994 / 2 / 0; exit 0 / 0 | `rev-test61-all.log:2558` |
+| CP hele porten (filter `.`), Swift 6.4 | CP 4b8d851 | 994 / 2 / 0; exit 0 / 0 | `rev-test64-all.log:2557` |
+| CP tilstandsskriver (`HAVEN_WRITE_ACCEPT_STATES=1`, 6.1) | CP 4b8d851 | 1 test, 0 feil | `test61-accept-states-rev.log` (kopi i `images/accept/tilstander/test61-accept-states.log`) |
+| PY `pytest` (scratch-venv med CI-avhengigheter) | PY b8bcfe1 | 572 bestått, 0 feil | – |
+| GO `go test -count=1 ./...` og `go vet ./...` | GO a292e24 | 121 PASS, 1 SKIP, 0 FAIL; vet rent | – |
+| CS-riggen, Swift 6.1 | CS 5e172462, CP 4b8d851 | 85 tester, 0 feil | `/home/user/orgrig/rev-t61.log` |
+| CS-riggen, Swift 6.4 (`--scratch-path .build64`) | samme | 85 tester (79 + 6), 0 feil | `/home/user/orgrig/rev-t64.log` |
+| `diff -r` fixturer CP mot PY og mot GO | CP 4b8d851 | ingen forskjell; 225 filer i alle tre | – |
+| `render-files.js`, faktisk | CP 4b8d851 | 10 bilder ok, ingen tekst kuttet; varsel: «03.12 09:11» brytes på 2 linjer i `gruppe-eier-fylt-laptop` | – |
+| samme, v2 | – | 10 bilder ok, ingen varsel | – |
+| `check-text.js` mot `sjekk.v2.json` | CP 4b8d851 | som før: min-rolle ok; mangler bare «Policy v1 blir v2. Ref. 7f3a·c2.», «trukket 19.11», «Ref. 2b9e·41.» (alle «trenger ditt ja») | `images/accept/tilstander/sjekk-v2-mot-faktisk.json` |
+
+601 → 604 tester i filteret og 991 → 994 i hele porten: tre nye tester i `GroupEntityCellSurfaceTests`. PY 571 → 572 og GO 124 → 125 gruppecaser: fixturen `group.summary-text.policy-amend.after`. Endrede fixturer: `group.contract`, `group.definition-validate.host-template`, `group.summary-text.policy-amend`, `-today`, `-journal` (bare suffiksene), `manifest.json`. Signert innhold er uendret: `payloadSummary` og hashene er de samme; bare visningen endres, likt i tre språk.
+
+Funn og hva som er gjort:
+1. **Suffikset skiftet mellom skjema og godkjenning.** Policy-sammendrag viste uuid-suffiks, rolle-sammendrag DID-suffiks, og mottakerlinja i Gi rolle uuid-suffiks. Nå er suffikset alltid de fire siste tegnene i nøkkelens `did:key` (`GroupLabels.identitySuffix`); et sammendrag som nevner folk ved uuid, slår opp nøkkelen i policyens medlemmer (`identityKeys`), likt i CP, PY og GO. Testen `testTheRecipientLineAndThePendingSummaryShowTheSameIdentitySuffix` sjekker at mottakerlinja og det ventende kortet har samme suffiks, og at det er DID-suffikset. Rolle-fixturene var allerede DID-baserte og er uendret; i policy-fixturene er Alice nå «…zUHb», som i rolle-fixturen.
+2. **Navn fra forslag ingen vedtok.** `knownNames` tar nå navn bare fra policyen (i kraft, så foreslått) og fra mottakeren i forslag hvelvet har signert; senere vedtak går foran tidligere, og policyen går foran alt. Et forslags eget sammendrag bruker fortsatt sin egen mottaker, så godkjenneren ser hvem som foreslås. Testen `testANameFromAProposalTheOwnersTurnedDownNamesNobody`: et avvist forslag med et påfunnet navn gir ikke navnet til den senere rollen. Ordlyden i ACCEPT.md er rettet: beviset har ikke noe visningsnavn. Navnet i et signert forslag kan fortsatt være det eieren skrev ved `subject`-veien; det er det godkjenneren så og godkjente, men det er ikke signert. Jeg har ikke fjernet det, fordi skriver-scenarioet og flere tester gir roller den veien.
+3. **«fra 02.12» på kortet dagen etter.** Datoen er nå den seneste av `validFrom` og tiden kortet leses, i CP, PY og GO. Ny fixtur der `now` er etter `validFrom`, og en celletest som leser kortet 20 timer senere og får «fra i dag».
+4. **Journalrader uten innhold.** Rader for usignerte forslag der tittelen ikke har verdier, bruker sammendraget i journalform, så et avvist rolleforslag sier hvilken rolle til hvem. `membership.admit/revoke` har egne titler. Godkjenninger på forslag som venter, står fortsatt ikke i journalen (som v2; lagt i ACCEPT som «trenger ditt ja»).
+5. **Tidspunkt som brytes på laptop.** Ikke rettet: det er en skjelettendring (G1-GUI). Lagt i ACCEPT.md §3 som «trenger ditt ja». `render-files.js` varsler nå om det (stopper ikke).
+6. **«Uten navn» fra verten.** Cellen bruker aldri vertens etikett som navn, bare `displayName` i beskrivelsen. Uten navn sier mottakerlinja «identitet …xxxx» (`recipient.resolved-unnamed`, med `identity.short` som reserve) og forhåndsvisningen sier `identity.short`. CellScaffold-oppslaget gir tom etikett.
+
+**Til Kjetils gjennomgang (ny ordlyd):** «Ta opp medlem», «Fjern medlem», «identitet …{suffix}» og «identitet …{suffix}, har akseptert invitasjonen» i malen; engelsk nøytral tekst for de samme kodene.
