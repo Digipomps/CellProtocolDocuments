@@ -198,7 +198,9 @@ def validate(taskdir=None):
             warnings.append(f"{lref}: cause er tom — skriv 'ukjent' eksplisitt")
 
     if taskdir:
-        errors += validate_taskdir(taskdir, pk)
+        # Same rule as `gates`: PDD folders get the strict §1 check; a standalone
+        # composition log needs no FORMAALSSPEC.md.
+        errors += validate_taskdir(taskdir, pk) if is_pdd_dir(taskdir) else validate_task_artifacts(taskdir, pk)
 
     for w in warnings:
         print("ADVARSEL:", w)
@@ -333,6 +335,12 @@ def root_parent_scope_errors(node, notation):
         if parent_rank is not None and rank < parent_rank:
             errors.append(f"§1-roten: scope {scope} er bredere enn forelderens scope")
     return errors
+
+
+def is_pdd_dir(taskdir):
+    """A PDD folder is named PDD_* or carries FORMAALSSPEC.md."""
+    return (os.path.basename(os.path.normpath(taskdir)).startswith("PDD_")
+            or os.path.exists(os.path.join(taskdir, "FORMAALSSPEC.md")))
 
 
 def validate_taskdir(taskdir, pk):
@@ -634,8 +642,7 @@ def gates(taskdir):
         print(f"  {g:7} {status.get(g, 'mangler'):18} artefakter: {', '.join(have) or '(ingen krevd)'}")
     # Standalone composition logs need no PDD spec. PDD folders still get the
     # strict §1 check, including when their spec is missing.
-    is_pdd = os.path.basename(os.path.normpath(taskdir)).startswith("PDD_") or os.path.exists(os.path.join(taskdir, "FORMAALSSPEC.md"))
-    errs = validate_taskdir(taskdir, pk) if is_pdd else validate_task_artifacts(taskdir, pk)
+    errs = validate_taskdir(taskdir, pk) if is_pdd_dir(taskdir) else validate_task_artifacts(taskdir, pk)
     composition, task = composition_context(kb, pk, taskdir)
     comp_errors, _ = composition.validate()
     errs.extend(comp_errors)
