@@ -63,3 +63,5 @@ Ulikt:
 - `<navn>-faktisk.png` og `<navn>-side-om-side.png` for gruppe-forslag, gruppe-eier-fylt, gi-rolle, min-rolle-gyldig og min-rolle-trukket, laptop og iphone (20 filer).
 - `tilstander/`: dumpet tilstand, scenario, credentials.mine, cellens skjeletter, sjekkresultat og testlogg.
 - `verktoy/check-text.js` (sjekk mot `sjekk.v2.json`) og `verktoy/sbs.py` (side om side med Pillow; tredje argument er etiketten over høyre side).
+
+8. 2026-12-04 etter Kjetils «ja til anbefalingene» (12:16Z): `sjekk.v2.json` godtar ekte fingeravtrykk (`Ref. xxxx·xx.`), datoer fra testklokka (`trukket dd.mm`) og setningen «Endrer hvem som bestemmer …» mellom «Policy v1 blir v2.» og «Ref.» (nytt felt `mustRegex` i `render-files.js` og `verktoy/check-text.js`). Kjørt på nytt mot den faktiske teksten: alle 10 tilstander og bredder uten feil (`tilstander/sjekk-v2-mot-faktisk.json`). v2-bildene går fortsatt gjennom (rendret til en midlertidig mappe, ikke overskrevet).

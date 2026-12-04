@@ -28,6 +28,7 @@ const checks = JSON.parse(fs.readFileSync(sjekk, 'utf8'));
       await page.close();
       const c = checks[name] || {}, all = checks['*'] || {}; const fail = [];
       for (const m of c.must || []) if (!t.includes(m)) fail.push(`mangler «${m}»`);
+      for (const r of c.mustRegex || []) if (!new RegExp(r).test(t)) fail.push(`ingen treff på /${r}/`);
       for (const m of [...(c.mustNot || []), ...(all.mustNot || [])]) if (t.includes(m)) fail.push(`har «${m}»`);
       for (const r of [...(c.mustNotRegex || []), ...(all.mustNotRegex || [])]) { const h = t.match(new RegExp(r, 'g')); if (h) fail.push(`treff /${r}/: ${[...new Set(h)].join(', ')}`); }
       res[`${name}@${width}`] = { fail, text: t };

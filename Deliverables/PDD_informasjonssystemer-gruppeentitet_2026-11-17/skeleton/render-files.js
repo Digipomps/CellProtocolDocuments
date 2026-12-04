@@ -3,7 +3,7 @@
 // Usage: node render-files.js <cellscaffold> <out-images> <skeleton-dir> <version> [slug ...]
 //   reads  <skeleton-dir>/<slug>.<version>.json and <slug>-tilstander.<version>.json
 //   writes <out-images>/<state>-{laptop,iphone}-<version>.png
-// Optional <skeleton-dir>/sjekk.<version>.json: { "<state>": { "must": [...], "mustNot": [...] }, "*": { "mustNot": [...], "mustNotRegex": [...] } }
+// Optional <skeleton-dir>/sjekk.<version>.json: { "<state>": { "must": [...], "mustRegex": [...], "mustNot": [...] }, "*": { "mustNot": [...], "mustNotRegex": [...] } }
 // The run also fails when the selected text of a <select> or the value of an <input> is wider than the
 // visible box (a label cut on screen), measured with the element's own font, and when any visible text
 // node reaches outside the box of an element it is in (horizontally; vertically too where that element
@@ -130,6 +130,7 @@ async function shot(width, file, skeleton, state) {
         if (dev === 'laptop') for (const m of wrapped) console.log('warn', `${file}: ${m}`);
         const c = checks[name] || {}, all = checks['*'] || {};
         for (const m of c.must || []) if (!t.includes(m)) throw new Error(`${file}: missing «${m}»`);
+        for (const r of c.mustRegex || []) if (!new RegExp(r).test(t)) throw new Error(`${file}: nothing matches /${r}/`);
         for (const m of [...(c.mustNot || []), ...(all.mustNot || [])]) if (t.includes(m)) throw new Error(`${file}: «${m}» must not appear`);
         for (const r of [...(c.mustNotRegex || []), ...(all.mustNotRegex || [])]) { const hit = t.match(new RegExp(r)); if (hit) throw new Error(`${file}: «${hit[0]}» matches /${r}/ and must not appear`); }
         console.log('ok', file);

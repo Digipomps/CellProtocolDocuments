@@ -7,7 +7,7 @@
 - G1: godkjent 2026-12-03 (Kjetil 15:54Z: «6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»; gjelder FORMAALSSPEC ved 3dde14e, iterasjon 5 og 6). Tidligere: godkjent 2026-11-18 (beslutningskort 20:04Z, iterasjon 4)
 - G1-GUI: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», bildene images/*-v2.png for iterasjon 6). Tidligere: godkjent 2026-11-18 (images/*-v1.png)
 - G2: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», PLAN-TILLEGG_ITERASJON6.md I6-0 til I6-10). Tidligere: godkjent 2026-11-18 (PLAN.md WP0–WP20)
-- G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne). ACCEPT.md levert 2026-12-04: ikke klar; §3 0 av 8 oppfylt, §5 18 av 41 oppfylt (bare Linux)
+- G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne). ACCEPT.md levert 2026-12-04, oppdatert etter «Fortsett» samme dag: ikke klar; §3 0 av 8 oppfylt (6 delvis, 2 ikke), §5 23 av 41 oppfylt (bare Linux; 13 delvis, 4 ikke, 1 blokkert)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
 
@@ -23,13 +23,27 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
     5. Eier matches uten visningsnavn.
     6. Rollekatalogen er gruppetilstand.
   - I tillegg bygget som forvalg, venter på Kjetils svar på et beslutningskort: nonce utstedt av gruppecellen i godkjenningsutfordringen (cellen sjekker den), og vilkåret `groupRole` bundet til nodeeierens `trust.list`.
-  - Grener (ingen PR finnes ennå for noen av dem):
+  - Grener per 02.12 (ingen PR finnes ennå for noen av dem; gjeldende stand under «Grener» lenger ned):
     - CellProtocol `claude/cellbase-group-entity-stage1-integration`: trinn 1. Mac grønn bortsett fra to CellScaffold-feil, som siden er rettet.
     - CellProtocol `claude/cellbase-group-entity` (724302e, med main 32673b3 og #120 flettet inn): trinn 2–3. Linux 933 tester grønne med Swift 6.1 og 6.4; Mac venter. Python og Go: 96 av 96 gruppetilfeller.
     - CellScaffold `claude/cellprotocol-pin-1d07a40` og `claude/gruppeentitet-vertskobling` (pin flyttet til 724302e): trinn 4. App ikke bygget; Mac venter.
     - CellScaffold `claude/informasjonssystemer-wp11` er forlatt: ingen PR, grenen står på origin (5a20e355, etter 767c1aa2 i loggen under).
 - 2026-12-03: Iterasjon 6 «rolle som node» (`ROLLE-SOM-NODE.md`, FORMAALSSPEC §1 seks nye formål og approve endret, §6 spm. 6–11, revidert samme dag etter kritikk) er kandidat og venter på Kjetils G1. Grunn: Kjetil 3.12: en rolle er «en samling av tilganger og eventuelt kontekst i form av formål», med lokalisert merkelapp, og «Ja, jeg er veldig enig i det» til at tilgangen blir i hver celles Agreement-vilkår. Foreslås å erstatte beslutning 4 (nøytrale regel-id-er) (kandidat, Kjetil enig i retningen 3.12): regel-, rolle- og mal-id-er skal ikke bety noe, og kravene henger på handlingsklassene. Må lande før første ekte genesis, fordi id-ene går inn i policy-hashen. At ingen ekte genesis finnes ennå, er ikke verifisert; det er en port før flettingen. Ingen kodeendring før Kjetil har godkjent.
 - 2026-12-03: PLAN-TILLEGG_ITERASJON6.md skrevet (I6-0 til I6-10: rolle-node, kvorum per tilgang, merkelapper og språknøytralt sammendrag, medlemskapscelle, fixtures og paritet i Python og Go, CellScaffold, forbrukere, porten «ingen ekte genesis», verifisering, oppslag fra kontekst etter genesis). Venter på Kjetils G2. G1-GUI v2 (eierbildene, gi-rolle-bildene og Mine roller, rettet etter bildesjekken 3.12) venter på at Kjetil ser på dem.
+
+## Grener (stand 2026-12-04 etter rettingene fra gjennomgangen, lest med `git ls-remote origin`)
+
+Ingen PR finnes for noen av grenene fra iterasjon 6. Ingenting er flettet, tagget eller lagt på staging.
+
+| Repo | Gren | Hode (lokalt = origin) | Før testcommitene 04.12 |
+|---|---|---|---|
+| CellProtocol | `claude/cellbase-group-entity` | `7090ad4` | `4b8d851` |
+| CellScaffold | `claude/gruppeentitet-vertskobling` | `63fdc731` (pinner fortsatt CellProtocol `4b8d851`) | `5e172462`, som ACCEPT.md viser til |
+| PyCellProtocol | `claude/group-entity-parity-a` | `47d167f` | `b8bcfe1` |
+| GoCellProtocol | `claude/group-entity-parity-a` | `a4025fb` | `a292e24` |
+| CellProtocolDocuments (denne mappen) | `claude/pdd-informasjonssystemer-gruppeentitet` | `443ee0d` før endringene 04.12 under | |
+
+Forlatt: CellScaffold `claude/informasjonssystemer-wp11` (5a20e355). Eldre: CellProtocol `claude/cellbase-group-entity-stage1-integration`, CellScaffold `claude/cellprotocol-pin-1d07a40`.
 
 ## Logg
 - 2026-11-17: opprettet
@@ -45,3 +59,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-03: G1 godkjent for iterasjon 5 og 6 (rolle som node). Svar på §6 spm. 6–11: alle anbefalinger. Neste: eierbildene v2 (G1-GUI) og planutvidelse (G2)
 - 2026-12-03: G1-GUI (v2-bildene) og G2 (PLAN-TILLEGG_ITERASJON6.md) godkjent av Kjetil 20:47Z. I6-0 startet
 - 2026-12-04: ACCEPT.md (G3) levert med side-om-side-bilder i images/accept/. G3 venter.
+- 2026-12-04: `contract/` (fem kontraktfiler kopiert byte-likt fra CellProtocol `4b8d851`, med README) og `dataflow.md` (K1 til K23) lagt i mappen; `purpose_dev.py validate` gir 0 feil for denne mappen (5 feil igjen i lærdomsregisteret, utenfor mappen). FORMAALSSPEC: tillegg med audit mot koden 04.12 i §0, §3 rad 7 rettet (v2-bildene er rendret og godkjent). Book 07 §10 om gruppeentiteter. Grener oppdatert
