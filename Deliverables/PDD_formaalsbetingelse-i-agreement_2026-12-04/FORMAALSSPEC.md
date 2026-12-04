@@ -325,3 +325,4 @@ Hva dette IKKE er:
 | Iterasjon | Dato | Hva endret seg |
 |---|---|---|
 | 1 | 2026-12-04 | Første utkast etter lesing av kode i CellProtocol 256ea62 og CellScaffold fdee678 |
+| 1b | 2026-12-04 | Skrivemåten (utkast, `Book/haven_purpose_notation_v1.json`) avviser `candidate.` som første ledd. Refs i §1 døpes om når skrivemåten har G1. Validering i betingelsen bruker Swift-porten `PurposeRefNotation` fra skrivemåte-tråden; avvisning av `purpose://prompt.unknown` er denne betingelsens policyregel. |
