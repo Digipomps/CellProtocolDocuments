@@ -7,7 +7,7 @@ Kommandoer
   validate [TASKDIR]          Valider formålspakker, lærdomsregister og (valgfritt) en oppgavemappe.
   lookup  --tags T.. --surfaces S..
                               Vis hvilke pakker, formål, avledede tester og lærdommer som festes.
-  new SLUG --intent "…" [--tags T..] [--surfaces S..]
+  new SLUG --intent "…" --parent REF --scope S [--scope-name N] [--tags T..] [--surfaces S..]
                               Opprett Deliverables/PDD_<SLUG>_<dato>/ med FORMAALSSPEC.md, STATUS.md, images/.
   gates TASKDIR               Vis portstatus (G1, G1-GUI, G2, G3) utledet fra artefaktene i mappen.
   lesson add TASKDIR          Interaktivt: legg til en lærdom i registeret (skriver til Book/haven_lessons_register_v0.json).
@@ -21,7 +21,7 @@ Kommandoer
 
 Eksempel
   python3 Tools/PurposePackages/purpose_dev.py lookup --tags gui palazzo bestilling --surfaces skeleton
-  python3 Tools/PurposePackages/purpose_dev.py new palazzo-gjestebestilling --intent "Gjesten bestiller fra egen telefon" --tags gui palazzo --surfaces skeleton cell
+  python3 Tools/PurposePackages/purpose_dev.py new palazzo-gjestebestilling --intent "Gjesten bestiller fra egen telefon" --parent purpose://root --scope palazzo --tags gui palazzo --surfaces skeleton cell
 """
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ import re
 import sys
 
 from purpose_composition import Composition, LOG_FIELDS
+import purpose_notation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -201,7 +202,9 @@ def read_status(taskdir):
     surfaces, tags = set(), set()
     if not os.path.exists(path):
         return status, surfaces, tags
-    for line in open(path, encoding="utf-8"):
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.readlines()
+    for line in lines:
         m = re.match(r"\s*-\s*(G1-GUI|G1|G2|G3)\s*:\s*(\S+)", line)
         if m:
             status[m.group(1)] = m.group(2).lower()
@@ -252,7 +255,82 @@ def declaration_satisfies(taskdir, artifact):
     return True, ""
 
 
+def read_spec_root(text):
+    """Read explicit §1 table fields; never infer a missing parent or scope.
+
+    The root is the unique row whose parent is outside the local table. This
+    also finds an incomplete root (empty parent) after its children.
+    """
+    section = re.search(r"^##\s+(?:1\.|§1\b)[^\n]*\n(.*?)(?=^##\s|\Z)",
+                        text, re.M | re.S)
+    if not section:
+        raise ValueError("FORMAALSSPEC.md mangler §1-roten")
+    aliases = {"purposeref": "purposeRef", "forelder": "parentRef",
+               "parent": "parentRef", "parentref": "parentRef",
+               "scope": "scope", "scopename": "scopeName", "status": "status"}
+    rows, header = [], None
+    for line in section.group(1).splitlines():
+        if not line.lstrip().startswith("|"):
+            header = None
+            continue
+        cells = [c.strip().replace("`", "").replace("**", "")
+                 for c in line.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+            continue
+        if "purposeref" in [c.lower() for c in cells]:
+            header = {i: aliases[c.lower()] for i, c in enumerate(cells) if c.lower() in aliases}
+            continue
+        if header is not None:
+            row = {key: cells[i] if i < len(cells) else "" for i, key in header.items()}
+            if row.get("purposeRef"):
+                rows.append(row)
+    refs = {row["purposeRef"] for row in rows}
+    roots = [row for row in rows if row.get("parentRef") not in refs]
+    if len(roots) != 1:
+        raise ValueError(f"FORMAALSSPEC.md §1 må ha én entydig rot; fant {len(roots)}")
+    return roots[0]
+
+
+def root_parent_scope_errors(node, notation):
+    """WP1 checks explicit root metadata, independent of unfinished goal prose."""
+    errors = []
+    parent = node.get("parentRef")
+    if not parent:
+        errors.append("§1-roten mangler parentRef")
+    elif parent not in notation.nodes:
+        errors.append(f"§1-roten: parentRef {parent!r} finnes ikke i registeret")
+    scope = node.get("scope")
+    rank = notation.scope_rank(scope)
+    if rank is None:
+        errors.append(f"§1-roten: ugyldig eller manglende scope {scope!r}")
+    else:
+        names = notation.scope_names.get(scope)
+        name = node.get("scopeName") or None
+        if names is not None and name not in names:
+            errors.append(f"§1-roten: scopeName {name!r} er ikke gyldig for scope {scope}")
+        if names is None and name is not None:
+            errors.append(f"§1-roten: scope {scope} skal ikke ha scopeName")
+        parent_rank = notation.scope_rank(notation.nodes.get(parent, {}).get("scope"))
+        if parent_rank is not None and rank < parent_rank:
+            errors.append(f"§1-roten: scope {scope} er bredere enn forelderens scope")
+    return errors
+
+
 def validate_taskdir(taskdir, pk):
+    errors = validate_task_artifacts(taskdir, pk)
+    if not os.path.isdir(taskdir):
+        return errors
+    try:
+        with open(os.path.join(taskdir, "FORMAALSSPEC.md"), encoding="utf-8") as fh:
+            root = read_spec_root(fh.read())
+        notation = purpose_notation.Notation(nodes=purpose_notation.load_registry())
+        errors.extend(root_parent_scope_errors(root, notation))
+    except (OSError, ValueError) as exc:
+        errors.append(f"{os.path.basename(taskdir)}: {exc}")
+    return errors
+
+
+def validate_task_artifacts(taskdir, pk):
     errors = []
     if not os.path.isdir(taskdir):
         return [f"oppgavemappe finnes ikke: {taskdir}"]
@@ -280,7 +358,8 @@ def validate_taskdir(taskdir, pk):
         errors.append(f"{os.path.basename(taskdir)}: G2 godkjent før G1 — ingen plan før formålet er godkjent")
     spec = os.path.join(taskdir, "FORMAALSSPEC.md")
     if os.path.exists(spec):
-        text = open(spec, encoding="utf-8").read()
+        with open(spec, encoding="utf-8") as fh:
+            text = fh.read()
         if gui and "images/" not in text:
             errors.append(f"{os.path.basename(taskdir)}: GUI-oppgave, men FORMAALSSPEC.md §3 refererer ingen images/-fil")
         if re.search(r"\bTBD\b|\bTODO\b", text) and status.get("G1") == "godkjent":
@@ -289,6 +368,12 @@ def validate_taskdir(taskdir, pk):
 
 
 # ---------------------------------------------------------------- lookup
+
+def _terms(values):
+    """CLI accepts both space-separated arguments and comma-separated lists."""
+    if isinstance(values, str):
+        values = [values]
+    return {part.strip().lower() for value in values for part in value.split(",") if part.strip()}
 
 def _match(trig, values):
     return "*" in trig or bool(set(trig) & values)
@@ -305,9 +390,11 @@ def attach(pk, tags, surfaces):
 
 def matching_lessons(ls, tags, surfaces, purpose_refs):
     out = []
-    keys = tags | surfaces
+    keys = _terms(tags) | _terms(surfaces)
     for l in ls["lessons"]:
-        if set(l.get("tags", [])) & keys or set(l.get("purposeRefs", [])) & purpose_refs:
+        # Broad always-attached purposes must not bypass an explicit filter.
+        lesson_keys = _terms(l.get("tags", [])) | _terms(l.get("surfaces", []))
+        if (lesson_keys & keys if keys else set(l.get("purposeRefs", [])) & purpose_refs):
             out.append(l)
     return out
 
@@ -315,7 +402,7 @@ def matching_lessons(ls, tags, surfaces, purpose_refs):
 def kb_matches(kb, tags):
     """Book 23-noder hvis aliases/tokens treffer tags (enkel leksikalsk match, kun forslag)."""
     hits = []
-    low = {t.lower() for t in tags}
+    low = _terms(tags)
     for n in kb.get("nodes", []):
         mh = n.get("matchingHints", {})
         words = {w.lower() for w in mh.get("tokens", [])}
@@ -327,13 +414,13 @@ def kb_matches(kb, tags):
 
 def lookup(tags, surfaces, as_markdown=False):
     kb, pk, ls = load_all()
-    tags, surfaces = set(tags), set(surfaces)
+    tags, surfaces = _terms(tags), _terms(surfaces)
     attached = attach(pk, tags, surfaces)
     prefs = {n["purposeRef"] for p in attached for n in p["purposes"]}
     for p in attached:
         prefs |= set(p.get("inheritedPurposeRefs", []))
     lessons = matching_lessons(ls, tags, surfaces, prefs)
-    kbhits = kb_matches(kb, tags)
+    kbhits = kb_matches(kb, tags | surfaces)
     return render_lookup(attached, lessons, kbhits, as_markdown)
 
 
@@ -382,9 +469,9 @@ Oppgavemappe: `{dirname}` · Opprettet {date} · Iterasjon 0 (ikke godkjent)
 
 ## 1. Formålstre
 
-| purposeRef | Tittel | Forelder | Goal (outcome) | Verifier | Status |
-|---|---|---|---|---|---|
-| purpose://candidate.{slug}.root | | | | | candidate |
+| purposeRef | Tittel | parentRef | scope | scopeName | Goal (outcome) | Verifier | Status |
+|---|---|---|---|---|---|---|---|
+| purpose://candidate.{slug}.root | {title} | {parent} | {scope} | {scope_name} | {outcome} | | candidate |
 
 Regler: velg fra Book 23 og pakkene først; nye noder får `purpose://candidate.…` og navngis her, aldri av en modell.
 Hvert bladformål skal ha en test i §5. Et formål uten observerbart Goal er ikke klart til arbeid.
@@ -449,7 +536,31 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 """
 
 
-def new_task(slug, intent, tags, surfaces):
+def new_task(slug, intent, tags, surfaces, parent, scope, scope_name=None):
+    # purpose://purpose-refs.read-and-required — validate before creating files.
+    notation = purpose_notation.Notation(nodes=purpose_notation.load_registry())
+    try:
+        parent = notation.normalize(parent)
+        if parent not in notation.nodes:
+            raise purpose_notation.NotationError("unknown", parent)
+        fields = notation.legacy_scope.get(scope, {"scope": scope})
+        if scope_name is not None and "scopeName" in fields and scope_name != fields["scopeName"]:
+            raise ValueError(f"scopeName {scope_name!r} strider mot legacy-koden {scope!r}")
+        scope = fields["scope"]
+        scope_name = fields.get("scopeName", scope_name)
+        # The sibling thread owns the ref spelling in SPEC_TEMPLATE. Normalize
+        # only the validation copy, without demanding registry membership for a
+        # new candidate; the template's existing ref remains unchanged.
+        ref = purpose_notation.Notation().normalize(f"purpose://candidate.{slug}.root")
+        title = slug.replace("-", " ")
+        node = dict(purposeRef=ref, parentRef=parent, scope=scope, scopeName=scope_name,
+                    status="candidate", title=title, summary=intent, goal={"outcome": intent})
+        errors = notation.validate_node(node)
+        if errors:
+            raise ValueError("\n".join(errors))
+    except (purpose_notation.NotationError, ValueError) as exc:
+        print("FEIL:", exc)
+        return 1
     date = _dt.date.today().isoformat()
     dirname = f"PDD_{slug}_{date}"
     taskdir = os.path.join(DELIVERABLES, dirname)
@@ -458,11 +569,11 @@ def new_task(slug, intent, tags, surfaces):
         return 1
     os.makedirs(os.path.join(taskdir, "images"))
     kb, pk, ls = load_all()
-    tags_s, surf_s = set(tags), set(surfaces)
+    tags_s, surf_s = _terms(tags), _terms(surfaces)
     attached = attach(pk, tags_s, surf_s)
     prefs = {n["purposeRef"] for p in attached for n in p["purposes"]}
     lessons = matching_lessons(ls, tags_s, surf_s, prefs)
-    look = render_lookup(attached, lessons, kb_matches(kb, tags_s), md=True)
+    look = render_lookup(attached, lessons, kb_matches(kb, tags_s | surf_s), md=True)
     tests = []
     for p in attached:
         for n in p["purposes"]:
@@ -472,9 +583,11 @@ def new_task(slug, intent, tags, surfaces):
     gui_note = ("**GUI-oppgave:** hver flate og hver viktig tilstand (tom, fylt, feil) må ha et rendret bilde i `images/` "
                 "som Kjetil har godkjent før G1-GUI. Porthole-preview av skeleton-JSON når formatet tillater det; ellers mockup med "
                 "eksplisitt liste over hva dagens skeleton ikke kan rendre.") if gui else "(ingen GUI-flate deklarert — sett `surfaces` i STATUS.md hvis det er feil)"
-    title = slug.replace("-", " ")
+    # Keep free text in a single Markdown table cell.
+    table_cell = lambda value: " ".join(value.splitlines()).replace("|", "&#124;")
     with open(os.path.join(taskdir, "FORMAALSSPEC.md"), "w", encoding="utf-8") as fh:
-        fh.write(SPEC_TEMPLATE.format(title=title, dirname=dirname, date=date, intent=intent, slug=slug,
+        fh.write(SPEC_TEMPLATE.format(title=table_cell(title), dirname=dirname, date=date, intent=intent, slug=slug,
+                                      parent=parent, scope=scope, scope_name=scope_name or "", outcome=table_cell(intent),
                                       gui_note=gui_note, lookup=look, tests="\n".join(tests) or "| | | | | |"))
     with open(os.path.join(taskdir, "STATUS.md"), "w", encoding="utf-8") as fh:
         fh.write(STATUS_TEMPLATE.format(title=title, surfaces=", ".join(sorted(surf_s)), tags=", ".join(sorted(tags_s)),
@@ -501,7 +614,10 @@ def gates(taskdir):
             ok = (os.path.isdir(ap) and any(f for f in os.listdir(ap) if f != "README.md")) if a["path"].endswith("/") else os.path.exists(ap)
             have.append(f"{'✓' if ok else '✗'} {a['path']}")
         print(f"  {g:7} {status.get(g, 'mangler'):18} artefakter: {', '.join(have) or '(ingen krevd)'}")
-    errs = validate_taskdir(taskdir, pk)
+    # Standalone composition logs need no PDD spec. PDD folders still get the
+    # strict §1 check, including when their spec is missing.
+    is_pdd = os.path.basename(os.path.normpath(taskdir)).startswith("PDD_") or os.path.exists(os.path.join(taskdir, "FORMAALSSPEC.md"))
+    errs = validate_taskdir(taskdir, pk) if is_pdd else validate_task_artifacts(taskdir, pk)
     composition, task = composition_context(kb, pk, taskdir)
     comp_errors, _ = composition.validate()
     errs.extend(comp_errors)
@@ -588,6 +704,10 @@ def main(argv):
     v = sub.add_parser("validate"); v.add_argument("taskdir", nargs="?")
     lk = sub.add_parser("lookup"); lk.add_argument("--tags", nargs="*", default=[]); lk.add_argument("--surfaces", nargs="*", default=[]); lk.add_argument("--md", action="store_true")
     nw = sub.add_parser("new"); nw.add_argument("slug"); nw.add_argument("--intent", required=True); nw.add_argument("--tags", nargs="*", default=[]); nw.add_argument("--surfaces", nargs="*", default=[])
+    notation = purpose_notation.Notation()
+    nw.add_argument("--parent", required=True)
+    nw.add_argument("--scope", required=True, choices=notation.scopes + list(notation.legacy_scope))
+    nw.add_argument("--scope-name")
     g = sub.add_parser("gates"); g.add_argument("taskdir")
     la = sub.add_parser("lesson"); la.add_argument("action", choices=["add"]); la.add_argument("taskdir")
     ju = sub.add_parser("judge", help="rask menneskevurdering av en frosset G1-liste")
@@ -602,7 +722,7 @@ def main(argv):
     if a.cmd == "lookup":
         print(lookup(a.tags, a.surfaces, a.md)); return 0
     if a.cmd == "new":
-        return new_task(a.slug, a.intent, a.tags, a.surfaces)
+        return new_task(a.slug, a.intent, a.tags, a.surfaces, a.parent, a.scope, a.scope_name)
     if a.cmd == "gates":
         return gates(a.taskdir)
     if a.cmd == "lesson":
