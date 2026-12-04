@@ -49,6 +49,11 @@ props = json.load(open(sys.argv[1])); decl = {d["ref"]: d for d in json.load(ope
 rows, nodes = [], {}
 for p in props:
     ref = strip(p["ref"]); d = decl.get(p["ref"], {})
+    if ref in existing:  # forslaget gjelder en node som finnes: legg bare til uttrykk
+        mh = existing[ref].setdefault("matchingHints", {"aliases": [], "tokens": []})
+        mh["aliases"] = list(dict.fromkeys(mh.get("aliases", []) + d.get("uttrykk", [])))
+        mh["frames"] = {"actions": d.get("handlinger", []), "objects": d.get("objekter", [])}
+        continue
     sc = legacy.get(p.get("scope") or "", {"scope": "commons"})
     node = {"purposeRef": ref, "parentRef": strip(p.get("parentRef") or ""), "status": "candidate",
             **sc, "title": p["tittel"], "summary": d.get("beskrivelse_no") or p["utfall"],

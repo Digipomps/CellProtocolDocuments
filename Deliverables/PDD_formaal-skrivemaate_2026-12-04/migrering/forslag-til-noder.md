@@ -64,7 +64,6 @@
 | purpose://event.publish | candidate | domain | conference | purpose://publication.publish-own-work |  | 14 |  |
 | purpose://event.registration | candidate | domain | conference | purpose://reservation.time-and-place |  | 18 |  |
 | purpose://event.session-discussion.chat | candidate | domain | conference | purpose://event.participation |  | 13 |  |
-| purpose://game-workshop.root | candidate | personal | family-learning | purpose://human-agency |  | 12 |  |
 | purpose://game-workshop.shared-model | candidate | personal | family-learning | purpose://game-workshop.root |  | 14 |  |
 | purpose://grounding.cell-intent-manifest | candidate | protocol |  | purpose://grounding |  | 12 |  |
 | purpose://grounding.configuration-declares-purpose | candidate | protocol |  | purpose://grounding |  | 13 |  |
