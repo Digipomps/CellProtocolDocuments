@@ -141,6 +141,49 @@ Conditions may be evaluated:
 - at contract usage time  
 - continuously by the Resolver during subscription
 
+### 3.1 Purpose condition
+
+Status: implemented on CellProtocol branch `claude/project-thread-qmsbcd`
+(commit `ee23fd6`), not yet on main. Last verified against that branch:
+2026-12-04. PDD: `Deliverables/PDD_formaalsbetingelse-i-agreement_2026-12-04`.
+
+A `PurposeCondition` (condition type `purpose`) lists the purposes an
+Agreement may be used for:
+
+```json
+{"type": "purpose", "condition": {
+  "uuid": "…", "name": "Correspondence purposes",
+  "allowedPurposeRefs": ["purpose://contact.communication", "purpose://digital-work.coordinate"],
+  "appliesToKeypaths": ["sendMessage"]}}
+```
+
+- It only narrows. With the condition, access is always a subset of access
+  without it. Without a Grant for the keypath a correct purpose gives nothing.
+  The owner path is not narrowed.
+- It is checked at every use. A use of a keypath the condition covers
+  (`appliesToKeypaths`, or every keypath when absent; `a` covers `a.b`) must
+  declare one purpose, and it must be listed exactly. Refs are names, not
+  paths: a parent never implies a child, and a child never implies a parent.
+- Denials have path `deniedPurpose` and one of the reason codes
+  `purpose_missing`, `purpose_unknown` (`purpose://prompt.unknown`),
+  `purpose_invalid_ref`, `purpose_not_allowed`, `purpose_condition_invalid`.
+- The caller declares the purpose as `purposeRef` in a set payload, or a cell
+  passes it to `authorizationDecision(requestedAccess:at:for:purposeRef:)`.
+  A get has no payload, so a covered get is denied; cover only set keypaths.
+- The template decides. A Contract may carry a shorter list for the same
+  keypaths (for example for one relationship), never a longer or a different
+  one. The template's purpose conditions apply at every use of every Contract,
+  including Contracts signed before the condition was added.
+- A condition with an empty list, a duplicate, `purpose://prompt.unknown` or a
+  ref that breaks `Book/haven_purpose_notation_v1.json` is invalid: admission
+  is unmet and every covered use is denied.
+- A runtime that does not know the condition type cannot decode the Agreement
+  at all, so it fails closed.
+
+Cells that keep a purpose list outside an Agreement (a signed credential, an
+endpoint policy) call `PurposeCondition.evaluate(declared:allowed:)` so the
+rule exists once. Wire fixture: `Book/agreement_purpose_condition_fixture_v1.json`.
+
 ## 4. Evidence
 
 Evidence supports Conditions.

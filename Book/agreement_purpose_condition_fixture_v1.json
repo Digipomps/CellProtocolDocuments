@@ -1,0 +1,214 @@
+{
+  "schema": "cellprotocol.agreement-purpose-condition.fixture.v1",
+  "source": "CellProtocol Sources/CellBase/Agreement/Condition/Implementation/PurposeCondition.swift; Tests/CellBaseTests/PurposeConditionTests.swift",
+  "conditionValidity": [
+    {
+      "allowedPurposeRefs": [
+        "purpose://contact.communication"
+      ],
+      "valid": true
+    },
+    {
+      "allowedPurposeRefs": [],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://contact.communication",
+        "purpose://contact.communication"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://prompt.unknown"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://candidate.x"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://unknown"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://Contact.Communication"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "contact.communication"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://contact..communication"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://contact communication"
+      ],
+      "valid": false
+    },
+    {
+      "allowedPurposeRefs": [
+        "purpose://contact.communication"
+      ],
+      "appliesToKeypaths": [],
+      "valid": false
+    }
+  ],
+  "evaluation": {
+    "condition": {
+      "allowedPurposeRefs": [
+        "purpose://contact.communication"
+      ]
+    },
+    "cases": [
+      {
+        "declared": null,
+        "result": "purpose_missing"
+      },
+      {
+        "declared": "",
+        "result": "purpose_missing"
+      },
+      {
+        "declared": "purpose://prompt.unknown",
+        "result": "purpose_unknown"
+      },
+      {
+        "declared": "purpose://contact comm",
+        "result": "purpose_invalid_ref"
+      },
+      {
+        "declared": "purpose://digital-work.coordinate",
+        "result": "purpose_not_allowed"
+      },
+      {
+        "declared": "purpose://contact",
+        "result": "purpose_not_allowed"
+      },
+      {
+        "declared": "purpose://contact.communication.email",
+        "result": "purpose_not_allowed"
+      },
+      {
+        "declared": "purpose://contact.communication",
+        "result": "allowed"
+      }
+    ]
+  },
+  "coverage": {
+    "condition": {
+      "allowedPurposeRefs": [
+        "purpose://contact.communication",
+        "purpose://digital-work.coordinate"
+      ],
+      "appliesToKeypaths": [
+        "sendMessage"
+      ]
+    },
+    "cases": [
+      {
+        "keypath": "inbox",
+        "declared": null,
+        "result": "not_narrowed"
+      },
+      {
+        "keypath": "sendMessage.x",
+        "declared": null,
+        "result": "purpose_missing"
+      },
+      {
+        "keypath": "sendMessageX",
+        "declared": null,
+        "result": "not_narrowed"
+      }
+    ]
+  },
+  "admissionNarrowing": {
+    "template": {
+      "allowedPurposeRefs": [
+        "purpose://contact.communication",
+        "purpose://digital-work.coordinate"
+      ],
+      "appliesToKeypaths": [
+        "sendMessage"
+      ]
+    },
+    "cases": [
+      {
+        "requested": null,
+        "admitted": true
+      },
+      {
+        "requested": {
+          "allowedPurposeRefs": [
+            "purpose://contact.communication"
+          ],
+          "appliesToKeypaths": [
+            "sendMessage"
+          ]
+        },
+        "admitted": true
+      },
+      {
+        "requested": {
+          "allowedPurposeRefs": [
+            "purpose://contact.communication",
+            "purpose://digital-work.coordinate",
+            "purpose://contact.followup"
+          ],
+          "appliesToKeypaths": [
+            "sendMessage"
+          ]
+        },
+        "admitted": false
+      },
+      {
+        "requested": {
+          "allowedPurposeRefs": [
+            "purpose://contact.followup"
+          ],
+          "appliesToKeypaths": [
+            "sendMessage"
+          ]
+        },
+        "admitted": false
+      },
+      {
+        "requested": {
+          "allowedPurposeRefs": [
+            "purpose://contact.communication"
+          ]
+        },
+        "admitted": false
+      },
+      {
+        "requested": {
+          "allowedPurposeRefs": [],
+          "appliesToKeypaths": [
+            "sendMessage"
+          ]
+        },
+        "admitted": false
+      }
+    ]
+  },
+  "decodeUnknownTypeFailsClosed": {
+    "type": "purposeV2",
+    "decodes": false
+  }
+}
