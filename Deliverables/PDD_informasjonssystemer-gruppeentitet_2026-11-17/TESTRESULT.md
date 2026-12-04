@@ -72,3 +72,296 @@ Testene er kontrollert mot én bevisst feil ("én person teller én gang" slått
 ## Funnet underveis, ikke rettet
 
 `AnyKeypathExpression.parseStatement` (Swift) leser `a == "x"` som operatoren `=` med verdien `= "x`, fordi `=` står før `==` i regex-alternativene. Et vilkår skrevet med `==` treffer derfor aldri en tekstverdi. Det stenger, det åpner ikke. Vilkårene i dette arbeidet bruker `=`, som de eksisterende testene.
+
+<a id="iterasjon6-grunnlinje"></a>
+## Iterasjon 6: grunnlinje (I6-0), før endringer
+
+Kjørt 2026-12-03 i skyriggen (Linux), før noen kode i iterasjon 6 er endret. Ingen kode er endret i denne pakken.
+
+| Kjøretid | Hode | Resultat | Forventet |
+|---|---|---|---|
+| CP Linux-porten, Swift 6.1.3 (`swift:6.1-noble`), filter `ge-filter-full.txt` (42 klasser) | CP 724302e | 524 tester, 1 hoppet over, 0 feil; bygg exit 0, test exit 0 | – |
+| CP Linux-porten, Swift 6.4.3, samme filter | CP 724302e | 524 tester, 1 hoppet over, 0 feil; bygg exit 0, test exit 0 | – |
+| CP Linux-porten, Swift 6.1.3, hele porten (filter `.`) | CP 724302e | 933 tester, 1 hoppet over, 0 feil | ≈ 933 (STATUS.md, 2.12) |
+| CP Linux-porten, Swift 6.4.3, hele porten (filter `.`) | CP 724302e | 933 tester, 1 hoppet over, 0 feil | ≈ 933 (STATUS.md, 2.12) |
+| PY `pytest` (avhengigheter som CI: `cryptography`, `fastapi`, `uvicorn[standard]`, `websockets`, `pytest`) | PY e7492e3 | 492 bestått, 0 hoppet over, 0 feil | – |
+| PY gruppetilfeller (`tests/test_interop_group.py`) | PY e7492e3 | 122 bestått, herav 96 fixturtilfeller | 96 av 96 (STATUS.md, 2.12) |
+| GO `go test ./...` (Go 1.24.7, `-count=1`) | GO 5d02d2d | 112 PASS, 1 SKIP (`TestCloudBridgeStagingSmoke`), 0 FAIL; `go vet` rent | – |
+| GO gruppetilfeller (`TestGroupFixturesEveryCaseMatchesSwift`) | GO 5d02d2d | 96 av 96 tilfeller lik Swift (14 typer) | 96 av 96 (STATUS.md, 2.12) |
+| CS `GroupEntityWebHostTests` | CS 766a742c | 81 tester grønne med Swift 6.1 og 6.4 | ikke kjørt på nytt; tall fra kjøringen 2.12 oppgitt av orkestratoren |
+
+Den ene hoppede Swift-testen er `InteropFixturesV1Tests.testWriteInteropFixturesV1` (skriver fixturer bare med `HAVEN_WRITE_INTEROP_FIXTURES=1`). Forskjellen 524/933 er filteret: 933 er hele Linux-porten, 524 er klassene i `ge-filter-full.txt`.
+
+Logger: `/home/user/cpwt/ge-gate/test61.log` og `test64.log` (filtrert), `test61-all.log` og `test64-all.log` (hele porten). [Rettet 4.12: disse navnene ble skrevet over av senere kjøringer, så tallene over kan ikke lenger sjekkes mot en logg. Hele-porten-kjøringen fra 3.12 (933) ligger nå i `test61-whole-baseline-1203.log` og `test64-whole-baseline-1203.log`; hele-porten-kjøringen etter I6-4/I6-6 (984) i `test61-whole-i6-6.log` og `test64-whole-i6-6.log`. Loggene for de filtrerte kjøringene 524, 553, 560, 573 og 594 finnes ikke lenger. Fra og med review-rettingene (iterasjon6-linux) beholdes hver kjøring under eget navn.]
+
+### Fixturfiler
+
+| Mappe | Filer |
+|---|---|
+| FX `fixtures/interop/v1` | 177 |
+| PY `tests/fixtures/interop/v1` | 177 |
+| GO `interop/testdata/v1` | 168 |
+
+`diff -rq` FX mot GO: GO mangler nøyaktig de ni filene `org.bundle.membership-admit.moderator`, `org.bundle.role-issue.moderator`, `org.membership.{access-matrix,moderator,national-id,pseudonym-vectors,tampered}`, `org.policy.moderated` og `org.status.membership-revoked` (alle `.json`). I tillegg har GO annet innhold enn FX i `group.contract.json` og `manifest.json`; planen nevnte bare de manglende filene.
+
+`diff -rq` FX mot PY: alle 177 finnes, åtte har annet innhold: `group.contract.json`, `manifest.json`, `org.bundle.membership-admit.moderator.json`, `org.bundle.role-issue.moderator.json`, `org.membership.moderator.json`, `org.membership.national-id.json`, `org.membership.tampered.json`, `org.policy.moderated.json`.
+
+Begge rettes i I6-5 (hele FX kopieres på nytt; `diff -r` skal gi ingen forskjell).
+
+<a id="role-node"></a>
+## I6-1 Rolle som node: id-format, eier og medlem i policyen (2026-12-03)
+
+CP `claude/cellbase-group-entity`, commits `2e48f8b`, `9dd79de`, `d9b6fe5`, `edeac50` (pushet; HEAD `edeac50`).
+
+| Port | Filter | Tester | Hoppet over | Feil |
+|---|---|---|---|---|
+| Swift 6.1 | full (44 klasser, `ge-filter-full.txt`) | 553 | 1 | 0 |
+| Swift 6.1 | `.` (hele porten) | 943 | 1 | 0 |
+| Swift 6.4 | full (44 klasser) | 553 | 1 | 0 |
+| Swift 6.4 | `.` (hele porten) | 943 | 1 | 0 |
+
+Grunnlinje før I6-1: 933 / 1 / 0 (`.`). Nye testklasser i filteret: `GroupRoleNodeTests`, `GroupTrustListingTests`, `GroupMembershipTests`. Hoppet over = `testWriteInteropFixturesV1` (skriver bare med `HAVEN_WRITE_INTEROP_FIXTURES=1`).
+
+Ett `.`-løp på 6.1 krasjet (signal 11) i den kjente ustabile `FeedAuthorizationRegistryTests.testBurstKeepsOrderAndPropagatesNormalCompletion`; neste løp uten endring var grønt (943/1/0). Testen er ikke i filteret.
+
+### Fixturer regenerert (`WRITE_FIXTURES=1`, Swift 6.1)
+
+FX `fixtures/interop/v1`: 192 filer (var 177). 15 nye: `org.policy-validate.*` (12: sole-proprietorship, owners-without-members, moderated, member-is-owner, member-approves, owner-not-held, owner-not-required, membership-without-member-role, amendment-rule-missing, role-id-word, role-id-non-ascii, role-id-padded) og `group.role-condition.role-{word,padded,non-ascii}`. 102 endret: alle `group.definition-validate.*`, `group.ledger-*`, `group.role-condition.*`, `group.contract`, `group.definition-hash`, `group.seal-hash`, `group.catalogue-wire.closed`, `manifest`, alle `org.policy.*`, `org.bundle.*`, `org.genesis.*`, `org.role.*`, `org.approval.role-issue.*`, `org.proposal.role-issue`, `org.membership.{moderator,national-id,tampered,access-matrix}`, `org.access-matrix` og `README.md`. Årsak: `ownerRoleID` i definisjonshashen og `ownerRoleID`/`memberRoleID` i policyhashen, og rolle-id-er i stedet for ord. PY og GO synkes i I6-5.
+
+### Utsatt
+
+- Format på regel- og mal-id-er ("roles", "governance", "membership", "signatur") følger med I6-2, fordi de også er koder i `GroupMessages` (I6-2/I6-3).
+- `nextPolicy` dropper fortsatt moderatorer ved endring: I6-2.
+- Visning med etikett i stedet for rå id i sammendrag: I6-3.
+- `OrganizationRole.chair/boardMember/ceo/procurist` er beholdt (styreroller, ingen gruppemal bruker dem), men består ikke `validate()`. Spørsmål til G2.
+- CS `GroupApprovalCeremony` bruker `.owner` og brekker når CS-pinnen flyttes: I6-6.
+
+<a id="quorum"></a>
+## I6-2 Kvorum per tilgang og eierskapsmaler (2026-12-03)
+
+CP `claude/cellbase-group-entity`, commits `9ae79f8`, `c7f0a73`, `a1f4523`, `2ff4d38` (pushet; HEAD `2ff4d38`).
+
+| Port | Filter | Tester | Hoppet over | Feil |
+|---|---|---|---|---|
+| Swift 6.1 | full (45 klasser, `ge-filter-full.txt`) | 560 | 1 | 0 |
+| Swift 6.1 | `.` (hele porten) | 950 | 1 | 0 |
+| Swift 6.4 | full (45 klasser) | 560 | 1 | 0 |
+| Swift 6.4 | `.` (hele porten) | 950 | 1 | 0 |
+
+Før I6-2: 553 (full) og 943 (`.`). Ny testklasse i filteret: `GroupQuorumPerAccessTests` (7 tester). Hoppet over = `testWriteInteropFixturesV1`.
+
+Dekning:
+- test.ge.quorum-per-access (Swift-delen): `GroupQuorumPerAccessTests`. Alle fire maler med regel-id-er og mal-id-er byttet til tilfeldige id-er (3 runder per mal) gir samme verdikter (`decide`, fem handlingsklasser × fire godkjennersett) og samme kravtekst på engelsk og norsk. Kravet for `membership.admit` er «one moderator, or one owner» / «én moderator, eller én eier», ikke styringskvorumet. En handlingsklasse dekket av flere regler viser alle, i evaluatorens filter (klassen eller `*`). Duplikat regel-id avvises (`duplicateRuleID`), også som policyendring i hvelvet. En policyendring godtas når to regler dekker `policy.amend`, og avvises når bare den første (ikke `amendmentRuleID`) er oppfylt. Evaluatoren gir samme verdikt som før (`evaluate` returnerer fortsatt første oppfylte regel).
+- test.ge.ownership-templates og test.ge.policy-chain: `OrganizationGenesisTests`, `GroupEntityCellProposalTests`, `GroupCellStackTests` grønne med mal-id-er uten mening.
+- Regresjon: eierendring (legge til, fjerne, bytte mal) i en gruppe med moderator beholder moderatoren, medlemskapsregelen og `memberRoleID`; hvelvet godtar endringen og moderatoren tar opp et medlem etterpå (`testAnOwnerChangeKeepsTheModeratorsAndTheMembershipRule`).
+
+Faste id-er: maler `t5mldasy6an7` (roller én / styring alle), `u0g9tw6zabro` (alt krever to), `1h147n3qo0gx` (én eier alene), `zvwnkzsnj4e7` (to av tre); regler `zjvs21ajbrx8` (`role.*`), `irp22kteeet5` (`policy.amend`, `amendmentRuleID`), `4ctzes9n47n8` (`membership.*`), `n4tdhqbhkxc3` (`soleProprietorship`).
+
+### Fixturer regenerert (`WRITE_FIXTURES=1`, Swift 6.1)
+
+FX `fixtures/interop/v1`: 198 filer (var 192). 6 nye: `org.policy-validate.rule-id-{duplicate,word,non-ascii}`, `org.policy.two-amend-rules`, `org.bundle.amend-two-rules.{only-alice,both}`. 100 endret (mal- og regel-id-er i policy-, definisjons- og seglhasher, `group.contract` med nye meldingskoder, `manifest`) pluss `README.md` (håndskrevet: `decide`, `invalidRuleID`, `duplicateRuleID`). Verdikt for `ApprovalBundle` er nå `GovernancePolicyEvaluator.decide`. PY og GO synkes i I6-5 og må porte `decide` (policy.amend bare under `amendmentRuleID`), unike regel-id-er og formatet for regel-id.
+
+### Merknader
+
+- Nye meldingskoder i `GroupMessageCode`: `requires.moderator-one`, `requires.moderator-count`, `requires.both`, `requires.either`, `action.membership`. Koder `rule.*` velges nå fra handlingsklassen (`GroupMessageCode.rule(forActionClass:)`), og `agreement.template.*` slås opp fra mal-id-en med en fast tabell. I6-3 flytter disse til `group-labels.v1.json`.
+- En rolle som verken er eierrollen eller en moderatorrolle vises som «unknown» i kravteksten til merkelapper finnes (I6-3).
+- `GovernancePolicyEvaluator` har fått to tillegg, ikke endrede verdikter: `evaluate(policy:bundle:underRule:now:)` og `decide(policy:bundle:now:)`. Feilen `amendmentRuleNotUsed` kastes ikke lenger i praksis; vakten står igjen som fail-closed.
+- `amendment-rule-missing`-fixturen bruker fortsatt `"nowhere"` som `amendmentRuleID`; verdiktet er uendret (`amendmentRuleMissing`).
+
+<a id="localized-labels"></a>
+## I6-3 Lokaliserte merkelapper og språknøytralt sammendrag (2026-12-03)
+
+CP `claude/cellbase-group-entity`, commits `cb66a6a`, `44bc766`, `4db6f4d`, `2f7f14f`, `5dd0a85` (pushet; HEAD `5dd0a85`).
+
+| Port | Filter | Tester | Hoppet over | Feil |
+|---|---|---|---|---|
+| Swift 6.1 | full (46 klasser, `ge-filter-full.txt`) | 573 | 1 | 0 |
+| Swift 6.1 | `.` (hele porten) | 963 | 1 | 0 |
+| Swift 6.4 | full (46 klasser) | 573 | 1 | 0 |
+| Swift 6.4 | `.` (hele porten) | 963 | 1 | 0 |
+
+Før I6-3: 560 (full) og 950 (`.`). Ny testklasse i filteret: `GroupLocalizedLabelsTests` (13 tester). Hoppet over = `testWriteInteropFixturesV1`. `Scripts/generate-group-labels.py --check` går.
+
+Dekning (test.ge.localized-labels, Swift-delen), `GroupLocalizedLabelsTests`:
+- `testTheShippedLabelsAreTheFixtureFileByteForByte`: `GroupLabelsData.json` er FX `group-labels.v1.json`, byte for byte.
+- `testEveryLabelCellBaseUsesIsInBothLanguages`: alle nøkler CellBase slår opp, finnes på nb-NO og en-US.
+- `testLabelsAreUniquePerLanguage`: like merkelapper per språk (case-foldet) i en katalog avvises (`duplicate_role_label` / `role_label_duplicate`).
+- `testNoLabelShowsAPlaceholderNeverTheID`, `testAMissingLanguageFallsBackInOrderAndIsReported`: reserverekkefølge nb-NO, nb, en-US, en; mangler alle, plassholder med fingeravtrykk, og hullet står i `labelGaps`.
+- `testTheFallbackDoesNotDependOnKeyOrder`: `resolveText` gir samme svar uansett nøkkelrekkefølge.
+- `testTheSameSummaryInTwoLanguages`, `testANewTranslationChangesNoHash`: samme forslag på nb-NO og en-US har samme `payloadSummary` og proposalHash; ny oversettelse eller nytt rollenavn endrer verken forslags- eller policyhash.
+- `testAnAmendmentThatOnlyAddsAModeratorSaysSo`: policyendring som bare legger til en moderator gir et sammendrag som ikke er tomt.
+- `testTheOperatorTableCannotNameWhatAnApproverSees`: et endret malnavn eller en `rule.*`/`agreement.template.*`-kode i operatørens meldingstabell avvises eller endrer ikke det godkjenneren ser.
+- `testNoSurfaceShowsARawIDAsAName`, `testTheGroupShowsLabelsInItsLanguage`: flatesvar skannes etter rå rolle-, mal- og regel-id-er.
+- `testNoNorwegianSentenceIsWrittenInTheGroupCode`: grep etter norske setninger i `Sources/CellBase/Organization/`.
+- Regresjon: `GroupSurfaceConfigurationTests` (godkjente skjeletter `gruppe.v1.json` og `gi-rolle.v1.json` byte for byte) og `GroupCellStackTests` grønne i `.`-kjøringen.
+
+### Fixturer regenerert (`WRITE_FIXTURES=1`, Swift 6.1)
+
+FX `fixtures/interop/v1`: 215 filer (var 198). 17 nye: `group-labels.v1.json`, `group.definition-validate.{catalogue-single-label,catalogue-duplicate-label,catalogue-label-locale,catalogue-no-labels,locale-invalid}`, `group.summary-text.{role-issue.nb,role-issue.en,role-issue.fallback,role-revoke,role-unknown,member-admit,status-list-genesis,policy-amend,catalogue,catalogue-open,unknown}`. Endret: definisjoner og hvelv-/policyfixturer med `labels`, `locale` og summary-koder, `group.contract`, `manifest` og `README.md` (avsnitt «Labels and signed summaries»). PY og GO synkes i I6-5.
+
+### Merknader
+
+- `payloadSummary` er nå kanonisk JSON `{"args":{...},"code":"summary.*"}` (koder `role-issue`, `role-revoke`, `status-list-genesis`, `policy-amend`, `catalogue`, `catalogue-open`). Fingeravtrykk: SHA-256 av sammendraget, tre første byte, `xxxx·xx`.
+- Kodene `rule.*`, `agreement.template.*`, `action.role|owner|agreement|membership` og `catalogue.summary*` er tatt ut av `GroupMessageCode`; en definisjon som har dem, avvises. CS-malen (I6-6) bruker dem fortsatt og må skrives om før pin.
+- Definisjonen har et valgfritt `locale` (utenfor definisjonshashen) for gruppas visningsspråk. `GroupLabels.render` tar hvilket som helst språk, så en godkjenner på web eller i Binding kan få sitt eget (I6-6). Språk per spørrer i cellen er ikke laget.
+- `owner.agreement.note` i testdefinisjonen står uendret («…etter regelen for styring.») fordi `gruppe.v1.json` er godkjent byte for byte; v2-teksten kommer med skjelett v2 i I6-6.
+- v2-bildene er ikke rendret på nytt: de er rendret fra PDD-skjeletter og tilstandsfiler, som I6-3 ikke endrer, og G1-GUI v2 er godkjent. Kravlinja i implementasjonen («{rule}: krever {requires}. {approved} har godkjent.») og v2-bildet («Krever alle eiere, det er bare deg nå …») er ennå ikke like; det er operatørtekst som tilpasses v2 i I6-6.
+
+<a id="access-in-agreement"></a>
+## I6-4 Egen medlemskapscelle for moderatorer (2026-12-04)
+
+CP `claude/cellbase-group-entity`, commits `903e51c`, `dd04ce1`, `05c01e9`, `6f515ca` (pushet; HEAD `6f515ca`).
+
+| Port | Filter | Tester | Hoppet over | Feil |
+|---|---|---|---|---|
+| Swift 6.1 | full (49 klasser, `ge-filter-full.txt`) | 594 | 1 | 0 |
+| Swift 6.1 | `.` (hele porten) | 984 | 1 | 0 |
+| Swift 6.4 | full (49 klasser) | 594 | 1 | 0 |
+| Swift 6.4 | `.` (hele porten) | 984 | 1 | 0 |
+
+Før I6-4: 573 (full) og 963 (`.`). 21 nye tester: `GroupMembershipCellTests` (14), `GroupMembershipCellContractFixtureTests` (3), `GroupHostStartTests` (2), `GroupHostRestartTests` (1), `GroupEntityAuthNegativeTests` (1). Hoppet over = `testWriteInteropFixturesV1`. Fixturkjøringen med `WRITE_FIXTURES=1` (Swift 6.1, full) ga 593 tester, 0 feil, før auth-negative-testen kom til.
+
+Dekning (test.ge.access-in-agreement, Swift-delen):
+- `testAModeratorGetsIntoTheMembershipCellAndNotIntoTheGroupCell`, `GroupEntityAuthNegativeTests.testAModeratorWithAMembershipAgreementReachesNoKeyOfTheGroupCells`: moderator slipper inn i medlemskapscellen; i gruppecellen og hvelvcellen nektes hver nøkkel, også med signert Agreement på medlemskapscellen, og journalen står stille.
+- `testNobodyElseGetsIntoTheMembershipCell`, `testNoKeyIsReachedWithoutAnAgreement`, `testAGroupWithoutAMembershipRuleLetsNobodyIn`: fremmed, cellens eieridentitet (eierbeviset) og en gruppe uten medlemskapsregel gir ingen tilgang; uten Agreement nås bare den åpne proben; en grant Agreementen ikke har, nås ikke.
+- `testWhatARoleReachesIsTheGrantsOfTheAgreementsThatAcceptIt`: tilgangslista en rolle når er lik grants i Agreementene som godtar den, sjekket direkte mot `advertise().contractTemplate` for gruppecellen og medlemskapscellen.
+- `testTheTemplateGrantsOnlyTheMembershipKeys`, `testTheGroupCellTemplateIsUnchanged`: malen gir bare `proposals.mine` (r) og `admit.propose`, `revoke.propose`, `proposal.challenge`, `proposal.approve`, `proposal.reject` (w); gruppecellens mal og kontraktfil er uendret (`group-entity-cell.contract.json` og FX `group.contract.json` uten diff mot `5dd0a85`).
+- `testAModeratorAdmitsAMemberThroughTheGroupsLogAndVault`, `testAModeratorReachesNoOtherActionClass`, `testAModeratorCanOnlyAdmitWithTheMemberRole`, `testAModeratorRemovedByAnAmendmentIsRefusedAtTheNextCall`, `testAStoppedGroupTakesNoMembershipProposal`: forslag går til gruppas ene logg og hvelv; ingen annen handlingsklasse; rollen settes av hvelvet; vilkåret leses på nytt ved hvert kall; stoppet gruppe tar ikke imot forslag.
+- `testTheConditionFollowsThePolicyOnly`: vilkårsverdiktene i FX `group.membership-contract.json` (12 rader, fire policyer) holdes mot koden.
+- Kontrakt (test.cell.contract-fixtures): `group-membership-cell.contract.json`, 7 positive (`200`–`206`) og 18 negative `membership.*`-fixturer (wrong-payload-shape, unknown-key, missing-grant, wrong-requester, wrong-purpose, wrong-scope, stopped).
+- Vert: `testTheHostStartsAMembershipCellBesideTheGroupCell`, `testAMembershipCellNameHeldByAnotherCellLeavesTheGroupWithoutOne`, `testTheMembershipCellIsRegisteredAgainAndItsProposalsSurviveARestart`: registrert per gruppe med samme eieridentitet; opptatt navn gir ingen celle, gruppa går som før; etter omstart registreres cellen på nytt og ventende forslag avgjøres.
+
+### Fixturer regenerert (`WRITE_FIXTURES=1`, Swift 6.1)
+
+FX `fixtures/interop/v1`: 216 filer (var 215). Ny: `group.membership-contract.json`. Endret: `manifest.json`, `README.md`. Ingen andre fixturer endret. PY og GO synkes i I6-5.
+
+### Merknader
+
+- Ingen flate for moderatoren er bygget (ikke godkjent bilde, G1-GUI).
+- I begge celler er `storedOwner` byttet ut med `storedMember(actingOn:)`: medlem av policyen med en rolle som en regel som avgjør forslagets handlingsklasse krever (`policy.amend` og katalog: bare `amendmentRuleID`-regelen).
+
+<a id="ids-before-genesis"></a>
+## I6-5 Fixturer på nytt og samme bytes i Python og Go (2026-12-04)
+
+<a id="ids-before-genesis-go"></a>
+### I6-5, Go-delen
+
+GO `claude/group-entity-parity-a`, commits `8f674c2`, `5ac7b7d`, `0f30bc5` (pushet; HEAD `0f30bc5`), målt mot CP `6f515ca`.
+
+| Kjøring | Resultat |
+|---|---|
+| `go test ./... -count=1 -v` (Go 1.24.7) | 118 PASS, 1 SKIP (`TestCloudBridgeStagingSmoke`), 0 FAIL; `go vet ./...` rent |
+| herav pakken `interop` | 59 PASS, 0 FAIL |
+| `TestGroupFixturesEveryCaseMatchesSwift` | 116 av 116 `group.*`-tilfeller lik Swift (19 typer), herav `group.summary-text` 11/11, `group.role-condition` 15/15, `group.definition-validate` 31/31, `group.membership-contract` 1/1 |
+| `org.*`-tilfeller (bytes, signatur, verdikt) | 48 av 48, herav `org.policy-validate.*` 15/15 (verdikt fra `GovernancePolicy.Validate`) |
+| `diff -r` CP `fixtures/interop/v1` mot GO `interop/testdata/v1` | ingen forskjell; 216 filer (var 168; de ni medlemskapsfilene er med) |
+
+Før I6-5: 112 PASS, 1 SKIP, 96 gruppetilfeller (GO 5d02d2d). Seks nye tester: `TestGroupLabelsAreTheFixtureFileByteForByte`, `TestResolveTextReadsKeysInSortedOrder`, `TestGroupIdentifiers`, `TestRandomRoleIDsGiveTheSameVerdicts`, `TestAmendmentIsDecidedUnderTheAmendmentRule`, `TestAmendmentSummaryNamesEveryChange`.
+
+- Tilfeldige rolle-id-er (test.ge.ids-before-genesis): fem runder med `RandomGroupIdentifier` for eier, moderator og medlem gir Swift-verdiktene for `org.bundle.membership-admit.moderator` og `org.bundle.role-issue.moderator`; i tillegg holder hvert `met:`-verdikt i `org.*` med rolle-id-ene byttet konsekvent i policy og godkjenninger.
+- `group.membership-contract`: Go bygger de fire policyene, de seks presenterte nøklene og begge cellers vilkår selv, for hver rad Swift lister; kanoniske bytes er like.
+- Etiketter: `interop/group-labels.v1.json` er innebygd (`go:embed`) og byte-lik FX-fila; `ResolveText` (`interop/localization.go`) leser nøkler sortert.
+- Grep i GO-koden og -testene etter `decisionFourRuleIDs`, `medlemskap`, `roller` og `styring`: 0 treff; identifikatorene `RoleOwner`, `RoleModerator`, `RoleMember`, `RolesRuleID`, `GovernanceRuleID` og `MembershipRuleID` finnes ikke lenger (testene bruker id-ene fra `TestRoleIDs.swift`). `interop/testdata/membership/` er fjernet.
+- Ikke gjort: group-host-malen som definisjonsfil finnes ikke i FX ennå (CS-malen skrives i I6-6), så den dekodes ikke i `go test`.
+
+<a id="ids-before-genesis-py"></a>
+## I6-5 Fixtures og samme bytes i Python (2026-12-04)
+
+PY `claude/group-entity-parity-a`, commits `c2f2965`, `ae389e4`, `0d33e0d`, `5f6728e` (pushet; HEAD `5f6728e`). Mot CP `6f515ca`. Go er en egen pakke og ikke med her.
+
+| Kjøring | Hode | Resultat |
+|---|---|---|
+| `diff -r` CP `fixtures/interop/v1` mot PY `tests/fixtures/interop/v1` | CP 6f515ca / PY 5f6728e | ingen forskjell; 216 filer |
+| PY `pytest` (Python 3.13.18; `cryptography`, `fastapi`, `uvicorn[standard]`, `websockets`, `pytest`) | PY 5f6728e | 560 bestått, 0 hoppet over, 0 feil (før: 492) |
+| PY `tests/test_interop_group.py` | PY 5f6728e | 149 bestått, herav 116 av 116 `group.*`-fixturtilfeller (var 96) |
+| PY `tests/test_interop_organization.py` | PY 5f6728e | 146 bestått; 48 av 48 `org.*`-tilfeller, bytes og verdikt (var 30) |
+
+Portert fra I6-1 til I6-4:
+- `GROUP_ID_LENGTH` = 12 og alfabetet `[a-z0-9-]` (`is_valid_group_id`), sjekket som gitt; `OWNER`, `MODERATOR`, `MEMBER_ROLE` og modulkonstantene for regel-id er fjernet; malbyggerne tar rolle-id-ene som parametre; malene og regelen i `sole_proprietorship` har de faste id-ene.
+- `GovernancePolicy.owner_role_id`/`member_role_id` (i hashen) og `validate()` med Swift-kasusnavnene; `org.policy-validate.*` (15) gir samme verdikt og samme bytes bygget i Python.
+- `decide`/`evaluate_under_rule`: `policy.amend` avgjøres bare under `amendmentRuleID` (`org.bundle.amend-two-rules.*`); kjeden og seglet validerer policyen.
+- Språknøytrale sammendrag (`OrganizationSummary`), `localization.resolve_text` med sorterte nøkler, `group_labels` (kopi av `group-labels.v1.json`, byte-lik, test holder dem like) og `render`: alle 11 `group.summary-text.*` gir samme tekst, fingeravtrykk og hull.
+- Definisjonen: `ownerRoleID`, `locale`, merkelapper per språk med `duplicate_role_label`; meldingskodene `rule.*`, `agreement.template.*`, `action.*`, `catalogue.summary*` er ute, de fire nye `requires.*` inne; rollevilkåret gir `role_invalid`.
+- Medlemskapscellen: `group.membership-contract.json` bygges i Python, med policyene fra Python-malbyggeren og de 12 vilkårsverdiktene fra Python-vilkårene.
+
+Dekning (Python-kolonnen):
+- test.ge.ids-before-genesis: `diff -r` tom; grep etter `decisionFourRuleIDs`, `medlemskap`, `roller` og `styring` i PY-kode og -tester (`*.py`) gir 0 treff som id; de eneste treffene er `roller` inne i `Controllers` i fire stinavn (omdøpingsshimen og `met:medlemskap:*` er fjernet).
+- test.ge.role-node: `test_random_role_ids_give_the_same_verdicts` og `test_random_role_ids_give_the_verdicts_swift_gave` (tilfeldige id-er for eier, moderator og medlem gir Swift-verdiktene; ordet `owner` som rolle gir `approverLacksRole`), `test_a_role_word_is_never_an_id`, `test_a_new_label_changes_no_hash`.
+- test.ge.quorum-per-access: `test_an_amendment_is_decided_only_under_the_amendment_rule`, `test_an_amended_policy_must_validate`.
+- test.ge.localized-labels: `group.summary-text.*`, `test_summary_text_is_language_neutral_until_shown`, `test_resolve_text_reads_keys_in_sorted_order`, `test_shipped_labels_are_the_fixture_byte_for_byte`.
+- test.ge.access-in-agreement (Py): `group.membership-contract`.
+
+Ikke gjort her: group-host-malen som definisjonsfil finnes ikke i FX ennå (CS-malen skrives om i I6-6), så «malen dekodes i pytest» er ikke kjørt.
+
+<a id="approve"></a>
+## I6-6 CellScaffold: definisjonsmal, godkjenning, pin (2026-12-04)
+
+CS `claude/gruppeentitet-vertskobling`, commits `10d3b3f5`, `ba243fc4` og `1aaedec5` (pushet `766a742c..1aaedec5`). Pinnen er CP `6f515ca8c1ab0b892c6c4db1ae3a007bc965efe2` i `Package.swift`, `Package.resolved`, `ci/check_package_releases.py` (kjørt: «policy passed») og `Tests/fixtures/SkeletonElementParityMatrix.v1.json`. Riggen `/home/user/orgrig/sk919` har samme pin, og `Package.resolved` ble løst på nytt.
+
+| Kjøring | Resultat |
+|---|---|
+| Riggen, Swift 6.1 (`dk.sh … swift test`): `GroupEntityWebHostTests` og `GroupEntityFileStorageTests` | 83 tester, 0 feil (byggefeilen før endringen var `OrganizationRole.owner` i `GroupApprovalCeremony.swift:160`) |
+| Riggen, Swift 6.4 (`dk64.sh … swift test --scratch-path .build64`) | 83 tester (77 + 6 i to bunter), 0 feil |
+
+Før I6-6 var tallet 81 ifølge orkestratoren (2.12). De 2 nye testene ligger i `GroupPasskeyApprovalTests`:
+- **`testThePromptShowsTheSignedSummaryInTheApproversLanguage`** (test.ge.approve-web og test.ge.localized-labels):
+  - nb-NO og en-US gir samme `proposalHash`, samme kode og samme fingeravtrykk, men ulik tekst;
+  - teksten viser merkelappen «Student» og aldri rolle-id-en, og har ingen hull;
+  - fingeravtrykket er `GroupLabels.fingerprint` av `payloadSummary` i forslaget fra gruppas logg.
+- **`testTheApprovalIsSignedInTheDefinitionsOwnerRoleAndNoOther`**:
+  - ordet `owner` som rolle gir `roleInvalid`;
+  - en gyldig id som eieren ikke har, avvises av gruppecellen med `approver_lacks_role`, og forslaget venter fortsatt;
+  - med definisjonens `ownerRoleID` blir forslaget signert.
+
+`InformasjonssystemerDefinitionTemplateTests`:
+- malen er lik CellBase-fixturen ved `6f515ca` bortsett fra deploy-verdiene; ny SHA-256 er `96155cac…71ba0a`;
+- mal-id, `ownerRoleID` og rolle-id-er har riktig format;
+- katalogen har merkelapper per språk;
+- operatørens tabell har ingen kode som begynner med `rule.`, `agreement.template.` eller `action.`.
+
+Ikke kjørt eller ikke gjort:
+- **App-målet** bygger ikke på Linux. Endringen i `Sources/App/Controllers/GroupEntityApprovalRoutes.swift` er ikke bygget. Ruten sender rolle, språk og tidssone fra definisjonen, og `approve-options` svarer med `summary`, `summaryFingerprint` og `summaryLocale`. Den bygges på Mac i I6-9.
+- **Godkjennerens språk** er i ruten definisjonens `locale` (nb-NO). Ceremonien tar ethvert språk.
+- **Rollen ved godkjenning** er definisjonens `ownerRoleID`. Hvis en `policy.amend` en gang bytter `ownerRoleID`, avvises godkjenninger til definisjonen følger etter (fail closed). Svaret fra `proposal.challenge` i CP sier ikke hvilken rolle godkjenneren har.
+- **Tekst på flatene mot v2-bildene** er ikke endret i CS. Kravlinjen («Krever alle eiere, det er bare deg nå …») og eiernotatet («… slik kravet for «Endre policy eller eiere» sier») ligger i CellBase-fixturen og i CP sin `GroupSurfaceConfiguration`. CS-malen må være byte-lik CP-fixturen. Endringen hører derfor til CP sammen med skjelett v2.
+- **Klienten** (`Public/js/porthole-webo.js`) er ikke endret til å vise sammendraget fra `approve-options`. Kortet viser allerede sammendraget og fingeravtrykket fra gruppecellens `state`.
+
+### I6-7 punkt 1 (M527, som patch)
+
+Patchen er `/mnt/project-files/masterhaven26/pdd-informasjonssystemer/iterasjon6-pr527.patch` mot `pr527` `866d549e`. `git apply --check` er grønn. Den er ikke committet eller pushet, fordi #527 tilhører en annen tråd.
+
+- `StudentRoleEligibility.swift` fra patchen er typesjekket med `swiftc -typecheck` (Swift 6.1) mot CellBase ved CP `6f515ca` fra riggens bygg, med stubber for `HostedModelEligibility`. Resultat: 0 feil. En bevisst typefeil ga feil, så sjekken virker.
+- `StudentRoleEligibilityTests` (5 tester for kontrakten, hvorav 4 nye) er ikke kjørt. App-målet bygger ikke på Linux; de kjøres på Mac.
+
+Kontrakten står i `iterasjon6-pr527-README.md`. Notatene om medlemsbevis og Palazzo står i `iterasjon6-forbrukernotat.md`.
+
+<a id="iterasjon6-linux"></a>
+## Iterasjon 6 på Linux etter gjennomgangen (2026-12-04)
+
+Rettinger etter gjennomgangen av I6-1 til I6-6. Commits (pushet):
+- CP `claude/cellbase-group-entity`: `7c67cb8`, `26d2b20`, `146daba` (fra `6f515ca`).
+- PY `claude/group-entity-parity-a`: `9f2bc9d` (fra `5f6728e`).
+- GO `claude/group-entity-parity-a`: `5e6830d`.
+- CS `claude/gruppeentitet-vertskobling`: `aa5efab3` (pin CP `146daba0bee590a9a7d337983cdb36c19f6fb19c` i `Package.swift`, `Package.resolved`, `ci/check_package_releases.py` («policy passed») og `Tests/fixtures/SkeletonElementParityMatrix.v1.json`) og `4c363c2d`.
+
+| Kjøring | Revisjon | Resultat | Logg |
+|---|---|---|---|
+| CP Linux-porten, Swift 6.1, `ge-filter-full.txt` (49 klasser) | CP 146daba | 596 tester, 1 hoppet over, 0 feil; bygg exit 0, test exit 0 | `/home/user/cpwt/ge-gate/test61-full-review.log` |
+| CP Linux-porten, Swift 6.4, samme filter | CP 146daba | 596 tester, 1 hoppet over, 0 feil; bygg exit 0, test exit 0 | `/home/user/cpwt/ge-gate/test64-full-review.log` |
+| CP fixturskriving (`WRITE_FIXTURES=1`, Swift 6.1) | CP før commit | 596 tester, 1 feil: den forventede «built but not in the manifest» for de 5 nye tilfellene, før de ble kopiert inn | `test61-full-review-write.log` |
+| PY `pytest` (hele pakka, venv med alle avhengigheter) | PY 9f2bc9d | 567 bestått, 0 hoppet over, 0 feil; `tests/test_interop_group.py` 156 bestått | – |
+| GO `go test -count=1 ./...` og `go vet ./...` | GO 5e6830d | 120 PASS, 1 SKIP (`TestCloudBridgeStagingSmoke`), 0 FAIL; vet rent; gruppetilfellene 121 av 121 lik Swift (`group.definition-validate` 35/35, `group.summary-text` 12/12) | – |
+| CS-riggen `/home/user/orgrig/sk919`, Swift 6.1 (`GroupEntityWebHostTests`, `GroupEntityFileStorageTests`) | CS 4c363c2d, CP 146daba | 85 tester, 0 feil | `/home/user/orgrig/i66r-t61.log` |
+| CS-riggen, Swift 6.4 (`--scratch-path .build64`) | samme | 85 tester (79 + 6), 0 feil | `/home/user/orgrig/i66r-t64.log` |
+| `diff -r` FX mot PY `tests/fixtures/interop/v1/` og mot GO `interop/testdata/v1/` | CP 146daba | ingen forskjell; 221 filer i alle tre (var 216) | – |
+
+Den hoppede Swift-testen er `InteropFixturesV1Tests.testWriteInteropFixturesV1`. Forskjellen 594 → 596 er to nye tester i `GroupLocalizedLabelsTests`. CS 83 → 85 er to nye tester i `GroupPasskeyApprovalTests`. Hele porten (filter `.`) er ikke kjørt på nytt.
+
+Hva som er rettet:
+- **Godkjenningsseremonien (CS):** `proposal.challenge` tar nå `locale` og svarer `shownSummary`, gruppecellas egen tekst med policyen i kraft, den foreslåtte policyen eller katalogen og bevisene. Seremonien bruker den og sjekker fingeravtrykket mot forslaget i loggen. Nye CS-tester: en ny eier vises som «Petter Nielsen får rollen «Eier».» uten hull og likt med gruppas tilstand (nb-NO og en-US); en tilbaketrekking viser ««Student» for …», ikke `bevis …`. En `membership.admit`-test i CS er ikke laget: Informasjonssystemer-malen har ingen moderator, så den krever en policyendring først. Medlemsrollen navngis av den samme gruppeteksten, og CP-fixturen `group.summary-text.member-admit` dekker den.
+- **Omdøpt rolle vises (CP/PY/GO):** et katalogforslag vises med katalogen i kraft, og hver rolle som beholder id og bytter merkelapp sies med gammelt og nytt navn («Rollen Student (253e·db) får navnet Forsker.»). Ny label `summary.catalogue-relabel`, ny fixtur `group.summary-text.catalogue-relabel`. Det signerte sammendraget er uendret (id-er og versjon).
+- **Merkelapper unike slik de vises (CP/PY/GO):** katalogen avviser to roller som vises likt gjennom reserveordenen (hver nøkkel, grunnspråket og et språk ingen rolle har), ikke bare lik rå nøkkel. Alle merkelapper sjekkes før noen sammenlignes, og nøklene leses sortert, så avvisningskoden er lik i alle tre og på hver kjøring. Nye fixturer `catalogue-duplicate-shown-label`, `catalogue-duplicate-label-key-case`, `catalogue-invalid-and-duplicate-label`. Endret forventning: `{nb-NO: Student}` mot `{en-US: Student}` ble godtatt før og avvises nå (`GroupDefinitionTests`, `GroupLocalizedLabelsTests`).
+- **Ny nøkkel navngis (CP/PY/GO):** `membersChanged` tar med et medlem som får ny nøkkel eller nye vilkår også når rollene endres. Ingen eksisterende fixtur endret seg.
+- **Malen som fixtur (I6-5, test.ge.ids-before-genesis):** CS-malen ligger byte for byte i CP `Tests/CellBaseTests/GroupEntity/Fixtures/informasjonssystemer.group.json.template` og er FX-tilfellet `group.definition-validate.host-template`. Det dekodes i pytest og go test.
+- **v2-tekster (I6-6 punkt 2), delvis:** `gruppe.v2.json` og `gi-rolle.v2.json` har erstattet v1 i CP-testene. Merknaden under malvalget og overskriften over forhåndsvisningen har v2-teksten i CP-fixturdefinisjonen og i CS-malen. **Fortsatt åpent:** kravlinja i forslaget. v2 sier «Krever alle eiere, det er bare deg nå. Ingen har godkjent ennå.», men malen har fortsatt `proposal.rule` = «{rule}: krever {requires}. {approved} har godkjent.». v2-teksten krever nye meldingskoder (null godkjent, «bare deg nå»), og de må inn i kontrakten og i PY og GO. test.gui.parity mot v2 er derfor ikke oppfylt.
+- **Ankre og logger:** Python-delen av I6-5 har ankeret `ids-before-genesis-py`; `ids-before-genesis` peker på I6-5 som helhet. Loggnavnene er rettet ovenfor (Logger-linja under grunnlinja).
