@@ -34,7 +34,7 @@
 | purpose://contact.communication.renew-access | candidate | service | correspondence | purpose://contact.communication |  | 14 |  |
 | purpose://contact.communication.sealed-envelope | candidate | service | correspondence | purpose://contact.communication |  | 15 |  |
 | purpose://contact.introduction.correspondence-invite | candidate | service | correspondence | purpose://contact.introduction |  | 13 |  |
-| purpose://contact.invitation | candidate | domain | conference | purpose://contact.communication |  | 15 |  |
+| purpose://contact.invitation | candidate | commons |  | purpose://contact.communication |  | 15 |  |
 | purpose://contact.invite-to-thread | retired | service | copilot | purpose://contact.communication | purpose://contact.invitation | 17 |  |
 | purpose://contact.meeting.schedule | candidate | service | copilot | purpose://contact.communication |  | 14 |  |
 | purpose://contact.meeting.video-call | candidate | service | copilot | purpose://contact.communication |  | 14 |  |
@@ -106,7 +106,7 @@
 | purpose://publication.managed-artist-import | candidate | domain | publishing | purpose://self-determination.data.recipients |  | 16 |  |
 | purpose://publication.music.release | candidate | domain | publishing | purpose://publication.publish-own-work |  | 14 |  |
 | purpose://publication.page | candidate | domain | publishing | purpose://publication.publish-own-work |  | 14 |  |
-| purpose://publication.publish-own-work | candidate | domain | publishing | purpose://human-agency |  | 18 |  |
+| purpose://publication.publish-own-work | candidate | commons |  | purpose://human-agency |  | 18 |  |
 | purpose://publication.shared-collection | candidate | domain | publishing | purpose://publication.publish-own-work |  | 13 |  |
 | purpose://recommendation.from-own-interests | candidate | commons |  | purpose://personal-context.semantic-state |  | 14 |  |
 | purpose://reservation.time-and-place | candidate | commons |  | purpose://human-agency |  | 18 |  |
@@ -119,7 +119,7 @@
 | purpose://self-determination.data.entity-anchor | candidate | service | data | purpose://self-determination.data |  | 12 |  |
 | purpose://self-determination.data.exercisability.agreement-workbench | candidate | service | data | purpose://self-determination.data.exercisability |  | 14 |  |
 | purpose://self-determination.data.exercisability.entity-studio | candidate | service | data | purpose://self-determination.data.exercisability |  | 18 |  |
-| purpose://self-determination.data.guardian-approval | candidate | service | data | purpose://self-determination.data.recipients |  | 13 |  |
+| purpose://self-determination.data.guardian-approval | candidate | commons |  | purpose://self-determination.data.recipients |  | 13 |  |
 | purpose://self-determination.data.locality.blind-relationship-host | candidate | service | correspondence | purpose://self-determination.data.locality |  | 13 |  |
 | purpose://self-determination.data.locality.choose-storage-service | candidate | service | data | purpose://self-determination.data.locality |  | 17 |  |
 | purpose://self-determination.data.locality.owner-attach | candidate | service | data | purpose://self-determination.data.locality |  | 12 |  |

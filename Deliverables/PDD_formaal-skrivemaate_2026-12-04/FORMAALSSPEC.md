@@ -36,6 +36,7 @@ Refs under er skrevet i den nye formen (status står i kolonnen, ikke i navnet).
 | C purpose://purpose-notation.registry-migrated | Book 23 følger skrivemåten | purpose://purpose-notation | Alle noder har scope (og scopeName der det kreves), ingen ref har statusord, gamle refs står i `formerRefs`, `hints` heter `matchingHints`. Pakker, lærdomsregister og `purpose_dev.py`-malen bruker samme form. | `purpose_notation.py check-registry`: 0 feil. Skanning: 0 `purpose://candidate.` i `Book/*.json` og `Tools/`. `purpose_dev.py validate`: ingen nye feil. | candidate |
 | D purpose://purpose-notation.proposals-as-candidates | De 170 forslagene står i registeret som kandidater | purpose://purpose-notation | Hvert forslag er en node med status candidate, scope fra Kjetils koder, forelder som finnes, tittel, sammendrag og goal. Duplikater er slått sammen (retired + replacedBy). Felles behov er én node med domeneblader. Alt kan godkjennes i PurposeReview. | Tabell forslag → node (eller → sammenslått med) med 170 rader og 0 uten utfall; importfil for PurposeReview lastes uten feil. | candidate |
 | E purpose://purpose-notation.runtime-normalizes | Kjøretiden normaliserer ved grensen | purpose://purpose-notation | `PurposeRefNotation` i CellBase gjør det samme som Python-referansen. Den brukes av PurposeCondition (Agreement-tråden). Andre lesere tar den i bruk i sine tråder. | Swift-test kjører de samme fixtures: 0 feil. Kjøres på Macen, ikke på GitHub Actions. | candidate |
+| G purpose://purpose-notation.pdd-purposes-registered | Formålene i PDD-ene står i samme register | purpose://purpose-notation | Hver ref i §1 i en PDD er en node i registeret, med forelder, scope fra PDD-ens godkjente scope og status fra registeret. Ingen PDD har en ref som bare finnes lokalt. | Tørrkjøring 04.12: 478 refs i §1 i 67 PDD-er, 423 nye, 375 uten avvik, 48 med avvik (22 uten forelder, 18 uten tittel, 13 uten sammendrag, 8 med bredere scope enn forelderen) i `migrering/pdd-avvik.md`. Mål: 0 avvik. | candidate |
 | F purpose://purpose-notation.expressions-measured | Uttrykkene ligger på nodene og T2 er målt på nytt | purpose://purpose-notation | Uttrykkene fra «Kartlegge bruk av formål» (`uttrykk`, `handlinger`, `objekter`, `sporsmaalsord`, `normalform`) står i `matchingHints` på nodene. T2 er kjørt på registeret slik det ligger i Book, uten overlegg, med det uavhengige testsettet. | Tall for top1 og falske treff før og etter, i TESTRESULT.md#t2. Målet er ikke et bestemt tall, men at målingen leser det samme registeret som kjøretiden. | candidate |
 
 Feltene i en node (fra `haven_purpose_notation_v1.json`):
@@ -301,12 +302,14 @@ Lærdommer som styrer denne oppgaven:
 1. Scope-kodene: er mappingen i §1 riktig, særlig benk → scaffold/digipomps-workbench (ikke service) og pers → personal/family-learning?
 2. Ett register betyr at de 17 pakkeformålene og de 11 nodene som bare står i `PurposeDecomposition.swift` (analysis.*, capability.*) også blir noder i Book 23. Pakkeformålene får scope scaffold/digipomps-workbench. Riktig?
 3. Kartleggingstråden fant sju duplikater. Seks er slått sammen i tørrkjøringen. Det sjuende peker til `purpose://librarian.explain-haven`, som ikke finnes, og står derfor som kandidat. Det ene duplikatet flytter arbeidsbenk-assistenten ut av spillverkstedet til `benk.workbench-assistant`. Da flyttes også barna hennes. Godkjenner du den flyttingen?
-4. Gamle avsluttede PDD-er i `Deliverables/` skrives ikke om, men leses gjennom normaliseringen. Er det greit?
+4. G: skal formålene i PDD-ene (423 nye refs) inn i registeret nå, eller først når hver PDD får G3? Jeg anbefaler nå, med status candidate, fordi målingen ellers mangler fasit-refs.
+5. Gamle avsluttede PDD-er i `Deliverables/` skrives ikke om, men leses gjennom normaliseringen. Er det greit?
 
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-04 | Opprettet | Losen |
+| 3 | 2026-12-04 | Felles behov får scope commons (contact.invitation var domain/conference). Blad G for PDD-formålene lagt til. Måling på tørrkjørt register (kartleggingstråden): top1 51,4 % uten scope og 64,6 % med scope som rangering, mot 53,3 % og 67,5 % på deres eget register. Forskjellen er innenfor usikkerheten, så skrivemåten koster ikke noe målbart. | Losen |
 | 2 | 2026-12-04 | Tørrkjøring i `migrering/`: 153 forslag + uttrykk → 147 kandidater og 6 sammenslåtte; samlet register 287 noder med 0 skrivemåtefeil utenom 11 runtime-noder uten uttrykk. Spørsmål 2–3 lagt til. | Losen |
 | 1 | 2026-12-04 | §0–§3, §5–§6 skrevet; utkast til regel, fixtures og Python-referanse pushet så de andre trådene kan lese regelen | Losen |

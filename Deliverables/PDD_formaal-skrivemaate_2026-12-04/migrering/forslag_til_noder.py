@@ -79,6 +79,15 @@ for ref, n in nodes.items():
         else:
             n["_sameAsUnresolved"] = t
 
+# 3. felles behov (domener.json kryssdomene.felles_behov) er én node med bredt scope og domeneblader under
+FELLES = Path(sys.argv[4]) if len(sys.argv) > 4 else None
+if FELLES and FELLES.exists():
+    for f in json.loads(FELLES.read_text())["kryssdomene"]["felles_behov"]:
+        r = strip(f["ref"]); tgt = nodes.get(r) or existing.get(r)
+        if tgt and tgt.get("status") != "retired" and tgt.get("scope") not in ("commons",):
+            tgt["scope"] = "commons"; tgt.pop("scopeName", None)
+            tgt.setdefault("provenance", {})["commonNeed"] = f.get("behov")
+
 reg = Notation(nodes=list(existing.values()) + list(nodes.values()))
 problems = collections.Counter(); out_rows = []
 for ref, n in nodes.items():
