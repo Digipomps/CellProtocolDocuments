@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — formålsbetingelse i Agreement
 
-Oppgavemappe: `PDD_formaalsbetingelse-i-agreement_2026-12-04` · Opprettet 2026-12-04 · Iterasjon 1 (ikke godkjent)
+Oppgavemappe: `PDD_formaalsbetingelse-i-agreement_2026-12-04` · Opprettet 2026-12-04 · Iterasjon 1 (G1 godkjent 2026-12-04)
 
 > Regel: ingen plan og ingen kode før G1 er godkjent av Kjetil. Oppgaven har ingen GUI-flate.
 > Et dokument om leveransen teller aldri som leveransen.
