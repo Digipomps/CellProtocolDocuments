@@ -1,46 +1,90 @@
-# Formålsspesifikasjon — formaal skrivemaate
+# Formålsspesifikasjon — én skrivemåte for formål
 
-Oppgavemappe: `PDD_formaal-skrivemaate_2026-12-04` · Opprettet 2026-12-04 · Iterasjon 0 (ikke godkjent)
+Oppgavemappe: `PDD_formaal-skrivemaate_2026-12-04` · Opprettet 2026-12-04 · Iterasjon 1 (til G1)
 
-> Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
-> Et dokument om leveransen teller aldri som leveransen.
+> Regel: ingen plan før G1 er godkjent av Kjetil. Et dokument om leveransen teller aldri som leveransen.
 
 ## 0. Intensjon (ordrett) og brief-audit
 
-> De nye formålene har bare tittel og utfall. De mangler uttrykkene som ga matcheren løftet i oktober. 20,5 % er derfor et gulv, ikke et tak. fiks det og mål igjen. Anbefalingene godkjent. Vi skal ha en skrivemåte. Formål handler mye om normalisering.
+> «De nye formålene har bare tittel og utfall. De mangler uttrykkene som ga matcheren løftet i oktober. 20,5 % er derfor et gulv, ikke et tak.» fiks det og mål igjen. Anbefalingene godkjent. Vi skal ha en skrivemåte. Formål handler mye om normalisering.
+> — Kjetil, 04.12.2026 kl. 11:24
 
-| Påstand i intensjonen / antatt kapabilitet | Audit (retrieved / recalled / unavailable / contradicted) | Kilde |
+Kjetil godkjente de seks anbefalingene i `RAPPORT_formaal_og_scope_2026-12-04.md`. Denne oppgaven dekker anbefaling 3 (de 170 forslagene inn som kandidater) og forslaget om én skrivemåte fra kartleggingen 03.12, avsnitt 4.4: bare `purpose://`, hierarki bare i `parentRef`, eget scope-felt og `candidate` som status. Uttrykkene og den nye T2-målingen gjør tråden «Kartlegge bruk av formål i HAVEN». Anbefaling 1–2, 4 og 5 har egne tråder som bygger på skrivemåten her.
+
+| Påstand / antatt kapabilitet | Audit | Kilde |
 |---|---|---|
-| | | |
+| Det finnes to skrivemåter: `purpose://…` og commons `purpose.…` | retrieved | Skanning 04.12 av CellProtocol, CellScaffold og CellProtocolDocuments: 1 202 ulike `purpose://`-refs, 231 ulike `purpose.`-id-er (commons `taxonomies/haven.core` og `haven.sdg` har 38 purpose-termer) |
+| `candidate` står i dag i navnet | retrieved | 805 ulike refs med `purpose://candidate.`; ingen av dem kolliderer med samme ref uten prefiks |
+| Book 23-noder har ikke scope | retrieved | `purpose_notation.py check-registry` på `Book/haven_purpose_knowledge_base_v0.json`: 106 noder, 154 feil (106 uten scope, 48 med `candidate.`-prefiks) |
+| Det finnes refs med skråstrek og store bokstaver | retrieved | 7 ulike, f.eks. `purpose://haven/communicate`, `purpose://Project/uppercase` |
+| `purpose://unknown` slipper forbi sperren | retrieved | Scope-rapporten 04.12, protokollsporet |
+| Matcheren fra oktober leser `hints.aliases`, `tokens`, `goal.successSignals`, `goal.outcome` | retrieved | `Deliverables/PDD_formaalsregister-som-graf_2026-09-11/maaling/natt-2026-10-07/kode_og_data/natt_trening.py:28–31` |
+| Book 23 kaller samme felt `matchingHints` | retrieved | `Book/haven_purpose_knowledge_base_v0.json` (106 av 106 noder) |
+| Kjetil godkjente scope med ti koder for 75 PDD-er | retrieved | `/mnt/project-files/Losen/formaal/kartlegging-20261203/pdd-review.json` (`scopes`, `prop_scope`) |
+| Forslagene har ref, tittel, utfall, parentRef og en sporkode som scope | retrieved | `scope-test-20261204/gjennomgang/*.json`: 164 ulike refs i `enheter[].forslag`, pluss felles behov i `domener.json/kryssdomene` |
+| Runtime har en egen kopi av treet i kode | retrieved | `CellScaffold/Sources/App/Support/PurposeDecomposition.swift:117–` |
 
 ## 1. Formålstre
 
+Refs under er skrevet i den nye formen (status står i kolonnen, ikke i navnet).
+
 | purposeRef | Tittel | Forelder | Goal (outcome) | Verifier | Status |
 |---|---|---|---|---|---|
-| purpose://candidate.formaal-skrivemaate.root | | | | | candidate |
+| purpose://purpose-notation | Ett formål har én skrivemåte | purpose://purpose-taxonomy.capture-and-place | Hvert verktøy, hver celle og hver agent som leser en formålsref, finner samme node i samme register, og ingen gjetter. | Alle bladene under er grønne. | candidate |
+| A purpose://purpose-notation.rule | Regelen er maskinlesbar og står ett sted | purpose://purpose-notation | Regex, scope-verdier, status, felt og normaliseringstrinn står i `Book/haven_purpose_notation_v1.json`. Validatorene i de andre trådene leser regelen derfra. | Ingen validator i HAVEN har egen ref-regex (grep); fixtures-fila finnes. | candidate |
+| B purpose://purpose-notation.normalize | Alle gamle former gir én ref eller en tydelig feil | purpose://purpose-notation | `normalize()` gjør `candidate.`-prefiks, commons `purpose.X`, `formerRefs` og `retired` om til én kanonisk ref, og avviser resten med feilkode. Den gjetter aldri. | Samsvarsfixtures: 0 feil i Python og Swift. | candidate |
+| C purpose://purpose-notation.registry-migrated | Book 23 følger skrivemåten | purpose://purpose-notation | Alle noder har scope (og scopeName der det kreves), ingen ref har statusord, gamle refs står i `formerRefs`, `hints` heter `matchingHints`. Pakker, lærdomsregister og `purpose_dev.py`-malen bruker samme form. | `purpose_notation.py check-registry`: 0 feil. Skanning: 0 `purpose://candidate.` i `Book/*.json` og `Tools/`. `purpose_dev.py validate`: ingen nye feil. | candidate |
+| D purpose://purpose-notation.proposals-as-candidates | De 170 forslagene står i registeret som kandidater | purpose://purpose-notation | Hvert forslag er en node med status candidate, scope fra Kjetils koder, forelder som finnes, tittel, sammendrag og goal. Duplikater er slått sammen (retired + replacedBy). Felles behov er én node med domeneblader. Alt kan godkjennes i PurposeReview. | Tabell forslag → node (eller → sammenslått med) med 170 rader og 0 uten utfall; importfil for PurposeReview lastes uten feil. | candidate |
+| E purpose://purpose-notation.runtime-normalizes | Kjøretiden normaliserer ved grensen | purpose://purpose-notation | `PurposeRefNotation` i CellBase gjør det samme som Python-referansen. Den brukes av PurposeCondition (Agreement-tråden). Andre lesere tar den i bruk i sine tråder. | Swift-test kjører de samme fixtures: 0 feil. Kjøres på Macen, ikke på GitHub Actions. | candidate |
+| F purpose://purpose-notation.expressions-measured | Uttrykkene ligger på nodene og T2 er målt på nytt | purpose://purpose-notation | Uttrykkene fra «Kartlegge bruk av formål» (`uttrykk`, `handlinger`, `objekter`, `sporsmaalsord`, `normalform`) står i `matchingHints` på nodene. T2 er kjørt på registeret slik det ligger i Book, uten overlegg, med det uavhengige testsettet. | Tall for top1 og falske treff før og etter, i TESTRESULT.md#t2. Målet er ikke et bestemt tall, men at målingen leser det samme registeret som kjøretiden. | candidate |
 
-Regler: velg fra Book 23 og pakkene først; nye noder får `purpose://candidate.…` og navngis her, aldri av en modell.
-Hvert bladformål skal ha en test i §5. Et formål uten observerbart Goal er ikke klart til arbeid.
+Feltene i en node (fra `haven_purpose_notation_v1.json`):
+- `purposeRef`, `parentRef` (eneste kilde til hierarki), `scope`, `scopeName`, `status`, `title`, `summary`, `goal`, `matchingHints`, `formerRefs`, `replacedBy`.
+- `scope` er én av commons, protocol, service, domain, scaffold og personal, bredest først. En node kan ikke ha bredere scope enn forelderen.
+- `scopeName` er påkrevd for service, domain, scaffold og personal. Kjetils ti koder mappes slik: prot → protocol; korr, copilot, gui, data → service med samme navn (correspondence, copilot, gui, data); benk → scaffold/digipomps-workbench; palazzo, konf, publ → domain (palazzo, conference, publishing); pers → personal/family-learning.
+- `status` er candidate, draft, active eller retired. Bare Kjetils ord flytter en node fra candidate.
+- `matchingHints` har `aliases` (hele uttrykk på nb og en), `tokens`, `frames` (`actions`, `objects`), `questionWords` og `normalForm`.
+- Felt i andre objekter: `purposeRef` og `purposeRefs` bærer bare refs. Fritekst om formål heter `purposeText`.
 
 ## 2. Avgrensning og avhengigheter
 
 Hva dette IKKE er:
--
+- Ingen endring av hvilke rettigheter noe gir. Et formål snevrer bare inn en rett, og normaliseringen endrer ikke det.
+- Ingen omdøping av refs utover at `candidate.`-prefikset fjernes og de 7 refs med skråstrek eller store bokstaver får ny form med den gamle i `formerRefs`.
+- Ingen omskriving av avsluttede PDD-er og logger i `Deliverables/` (rundt 4 000 forekomster av `candidate.`). De leses gjennom `normalize()`.
+- Ingen godkjenning av kandidatene. Det gjør Kjetil i PurposeReview.
+- Ikke kravet om formål ved arbeidsstart (tråden «Gjøre purposeRef påkrevd overalt»), ikke formålsbetingelsen i Agreement (egen tråd), ikke commons-koblingen (egen tråd) og ikke uttrykkene (tråden «Kartlegge bruk av formål»). De bruker denne skrivemåten.
+- Ingen bruk av GitHub Actions-minutter. Swift-tester kjøres på Macen.
 
-Kapabiliteter og avhengigheter oppgaven bygger på (hver med kilde og hva den ikke dekker):
-| Kapabilitet | Kilde (fil) | Avgrensning | Må virke før test? |
+Avhengigheter:
+| Kapabilitet | Kilde | Avgrensning | Må virke før test? |
 |---|---|---|---|
-| | | | |
+| Book 23-registeret | `Book/haven_purpose_knowledge_base_v0.json` | 106 noder, målt 154 feil mot skrivemåten | ja (C, D) |
+| Commons `mappings.purposeRef` | tråden «Koble commons-taksonomien til Book 23» | ikke levert ennå; uten den gir `purpose.X` feilen `unmapped-commons-term` | ja for B på ekte data, nei for fixtures |
+| Uttrykk for forslagene | `scope-test-20261204/t2b/erklaeringer.json` fra «Kartlegge bruk av formål» | ikke levert ennå | ja (F) |
+| Forslagene | `scope-test-20261204/gjennomgang/*.json` og `t2b/forslag_alle.json` | 164 refs i enheter + felles behov | ja (D) |
+| Matcheren fra 07.10 | `PDD_formaalsregister-som-graf_2026-09-11/maaling/natt-2026-10-07/kode_og_data/` | frosset, terskel 0,160 | ja (F) |
+| Swift-bygg av CellProtocol | Macen via Astra-køen | ikke målt i dag | ja (E) |
 
 ## 3. Forventningskontrakt — «Det du kommer til å se»
 
-Én rad per leveranse. Dette er det eneste som teller som fremdrift etter G2.
-(ingen GUI-flate deklarert — sett `surfaces` i STATUS.md hvis det er feil)
-| Leveranse | Type (bilde / fil / testutdata / kjørende flate) | Hvor | Referanse (images/…-v1.png osv.) | Godkjent |
+| Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| | | | | nei |
+| Regelen | fil | `Book/haven_purpose_notation_v1.json` | utkast pushet 04.12 | nei |
+| Samsvarsfixtures og Python-referanse | fil + testutdata | `Book/haven_purpose_notation_v1.fixtures.json`, `Tools/PurposePackages/purpose_notation.py fixtures` | 29 tilfeller, 0 feil 04.12 | nei |
+| Migrert register | fil + testutdata | `Book/haven_purpose_knowledge_base_v0.json`, `check-registry` med 0 feil | før: 154 feil | nei |
+| Forslag → node-tabell | fil | `Deliverables/PDD_formaal-skrivemaate_2026-12-04/forslag-til-noder.md` | 170 rader | nei |
+| Kandidatene klare til godkjenning | fil, lastes i arbeidsbenkens Formål-fane | `formaalsside/kandidater.purpose-review.json` | — | nei |
+| Swift-port med samme fixtures | testutdata | CellProtocol, `PurposeRefNotationTests` | — | nei |
+| T2 på nytt | testutdata | `TESTRESULT.md#t2` | gulv 20,5 % | nei |
 
 ## 4. Tilknyttede formålspakker og lærdommer (auto fra purpose_dev.py lookup)
+
+Lærdommer som styrer denne oppgaven:
+- **lesson.context-purpose-alias-before-priority**: «Kanoniser til samme Purpose-reference før prioritet.» Derfor skal normaliseringen skje ved grensen, før matching, prioritet eller tilgang (§1 B og E).
+- **lesson.decomposition-is-classification**: nye noder navngis her, ikke av en modell. Forslagene fra sporene beholder sine refs; bare `candidate.`-prefikset fjernes.
+- **lesson.plan-instead-of-delivery**: leveransen er registeret, normaliseringen og målingen (§3), ikke dette dokumentet.
+
 
 ## Formålspakker som festes
 - **pkg.std.everything-works** — Alt skal virke (standard kvalitetsport)
@@ -240,22 +284,26 @@ Kapabiliteter og avhengigheter oppgaven bygger på (hver med kilde og hva den ik
 
 | testRef | Formål | Hvordan | Evidens | Status |
 |---|---|---|---|---|
-| test.build | purpose://quality.build-and-regression | Prosjektets byggkommando (xcodebuild / swift build / pytest) — angis i PLAN.md. | TESTRESULT.md#build | venter |
-| test.regression | purpose://quality.build-and-regression | Prosjektets testkommando; sammenlign antall tester før/etter. | TESTRESULT.md#regression | venter |
-| test.docs-updated | purpose://quality.docs-in-same-change | Les diff; kryss av i ACCEPT.md. | ACCEPT.md#docs | venter |
-| test.status-current | purpose://quality.work-is-visible | Sammenlign STATUS.md med filene i mappen. | ACCEPT.md#status | venter |
-| test.cell.contract-fixtures | purpose://cell.contract-explicit | python3 checks/validate_contract.py | TESTRESULT.md#contract | venter |
-| test.cell.auth-negative | purpose://cell.authorization-honours-keypath | Tre enhetstester navngitt etter tilfellet. | TESTRESULT.md#auth | venter |
-| test.cell.stub-scan | purpose://cell.no-empty-stubs | Søk i berørte filer; skriv listen i ACCEPT.md. | ACCEPT.md#stubs | venter |
-| test.cells.dataflow-matches-contracts | purpose://cells.dataflow-declared | Tabell kant→kontrakt i PLAN.md. | PLAN.md#dataflow | venter |
-| test.cells.capability-audit | purpose://cells.capabilities-declared-with-boundary | Tabell i FORMAALSSPEC.md §0. | FORMAALSSPEC.md#audit | venter |
+| test.notation.fixtures-py | B | `python3 Tools/PurposePackages/purpose_notation.py fixtures` | TESTRESULT.md#fixtures | grønn 04.12 (utkast) |
+| test.notation.fixtures-swift | E | `swift test --filter PurposeRefNotationTests` i CellProtocol, på Macen | TESTRESULT.md#swift | venter |
+| test.notation.no-own-regex | A | grep etter `purpose://` i regex-literaler i validatorer; hver treff skal lese notation-fila | ACCEPT.md#regel | venter |
+| test.registry.check | C | `purpose_notation.py check-registry` = 0 feil | TESTRESULT.md#registry | venter (før: 154) |
+| test.registry.no-candidate-prefix | C | skanning av `Book/*.json` og `Tools/` for `purpose://candidate.` = 0 | TESTRESULT.md#registry | venter (før: 48 i Book 23) |
+| test.registry.former-refs-resolve | C | hver gammel ref fra før migreringen gir samme node gjennom `normalize()` | TESTRESULT.md#registry | venter |
+| test.purpose-dev.validate | C | `purpose_dev.py validate` før og etter: ingen nye feil | TESTRESULT.md#regression | venter |
+| test.proposals.table | D | tabellen forslag → node har 170 rader, hver med node eller replacedBy | ACCEPT.md#forslag | venter |
+| test.proposals.purpose-review | D | importfila lastes av `purpose_dev.py tree`-formatet (haven.purpose-review.v0) uten feil | TESTRESULT.md#review | venter |
+| test.t2.rerun | F | T2 med registeret fra Book og det uavhengige settet; før/etter i samme tabell | TESTRESULT.md#t2 | venter |
+| test.regression | standard | `purpose_dev.py validate`, Python-testene i `Tools/PurposePackages/tests` | TESTRESULT.md#regression | venter |
 
 ## 6. Åpne spørsmål til Kjetil
 
-1.
+1. Scope-kodene: er mappingen i §1 riktig, særlig benk → scaffold/digipomps-workbench (ikke service) og pers → personal/family-learning?
+2. Gamle avsluttede PDD-er i `Deliverables/` skrives ikke om, men leses gjennom normaliseringen. Er det greit?
 
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-04 | Opprettet | Losen |
+| 1 | 2026-12-04 | §0–§3, §5–§6 skrevet; utkast til regel, fixtures og Python-referanse pushet så de andre trådene kan lese regelen | Losen |
