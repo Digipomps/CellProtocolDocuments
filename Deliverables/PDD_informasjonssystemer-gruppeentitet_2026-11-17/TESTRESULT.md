@@ -365,3 +365,45 @@ Hva som er rettet:
 - **Malen som fixtur (I6-5, test.ge.ids-before-genesis):** CS-malen ligger byte for byte i CP `Tests/CellBaseTests/GroupEntity/Fixtures/informasjonssystemer.group.json.template` og er FX-tilfellet `group.definition-validate.host-template`. Det dekodes i pytest og go test.
 - **v2-tekster (I6-6 punkt 2), delvis:** `gruppe.v2.json` og `gi-rolle.v2.json` har erstattet v1 i CP-testene. Merknaden under malvalget og overskriften over forhåndsvisningen har v2-teksten i CP-fixturdefinisjonen og i CS-malen. **Fortsatt åpent:** kravlinja i forslaget. v2 sier «Krever alle eiere, det er bare deg nå. Ingen har godkjent ennå.», men malen har fortsatt `proposal.rule` = «{rule}: krever {requires}. {approved} har godkjent.». v2-teksten krever nye meldingskoder (null godkjent, «bare deg nå»), og de må inn i kontrakten og i PY og GO. test.gui.parity mot v2 er derfor ikke oppfylt.
 - **Ankre og logger:** Python-delen av I6-5 har ankeret `ids-before-genesis-py`; `ids-before-genesis` peker på I6-5 som helhet. Loggnavnene er rettet ovenfor (Logger-linja under grunnlinja).
+
+<a id="v2-rule-line"></a>
+## Kravlinja i forslaget fra v2 (2026-12-04)
+
+Commits (pushet):
+- CP `claude/cellbase-group-entity`: `e808ad9` (koder og tester), `81c6223` (fixturer) (fra `146daba`).
+- PY `claude/group-entity-parity-a`: `9675bba` (fra `9f2bc9d`).
+- GO `claude/group-entity-parity-a`: `6c5f95a` (fra `5e6830d`).
+- CS `claude/gruppeentitet-vertskobling`: `a4624f42` (fra `4c363c2d`): pin CP `81c622342bd13d559906bfd6300e3a6f9436702c` i `Package.swift`, `Package.resolved`, `ci/check_package_releases.py` («policy passed») og `Tests/fixtures/SkeletonElementParityMatrix.v1.json`; malen og fixturkopien med de nye tekstene; ny kontrollsum i `InformasjonssystemerDefinitionTemplateTests`.
+
+| Kjøring | Revisjon | Resultat | Logg |
+|---|---|---|---|
+| CP Linux-porten, Swift 6.1, `ge-filter-full.txt` (49 klasser) | CP 81c6223 | 599 tester, 1 hoppet over, 0 feil; bygg exit 0, test exit 0 | `/home/user/cpwt/ge-gate/test61-full-rule.log` |
+| CP Linux-porten, Swift 6.4, samme filter | CP 81c6223 | 599 / 1 / 0; exit 0 / 0 | `test64-full-rule.log` |
+| CP hele porten (filter `.`), Swift 6.1 | CP 81c6223 | 989 / 1 / 0; exit 0 / 0 | `test61-whole-rule.log` |
+| CP hele porten (filter `.`), Swift 6.4 | CP 81c6223 | 989 / 1 / 0; exit 0 / 0 | `test64-whole-rule.log` |
+| CP fixturskriving (`WRITE_FIXTURES=1`, 6.1, full) | CP før fixturcommit | 599 tester, 1 feil: den forventede «canonical bytes differ» for `group.definition-validate.host-template` før kopien | `test61-full-rule-write.log` |
+| PY `pytest` (hele pakka, venv med `.[scaffold,dev]`) | PY 9675bba | 568 bestått, 0 hoppet over, 0 feil | – |
+| GO `go test -count=1 ./...` og `go vet ./...` | GO 6c5f95a | 121 PASS, 1 SKIP (`TestCloudBridgeStagingSmoke`), 0 FAIL; vet rent | – |
+| CS-riggen `/home/user/orgrig/sk919`, Swift 6.1 (`GroupEntityWebHostTests`, `GroupEntityFileStorageTests`), riggens CP-pin flyttet til 81c6223 | CS a4624f42 | 85 tester, 0 feil | `/home/user/orgrig/rule-t61.log` |
+| CS-riggen, Swift 6.4 (`--scratch-path .build64`) | samme | 85 tester (79 + 6), 0 feil | `/home/user/orgrig/rule-t64.log` |
+| `diff -r` FX mot PY og mot GO | CP 81c6223 | ingen forskjell; 221 filer i alle tre | – |
+
+Hoppet over (Swift) = `testWriteInteropFixturesV1`. 596 → 599: tre nye tester (`testTheProposalRuleLineIsTheApprovedV2Text`, `testTheProposalRuleLineInNeutralEnglish`, `testANarrowerCodeNotWordedSaysTheGroupsWiderOne`). PY 567 → 568 og GO 120 → 121: én ny test hver. Fixturer endret: `group.contract.json` og `group.definition-validate.host-template.json`, pluss `README.md`.
+
+Hva som er laget:
+- To nye koder i operatørens meldingstabell (`GroupMessageCode`, samme sted som `proposal.rule` og `requires.*`, ikke i `group-labels.v1.json`): `requires.all-only-you` (sies i stedet for `requires.all` på leserens forslagslinje når gruppa har én eier og det er leseren) og `proposal.rule.none-approved` (ingen har godkjent ennå; plassholdere `{rule}`, `{requires}`). Cellen velger koden; `ruleCode` i tilstanden er den som ble brukt. Eierskapsavtalen viser fortsatt «alle eiere», som v2.
+- `{rule}` er ikke lenger påkrevd i `proposal.rule` og `proposal.rule.none-approved`: v2 nevner ikke handlingsklassen på kravlinja, tittelen står over. `{requires}` (og `{approved}` i `proposal.rule`) er fortsatt påkrevd.
+- En gruppe som ordlegger `requires.all`/`proposal.rule`, men ikke de nye kodene, får sine egne ord for den bredere koden (`unwordedFallsBackTo` i `group.contract`), aldri engelsk midt i norsk. En gruppe uten noen av dem får CellBase sin engelske.
+- Norsk i malen/fixturen: `proposal.rule` «Krever {requires}. {approved} har godkjent.», `proposal.rule.none-approved` «Krever {requires}. Ingen har godkjent ennå.», `requires.all-only-you` «alle eiere, det er bare deg nå». Cellen gir da nøyaktig v2-linja: «Krever alle eiere, det er bare deg nå. Ingen har godkjent ennå. Utløper 09.12.2026.» (testen bytter bare datoen i bildeteksten). Med to eiere og én godkjenning: «Krever alle eiere. 1 har godkjent. Utløper …».
+- Engelsk (en-US, CellBase sin nøytrale tabell): «Change policy or owners: needs all owners, which is only you now. Nobody has approved yet. Expires 2026-12-09.»
+- Billig retting i samme runde: forhåndsvisningen i gi-rolle sier nå «… bekrefter at {who} har rollen «{role}» i kullet …» som v2 (var «er {role}»).
+
+**Til Kjetils gjennomgang (ordlyd jeg har funnet på):** engelsk `requires.all-only-you` «all owners, which is only you now» og `proposal.rule.none-approved` «{rule}: needs {requires}. Nobody has approved yet.»; norsk `proposal.rule` med én eller flere godkjent («Krever {requires}. {approved} har godkjent.», bare null-varianten står i v2); at `{rule}` kan utelates på kravlinja; forhåndsvisningen uten kull («{group} bekrefter at {who} har rollen «{role}», gyldig til …»), som v2 ikke viser. Kodene ligger i operatørtabellen, som ikke har status per tekst; merkingen står derfor her.
+
+Gjenstående forskjeller mot v2-tilstandene (sjekket mot det CP-cellen rendrer for samme scenario; statiske tekster i `gruppe.v2.json`/`gi-rolle.v2.json` er byte-like og ikke listet):
+1. **Forslagstittel:** CP «Endre policy (v2)», v2 «Legg til Petter Nielsen som eier (policy v2)». Krever en tittelkode per type policyendring (eier lagt til/fjernet, mal byttet) med `{who}`; ikke gjort.
+2. **Forslagssammendrag:** CP «Policy v1 blir v2. Petter Nielsen får rollen «Eier». Endrer hvem som bestemmer: Endre policy eller eiere. Ref. 25c9·31.», v2 «Sammendraget hvelvet har laget, vist på norsk: Petter Nielsen (identitet …7c41) får rollen «Eier» fra i dag. Policy v1 blir v2. Ref. 7f3a·c2.». Forskjeller: innledningen, rekkefølgen, identitetssuffiks, «fra i dag», og CP sier i tillegg «Endrer hvem som bestemmer …» fordi kvorumet «alle eiere» regnes om fra 1 til 2 når en eier legges til. `sjekk.v2.json` krever «Policy v1 blir v2. Ref. 7f3a·c2.» som sammenhengende tekst; det oppfylles ikke (også fingeravtrykket er bildets eget). Sammendraget er signert innhold og ligger i labels/PY/GO-fixturer; ikke billig.
+3. **Journal:** CP «Tom statusliste ved opprettelsen.», «Forslag: <hele sammendraget>», «Godkjent av kjetil: <sammendrag>» og den signerte linja hver for seg; v2 «Gruppa opprettet med policy v1 (Kjetil eneste eier)», «Rollen «Forsker» gitt til Sara Nilsen, godkjent av Kjetil», «Forslag: Petter Nielsen som eier», «Policy v2: Petter Nielsen får rollen «Eier», godkjent av Kjetil» (én linje per vedtak).
+4. **Utstedte roller:** trukket rolle har status «trukket» i CP, «trukket 19.11» i v2; detaljlinja sier «gitt av …» i CP, «trukket av Petter» i v2; innehaver vises som `credentialSubject.id`, ikke navn.
+5. **gi-rolle:** forhåndsvisningen mangler «Ref. 2b9e·41.» (fingeravtrykket av det som skal signeres; krever at sammendraget bygges ved utkast), og `{group}` er visningsnavnet «Informasjonssystemer (Ifi, UiO)», ikke «Informasjonssystemer». `recipientResolved` er «Ola Student (identitet …19ae)» uten «, har akseptert invitasjonen».
+6. **min-rolle (gyldig/trukket):** ingen flate i CP eller CS rendrer «Mine roller» ennå; ikke sammenlignet.
