@@ -299,11 +299,14 @@ Lærdommer som styrer denne oppgaven:
 ## 6. Åpne spørsmål til Kjetil
 
 1. Scope-kodene: er mappingen i §1 riktig, særlig benk → scaffold/digipomps-workbench (ikke service) og pers → personal/family-learning?
-2. Gamle avsluttede PDD-er i `Deliverables/` skrives ikke om, men leses gjennom normaliseringen. Er det greit?
+2. Ett register betyr at de 17 pakkeformålene og de 11 nodene som bare står i `PurposeDecomposition.swift` (analysis.*, capability.*) også blir noder i Book 23. Pakkeformålene får scope scaffold/digipomps-workbench. Riktig?
+3. Kartleggingstråden fant sju duplikater. Seks er slått sammen i tørrkjøringen. Det sjuende peker til `purpose://librarian.explain-haven`, som ikke finnes, og står derfor som kandidat. Det ene duplikatet flytter arbeidsbenk-assistenten ut av spillverkstedet til `benk.workbench-assistant`. Da flyttes også barna hennes. Godkjenner du den flyttingen?
+4. Gamle avsluttede PDD-er i `Deliverables/` skrives ikke om, men leses gjennom normaliseringen. Er det greit?
 
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-04 | Opprettet | Losen |
+| 2 | 2026-12-04 | Tørrkjøring i `migrering/`: 153 forslag + uttrykk → 147 kandidater og 6 sammenslåtte; samlet register 287 noder med 0 skrivemåtefeil utenom 11 runtime-noder uten uttrykk. Spørsmål 2–3 lagt til. | Losen |
 | 1 | 2026-12-04 | §0–§3, §5–§6 skrevet; utkast til regel, fixtures og Python-referanse pushet så de andre trådene kan lese regelen | Losen |
