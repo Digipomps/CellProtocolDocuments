@@ -49,14 +49,14 @@ Ulikt:
 
 ### min-rolle-gyldig og min-rolle-trukket (laptop og iphone)
 
-Nye bilder. Tilstanden kommer fra `credentials.mine` i gruppecellen: svaret har nå `state` med tekst fra meldingskodene (`my-role.*`), lest som innehaveren selv.
+Oppdatert 2026-12-05 (punkt 9 og 10). Tilstanden kommer fra medlemskapscellens nøkkel `state` (CP `GroupMembershipCell`), lest som innehaveren selv gjennom en Agreement og bundet med navnet `myRole`. Den er lik `state` i gruppecellens `credentials.mine` (skrivertesten sjekker det). Skjelettet er det CellBase bygger for flaten (`GroupSurfaceConfiguration.make(.myRoles, for:)`, byte-likt med `skeleton/min-rolle.v2.json`), med referansen `myRole` til medlemskapscellen.
 
-Likt med v2: «Forsker» og «Student», «gyldig», «Utstedt av Informasjonssystemer (Ifi, UiO), godkjent av Kjetil», «Kull MasterHAVEN26 · gyldig til 30.06.2027»; trukket: «trukket 03.12», «Utstedt av Informasjonssystemer (Ifi, UiO), trukket av Petter Nielsen», «Kull MasterHAVEN26 · var gyldig til 30.06.2027» og merknaden «Informasjonssystemer trakk rollen «Student» 03.12.2026. Celler som krevde den, slipper deg ikke inn lenger. Spør en av eierne hvis dette er feil.» Ingen tekst kuttet.
+Likt med v2: «Forsker» og «Student», «gyldig», «Utstedt av Informasjonssystemer, godkjent av Kjetil», «Kull MasterHAVEN26 · gyldig til 30.06.2027»; trukket: «Utstedt av Informasjonssystemer, trukket av Petter Nielsen», «Kull MasterHAVEN26 · var gyldig til 30.06.2027», overskriften «Rollen er trukket tilbake» og merknaden «Informasjonssystemer trakk rollen «Student» dd.mm.åååå. Celler som krevde den, slipper deg ikke inn lenger. Spør en av eierne hvis dette er feil.» Ingen tekst kuttet.
 
 Ulikt:
-- Linja «Brukes av: …» / «Var brukt av: …» mangler: gruppecellen vet ikke hvilke celler som bruker en rolle, og ingen tekst er diktet opp.
+- Linja «Brukes av: …» / «Var brukt av: …» mangler: ingen kilde vet hvilke celler som bruker en rolle, og ingen tekst er diktet opp (anbefaling 2).
 - Datoene er testklokkas (03.12 mot 19.11).
-- Ingen celle binder ennå navnet `myRole` som skjelettet leser (`myRole.state`); bildene er laget med `credentials.mine`-svaret lagt under `myRole`.
+- Venstre side (godkjent v2-bilde) viser fortsatt «(Ifi, UiO)» i utstedernavnet; Kjetil har sagt nei til det (anbefaling 7).
 
 ## Filer
 
@@ -73,3 +73,9 @@ Ulikt:
    - `render-files.js` stopper på `gi-rolle-iphone` (både v2-tilstanden og den faktiske): «3B7E52C4-8D21-4F6A-9C30-5A1E7D2F19AE» (343 > 304 px) får ikke plass i mottakerfeltet ved 390 px. Bildet er laget (skjermbildet tas før sjekken), og feltet ruller, men sjekken teller det som kuttet. Ikke rettet; ny merknad i ACCEPT.md avsnitt 9.
    - `sjekk.v2.json` mot den faktiske teksten (`verktoy/check-text.js`): alle 10 tilstander og bredder uten feil (`tilstander/sjekk-v2-mot-faktisk.json`), også de nye kravene (ingen «(Ifi, UiO)» i navnet, ingen «invitasjonskode» eller «har akseptert invitasjonen»).
    - Forskjeller som står igjen mot v2: testklokkas datoer, ekte fingeravtrykk og testidentitetenes suffiks (Ola «…jaT6» mot «…19ae»), fullt navn «Petter Nielsen», journalen med hele historien, setningen om kvorum, ingen «Brukes av»-linje (ingen kilde), og at venstre side (godkjent v2) fortsatt viser «(Ifi, UiO)» i tittelen og «K7QX-2M» / «har akseptert invitasjonen», som Kjetil nå har sagt nei til.
+
+10. 2026-12-05, etter gjennomgangen av rettingene (ACCEPT.md avsnitt 9, «Gjennomgangen av rettingene»): alle 10 faktiske bilder og side-om-side-bildene er laget på nytt fra CellProtocol `3b87710`. Kjøring: `tilstander/test61-accept-states.log` (1 test, 0 feil, Swift 6.1).
+   - Gi rolle: skrivertesten slår opp Ola med Olas egen identitets-id (`00000000-0000-0000-0000-000000000002` i testen), så feltet og linja under gjelder samme identitet. Suffikset i linja («…Jddy» i denne kjøringen) er de fire siste tegnene i Olas `did:key`, ikke i id-en; testnøklene lages på nytt i hver kjøring, så suffikset og fingeravtrykket («Ref. 6688·01.») skifter fra kjøring til kjøring.
+   - Mine roller: skjelettet er det CellBase bygger (`GroupSurfaceConfiguration.make(.myRoles, for:)`, `tilstander/skeleton-my-roles.faktisk.json`, byte-likt med `skeleton/min-rolle.v2.json`). Merknaden om trukket rolle er raden i `myRole.state.revokedNotes`, ikke lenger et rotvilkår; bildene er piksel for piksel som i punkt 9. `skeleton/min-rolle-tilstander.v2.json` har fått `revokedNotes`, og v2-tilstanden rendres som før.
+   - `render-files.js` stopper fortsatt på `gi-rolle-iphone`: id-en (36 tegn) får ikke plass i feltet ved 390 px (353 > 304 px). Bildet er laget; merknaden i ACCEPT.md avsnitt 9 gjelder fortsatt.
+   - `sjekk.v2.json` mot den faktiske teksten: alle 10 tilstander og bredder uten feil (`tilstander/sjekk-v2-mot-faktisk.json`).
