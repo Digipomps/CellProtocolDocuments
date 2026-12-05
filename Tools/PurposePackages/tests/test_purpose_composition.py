@@ -323,8 +323,15 @@ class CommandLineAndSchema(unittest.TestCase):
         with contextlib.redirect_stdout(output):
             code = purpose_dev.validate()
         self.assertEqual(code, 0, output.getvalue())
-        self.assertIn('18 noder uten composition (18 Book 23-noder)', output.getvalue())
         kb = json.loads(Path(purpose_dev.KB_PATH).read_text())
+        packages = json.loads(Path(purpose_dev.PKG_PATH).read_text())
+        # Regel 1 teller ikke-løvnoder i Book 23 uten composition. Tallet vokser med Book 23,
+        # så det regnes ut her fra registeret i stedet for å stå fast i testen.
+        parents = {n.get('parentRef') for n in kb['nodes']}
+        parents |= {n.get('parentRef') for p in packages['packages'] for n in p['purposes']}
+        expected = sum(1 for n in kb['nodes'] if n['purposeRef'] in parents and 'composition' not in n)
+        self.assertGreater(expected, 0)
+        self.assertIn(f'{expected} noder uten composition ({expected} Book 23-noder)', output.getvalue())
         # Book 23 vokser (58 noder fra 2026-09); testen vokter at ingen kanonisk node forsvinner, ikke et fast antall.
         self.assertGreaterEqual(len(kb['nodes']), 57)
         self.assertFalse(any('composition' in n for n in kb['nodes']))
