@@ -21,7 +21,7 @@
   "expected": "Gi rolle til en student; bilde gi-rolle-{laptop,iphone}",
   "status": "partly",
   "evidence": "ACCEPT.md §3 gi-rolle: Ref-fingeravtrykk, forhåndsvisning og navn er rettet. CellScaffold-verten svarer nå på invitationAccepted (CS b40958ed, rettet i 63fdc731: svaret gjelder mottakeren resolve fant), rigg 92/0 (/home/user/orgrig/revfix-t61.log:350). CellScaffold har ingen kilde for gruppeinvitasjoner (accept-updates/cs-invitation.md), så linja vises uten «, har akseptert invitasjonen».",
-  "missing": "Kilde til invitasjonskoder (trenger ditt ja: egen gruppeinvitasjon eller ta «invitasjonskode» ut); kjørende flate og side om side."
+  "missing": "Ingen kilde for gruppeinvitasjoner; linja forblir skjult. Feltet lover ikke lenger invitasjonskode (CP 138e851, CS 2a91a759). Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»). Kjørende flate og side om side fra kjørende web mangler."
  },
  {
   "kind": "contract",
@@ -29,7 +29,7 @@
   "expected": "Studentens visning av egen rolle, gyldig og tilbaketrukket; bilde min-rolle-{gyldig,trukket}-{laptop,iphone}",
   "status": "partly",
   "evidence": "Tilstanden finnes: credentials.mine i gruppecellen svarer med state (tittel, status, utsteder, gyldighet, merknad om trukket rolle) fra kodene my-role.* (TESTRESULT.md:449); bildene images/accept/min-rolle-{gyldig,trukket}-*-side-om-side.png er laget fra den, og sjekk.v2 er ok for begge (ACCEPT.md §3, Mine roller).",
-  "missing": "Ingen celle binder navnet myRole som skjelettet leser (TESTRESULT.md:461); «Brukes av: …» har ingen kilde; ingen kjørende flate. Begge står som «trenger ditt ja» i §3."
+  "missing": "myRole er bundet i medlemskapscellen (nøkkel state, CP 138e851) og bildene er laget fra den (CP 89295cb); «Brukes av» vises bare med data, ingen kilde. Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»). CellScaffold har ingen vert for flaten; ingen kjørende flate."
  },
  {
   "kind": "contract",
@@ -163,9 +163,9 @@
   "kind": "test",
   "id": "test.ge.status-offline",
   "expected": "Speil ferskt godtatt; eldre enn grensen avvist med role_status_unknown; nettverkskall til gruppa = 0 per vilkårssjekk",
-  "status": "partly",
-  "evidence": "GroupStatusMirrorTests 13/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1820). testARoleCheckMakesNoCallToTheGroup (CP 128d408, rettet i caa1faf): gruppa og hvelvet tas av resolveren etter første henting, 50 sjekker valid og 50 unknown, hentetelleren står på 1; bestått /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1803 og /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:1802. PY og GO har ingen henting (lokalt speil), accept-updates/cp-tests.md (c).",
-  "missing": "Koden heter unknown / revocation_status_unknown, spesifikasjonen sier role_status_unknown (trenger ditt ja: endre teksten i FORMAALSSPEC §5 og PLAN.md:26, accept-updates/cp-tests.md (c)). Mac-kjøring."
+  "status": "met",
+  "evidence": "GroupStatusMirrorTests 13/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1820). testARoleCheckMakesNoCallToTheGroup (CP 128d408, rettet i caa1faf): gruppa og hvelvet tas av resolveren etter første henting, 50 sjekker valid og 50 unknown, hentetelleren står på 1; bestått /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1803 og /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:1802. PY og GO har ingen henting (lokalt speil), accept-updates/cp-tests.md (c). Kodenavnet: koden beholder unknown / revocation_status_unknown; FORMAALSSPEC §5 og PLAN.md:26 rettet med role_status_unknown som kvotetjenestens oversettelse (PDD 424236d). Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»).",
+  "missing": "Mac-kjøring."
  },
  {
   "kind": "test",
@@ -269,7 +269,7 @@
   "expected": "Inspeksjon av profil-JSON og flatebilder; ACCEPT.md#profil",
   "status": "partly",
   "evidence": "Inspeksjon (accept-updates/inspections.md): legalIdentifier finnes ikke i definisjonsformatet (CP GroupDefinition.swift:519-537), om-teksten sier at gruppa ikke er UiO, 0 bildeelementer/logo i 9 skjelettfiler.",
-  "missing": "Evidenslenke til gruppas side finnes ikke (GroupDefinition.swift:740, evidence: []). «(Ifi, UiO)» i utstedernavnet: trenger ditt ja."
+  "missing": "Evidenslenke til gruppas side finnes ikke (GroupDefinition.swift:740, evidence: []). «(Ifi, UiO)» står ikke lenger i utstedernavnet, bare i om-teksten (CP 594c229, CS 2a91a759, PDD 424236d); Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»)."
  },
  {
   "kind": "test",
@@ -340,16 +340,16 @@
   "id": "test.skeleton.no-unreachable-elements",
   "expected": "CellConfigurationVerifierXCTest/testNoLocalSurfaceHidesItsOwnWaysIn",
   "status": "partly",
-  "evidence": "testNoLocalSurfaceHidesItsOwnWaysIn finnes ikke i noe repo; tilsvarende GroupSurfaceReachabilityTests (CP 8ed5e3b, b3c1b3d) med SkeletonReachabilityAudit, 6/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1876, /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:1875).",
-  "missing": "Funn 1: «Venter på godkjenning» (godkjenn, avvis) er skjult uten rotdata (GroupSurfaceConfiguration.swift:321); retting er skjelettendring, trenger ditt ja. Seksjonen TESTRESULT.md#reachability finnes ikke."
+  "evidence": "testNoLocalSurfaceHidesItsOwnWaysIn finnes ikke i noe repo; tilsvarende GroupSurfaceReachabilityTests (CP 8ed5e3b, b3c1b3d) med SkeletonReachabilityAudit, 6/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1876, /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:1875). CP 138e851: eierflaten har ingen rotvilkår igjen, revisjonen gir [] uten rotdata (/home/user/cpwt/ge-gate/test61-rec1205-whole.log, /home/user/cpwt/ge-gate/test64-rec1205-whole.log).",
+  "missing": "Nytt funn: «Rollen er trukket tilbake» i Mine roller er bundet til myRole.state.hasRevoked på rotnivå; uten rotdata vises merknaden ikke (festet i testMineRollerReadsOnlyTheHoldersStateAndShowsUsedByOnlyWithData). Seksjonen TESTRESULT.md#reachability finnes ikke."
  },
  {
   "kind": "test",
   "id": "test.skeleton.purpose-actions-reachable",
   "expected": "Gi rolle, trekk rolle, godkjenn, avvis finnes i reachableActionKeypaths; ACCEPT.md#ways-in",
-  "status": "partly",
-  "evidence": "testEveryActionThePurposeNamesIsOnAGroupSurface: gi rolle, trekk rolle, godkjenn og avvis finnes i reachableActionKeypaths med rotdata (GroupSurfaceReachabilityTests 6/0, /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1876).",
-  "missing": "Uten rotdata mangler godkjenn og avvis (funn 1); plukkerne har ingen selectionActionKeypath (funn 2); begge er skjelettendringer, trenger ditt ja. Medlemskapscellen har ingen flate (funn 3, etter designet)."
+  "status": "met",
+  "evidence": "testEveryActionThePurposeNamesIsOnAGroupSurface: gi rolle, trekk rolle, godkjenn og avvis finnes i reachableActionKeypaths med rotdata (GroupSurfaceReachabilityTests 6/0, /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1876). CP 138e851: godkjenn og avvis nås uten rotdata (liste over group.state.proposals), plukkerne skriver til group.agreement.template.set, group.newRole.role.set, group.newRole.cohort.set (/home/user/cpwt/ge-gate/test61-rec1205-whole.log, /home/user/cpwt/ge-gate/test64-rec1205-whole.log). Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»).",
+  "missing": "Mac-kjøring."
  },
  {
   "kind": "test",

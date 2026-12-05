@@ -1,12 +1,14 @@
 # ACCEPT: G3 for Informasjonssystemer som gruppeentitet
 
+**G3 godkjent av Kjetil 2026-12-05 01:48Z: «Gjør alle anbefalingene. G3 godkjent - jeg legger meg»** (`accept-updates/kjetil-svar-2026-12-05.md`). Hva som ble gjort, og hva som fortsatt ikke er gjort, står i avsnitt 9. Teksten i avsnitt 1 til 8 er standen før godkjenningen, med radene som var «trenger ditt ja» oppdatert.
+
 Kontrollert av en uavhengig gjennomgang 2026-12-04; endringer etter kontrollen er ikke kontrollert på nytt.
 
 Skrevet 2026-12-04, oppdatert samme dag etter «Fortsett» (avsnitt 7). Revisjoner som er testet nå: CP `7090ad4`, PY `47d167f`, GO `a4025fb`, CS `63fdc731` (CS pinner fortsatt CP `4b8d851`; `git diff --stat 4b8d851 7090ad4 -- Sources` er tom). Første versjon av fila gjaldt CP `81c6223`, PY `9675bba`, GO `6c5f95a`, CS `a4624f42`. Bildene av de faktiske flatene er laget med CP `a6cbdfc`, som bare legger til testen `GroupAcceptStatesWriterTests` oppå `81c6223` (`images/accept/README.md`, punkt 1; `git log` i `/home/user/cpwt/group-entity` viser `a6cbdfc` over `81c6223`, og `git status` er tom). Bevis for hver rad står i `accept-evidence.json` (49 rader: 8 kontraktrader, 41 tester). Det som ikke har bevis i en fil eller en kommando, er merket «uten bevis».
 
 ## 1. Hva du kan godkjenne nå
 
-G3 er ikke klar til godkjenning. Ingen av de 8 radene i forventningskontrakten (§3) er oppfylt: 6 er delvis og 2 er ikke oppfylt. Av de 41 avledede testene (§5) er 23 oppfylt, 13 delvis, 4 ikke oppfylt og 1 blokkert (opptelling av `accept-evidence.json`). De 23 er oppfylt bare på Linux eller ved inspeksjon av filer. Ingenting av iterasjon 5 og 6 er kjørt på Mac-en, og ingenting ligger på staging. Begge deler er oppgitt av orkestratoren, og ingen fil bekrefter eller avkrefter dem (uten bevis), og det finnes ingen PR-er for grenene fra iterasjon 6 (`accept-evidence.json`, `contract.prs`). Flatene er heller ikke like de godkjente v2-bildene (avsnitt 3).
+G3 er ikke klar til godkjenning. Ingen av de 8 radene i forventningskontrakten (§3) er oppfylt: 6 er delvis og 2 er ikke oppfylt. Av de 41 avledede testene (§5) er 25 oppfylt, 11 delvis, 4 ikke oppfylt og 1 blokkert etter 05.12 (før: 23, 13, 4, 1; opptelling av `accept-evidence.json`). De 25 er oppfylt bare på Linux eller ved inspeksjon av filer. Ingenting av iterasjon 5 og 6 er kjørt på Mac-en, og ingenting ligger på staging. Begge deler er oppgitt av orkestratoren, og ingen fil bekrefter eller avkrefter dem (uten bevis), og det finnes ingen PR-er for grenene fra iterasjon 6 (`accept-evidence.json`, `contract.prs`). Flatene er heller ikke like de godkjente v2-bildene (avsnitt 3).
 
 **Anbefaling:** Godkjenn ikke full G3 nå. Vil du ha en delport, kan du si ja til «bygget og testet på Linux» for logikken: de 23 testene i avsnitt 4 som er merket oppfylt. Den delporten dekker ikke flatene, Mac, staging eller PR-er. Full G3 kommer etter at forskjellene mot v2 er rettet eller godtatt av deg, Mac-vinduet (I6-9) er kjørt, og gruppa er prøvd på staging (avsnitt 6).
 
@@ -24,7 +26,12 @@ G3 er ikke klar til godkjenning. Ingen av de 8 radene i forventningskontrakten (
 | CellScaffold-riggen, Swift 6.1 | CS 63fdc731 (CP-pin 4b8d851) | 92 tester, 0 feil | `/home/user/orgrig/revfix-t61.log:350` |
 | CellScaffold-riggen, Swift 6.4 (`.build64`) | CS 63fdc731 (CP-pin 4b8d851) | 86 + 6 tester, 0 feil | `/home/user/orgrig/revfix-t64.log:219, 240` |
 | `diff -r` fixturer CP mot PY og GO | over | ingen forskjell, 225 filer | `/home/user/orgrig/revfix-diff.log` (tom) |
-| Skriving av flatetilstand (`HAVEN_WRITE_ACCEPT_STATES=1`) | CP a6cbdfc | 1 test, 0 feil, 4,7 s | `images/accept/tilstander/test61-accept-states.log` |
+| Skriving av flatetilstand (`HAVEN_WRITE_ACCEPT_STATES=1`), første gang | CP a6cbdfc | 1 test, 0 feil, 4,7 s | (erstattet av raden under) |
+| Swift 6.1 og 6.4, filteret `ge-filter-full.txt`, etter anbefalingene 05.12 | CP 138e851 | 628 tester, 2 hoppet over, 0 feil (begge) | `/home/user/cpwt/ge-gate/test61-rec1205-full.log:1485`, `test64-rec1205-full.log:1484` |
+| Swift 6.1 og 6.4, hele porten, etter anbefalingene 05.12 | CP 138e851 | 1006 tester, 2 hoppet over, 0 feil (begge) | `/home/user/cpwt/ge-gate/test61-rec1205-whole.log:2593`, `test64-rec1205-whole.log:2592` |
+| Swift 6.1 og 6.4, hele porten, utstedernavn uten «(Ifi, UiO)» | CP 594c229 | 1006 tester, 2 hoppet over, 0 feil (begge) | `/home/user/cpwt/ge-gate/test61-ifi-whole.log:2593`, `test64-ifi-whole.log:2592` |
+| pytest / go test, etter anbefalingene 05.12 | PY bf6d958, GO a9add19 | 574 bestått; 121 PASS, 0 FAIL, 1 SKIP | `/home/user/cpwt/py-rec-1205.log`, `/home/user/cpwt/go-rec-1205.log` |
+| Skriving av flatetilstand, Mine roller fra medlemskapscellen | CP 89295cb | 1 test, 0 feil (6.1); klassen bygger og kjører på 6.4 (25 tester, 1 hoppet over, 0 feil) | `images/accept/tilstander/test61-accept-states.log`, `/home/user/cpwt/ge-gate/test64-accept-writer-1205.log` |
 
 De to hoppede Swift-testene er skriverne `InteropFixturesV1Tests.testWriteInteropFixturesV1` og `GroupAcceptStatesWriterTests.testWriteAcceptStates`, som styres av miljøvariabler. Krasjen i første helkjøring er i en test og kode som ikke er endret, og den kom også i en tidligere runde (`accept-updates/cp-tests.md`, tabellen). Den bør følges opp som ustabil test. Kjøringene fra første versjon (CP 81c6223, 989/1/0) ligger i `test61-whole-rule.log` og `test64-whole-rule.log`; Python- og Go-loggene fra da er kopiert til `bevis/`.
 
@@ -35,7 +42,7 @@ De to hoppede Swift-testene er skriverne `InteropFixturesV1Tests.testWriteIntero
 | 1 | Eierflaten «Informasjonssystemer», fylt (to eiere, tre roller utstedt) | Samme flate rendres fra den ekte cellen, men innehavere vises som `did:key:…`, journalen har 19 rader mot 3, trukket rad mangler dato og hvem som trakk. CS App-målet er ikke bygget. | `images/accept/README.md` (gruppe-eier-fylt); TESTRESULT.md:323, 406-407 | Delvis |
 | 2 | Eierflaten med ventende forslag («Petter som eier, trenger din godkjenning») | Kravlinja er lik v2. Tittel, sammendrag, innehaver og journal avviker. | TESTRESULT.md:397, 404-405; `images/accept/README.md` (gruppe-forslag); `images/accept/tilstander/sjekk-v2-mot-faktisk.json` | Delvis |
 | 3 | Gi rolle til en student | Felt, valg, regellinje, knapper, «Ref. …» og forhåndsvisning er like (avsnitt 3). CellScaffold-verten svarer nå på `invitationAccepted`, men CellScaffold har ingen kilde for gruppeinvitasjoner, så «, har akseptert invitasjonen» vises ikke. | avsnitt 3 (gi-rolle); `accept-updates/cs-invitation.md`; CS `63fdc731`, `/home/user/orgrig/revfix-t61.log:350` | Delvis |
-| 4 | Studentens visning av egen rolle, gyldig og tilbaketrukket | `credentials.mine` svarer nå med tilstanden skjelettet leser, og bildene side om side er laget fra den. Ingen celle binder ennå navnet `myRole`, og «Brukes av: …» har ingen kilde (begge «trenger ditt ja» i avsnitt 3). | TESTRESULT.md:449, 461; avsnitt 3 (Mine roller) | Delvis |
+| 4 | Studentens visning av egen rolle, gyldig og tilbaketrukket | Medlemskapscellen binder nå `myRole` (nøkkel `state`, bare for innehaveren, gjennom Agreement-vilkår; CP `138e851`), og bildene er laget fra den (CP `89295cb`). «Brukes av: …» vises bare med data, og ingen kilde finnes. CellScaffold har ennå ingen vert for flaten. | avsnitt 3 (Mine roller); avsnitt 9 | Delvis |
 | 5 | Gruppa finnes på staging med policy v1 (Kjetil) og v2 (Kjetil + Petter) | Ingenting på staging (uten bevis i fil). Ingen seksjon `e2e` i TESTRESULT.md. Porten I6-8 er ikke kjørt. | `accept-evidence.json` (`contract.staging`); PLAN-TILLEGG_ITERASJON6.md:169-181 | Ikke oppfylt |
 | 6 | Samme vilkår, samme svar i Swift, Python og Go (3 × 5) | Felles tabell med 8 scenarioer, nå med «fremmed» (`stranger`). 3 × 5 gir likt utfall i alle tre (tabellen i avsnitt 4, `#condition-interop`). Seksjonen `TESTRESULT.md#condition-interop` som kontrakten peker på, finnes ikke ennå. | `/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2223-2232`; `/home/user/cpwt/py-cp-tests.log:612-619`; `/home/user/orgrig/revfix-go-test.log:299-307` | Delvis |
 | 7 | (Iterasjon 6) Merkelapper per språk, aldri rå id; bilder `*-v2.png` | Merkelappene er testet (`GroupLocalizedLabelsTests` 15 tester, 0 feil), men ikke vist på en kjørende flate. Raden i FORMAALSSPEC §3 er rettet: v2-bildene er rendret 03.12 og godkjent. | `/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1423`; STATUS.md:8; FORMAALSSPEC.md:157 | Delvis |
@@ -84,7 +91,7 @@ Bilder: `images/accept/gruppe-eier-fylt-laptop-side-om-side.png`, `images/accept
 | Journal: sju rader, én per vedtak, med hvem som godkjente; v2 viser tre. | rettet |
 | «rolle(r)» står ikke lenger: én rolle sies «trekker tilbake rollen …», flere «trekker tilbake {count} roller …»; journalen sier «Rollen «Student» trukket for Testkonto 3, godkjent av Petter Nielsen». | rettet |
 | Policy-raden: «Policy v2: Petter Nielsen får rollen «Eier». Endrer hvem som bestemmer: Endre policy eller eiere. Godkjent av Kjetil.» mot v2 «Policy v2: Petter Nielsen får rollen «Eier», godkjent av Kjetil». | godtatt av Kjetil 04.12 12:16Z («ja til anbefalingene»), anbefalt valg gjelder: (følger setningen om kvorum, og ny ordlyd) |
-| Laptop: tidspunktet i policy-raden brytes på to linjer («03.12» / «09:11»), og tekstkolonnen i den raden starter lenger til venstre enn i de andre. I v2 brytes aldri et tidspunkt på laptop. Tekstsjekken stoppet ikke fordi teksten brytes, ikke klippes; `render-files.js` varsler nå om det. Rettingen er en endring i skjelettet (fast bredde eller ingen bryting for «when»), altså G1-GUI. Samme ujevne kolonne på iPhone. | trenger ditt ja (skjelettendring); ikke dekket av «ja til anbefalingene», fordi raden ikke hadde én anbefaling |
+| Laptop: tidspunktet i policy-raden ble brutt på to linjer («03.12» / «09:11»), og tekstkolonnen i den raden startet et annet sted. Nå har «when» `width: 84` og `lineLimit: 1` (modifikatorer skjelettet har fra før; CP `138e851`). `render-files.js` gir ingen varsel lenger, og kolonnen er jevn på laptop og iPhone (bildene 05.12). | avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»); rettet |
 | Journalrader for forslag som ikke ble signert (venter, avvist, utløpt, ikke signert) sier hvem og hvilken rolle: tittel uten verdier («Gi rolle», «Trekk tilbake rolle») er byttet med sammendraget i journalform, f.eks. «Avvist av petter: Informasjonssystemer gir rollen «Forsker» til …». Opptak og fjerning av medlem har egne titler («Ta opp medlem», «Fjern medlem»), ikke «Endre policy». Ikke synlig i bildene (scenarioet har ingen slike rader). Bevis: `testANameFromAProposalTheOwnersTurnedDownNamesNobody`, `testAModeratorAdmitsAMemberThroughTheGroupsLogAndVault`. | rettet |
 | Godkjenninger som er registrert på et forslag som fortsatt venter, står ikke i journalen (endret i `df93642`, som v2). | godtatt av Kjetil 04.12 12:16Z («ja til anbefalingene»), anbefalt valg gjelder: (bekreft at de ikke skal vises) |
 | Høyde: følger journalen (sju rader mot tre). | følger journalen |
@@ -98,7 +105,7 @@ Likt: feltene, valgene, regellinja og knappene. Ingen tekst er kuttet.
 
 | Forskjell | Merking |
 |---|---|
-| Mottakerlinja sier «, har akseptert invitasjonen» når vertens mottakeroppslag vet det (`invitationAccepted`, ny kode `recipient.resolved-accepted`). CellScaffold-oppslaget svarer nå på spørsmålet (CS `b40958ed`; i `63fdc731` gjelder svaret mottakeren `resolve` fant), men CellScaffold har ingen kilde for invitasjoner til en rolle i gruppa, så linja vises uten (`accept-updates/cs-invitation.md`). | rettet (i cellen og i vertens oppslag); trenger ditt ja (hvilken invitasjon: egen gruppeinvitasjon med kode, eller ta «invitasjonskode» ut av feltteksten og bildet) |
+| Mottakerlinja sier «, har akseptert invitasjonen» når vertens mottakeroppslag vet det (`invitationAccepted`, ny kode `recipient.resolved-accepted`). CellScaffold-oppslaget svarer nå på spørsmålet (CS `b40958ed`; i `63fdc731` gjelder svaret mottakeren `resolve` fant), men CellScaffold har ingen kilde for invitasjoner til en rolle i gruppa, så linja vises uten (`accept-updates/cs-invitation.md`). | avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»): linja forblir skjult til en kilde for gruppeinvitasjoner finnes. Feltet heter nå «Mottaker (HAVEN-identitet)» med plassholder «Identitetens id» (CP `138e851`, CS `2a91a759`); bildet bruker en identitets-id, og ingen tekst sier «invitasjonskode» eller «har akseptert invitasjonen» (`sjekk.v2.json`). Ny merknad: en hel id (36 tegn) får ikke plass i feltet på iPhone (avsnitt 9). |
 | Mottakerens suffiks er «…VDdu» mot «…19ae». Det er nå de fire siste tegnene i Olas `did:key`, det samme suffikset godkjenneren ser i sammendraget (før: uuid-suffikset «…0002», som ikke var det godkjenneren så). | godtatt av Kjetil 04.12 12:16Z («ja til anbefalingene»), anbefalt valg gjelder: (godta testidentitetens suffiks) |
 | Mottaker uten visningsnavn: linja sier «identitet …xxxx» (ny kode `recipient.resolved-unnamed`) og forhåndsvisningen «… bekrefter at identitet …xxxx har rollen …». Før kunne vertens «Uten navn» stå i den signerte forhåndsvisningen; CellScaffold-oppslaget gir nå tom etikett, og cellen bruker aldri etiketten som navn. Bevis: `testARecipientWithoutANameIsShownByTheirSuffixNotTheHostsLabel` (CP), `testGiRolleResolvesAnIdentityIDThroughTheHostsResolver` (CS `5e172462`). | rettet |
 | Forhåndsvisningen sier «Informasjonssystemer bekrefter at Ola Student …», som v2. | rettet |
@@ -112,8 +119,8 @@ Bilder: `images/accept/min-rolle-gyldig-laptop-side-om-side.png`, `-iphone-`, `i
 | Forskjell | Merking |
 |---|---|
 | Tilstanden finnes nå: `credentials.mine` i gruppecellen (CellBase, der designet legger innehaverens tilgang) svarer med `state` som skjelettet leser (tittel, status, utsteder, gyldighet, merknad om trukket rolle), alt fra meldingskoder. `sjekk.v2` er ok for begge. | rettet |
-| Linja «Brukes av: …» mangler: ingen kilde vet hvilke celler som bruker en rolle. Ingen tekst er diktet opp. | trenger ditt ja (ta ut av v2 eller vente på en kilde); ikke dekket av «ja til anbefalingene», fordi raden ikke hadde én anbefaling |
-| Ingen celle binder ennå navnet `myRole`, som skjelettet leser fra. Bildene er laget med svaret lagt under `myRole`. | trenger ditt ja (hvor flaten skal bo: egen innehavercelle eller referanse i CellScaffold); ikke dekket av «ja til anbefalingene», fordi raden ikke hadde én anbefaling |
+| Linja «Brukes av: …» mangler: ingen kilde vet hvilke celler som bruker en rolle. Ingen tekst er diktet opp. | avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»): skjelettet viser linja bare når `usedBy` finnes (CP `138e851`, `min-rolle.v2.json`); i dag er den skjult |
+| Navnet `myRole` er nå bundet: medlemskapscellen har lesenøkkelen `state`, som gir innehaveren `state`-delen av `credentials.mine` og ingenting annet. Tilgang bare gjennom Agreement-vilkåret `admission.agreement` (innehaveren beviser nøkkelen og er subjekt i et bevis gruppa har utstedt), lukket ved tvil; gruppecellen er fortsatt bare for eiere (CP `138e851`, `GroupSurfaceConfiguration.myRoleReference`). Bildene 05.12 er laget fra svaret medlemskapscellen gir (CP `89295cb`). | avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»); rettet i CellProtocol. CellScaffold har ingen vert for flaten ennå |
 | Datoer fra testklokka (03.12 mot 19.11). | godtatt av Kjetil 04.12 12:16Z («ja til anbefalingene»), anbefalt valg gjelder: (godta testklokkas datoer) |
 
 ## 4. Avledede tester (§5)
@@ -132,7 +139,7 @@ Bilder: `images/accept/min-rolle-gyldig-laptop-side-om-side.png`, `-iphone-`, `i
 | test.ge.approve-web | Delvis | CS-rigg 92/0 på 6.1 og 6.4 (CS `63fdc731`), `/home/user/orgrig/revfix-t61.log:350`. App-ruten lest, ikke bygget; klienten sjekker ikke fingeravtrykket før passkey (`accept-updates/cs-invitation.md`) |
 | test.ge.role-vc-fixture | Oppfylt (Linux) | `diff -r` fixturer CP mot PY og GO: ingen forskjell, 225 filer (`/home/user/orgrig/revfix-diff.log`, tom); TESTRESULT.md:55 |
 | test.ge.revoke-next-access | Oppfylt (Linux) | `GroupRoleCredentialCheckTests.swift:224, 569`; 11/0, `test61-whole-rule.log:1757`; TESTRESULT.md:56 |
-| test.ge.status-offline | Delvis | Nettverkskall telles nå: `testARoleCheckMakesNoCallToTheGroup` (CP `128d408`, rettet i `caa1faf`), 1 henting for 100 sjekker med gruppa borte, `test61-whole-fix-rerun.log:1803`. Koden heter `unknown` / `revocation_status_unknown`, spesifikasjonen sier `role_status_unknown`: trenger ditt ja til ny tekst i FORMAALSSPEC §5 (`accept-updates/cp-tests.md` (c)) |
+| test.ge.status-offline | Oppfylt (Linux) | Nettverkskall telles nå: `testARoleCheckMakesNoCallToTheGroup` (CP `128d408`, rettet i `caa1faf`), 1 henting for 100 sjekker med gruppa borte, `test61-whole-fix-rerun.log:1803`. Kodenavnet: koden beholder `unknown` / `revocation_status_unknown`; FORMAALSSPEC §5 og PLAN.md:26 er rettet, med kvotetjenestens `role_status_unknown` som oversettelse (PDD `424236d`; avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»)) |
 | test.ge.condition-interop | Oppfylt (Linux) | 3 × 5 likt i alle tre, tabellen under (`#condition-interop`). Scenarioet `stranger` (CP `29f2267`, mallory i PY `47d167f` og GO `a4025fb`) |
 | test.ge.issuer-not-trusted | Oppfylt (Linux) | `OrganizationVaultTests.swift:163`; scenario `issuer-not-trusted`; TESTRESULT.md:58 |
 | test.ge.owns-cells | Oppfylt (Linux) | `GroupEntityCellTests` 39/0, `test61-whole-rule.log:1172`; `GroupOperatorControlTests` 6/0, `:1612` |
@@ -154,8 +161,8 @@ Bilder: `images/accept/min-rolle-gyldig-laptop-side-om-side.png`, `-iphone-`, `i
 | test.gui.reference-image-exists | Delvis | `purpose_dev.py validate` gir 0 feil for mappa (5 igjen, alle i lærdomsregisteret); `gates` viser «✓ contract/, ✓ dataflow.md». Testen ber om bilde for tom, fylt og feil tilstand; `images/` har bare fylte tilstander |
 | test.gui.parity | Ikke oppfylt | Avsnitt 3; TESTRESULT.md:403-409. Binding og kjørende web ikke sammenlignet |
 | test.gui.load-time | Ikke oppfylt | Ingen måling (uten bevis) |
-| test.skeleton.no-unreachable-elements | Delvis | `GroupSurfaceReachabilityTests` 6/0 (CP `8ed5e3b`, `b3c1b3d`), `test61-whole-fix-rerun.log:1876`. Funn 1 står åpent; `TESTRESULT.md#reachability` finnes ikke. Se avsnittet `ways-in` |
-| test.skeleton.purpose-actions-reachable | Delvis | Alle handlingene finnes med rotdata; uten rotdata mangler godkjenn og avvis, og plukkerne har ingen vei inn. Se avsnittet `ways-in` |
+| test.skeleton.no-unreachable-elements | Delvis | `GroupSurfaceReachabilityTests` skrevet om (CP `138e851`): eierflaten har ingen rotvilkår igjen, revisjonen gir [] uten rotdata (`test61-rec1205-whole.log`). Nytt funn: merknaden «Rollen er trukket tilbake» i Mine roller vises bare med rotdata (`myRole.state.hasRevoked`), festet i testen. `TESTRESULT.md#reachability` finnes ikke. Se avsnittet `ways-in` |
+| test.skeleton.purpose-actions-reachable | Oppfylt (Linux) | Godkjenn og avvis nås uten rotdata, og plukkerne skriver til `group.agreement.template.set`, `group.newRole.role.set` og `group.newRole.cohort.set` (CP `138e851`, `GroupSurfaceReachabilityTests`, `test61-rec1205-whole.log`, `test64-rec1205-whole.log`). Mine roller har ingen handlinger. Se avsnittet `ways-in` |
 | test.cell.contract-fixtures | Oppfylt (Linux) | `GroupEntityContractFixtureTests` 4/0, `OrganizationVaultCellContractFixtureTests` 3/0, `GroupMembershipCellContractFixtureTests` 3/0 (`test61-whole-rule.log:1183, 2056, 1419`) |
 | test.cell.auth-negative | Oppfylt (Linux) | `GroupEntityAuthNegativeTests` 10/0, `test61-whole-rule.log:1035`; negative fixturer med `purpose://prompt.unknown` |
 | test.cell.stub-scan | Oppfylt (Linux, inspeksjon) | 56 registreringssteder i fire celler, ingen no-op-handler. Se avsnittet `stubs` |
@@ -179,7 +186,7 @@ Bevis: Swift `/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2223-2232` (CP 
 
 <a id="profil"></a>
 ### Profil (test.ge.profile-honest)
-Inspisert i koden 04.12 (`accept-updates/inspections.md`). Oppfylt: `legalIdentifier` finnes ikke i definisjonsformatet (CP `GroupDefinition.swift:519-537`, ukjente nøkler avvises), om-teksten sier at gruppa ikke er UiO, og ingen skjelettfil har bilde eller logo. Ikke oppfylt: evidensen er ikke en lenke til gruppas side (første policy har `evidence: []`, `GroupDefinition.swift:740`). Spørsmål til deg, **trenger ditt ja**: skal «(Ifi, UiO)» stå i navnet gruppa utsteder roller under? Pikslene i bildene, Binding og en kjørende flate er ikke inspisert.
+Inspisert i koden 04.12 (`accept-updates/inspections.md`). Oppfylt: `legalIdentifier` finnes ikke i definisjonsformatet (CP `GroupDefinition.swift:519-537`, ukjente nøkler avvises), om-teksten sier at gruppa ikke er UiO, og ingen skjelettfil har bilde eller logo. Ikke oppfylt: evidensen er ikke en lenke til gruppas side (første policy har `evidence: []`, `GroupDefinition.swift:740`). «(Ifi, UiO)» står ikke i utstedernavnet, bare i om-teksten (avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»); CP `594c229`, CS `2a91a759`, PDD `424236d`). Pikslene i bildene, Binding og en kjørende flate er ikke inspisert.
 
 <a id="consumers"></a>
 ### Forbrukere (test.ge.consumers-linked)
@@ -196,8 +203,8 @@ Oppfylt. Grentabellen har hodene etter rettingene (CP 7090ad4, PY 47d167f, GO a4
 <a id="ways-in"></a>
 ### Veier inn (test.skeleton.no-unreachable-elements, test.skeleton.purpose-actions-reachable)
 Ny testklasse `GroupSurfaceReachabilityTests` i CP (6 tester, 0 feil) kjører `SkeletonReachabilityAudit` på skjelettene definisjonen bygger. `testNoLocalSurfaceHidesItsOwnWaysIn` finnes ikke i noe repo. Gi rolle, trekk rolle, godkjenn og avvis finnes i `reachableActionKeypaths` når rendereren har rotdata. Tre funn (`accept-updates/cp-tests.md` (a)):
-1. «Venter på godkjenning» med godkjenn og avvis vises bare når `group.state.hasProposals` er sann på rotnivå (`GroupSurfaceConfiguration.swift:321`). Uten rotdata er godkjenn og avvis borte. **Trenger ditt ja** (skjelettendring, G1-GUI).
-2. Plukkerne for rolle, kull og mal har ingen `selectionActionKeypath`, så valget når ingen skrivenøkkel i cellen. **Trenger ditt ja** (skjelettendring, G1-GUI).
+1. «Venter på godkjenning» med godkjenn og avvis ble vist bare når `group.state.hasProposals` var sann på rotnivå. avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»): seksjonen er nå en liste over `group.state.proposals`, ett gult kort per forslag, overskriften bare i det første (feltet `first`); godkjenn og avvis nås uten rotdata (CP `138e851`). Med ett forslag ser flaten ut som v2; med flere er det separate kort.
+2. Plukkerne for rolle, kull og mal manglet `selectionActionKeypath`. avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»): de skriver nå til `group.newRole.role.set`, `group.newRole.cohort.set` og `group.agreement.template.set` (CP `138e851`).
 3. Medlemskapscellen har ingen flate, etter designet. Testen krever nå at ingen nåbar handling på gruppeflatene starter med `membership.` (CP `b3c1b3d`).
 
 <a id="stubs"></a>
@@ -226,7 +233,7 @@ Tekst som står på de faktiske flatene, ikke i v2, og som jeg ikke fant noen go
 
 Alt over denne linja i avsnitt 5 er godtatt av Kjetil 04.12 12:16Z («ja til anbefalingene»).
 
-Nye spørsmål etter «Fortsett» 04.12 (kom etter svaret ditt «ja til anbefalingene» kl. 12:16Z, og er derfor ikke dekket av det):
+Nye spørsmål etter «Fortsett» 04.12, alle avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent») (avsnitt 9):
 - Kodenavnet i status-offline: endre teksten i FORMAALSSPEC §5 og PLAN.md:26 til `unknown` / `revocation_status_unknown`, med kvotetjenestens `role_status_unknown` som oversettelse (`accept-updates/cp-tests.md` (c)).
 - Funn 1 og 2 under «Veier inn»: rotvilkåret for ventende forslag og `selectionActionKeypath` på plukkerne (skjelettendringer, G1-GUI).
 - Hvilken invitasjon «har akseptert invitasjonen» skal gjelde (avsnitt 3, gi-rolle).
@@ -234,7 +241,7 @@ Nye spørsmål etter «Fortsett» 04.12 (kom etter svaret ditt «ja til anbefali
 
 ## 6. Det som gjenstår før full godkjenning, i rekkefølge
 
-1. Du svarer på punktene merket «trenger ditt ja» i avsnitt 3 og ordlyden i avsnitt 5.
+1. ~~Du svarer på punktene merket «trenger ditt ja» i avsnitt 3 og ordlyden i avsnitt 5.~~ Gjort: avgjort av Kjetil 04.12 12:16Z og 05.12 01:48Z. Gjeldende liste over det som gjenstår står i avsnitt 9.
 2. Det som er merket «rettet» i avsnitt 3, er gjort. Det som gjenstår på flatene, er det du svarer på i punkt 1, og at en celle binder `myRole`. Bildene i `images/accept/` lages på nytt etter det.
 3. Testene på Linux som manglet, er skrevet (avsnitt 7). Igjen: seksjonene `TESTRESULT.md#condition-interop` og `#reachability`, og å følge opp den ustabile `FeedAuthorizationRegistryTests`.
 4. Papirene er skrevet (avsnitt 7). Igjen: evidenslenken i profilen, rad i CPD #44, rolle-id i CPD #45 og Mistral-PDD-en (andre tråder), kanten K15 i dataflyten, to påstander i kapabilitetsauditen, og bilder for tom og feil tilstand.
@@ -277,3 +284,45 @@ Ikke gjort: mottakeren sendes ikke inn i CP-protokollen for `invitationAccepted`
 ## 8. Kjetils svar 2026-12-04 12:16Z
 
 «ja til anbefalingene» er ført inn på hver rad i avsnitt 3 som hadde én anbefaling (merket «godtatt av Kjetil»), og på ordlyden i avsnitt 5 over linja «Nye spørsmål». Tre rader hadde ingen enkelt anbefaling og står fortsatt som «trenger ditt ja»: tidspunktet som brytes på laptop, linja «Brukes av», og hvor «Mine roller» skal bo. Følgen for bildesjekken: `sjekk.v2.json` godtar nå ekte «Ref.»-koder, testklokkas datoer og setningen «Endrer hvem som bestemmer …». Alle 10 faktiske tilstander går gjennom (`images/accept/tilstander/sjekk-v2-mot-faktisk.json`, `images/accept/README.md` punkt 8). Statusene i avsnitt 2 og 4 er ikke talt opp på nytt etter dette; endringene etter kontrollen er ikke kontrollert på nytt.
+
+<a id="g3-godkjent"></a>
+## 9. G3 godkjent 2026-12-05 01:48Z
+
+Kjetil skrev 2026-12-05 01:48Z (02:48 i Oslo): «Gjør alle anbefalingene. G3 godkjent - jeg legger meg» (`accept-updates/kjetil-svar-2026-12-05.md`). **G3 er godkjent av Kjetil.** Godkjenningen er hans beslutning; den gjør ikke radene som er delvis eller ikke oppfylt, oppfylt. Ingenting er flettet, tagget eller lagt ut, og ingen PR er åpnet.
+
+### Anbefalingene, gjort
+
+| # | Anbefaling | Gjort | Bevis |
+|---|---|---|---|
+| 1 | Tidspunktet i journalen brytes ikke på laptop | «when» har `width: 84` og `lineLimit: 1` (modifikatorer som fantes); ingen varsel fra `render-files.js`; jevn kolonne på laptop og iPhone | CP `138e851`; `images/accept/gruppe-eier-fylt-*-side-om-side.png`; `images/accept/README.md` punkt 9 |
+| 2 | «Brukes av» bare med data | Synlig bare når `usedBy` finnes; cellen sender aldri `usedBy`, så linja er skjult | CP `138e851` (`min-rolle.v2.json`, `GroupSurfaceReachabilityTests`) |
+| 3 | «Mine roller» i medlemskapscellen, navnet `myRole` | Ny lesenøkkel `state` i `GroupMembershipCell`, bare for innehaveren, gjennom Agreement-vilkåret `admission.agreement`, lukket ved tvil; fremmede, cellens eierbevis, nodeeieren og moderatorer uten bevis nektes. Gruppecellen er bare for eiere. Python og Go har samme kontrakt | CP `138e851`, PY `bf6d958`, GO `a9add19`; bildene fra medlemskapscellen, CP `89295cb` |
+| 4 | Kodenavnet i status-offline | Koden uendret (`unknown` / `revocation_status_unknown`); FORMAALSSPEC §5 og PLAN.md:26 rettet, `role_status_unknown` er kvotetjenestens oversettelse | PDD `424236d` |
+| 5a | Godkjenn og avvis uten rotdata | Ventende forslag er en liste, ett kort per forslag; eierflaten har ingen rotvilkår igjen | CP `138e851`; `GroupSurfaceReachabilityTests` |
+| 5b | `selectionActionKeypath` på plukkerne | Mal, rolle og kull skriver til ekte nøkler i cellen | CP `138e851` |
+| 6 | Ingen «invitasjonskode» | Feltet heter «Mottaker (HAVEN-identitet)», plassholder «Identitetens id»; «har akseptert invitasjonen» vises ikke uten kilde | CP `138e851`, CS `2a91a759`, PDD `424236d`; `sjekk.v2.json` |
+| 7 | «(Ifi, UiO)» ikke i utstedernavnet | Navnet er «Informasjonssystemer»; «(Ifi, UiO)» står i om-teksten | CP `594c229` (fixtur og interop-fixtur, PY `fa481a7`, GO `a0f9eea`), CS `2a91a759`, `6787cbfd` (pinner CP `594c229`), PDD `424236d` |
+| 8 | DCO-signering | Ikke gjort i denne runden; hovedøkta tar det (ingen rebase eller force-push her) | |
+
+Bildene i `images/accept/` er laget på nytt 05.12 fra CP `89295cb`. `sjekk.v2.json` mot den faktiske teksten: alle 10 tilstander og bredder uten feil (`images/accept/tilstander/sjekk-v2-mot-faktisk.json`). Venstre side i side-om-side-bildene er fortsatt de godkjente v2-PNG-ene, som viser «(Ifi, UiO)» i tittelen og «K7QX-2M»; de er ikke laget på nytt. Skjelettene i `skeleton/*.v2.json` er nå kopier av CP-fixturene med skjelettendringene.
+
+### Nye merknader (ikke rettet)
+
+- Mottakerfeltet på iPhone: en hel identitets-id (36 tegn) får ikke plass ved 390 px (343 > 304 px). Feltet ruller, men `render-files.js` stopper på `gi-rolle-iphone` både for v2-tilstanden og den faktiske. Valg: kortere visning av id, eller la sjekken godta input som ruller. Ikke endret.
+- «Rollen er trukket tilbake» i Mine roller vises bare med rotdata (`myRole.state.hasRevoked` på rotnivå). En renderer uten rotdata (CellApple) viser ikke merknaden; ingen handling går tapt. Rettingen krever endret form på tilstanden. Festet i `testMineRollerReadsOnlyTheHoldersStateAndShowsUsedByOnlyWithData`.
+- En innehavers Agreement med medlemskapscellen lister moderatorenes skrivetilganger; hver av dem avvises ved kallet av sjekken `admission.admitted`.
+- Med to eller flere ventende forslag viser eierflaten ett gult kort per forslag, ikke én boks som i v2.
+
+### Opptelling etter 05.12
+
+- §3 (forventningskontrakten): 0 oppfylt, 6 delvis, 2 ikke oppfylt (uendret). Rad 4 har nå `myRole` bundet, men CellScaffold har ingen vert for flaten.
+- §5 (avledede tester): 25 oppfylt, 11 delvis, 4 ikke oppfylt, 1 blokkert. Endret: `test.ge.status-offline` og `test.skeleton.purpose-actions-reachable` fra delvis til oppfylt (Linux). `test.skeleton.no-unreachable-elements` er fortsatt delvis (merknaden om trukket rolle over). `test.ge.profile-honest` er fortsatt delvis (evidenslenken mangler).
+
+### Fortsatt ikke gjort
+
+1. Mac-kjøringen (I6-9): CP full suite og TSan, BindingTests (approve-binding), CS App-målet, Binding og CellApple. Trenger Kjetils vindu.
+2. PR-er for grenene fra iterasjon 5 og 6. Hovedøkta åpner dem etter DCO-rebasen.
+3. Porten I6-8: katalog og ledger på staging og andre noder leses før fletting.
+4. Staging gjennom Deploy-toget: genesis med policy v1, Petter som testidentitet, policy v2, e2e i web og Binding, lastetid, side om side fra kjørende flater.
+5. I6-10 (oppslag fra kontekst) etter første ekte genesis.
+6. CellScaffold-vert for Mine roller (`GroupSurfaceConfiguration.myRoleReference` og `min-rolle`-skjelettet).

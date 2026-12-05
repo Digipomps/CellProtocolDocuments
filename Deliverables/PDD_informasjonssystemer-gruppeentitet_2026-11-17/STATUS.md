@@ -7,7 +7,7 @@
 - G1: godkjent 2026-12-03 (Kjetil 15:54Z: «6. ja 7. ja 8. rollenavn i rollekatalogen 9. ja 10. i en egen medlemskapscelle 11. ja G1 godkjent.»; gjelder FORMAALSSPEC ved 3dde14e, iterasjon 5 og 6). Tidligere: godkjent 2026-11-18 (beslutningskort 20:04Z, iterasjon 4)
 - G1-GUI: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», bildene images/*-v2.png for iterasjon 6). Tidligere: godkjent 2026-11-18 (images/*-v1.png)
 - G2: godkjent 2026-12-03 (Kjetil 20:47Z: «G1-GUI og G2 godkjent», PLAN-TILLEGG_ITERASJON6.md I6-0 til I6-10). Tidligere: godkjent 2026-11-18 (PLAN.md WP0–WP20)
-- G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne). ACCEPT.md levert 2026-12-04, oppdatert etter «Fortsett» samme dag: ikke klar; §3 0 av 8 oppfylt (6 delvis, 2 ikke), §5 23 av 41 oppfylt (bare Linux; 13 delvis, 4 ikke, 1 blokkert)
+- G3: godkjent 2026-12-05 (Kjetil 01:48Z: «Gjør alle anbefalingene. G3 godkjent - jeg legger meg»; `accept-updates/kjetil-svar-2026-12-05.md`, ACCEPT.md avsnitt 9). Stand ved godkjenningen: §3 0 av 8 oppfylt (6 delvis, 2 ikke), §5 25 av 41 oppfylt (bare Linux; 11 delvis, 4 ikke, 1 blokkert). Ikke gjort: Mac-kjøring (I6-9), PR-er (etter DCO-rebase), porten I6-8, staging gjennom Deploy-toget, I6-10
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
 
@@ -60,3 +60,4 @@ Forlatt: CellScaffold `claude/informasjonssystemer-wp11` (5a20e355). Eldre: Cell
 - 2026-12-03: G1-GUI (v2-bildene) og G2 (PLAN-TILLEGG_ITERASJON6.md) godkjent av Kjetil 20:47Z. I6-0 startet
 - 2026-12-04: ACCEPT.md (G3) levert med side-om-side-bilder i images/accept/. G3 venter.
 - 2026-12-04: `contract/` (fem kontraktfiler kopiert byte-likt fra CellProtocol `4b8d851`, med README) og `dataflow.md` (K1 til K23) lagt i mappen; `purpose_dev.py validate` gir 0 feil for denne mappen (5 feil igjen i lærdomsregisteret, utenfor mappen). FORMAALSSPEC: tillegg med audit mot koden 04.12 i §0, §3 rad 7 rettet (v2-bildene er rendret og godkjent). Book 07 §10 om gruppeentiteter. Grener oppdatert
+- 2026-12-05: Kjetil 01:48Z: «Gjør alle anbefalingene. G3 godkjent - jeg legger meg». Anbefalingene 1–7 gjort (CP `138e851`, `594c229`, `89295cb`; PY `bf6d958`, `fa481a7`; GO `a9add19`, `a0f9eea`; CS `2a91a759`, `6787cbfd`; PDD `424236d`), bildene i images/accept/ laget på nytt, sjekk.v2 10 av 10. G3 godkjent. DCO-signering, PR-er, Mac, I6-8, staging og I6-10 gjenstår (ACCEPT.md avsnitt 9)
