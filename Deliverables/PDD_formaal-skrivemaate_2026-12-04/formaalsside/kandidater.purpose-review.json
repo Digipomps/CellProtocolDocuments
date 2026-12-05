@@ -6,7 +6,7 @@
  "anchorRef": "purpose://root",
  "anchorLabel": "Book 23: purpose://root",
  "anchorNote": "Alle kandidater i Book 23 etter migreringen 05.12, med forfedrene som kontekst. Fase = scope.",
- "lede": "631 kandidater til godkjenning. Godkjenning flytter en node fra candidate til draft; den gir ingen rettighet.",
+ "lede": "666 kandidater til godkjenning. Godkjenning flytter en node fra candidate til draft; den gir ingen rettighet.",
  "rootRef": "purpose://root",
  "approverName": "Kjetil",
  "next": 2,
@@ -1023,6 +1023,19 @@
    "verifier": "ACCEPT.md",
    "status": "candidate",
    "phase": "service/copilot"
+  },
+  {
+   "ref": "purpose://buy",
+   "parentRef": "purpose://exchange",
+   "title": "Buy",
+   "outcome": "Buy happens with a declared purpose, visible terms, and explicit confirmation by the person.",
+   "signals": [
+    "Purpose, terms, and counterparty are visible before confirmation.",
+    "The person can decline or withdraw before the binding step."
+   ],
+   "verifier": "Agreement/consent checkpoint tests; DiMy guardrail review where value moves.",
+   "status": "candidate",
+   "phase": "commons"
   },
   {
    "ref": "purpose://capability.publish-runtime-configuration",
@@ -2156,6 +2169,30 @@
    "phase": "domain/conference"
   },
   {
+   "ref": "purpose://exchange",
+   "parentRef": "purpose://human-agency",
+   "title": "Exchange on equal terms",
+   "outcome": "A person can buy, sell, hire, or invest with a stated purpose, visible terms, and no hidden scoring of the people involved.",
+   "signals": [
+    "The offer or request states purpose, terms, and counterparty before anything binding happens.",
+    "No counterparty is ranked by an opaque score.",
+    "Binding steps (payment, contract, hire) require explicit confirmation."
+   ],
+   "verifier": "Agreement/condition review, consent checkpoints, and DiMy regulatory guardrail review where value moves.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://formaalsbetingelse-i-agreement.root",
+   "parentRef": "purpose://self-determination.data.use-purpose",
+   "title": "Formålet står i avtalen, ikke i cellen",
+   "outcome": "Hvilke formål en kontrakt kan brukes til, står i cellens Agreement-mal og håndheves likt for alle celler.",
+   "signals": [],
+   "verifier": "Alle bladene under er grønne",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
    "ref": "purpose://formaalsregister.adjacency-i-bruk",
    "parentRef": "purpose://formaalsregister.bro",
    "title": "Nærhetsindeksen tas i bruk",
@@ -3125,6 +3162,19 @@
    "phase": "scaffold/digipomps-workbench"
   },
   {
+   "ref": "purpose://hire",
+   "parentRef": "purpose://exchange",
+   "title": "Hire",
+   "outcome": "Hire happens with a declared purpose, visible terms, and explicit confirmation by the person.",
+   "signals": [
+    "Purpose, terms, and counterparty are visible before confirmation.",
+    "The person can decline or withdraw before the binding step."
+   ],
+   "verifier": "Agreement/consent checkpoint tests; DiMy guardrail review where value moves.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
    "ref": "purpose://human-agency",
    "parentRef": "purpose://root",
    "title": "Human agency and understanding",
@@ -3207,6 +3257,20 @@
    "verifier": "test.pressure.aggregate-complete, test.tap.valve-changes-traffic",
    "status": "candidate",
    "phase": "service/gui"
+  },
+  {
+   "ref": "purpose://invest",
+   "parentRef": "purpose://exchange",
+   "title": "Invest",
+   "outcome": "Invest happens with a declared purpose, visible terms, and explicit confirmation by the person.",
+   "signals": [
+    "Purpose, terms, and counterparty are visible before confirmation.",
+    "The person can decline or withdraw before the binding step.",
+    "Investment offers pass DiMy regulatory guardrail review (MiCA/PSD2/e-money) before any value moves."
+   ],
+   "verifier": "Agreement/consent checkpoint tests; DiMy guardrail review where value moves.",
+   "status": "candidate",
+   "phase": "commons"
   },
   {
    "ref": "purpose://invite.acceptance-carries-the-key-to-seal-to",
@@ -3663,6 +3727,19 @@
    "outcome": "En nøkkelsti som ikke står i malen er gyldig og merkes som utvidelse; en utvidelse som flere konferanser bruker blir et forslag til neste malversjon, i samme form som person.attributes[].promotedTo · en fixture med én utvidelse validerer; en fixture der to konferanser bruker samme utvidelse gir ett forslag",
    "signals": [],
    "verifier": "test.kme.utvidelse-gyldig, test.kme.utvidelse-forslag",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://learn",
+   "parentRef": "purpose://human-agency",
+   "title": "Learn",
+   "outcome": "A person can find, understand, and keep knowledge they chose to learn, with sources they can inspect.",
+   "signals": [
+    "Learning material cites its source.",
+    "The person controls what is kept about their progress."
+   ],
+   "verifier": "Source-citation checks and owner-control review of learning state.",
    "status": "candidate",
    "phase": "commons"
   },
@@ -5673,6 +5750,19 @@
    "phase": "service/gui"
   },
   {
+   "ref": "purpose://research",
+   "parentRef": "purpose://learn",
+   "title": "Research",
+   "outcome": "A question is investigated with cited, checkable evidence and stated uncertainty.",
+   "signals": [
+    "Every claim has a source or is marked as unsupported.",
+    "Uncertainty and gaps are stated."
+   ],
+   "verifier": "Claim/source review (claim-drift and citation checks).",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
    "ref": "purpose://reservation.time-and-place",
    "parentRef": "purpose://human-agency",
    "title": "reservere tid/plass",
@@ -5725,6 +5815,339 @@
    "verifier": "Kjetils godkjenning i PurposeReview; måling i T2",
    "status": "candidate",
    "phase": "service/data"
+  },
+  {
+   "ref": "purpose://sdg",
+   "parentRef": "purpose://value-and-commons",
+   "title": "Sustainable development goals as purposes",
+   "outcome": "Each SDG purpose family has a measurable goal template, and contributions can be shown with evidence.",
+   "signals": [
+    "Every SDG family node has a goal template with a metric hint.",
+    "Contribution claims cite evidence and do not create a new normative root."
+   ],
+   "verifier": "commons haven.sdg package, SDGPilotPurposeCatalog, and claim review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.basic-living-conditions",
+   "parentRef": "purpose://sdg",
+   "title": "Basic Living Conditions",
+   "outcome": "Child purpose families under Basic Living Conditions have measurable goal templates.",
+   "signals": [
+    "Every child family has a goal template with a metric hint."
+   ],
+   "verifier": "commons haven.sdg package review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.clean-energy-transition",
+   "parentRef": "purpose://sdg.regenerative-resource-stewardship",
+   "title": "Clean Energy Transition",
+   "outcome": "Increase the share of energy use or provision that comes from clean or lower-harm sources within a bounded period.",
+   "signals": [
+    "Metric: clean_energy_share (share).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.climate-stability-and-adaptation",
+   "parentRef": "purpose://sdg.regenerative-resource-stewardship",
+   "title": "Climate Stability and Adaptation",
+   "outcome": "Reduce climate-impact intensity per relevant activity, participant or output unit within a bounded period.",
+   "signals": [
+    "Metric: co2e_per_activity_or_output_unit (intensity_reduction).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.climate.member-mobility-decarbonization",
+   "parentRef": "purpose://sdg.climate-stability-and-adaptation",
+   "title": "Decarbonize Member Mobility",
+   "outcome": "Reduce average emissions intensity for member and participant travel while maintaining equitable access for the target group.",
+   "signals": [
+    "Metric: kgCO2e_per_member_km (intensity_reduction).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.dignified-livelihoods",
+   "parentRef": "purpose://sdg.human-capability-and-equity",
+   "title": "Dignified Livelihoods",
+   "outcome": "Increase the share of people in stable, dignified and safe work or livelihood arrangements over the target period.",
+   "signals": [
+    "Metric: share_in_safe_and_dignified_work (retention).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.food-security-and-nutrition",
+   "parentRef": "purpose://sdg.basic-living-conditions",
+   "title": "Food Security and Nutrition",
+   "outcome": "Increase the share of the target group with reliable access to adequate, nutritious meals over the chosen measurement window.",
+   "signals": [
+    "Metric: share_of_target_group_with_reliable_access_to_nutritious_meals (coverage).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.gender-equity-and-agency",
+   "parentRef": "purpose://sdg.human-capability-and-equity",
+   "title": "Gender Equity and Agency",
+   "outcome": "Reduce measurable gaps in representation, participation, safety or access between gendered groups over a defined period.",
+   "signals": [
+    "Metric: participation_or_safety_gap_between_groups (equity_gap).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.health-and-wellbeing",
+   "parentRef": "purpose://sdg.basic-living-conditions",
+   "title": "Health and Well-being",
+   "outcome": "Reduce the rate of preventable illness, injury or other health harm in the relevant population during a bounded period.",
+   "signals": [
+    "Metric: preventable_harm_rate (rate_reduction).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.human-capability-and-equity",
+   "parentRef": "purpose://sdg",
+   "title": "Human Capability and Equity",
+   "outcome": "Child purpose families under Human Capability and Equity have measurable goal templates.",
+   "signals": [
+    "Every child family has a goal template with a metric hint."
+   ],
+   "verifier": "commons haven.sdg package review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.infrastructure-and-innovation",
+   "parentRef": "purpose://sdg.resilient-communities-and-infrastructure",
+   "title": "Infrastructure and Innovation",
+   "outcome": "Improve the availability, reliability or recovery performance of essential infrastructure and service systems within the target scope.",
+   "signals": [
+    "Metric: service_uptime_or_recovery_time (availability).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.institutional-decision-transparency-and-remedy",
+   "parentRef": "purpose://sdg.justice-and-accountable-institutions",
+   "title": "Institutional Decision Transparency and Remedy",
+   "outcome": "Increase the share of decisions that are published with rationale, responsible actor and review path within the agreed publication window.",
+   "signals": [
+    "Metric: share_of_decisions_published_with_rationale_within_window (process_accountability).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.just-coordination-and-partnership",
+   "parentRef": "purpose://sdg",
+   "title": "Just Coordination and Partnership",
+   "outcome": "Child purpose families under Just Coordination and Partnership have measurable goal templates.",
+   "signals": [
+    "Every child family has a goal template with a metric hint."
+   ],
+   "verifier": "commons haven.sdg package review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.justice-and-accountable-institutions",
+   "parentRef": "purpose://sdg.just-coordination-and-partnership",
+   "title": "Justice and Accountable Institutions",
+   "outcome": "Increase the share of relevant decisions, processes or cases that are documented, reviewable and open to justified scrutiny.",
+   "signals": [
+    "Metric: share_of_decisions_with_documented_rationale_and_review_path (process_accountability).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.local-child-participation-and-belonging",
+   "parentRef": "purpose://sdg.reduced-inequality-and-inclusion",
+   "title": "Local Child Participation and Belonging",
+   "outcome": "Increase active participation and season-to-season retention for children in the target activity without widening access gaps between groups.",
+   "signals": [
+    "Metric: active_children_count_and_retention_rate (retention).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.marine-ecosystems",
+   "parentRef": "purpose://sdg.regenerative-resource-stewardship",
+   "title": "Marine Ecosystems",
+   "outcome": "Reduce the rate or volume of harmful discharge, waste or ecosystem stress affecting marine environments during the target period.",
+   "signals": [
+    "Metric: marine_pollution_or_ecosystem_stress_rate (rate_reduction).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.no-poverty",
+   "parentRef": "purpose://sdg.basic-living-conditions",
+   "title": "No Poverty",
+   "outcome": "Increase the share of the target population that meets a locally defined basic-needs threshold within a bounded period.",
+   "signals": [
+    "Metric: share_of_target_group_above_basic_needs_threshold (coverage).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.partnerships-and-capacity",
+   "parentRef": "purpose://sdg.just-coordination-and-partnership",
+   "title": "Partnerships and Capacity",
+   "outcome": "Increase the number or share of active collaborations that have defined roles, shared evidence and sustained contribution over the target period.",
+   "signals": [
+    "Metric: active_partnerships_with_defined_roles_and_evidence (activation).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.quality-learning",
+   "parentRef": "purpose://sdg.human-capability-and-equity",
+   "title": "Quality Learning",
+   "outcome": "Increase access to learning and improve completion or demonstrated competency rates for the target group within a defined timeframe.",
+   "signals": [
+    "Metric: completion_or_competency_rate (completion).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.reduced-inequality-and-inclusion",
+   "parentRef": "purpose://sdg.human-capability-and-equity",
+   "title": "Reduced Inequality and Inclusion",
+   "outcome": "Reduce measurable differences in access, participation or outcomes across defined groups over the target period.",
+   "signals": [
+    "Metric: difference_in_access_or_outcome_between_groups (equity_gap).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.regenerative-resource-stewardship",
+   "parentRef": "purpose://sdg",
+   "title": "Regenerative Resource Stewardship",
+   "outcome": "Child purpose families under Regenerative Resource Stewardship have measurable goal templates.",
+   "signals": [
+    "Every child family has a goal template with a metric hint."
+   ],
+   "verifier": "commons haven.sdg package review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.resilient-communities-and-infrastructure",
+   "parentRef": "purpose://sdg",
+   "title": "Resilient Communities and Infrastructure",
+   "outcome": "Child purpose families under Resilient Communities and Infrastructure have measurable goal templates.",
+   "signals": [
+    "Every child family has a goal template with a metric hint."
+   ],
+   "verifier": "commons haven.sdg package review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.responsible-production-and-consumption",
+   "parentRef": "purpose://sdg.regenerative-resource-stewardship",
+   "title": "Responsible Production and Consumption",
+   "outcome": "Reduce material, waste or other harmful throughput intensity per unit of useful output during the target period.",
+   "signals": [
+    "Metric: material_or_waste_intensity_per_unit_output (intensity_reduction).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.sustainable-settlements",
+   "parentRef": "purpose://sdg.resilient-communities-and-infrastructure",
+   "title": "Sustainable Settlements",
+   "outcome": "Increase the share of people with safe, reliable and inclusive access to essential places, services or mobility options.",
+   "signals": [
+    "Metric: share_with_safe_and_inclusive_access_to_essential_services (coverage).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.terrestrial-ecosystems",
+   "parentRef": "purpose://sdg.regenerative-resource-stewardship",
+   "title": "Terrestrial Ecosystems",
+   "outcome": "Increase the share or area of land, forest or habitat under verified protection, restoration or sustainable stewardship.",
+   "signals": [
+    "Metric: share_or_area_under_restoration_or_protection (coverage).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
+   "ref": "purpose://sdg.water-and-sanitation",
+   "parentRef": "purpose://sdg.basic-living-conditions",
+   "title": "Water and Sanitation",
+   "outcome": "Increase the share of the relevant population or facilities with verified access to safe water, sanitation and hygiene services.",
+   "signals": [
+    "Metric: share_with_safe_water_and_sanitation_access (coverage).",
+    "Baseline and target are set locally and evidence is cited."
+   ],
+   "verifier": "commons haven.sdg goal template and local evidence review.",
+   "status": "candidate",
+   "phase": "commons"
   },
   {
    "ref": "purpose://self-determination.data",
@@ -6134,6 +6557,19 @@
    "phase": "protocol"
   },
   {
+   "ref": "purpose://sell",
+   "parentRef": "purpose://exchange",
+   "title": "Sell",
+   "outcome": "Sell happens with a declared purpose, visible terms, and explicit confirmation by the person.",
+   "signals": [
+    "Purpose, terms, and counterparty are visible before confirmation.",
+    "The person can decline or withdraw before the binding step."
+   ],
+   "verifier": "Agreement/consent checkpoint tests; DiMy guardrail review where value moves.",
+   "status": "candidate",
+   "phase": "commons"
+  },
+  {
    "ref": "purpose://skeleton.owner-entity-access",
    "parentRef": "purpose://gui.quality.functional-accessible",
    "title": "Owner entity access affordance",
@@ -6347,6 +6783,20 @@
    "outcome": "En test går gjennom interaktive elementer og bekrefter at purposeRef finnes og er etterkommer av flatens CellConfiguration.purposeRefs.",
    "signals": [],
    "verifier": "Kjetils godkjenning i PurposeReview; måling i T2",
+   "status": "candidate",
+   "phase": "service/gui"
+  },
+  {
+   "ref": "purpose://testflyt-verktoycelle.haven-lenke-begge-veier",
+   "parentRef": "purpose://human-agency",
+   "title": "Tool links visible from both sides",
+   "outcome": "The tool can ask and the owner answers in HAVEN, or the owner offers in HAVEN and the answer is given in HAVEN Agent; both ends show the same state.",
+   "signals": [
+    "A tool request appears in HAVEN and the signed answer is visible in HAVEN Agent.",
+    "An offer made in HAVEN appears in HAVEN Agent and the answer is visible back in HAVEN.",
+    "Declines are signed and shown in both ends."
+   ],
+   "verifier": "HavenAgentD TestFlow and Binding tool-link tests (HavenAgentD Docs/PDD_testflyt-verktoycelle_20260923, B10; G1-GUI v2 approved 2026-09-24).",
    "status": "candidate",
    "phase": "service/gui"
   },
@@ -6935,7 +7385,7 @@
       ],
       [
        "Book 23",
-       "61"
+       "95"
       ],
       [
        "Deliverables/PDD_formaalsregister-som-gr",
@@ -6946,11 +7396,11 @@
        "27"
       ],
       [
-       "Deliverables/PDD_invitasjon-tillit_2026-",
+       "Deliverables/PDD_haven-visionos_2026-09-",
        "24"
       ],
       [
-       "Deliverables/PDD_haven-visionos_2026-09-",
+       "Deliverables/PDD_invitasjon-tillit_2026-",
        "24"
       ],
       [
@@ -6958,11 +7408,11 @@
        "21"
       ],
       [
-       "Deliverables/PDD_lister-celle-og-kompone",
+       "Deliverables/PDD_correspondence-varsel-h",
        "17"
       ],
       [
-       "Deliverables/PDD_correspondence-varsel-h",
+       "Deliverables/PDD_lister-celle-og-kompone",
        "17"
       ],
       [
@@ -6990,15 +7440,15 @@
        "11"
       ],
       [
-       "Deliverables/PDD_palazzo-husk-det-jeg-sa",
-       "10"
-      ],
-      [
        "Deliverables/PDD_bro-paa-i-prod_2026-09-",
        "10"
       ],
       [
        "Deliverables/PDD_studentflater-skeletonh",
+       "10"
+      ],
+      [
+       "Deliverables/PDD_palazzo-husk-det-jeg-sa",
        "10"
       ],
       [
@@ -7008,14 +7458,6 @@
       [
        "Deliverables/PDD_konferanse-mal-eierskap",
        "9"
-      ],
-      [
-       "Deliverables/PDD_palazzo-rollesimulering",
-       "8"
-      ],
-      [
-       "Deliverables/PDD_palazzo-binding-og-samt",
-       "8"
       ],
       [
        "Deliverables/PDD_agent-menylinje-og-vars",
@@ -7030,15 +7472,19 @@
        "8"
       ],
       [
+       "Deliverables/PDD_palazzo-binding-og-samt",
+       "8"
+      ],
+      [
+       "Deliverables/PDD_palazzo-rollesimulering",
+       "8"
+      ],
+      [
        "Deliverables/PDD_workbench-perspective-c",
        "8"
       ],
       [
        "Deliverables/PDD_skeleton-render-paritet",
-       "7"
-      ],
-      [
-       "Deliverables/PDD_palazzo-raadgiverpanel-",
        "7"
       ],
       [
@@ -7050,8 +7496,8 @@
        "7"
       ],
       [
-       "Deliverables/PDD_ventende-godkjenninger_",
-       "6"
+       "Deliverables/PDD_palazzo-raadgiverpanel-",
+       "7"
       ],
       [
        "Deliverables/PDD_ordklasseramme-swift_20",
@@ -7062,11 +7508,11 @@
        "6"
       ],
       [
-       "Deliverables/PDD_kallimachos-dialogue-fi",
-       "5"
+       "Deliverables/PDD_ventende-godkjenninger_",
+       "6"
       ],
       [
-       "Deliverables/PDD_ai-filproveniens_2026-1",
+       "Deliverables/PDD_undertekst-infosider_20",
        "5"
       ],
       [
@@ -7074,7 +7520,11 @@
        "5"
       ],
       [
-       "Deliverables/PDD_undertekst-infosider_20",
+       "Deliverables/PDD_ai-filproveniens_2026-1",
+       "5"
+      ],
+      [
+       "Deliverables/PDD_kallimachos-dialogue-fi",
        "5"
       ],
       [
@@ -7086,11 +7536,11 @@
        "3"
       ],
       [
-       "Deliverables/PDD_project-workspace_2026-",
+       "Deliverables/PDD_sprout-live-onboarding_",
        "3"
       ],
       [
-       "Deliverables/PDD_sprout-live-onboarding_",
+       "Deliverables/PDD_project-workspace_2026-",
        "3"
       ],
       [
@@ -7098,23 +7548,7 @@
        "2"
       ],
       [
-       "Deliverables/PDD_palazzo-entity-utvidels",
-       "1"
-      ],
-      [
-       "Deliverables/PDD_palazzo-tolkning-og-vek",
-       "1"
-      ],
-      [
-       "Deliverables/PDD_palazzo-signalgraf_2026",
-       "1"
-      ],
-      [
-       "Deliverables/PDD_testmatrise-og-apns-cha",
-       "1"
-      ],
-      [
-       "Deliverables/PDD_palazzo-gjestebestillin",
+       "Deliverables/PDD_arbeidsbenk-speil-og-st",
        "1"
       ],
       [
@@ -7122,7 +7556,11 @@
        "1"
       ],
       [
-       "Deliverables/PDD_palazzo-oppslag-rettlis",
+       "Deliverables/PDD_palazzo-entity-utvidels",
+       "1"
+      ],
+      [
+       "Deliverables/PDD_formaalsbetingelse-i-ag",
        "1"
       ],
       [
@@ -7130,11 +7568,27 @@
        "1"
       ],
       [
+       "Deliverables/PDD_palazzo-signalgraf_2026",
+       "1"
+      ],
+      [
+       "Deliverables/PDD_palazzo-oppslag-rettlis",
+       "1"
+      ],
+      [
+       "Deliverables/PDD_testmatrise-og-apns-cha",
+       "1"
+      ],
+      [
        "Deliverables/PDD_palazzo-concierge-nativ",
        "1"
       ],
       [
-       "Deliverables/PDD_arbeidsbenk-speil-og-st",
+       "Deliverables/PDD_palazzo-tolkning-og-vek",
+       "1"
+      ],
+      [
+       "Deliverables/PDD_palazzo-gjestebestillin",
        "1"
       ]
      ]

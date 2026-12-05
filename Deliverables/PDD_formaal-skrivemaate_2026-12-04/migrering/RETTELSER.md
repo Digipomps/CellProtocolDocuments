@@ -1,17 +1,18 @@
 # Migrering til én skrivemåte — rettelser
 
-Kjørt av `Tools/PurposePackages/migrate_notation_v1.py`. Noder: 106 → 710. Status: {'active': 42, 'draft': 30, 'candidate': 631, 'retired': 7}. Feil etter migrering: 0.
+Kjørt av `Tools/PurposePackages/migrate_notation_v1.py`. Noder: 140 → 745. Status: {'active': 42, 'draft': 30, 'candidate': 666, 'retired': 7}. Feil etter migrering: 0.
 
 | Type | Antall |
 |---|---|
 | forelder | 70 |
-| scope | 52 |
-| ref | 48 |
+| scope | 53 |
+| ref | 49 |
 | ny node | 28 |
 | tittel | 18 |
 | sammenslått | 7 |
 | sammendrag | 7 |
 | formerRefs | 2 |
+| scopeName | 1 |
 | uttrykk | 1 |
 | samme_som uløst | 1 |
 
@@ -65,6 +66,8 @@ Kjørt av `Tools/PurposePackages/migrate_notation_v1.py`. Noder: 106 → 710. St
 | purpose://workbench-assistant.reusable-profile | ref | purpose://candidate.workbench-assistant.reusable-profile | purpose://workbench-assistant.reusable-profile | candidate er status, ikke navn |
 | purpose://workbench-assistant.select-tools-by-purpose | ref | purpose://candidate.workbench-assistant.select-tools-by-purpose | purpose://workbench-assistant.select-tools-by-purpose | candidate er status, ikke navn |
 | purpose://workbench-assistant.understand-intent | ref | purpose://candidate.workbench-assistant.understand-intent | purpose://workbench-assistant.understand-intent | candidate er status, ikke navn |
+| purpose://testflyt-verktoycelle.haven-lenke-begge-veier | ref | purpose://candidate.testflyt-verktoycelle.haven-lenke-begge-veier | purpose://testflyt-verktoycelle.haven-lenke-begge-veier | candidate er status, ikke navn |
+| purpose://testflyt-verktoycelle.haven-lenke-begge-veier | scopeName |  | gui | lenken mellom verktøycelle og entitet vises i flatene (tjeneste: flater og skjelett) |
 | purpose://quality.build-and-regression | ny node |  | draft, scaffold/digipomps-workbench | pakkeformål inn i registeret (G1 §6 spm. 2) |
 | purpose://quality.docs-in-same-change | ny node |  | draft, scaffold/digipomps-workbench | pakkeformål inn i registeret (G1 §6 spm. 2) |
 | purpose://quality.work-is-visible | ny node |  | draft, scaffold/digipomps-workbench | pakkeformål inn i registeret (G1 §6 spm. 2) |
@@ -136,6 +139,7 @@ Kjørt av `Tools/PurposePackages/migrate_notation_v1.py`. Noder: 106 → 710. St
 | purpose://correspondence-vedlegg.root | forelder | purpose://access.audit.privacy | purpose://contact.communication | PDD-rotens forelder godkjent av Kjetil 03.–04.12 |
 | purpose://dam-soknadskvalitet.root | forelder | purpose://digital-work | purpose://knowledge.explain-policy | PDD-rotens forelder godkjent av Kjetil 03.–04.12 |
 | purpose://entitetsnokler.root | forelder | purpose://skeleton.owner-entity-access | purpose://access.audit.privacy.database-key-custody | PDD-rotens forelder godkjent av Kjetil 03.–04.12 |
+| purpose://formaalsbetingelse-i-agreement.root | scope |  | commons | PDD uten godkjent scope |
 | purpose://formaalsregister.root | forelder | purpose://grounding | purpose://purpose-taxonomy.capture-and-place | PDD-rotens forelder godkjent av Kjetil 03.–04.12 |
 | purpose://spatial.haven-in-the-room | forelder | purpose://human-agency | purpose://gui.quality.functional-accessible | PDD-rotens forelder godkjent av Kjetil 03.–04.12 |
 | purpose://cell.inspection.no-leak | forelder |  | purpose://spatial.haven-in-the-room | blad uten forelder i §1 henger under PDD-ens rot |

@@ -37,6 +37,10 @@ OLD = "purpose://candidate."
 REF = re.compile(r"purpose://[A-Za-z0-9.\-_/]+[A-Za-z0-9]")
 WB_OLD_ROOT = "purpose://workbench-assistant.root"
 WB_NEW = "purpose://benk.workbench-assistant"
+# Enkeltvedtak der en regel ikke rekker. Hver står i RETTELSER.md med begrunnelse.
+SCOPE_NAME_FOR = {
+    "purpose://testflyt-verktoycelle.haven-lenke-begge-veier": ("gui", "lenken mellom verktøycelle og entitet vises i flatene (tjeneste: flater og skjelett)"),
+}
 PERSONAL_PREFIXES = ("purpose://game-workshop", "purpose://game.", "purpose://tool-library")
 
 
@@ -82,6 +86,10 @@ def migrate_book(kb, log):
             log(n["purposeRef"], "ref", old, n["purposeRef"], "candidate er status, ikke navn")
         if "hints" in n and "matchingHints" not in n:
             n["matchingHints"] = n.pop("hints")
+        if n.get("scope") and not n.get("scopeName") and n["purposeRef"] in SCOPE_NAME_FOR:
+            name, why = SCOPE_NAME_FOR[n["purposeRef"]]
+            n["scopeName"] = name
+            log(n["purposeRef"], "scopeName", "", name, why)
         if "scope" not in n:
             if n["purposeRef"].startswith(PERSONAL_PREFIXES) or n["purposeRef"].startswith("purpose://workbench-assistant"):
                 n["scope"], n["scopeName"] = "personal", "family-learning"

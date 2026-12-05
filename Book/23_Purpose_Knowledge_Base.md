@@ -6,7 +6,7 @@ Scope: this chapter describes the current v0 knowledge-base artifact, how it rel
 
 Audience: HAVEN implementers, Cell authors, product/design reviewers, and AI agents decomposing prompts into purposes and Goals.
 
-Status: draft canonical source. Last verified against code: 2026-06-14.
+Status: draft canonical source. Last verified against code: 2026-06-14. Commons mapping: 2026-12-04.
 
 Machine-readable artifact: [`haven_purpose_knowledge_base_v0.json`](haven_purpose_knowledge_base_v0.json).
 
@@ -34,6 +34,10 @@ The root purpose for HAVEN is:
 > Alle mennesker er like mye verdt.
 
 The current runtime taxonomy already uses `purpose://root`. This knowledge base keeps that wire reference, but gives it the explicit semantic meaning above.
+
+The commons taxonomy in CellProtocol (`commons/taxonomies/haven.core`) names the
+same principle `purpose.human-equal-worth` (UDHR Article 1). It is not a second
+root: its `mappings.purposeRef` is `purpose://root`. See section 12.
 
 This is intentionally compatible with the implemented CellScaffold taxonomy in `CellScaffold/Sources/App/Support/PurposeDecomposition.swift`, where `PurposeTaxonomy.rootRef == "purpose://root"`.
 
@@ -133,6 +137,15 @@ flowchart TD
     Knowledge --> ExplainPolicy["purpose://knowledge.explain-policy<br/>Explain policy or rules (draft)"]
     Grounding --> LocalModel["purpose://grounding.local-model-assisted-decomposition<br/>Local model assisted decomposition"]
     Grounding --> CapturePlace["purpose://purpose-taxonomy.capture-and-place<br/>Capture and place new purposes (candidate)"]
+
+    HumanAgency --> Exchange["purpose://exchange<br/>Exchange on equal terms (candidate)"]
+    Exchange --> Buy["purpose://buy (candidate)"]
+    Exchange --> Sell["purpose://sell (candidate)"]
+    Exchange --> Hire["purpose://hire (candidate)"]
+    Exchange --> Invest["purpose://invest (candidate)"]
+    HumanAgency --> Learn["purpose://learn<br/>Learn (candidate)"]
+    Learn --> Research["purpose://research (candidate)"]
+    ValueCommons --> SDG["purpose://sdg<br/>SDGs as purposes (candidate)<br/>5 meta-purposes, 17 families, 3 pilots"]
 ```
 
 ## 4. Goals Must Be Achievable
@@ -341,6 +354,58 @@ Recommended next steps:
    hydrate a subtree only when compact context is insufficient.
 5. Add a candidate-intake record type with nearest-parent, evidence, confidence, and review-state fields.
 6. Keep runtime canonicalization conservative: automatic staging is allowed, automatic canonical mutation is not.
+
+## 12. Commons Taxonomy Mapping (2026-12-04)
+
+The commons taxonomies in CellProtocol (`commons/taxonomies/haven.core`,
+`haven.sdg`, `haven.conference`) and this knowledge base are one purpose tree
+with one root. Book 23 holds the tree: hierarchy is only in `parentRef`. Commons
+keeps its stable `term_id` values for the TaxonomyResolver, Perspective
+documents, and `SDGPilotPurposeCatalog`, and each commons term with
+`kind: "purpose"` points into this tree with `mappings.purposeRef`.
+
+Translation rule:
+
+- If Book 23 already has the need, the commons term points to that node. No new
+  node is made.
+- Otherwise the new node gets the ref `purpose://<name>` for the commons id
+  `purpose.<name>`, status `candidate`, and `scope: "commons"`.
+
+| Commons term | Book 23 node | Note |
+|---|---|---|
+| `purpose.human-equal-worth` | `purpose://root` | same root principle |
+| `purpose.net-positive-contribution` | `purpose://value-and-commons` | same need |
+| `purpose.network`, `purpose.discuss` | `purpose://contact.communication` | labels added as aliases |
+| `purpose.collaborate`, `purpose.share` | `purpose://digital-work.coordinate` | «dele»/«share» is not an alias: too common, gave false hits |
+| `purpose.present` | `purpose://event.participation` | labels added as aliases |
+| `purpose.buy`, `.sell`, `.hire`, `.invest` | `purpose://buy`, `sell`, `hire`, `invest` under new `purpose://exchange` | new candidates |
+| `purpose.learn`, `purpose.research` | `purpose://learn`, `purpose://research` (child of learn) | new candidates |
+| `purpose.sdg.*` (25 purpose terms) | `purpose://sdg.*` under new `purpose://sdg` (child of `value-and-commons`) | new candidates; goalRef is the commons goal template |
+
+The commons `broader` relations stay in the packages for the TaxonomyResolver.
+Where they disagree with `parentRef` here, this tree decides placement.
+
+Commons terms of other kinds (`goal`, `interest`, `topic`, `role`, `value`,
+`skill`) are not purposes and are not mapped. `haven.conference` has topics and
+roles only.
+
+Every new node has matching aliases in Norwegian and English, so the matcher can
+find it from what people actually write.
+
+Checks:
+
+- `node Tools/PurposeKnowledge/check_commons_mapping.mjs <CellProtocol>/commons/taxonomies`
+  fails if a commons purpose term has no `mappings.purposeRef`, the ref does not
+  exist here, or `purpose.human-equal-worth` does not map to `purpose://root`.
+- CellProtocol `TaxonomyResolverTests.testEveryCommonsPurposeTermMapsToBook23PurposeRef`
+  checks the same inside CellProtocol, without reading this repository.
+- `Tools/PurposeKnowledge/fixtures/purpose_eval_cases.v0.jsonl` has cases
+  `commons.*` for buying, selling, hiring, investing, learning, research, SDG
+  references, and networking.
+
+All new nodes are candidates. Adding them does not promote them to canonical
+runtime taxonomy, and they are not in the CellScaffold `PurposeKnowledgeBase`
+snapshot yet. A purpose only narrows a right; it never grants one.
 
 ## Database privacy and key custody candidate (2026-09-22)
 
