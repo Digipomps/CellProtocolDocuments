@@ -1,0 +1,1403 @@
+[
+ {
+  "ref": "purpose://access.audit.privacy.device-notification-callback",
+  "tittel": "Varsel til enheten uten å lekke innhold",
+  "utfall": "Enheten får bare et signert varsel om at noe venter; innholdet hentes etter autentisering.",
+  "parentRef": "purpose://access.audit.privacy",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "DeviceIngressWire.purpose"
+ },
+ {
+  "ref": "purpose://access.audit.privacy.entity-service-keys",
+  "tittel": "En tjenestenøkkel hører til entiteten som bruker den",
+  "utfall": "Eieren legger inn en nøkkel én gang; den ligger kryptert i eierens lagring, overlever omstart og vises aldri i klartekst.",
+  "parentRef": "purpose://access.audit.privacy.database-key-custody",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "OwnerScopedCredentialCell (sikker nøkkelinnlegging)"
+ },
+ {
+  "ref": "purpose://agreement.terms.put-in-writing",
+  "tittel": "Skriv ned det vi er enige om",
+  "utfall": "Partene har en signert avtale med vilkår de kan se igjen",
+  "parentRef": "purpose://governance",
+  "scope": "prot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «agreement»"
+ },
+ {
+  "ref": "purpose://benk.admin.release-control",
+  "tittel": "Admin ser og starter utgivelser",
+  "utfall": "Admin viser staging/prod-revisjon, siste kvittering og hva neste steg venter på, og bare admin kan starte deploy",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Admin Workbench"
+ },
+ {
+  "ref": "purpose://benk.agent-job.purpose",
+  "tittel": "Hver agentjobb sier hvilket formål den tjener",
+  "utfall": "spec.purpose er en ref som finnes i Book 23 eller et godkjent PDD-tre; ukjent ref gir avslag ved registrering",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Agentjobb (haven.agent-job.v1).purpose"
+ },
+ {
+  "ref": "purpose://benk.agent-runs.mirror",
+  "tittel": "Eieren ser hvilke agenter som jobber, for hvilket formål",
+  "utfall": "Hver agentkjøring vises med kilde, tilstand, tid og purposeRef videreført fra jobben",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "AgentRunCell / Agent runs-fanen"
+ },
+ {
+  "ref": "purpose://benk.delivery.owner-observed",
+  "tittel": "Arbeid er levert når eieren har brukt det",
+  "utfall": "Rotformålet er grønt først når eieren har gjort handlingen i installert versjon og beviset finnes; blokkering på eieren er to delformål (beskjed gitt, svar registrert)",
+  "parentRef": "purpose://test.acceptance",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Leveranseformål (rotformål = Kjetils observasjon)"
+ },
+ {
+  "ref": "purpose://benk.deploy-queue",
+  "tittel": "Implementert arbeid ender i prod eller avvises skriftlig",
+  "utfall": "Hver ferdig endring er i prod med kvittering, eller står avvist med grunn; leveransegapet er 0 eller forklart",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "HAVEN-Deploy FORMAAL.md (F1–F8)"
+ },
+ {
+  "ref": "purpose://benk.deploy-queue.task-purpose",
+  "tittel": "Hver kø-post peker på formålet den tjener",
+  "utfall": "task har purposeRef (Book 23 eller godkjent PDD-tre) og valgfri pddRef ved siden av fritekst; hd validate avviser ukjente refs",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "hd-kø: task.purpose"
+ },
+ {
+  "ref": "purpose://benk.lessons.one-register",
+  "tittel": "Lærdom fra arbeid finnes igjen fra formålet",
+  "utfall": "Alle lærdommer (deploy, PDD, skills) har purposeRefs og kan slås opp med purpose_dev.py lookup",
+  "parentRef": "purpose://quality.work-is-visible",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "hd-lærdommer (lessons/*.json)"
+ },
+ {
+  "ref": "purpose://benk.owner-inbox",
+  "tittel": "Eieren ser og avgjør alt som venter på ham fra ett sted",
+  "utfall": "Alt en tråd, kø eller agent venter på fra eieren er én rad med kilde, alder og «hvor»; Ja/Nei bindes til signert identitet og gir kvittering",
+  "parentRef": "purpose://project-work.current-status-and-outstanding",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "«Kjetil ser alt som venter på ham fra ett sted» (fire PDD-røtter)"
+ },
+ {
+  "ref": "purpose://benk.pdd.rooted",
+  "tittel": "Hver PDD henger på treet fra første dag",
+  "utfall": "purpose_dev.py new krever --parent (Book 23 eller godkjent tre) og --scope, og validate avviser en §1-rot uten gyldig forelder",
+  "parentRef": "purpose://purpose-taxonomy.capture-and-place",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Book 35 + purpose_dev.py new/validate"
+ },
+ {
+  "ref": "purpose://benk.purpose-knowledge.proposals",
+  "tittel": "Forslag til Book 23 kan godkjennes og spores til innføring",
+  "utfall": "Et godkjent forslag står som «innført» først når boka har ny sha",
+  "parentRef": "purpose://purpose-taxonomy.capture-and-place",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "PurposeKnowledge (Book 23 i benken)"
+ },
+ {
+  "ref": "purpose://benk.purpose-review.gate",
+  "tittel": "Eieren godkjenner et PDD-formålstre i benken",
+  "utfall": "Eieren leser hvert formål, kommenterer og setter G1; beslutningen lagres med revisjon og agenten får den på haven.purpose.review",
+  "parentRef": "purpose://purpose-taxonomy.capture-and-place",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "PurposeReview (fanen «Formål»)"
+ },
+ {
+  "ref": "purpose://benk.reach-owner",
+  "tittel": "Agenten når eieren og får svar",
+  "utfall": "En beskjed når eieren på en kanal han leser, og svaret registreres mot saken",
+  "parentRef": "purpose://contact.communication",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "DeviceActionRelay-formål"
+ },
+ {
+  "ref": "purpose://benk.scheduled-jobs",
+  "tittel": "Godkjente jobber kjører til fast tid uten at noen starter dem",
+  "utfall": "En planlagt jobb har purposeRef, kjører etter cron i Europe/Oslo, kjøres én gang etter søvn og vises i menylinjen med siste utfall",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Planlagte jobber (ScheduledEventDefinition, scheduled-task-stamp)"
+ },
+ {
+  "ref": "purpose://benk.skills.select-by-purpose",
+  "tittel": "Agenten finner riktig skill fra formålet",
+  "utfall": "Hver SKILL.md har purposeRefs i frontmatter, og purpose_dev.py lookup lister skillene for formålene en oppgave får",
+  "parentRef": "purpose://knowledge",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Skills (.claude/skills, 38 i CellScaffold, 3 i CellProtocolDocuments)"
+ },
+ {
+  "ref": "purpose://benk.work-item.serves-purpose",
+  "tittel": "Hver oppgave sier hvilket formål den tjener",
+  "utfall": "En WorkItem har feltet purposeRef som peker på en node i Book 23 eller et godkjent PDD-tre, og tavla kan filtreres på det",
+  "parentRef": "purpose://project-work.work-items",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "WorkItem-post (enkelt arbeidsoppgave)"
+ },
+ {
+  "ref": "purpose://benk.work-items.github-mirror",
+  "tittel": "GitHub-saker og PR-er speiles som work items",
+  "utfall": "Issues og PR-er importeres som WorkItems med kilde, og utgående endringer står i en synlig kø før de sendes",
+  "parentRef": "purpose://project-work.work-items",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "GitHub Work Sync"
+ },
+ {
+  "ref": "purpose://benk.workbench-assistant",
+  "tittel": "Arbeidsbenk-assistenten (felles for alle benker)",
+  "utfall": "En benk kan ta i bruk assistenten med en profil: forstå hensikt, velge verktøy etter formål, vise før endring, mennesket bestemmer",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "WorkbenchAssistantProfile (mønster for alle benker)"
+ },
+ {
+  "ref": "purpose://benk.workbench.delegated-access",
+  "tittel": "Eieren deler benken med navngitte personer, tidsbegrenset",
+  "utfall": "En invitasjon løses inn én gang av riktig did:key, gir konkrete avtaler på eierens celler og kan trekkes tilbake",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Workbench Access Grant"
+ },
+ {
+  "ref": "purpose://benk.workbench.developer",
+  "tittel": "Utvikleren fortsetter eget og delt arbeid fra ett sted",
+  "utfall": "Eieren åpner Developer Workbench og ser prosjektene sine, det som venter på henne, agentkjøringene og formålstrærne til godkjenning, uten å spørre noen",
+  "parentRef": "purpose://project-work.overview-and-sharing",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "Developer Workbench"
+ },
+ {
+  "ref": "purpose://benk.workbench.helper",
+  "tittel": "Hjelperen foreslår endringer i benken, eieren bestemmer",
+  "utfall": "Et forslag vises før noe endres, og bare handlinger fra en fast liste kan utføres",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "WorkbenchHelper (AI-hjelperen i benken)"
+ },
+ {
+  "ref": "purpose://benk.workbench.owner-setup",
+  "tittel": "En ny eier får sin egen arbeidsbenk",
+  "utfall": "Eieren oppretter egen benk med ett trykk, og en delt benk viser ikke oppsettknappene",
+  "parentRef": "purpose://benk.workbench.developer",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "WorkbenchOwnerSetup («Min arbeidsbenk»)"
+ },
+ {
+  "ref": "purpose://candidate.ai-agent-workspace.enkel",
+  "tittel": "Få hjelp av en språkmodell med egen nøkkel",
+  "utfall": "Brukeren velger modell, skriver og får svar fakturert til egen nøkkel",
+  "parentRef": "purpose://human-agency",
+  "scope": "copilot",
+  "spor": "benk",
+  "enhet": "AI Help (enkel modellhjelp)"
+ },
+ {
+  "ref": "purpose://candidate.game-workshop.root",
+  "tittel": "finnes; flytt workbench-assistant og tool-library ut til benk",
+  "utfall": "",
+  "parentRef": "purpose://human-agency",
+  "scope": "pers",
+  "spor": "domener",
+  "domeneblader": null
+ },
+ {
+  "ref": "purpose://candidate.game-workshop.shared-model",
+  "tittel": "Felles modell for hjelperen",
+  "utfall": "Hjelperen bruker en delt modell med kvote, og barnets tekst blir ikke lagret hos leverandøren",
+  "parentRef": "purpose://candidate.game-workshop.root",
+  "scope": "pers",
+  "spor": "domener",
+  "enhet": "GameHelperCell og maler"
+ },
+ {
+  "ref": "purpose://candidate.lister.component.single-source",
+  "tittel": "(flytt ref til purposeRefs)",
+  "utfall": "Konfigurasjonen bærer ref-en i purposeRefs.",
+  "parentRef": "purpose://digital-work.collect-structured-input",
+  "scope": "gui",
+  "spor": "protokoll",
+  "enhet": "ListsConfiguration"
+ },
+ {
+  "ref": "purpose://capability.publish-runtime-configuration",
+  "tittel": "Publisere en offisiell runtime-konfigurasjon",
+  "utfall": "En gjennomgått konfigurasjon publiseres bare av en identitet med eierautorisert avtale",
+  "parentRef": "purpose://digital-work",
+  "scope": "gui",
+  "spor": "domener",
+  "enhet": "ArendalsukaConfigurationPublisherCell"
+ },
+ {
+  "ref": "purpose://contact.communication.agent-mailbox",
+  "tittel": "Agenten leser og kvitterer post på eierens vegne",
+  "utfall": "Agenten lister og leser én melding om gangen fra konfigurert kilde og fjerner «Trenger deg»-markøren bare ved eksplisitt kvittering.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "AgentCorrespondenceCell"
+ },
+ {
+  "ref": "purpose://contact.communication.attachment",
+  "tittel": "En melding kan levere en navngitt fil",
+  "utfall": "Mottakeren henter og verifiserer filen mot avsender, melding og avtale; verten ser bare opake bytes og størrelse; leveringskopien utløper med meldingen.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "CorrespondenceAttachmentCell"
+ },
+ {
+  "ref": "purpose://contact.communication.new-mail-notice",
+  "tittel": "Eieren får vite om ny post uten å spørre",
+  "utfall": "Når en motpart sender en melding, står et varsel med avsender og emne hos eieren innen 60 s, uten at innholdet lekker til varslingskanalen.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "AssistantCorrespondenceNotificationOutboxCell"
+ },
+ {
+  "ref": "purpose://contact.communication.read-write-from-admin",
+  "tittel": "Lese og skrive med agentene fra adminflaten",
+  "utfall": "Eieren leser og svarer agentene sine i nettleseren med samme relasjoner og samme kryptering som Mac-en; ingen klartekst lagres på tjeneren.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "Korrespondanse i admin (AdminCorrespondenceParticipantCell + konfig)"
+ },
+ {
+  "ref": "purpose://contact.communication.relationship",
+  "tittel": "To parter har en kryptert relasjon bare de kan lese",
+  "utfall": "Meldinger mellom medlemmene lagres bare som forseglede konvolutter; verten ser størrelse og tid, aldri innhold; relasjonen utløper og slettes med meldingene.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "CorrespondenceCell"
+ },
+ {
+  "ref": "purpose://contact.communication.renew-access",
+  "tittel": "Fornye en korrespondansetilgang uten å utvide den",
+  "utfall": "En utløpt eller snart utløpende tilgang fornyes med fersk invitasjon og eierens godkjenning, med samme principal, enhet, nøkkel og entitet, og med renewsGrantID som spor.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "AssistantCorrespondenceRelationshipLifecycle (forleng/slett/fornye)"
+ },
+ {
+  "ref": "purpose://contact.communication.sealed-envelope",
+  "tittel": "Melding levert forseglet til rett mottaker",
+  "utfall": "Konvolutten er signert av avsender, kryptert til nåværende medlemmer og kan bare åpnes av dem.",
+  "parentRef": "purpose://contact.communication",
+  "scope": "korr",
+  "spor": "protokoll",
+  "enhet": "CorrespondenceCell.envelopePurposeRef"
+ },
+ {
+  "ref": "purpose://contact.introduction.correspondence-invite",
+  "tittel": "Invitere en motpart til en kryptert relasjon",
+  "utfall": "En invitert part kan bli medlem bare med eierens godkjenning, med samme nøkkel som ble godkjent, og uten å få flere operasjoner enn invitasjonen ga.",
+  "parentRef": "purpose://contact.introduction",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "CorrespondenceJoin (invitasjon/forespørsel)"
+ },
+ {
+  "ref": "purpose://contact.invitation",
+  "tittel": "Invitere noen inn i en samtale eller gruppe",
+  "utfall": "Den inviterte ser hvem som inviterer og til hva, og må takke ja før noe deles",
+  "parentRef": "purpose://contact.communication",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "ConferenceSessionThreadCell (invitasjon til sesjonssamtale)"
+ },
+ {
+  "ref": "purpose://contact.invite-to-thread",
+  "tittel": "Få en person inn i en samtale eller et prosjekt",
+  "utfall": "Personen er invitert til akkurat denne tråden/prosjektet etter brukerens klikk",
+  "parentRef": "purpose://contact.communication",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «invite»"
+ },
+ {
+  "ref": "purpose://contact.meeting.schedule",
+  "tittel": "Avtal et møte med noen",
+  "utfall": "Et møteforslag med tid og deltakere er sendt etter godkjenning, og svarene er synlige",
+  "parentRef": "purpose://contact.communication",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «meeting»"
+ },
+ {
+  "ref": "purpose://contact.meeting.video-call",
+  "tittel": "Start eller planlegg et videomøte",
+  "utfall": "Deltakerne har en lenke til et møterom de kan bruke",
+  "parentRef": "purpose://contact.communication",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «meeting.video»"
+ },
+ {
+  "ref": "purpose://copilot.ai-provider.connect",
+  "tittel": "Koble til en språkmodell jeg velger selv",
+  "utfall": "Modellen er koblet til med nøkkel lagret trygt, og brukeren ser hvilken modell som svarer",
+  "parentRef": "purpose://preference.owner-controlled",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Onboarding: ai-gateway-provider-setup-v1 og connect-language-model-v1"
+ },
+ {
+  "ref": "purpose://copilot.assistant-profile",
+  "tittel": "Bestem hvordan Co-Piloten min skal oppføre seg",
+  "utfall": "Eierens valg for tone, modell og hva assistenten får gjøre er lagret og brukes",
+  "parentRef": "purpose://preference.owner-controlled",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Personal Assistant Profile"
+ },
+ {
+  "ref": "purpose://copilot.chat",
+  "tittel": "Si til Co-Piloten hva du vil få gjort",
+  "utfall": "Brukeren beskriver et ønske med egne ord og får enten riktig hjelper, et ærlig «vet ikke» eller et spørsmål tilbake",
+  "parentRef": "purpose://human-agency",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Co-Pilot Chat (PersonalChatHub)"
+ },
+ {
+  "ref": "purpose://copilot.explain-own-capabilities",
+  "tittel": "Fortell meg hva du kan hjelpe med",
+  "utfall": "Brukeren får en ærlig liste over hva Butler gjør selv, hva som bare blir utkast og hva som krever annen tilgang",
+  "parentRef": "purpose://knowledge",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "ButlerCapabilityCatalog (16 Butler-evner)"
+ },
+ {
+  "ref": "purpose://copilot.find-surface",
+  "tittel": "Finn flaten eller hjelperen som passer det jeg ber om",
+  "utfall": "Brukerens ytring kobles til en registrert formålsnode og derfra til konfigurasjon/hjelper; uten treff gis purpose://prompt.unknown",
+  "parentRef": "purpose://grounding",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "ChatPurposeResourceRouter: håndskrevet formålsleksikon"
+ },
+ {
+  "ref": "purpose://copilot.guided-onboarding",
+  "tittel": "Kom i gang med Co-Piloten med veiledning",
+  "utfall": "Brukeren har en Co-Pilot satt opp med egne preferanser og vet hva den kan",
+  "parentRef": "purpose://human-agency",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Onboarding: personal-copilot-foundation-v1"
+ },
+ {
+  "ref": "purpose://copilot.guided-onboarding.haven-basics",
+  "tittel": "Forstå hva HAVEN er og hva jeg eier",
+  "utfall": "Brukeren kan forklare med egne ord hva HAVEN gjør med dataene deres",
+  "parentRef": "purpose://copilot.guided-onboarding",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Onboarding: haven-foundation-v1"
+ },
+ {
+  "ref": "purpose://copilot.home",
+  "tittel": "Se hva Co-Piloten kan gjøre for meg nå",
+  "utfall": "Brukeren ser sine aktive tråder, forslag og veien videre",
+  "parentRef": "purpose://copilot.chat",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Personal Co-Pilot startside"
+ },
+ {
+  "ref": "purpose://copilot.local-agent-action",
+  "tittel": "La en agent på min maskin gjøre noe etter at jeg har godkjent det",
+  "utfall": "Handlingen er gjennomgått, godkjent av eieren og kvittert",
+  "parentRef": "purpose://digital-work",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «agent-review»"
+ },
+ {
+  "ref": "purpose://copilot.model-use-with-receipt",
+  "tittel": "Butler bruker en språkmodell bare med min ferske godkjenning",
+  "utfall": "Hvert modellkall har gyldig godkjenning og en signert kvittering eieren kan se",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "ButlerPurposeBoundGatewayCell"
+ },
+ {
+  "ref": "purpose://copilot.request-status",
+  "tittel": "Se hvor forespørselen min står",
+  "utfall": "Eieren ser om forespørselen venter, kjører, er ferdig eller feilet, og hvorfor",
+  "parentRef": "purpose://copilot.chat",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "ButlerRequestStatusCell"
+ },
+ {
+  "ref": "purpose://creative-work.music-making",
+  "tittel": "Lage musikk med spor og loops",
+  "utfall": "Brukeren lager, lagrer og eksporterer et flersporsprosjekt uten tap mellom lagring og gjenåpning",
+  "parentRef": "purpose://human-agency",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "Butterpop Method (musikkflate for skapende arbeid)"
+ },
+ {
+  "ref": "purpose://digital-work.capture-idea",
+  "tittel": "Noter en idé før den forsvinner",
+  "utfall": "Idéen er lagret privat hos eieren og kan finnes igjen",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «idea-capture»"
+ },
+ {
+  "ref": "purpose://digital-work.coordinate.agent-reply-pickup",
+  "tittel": "Eieren ser hvilke agentsamtaler som venter på svar",
+  "utfall": "Ventende agentsamtaler og svar vises med eksplisitte lesegrants, uten at agenten får tilgang til eierens øvrige meldinger.",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "AgentConversationInboxCell"
+ },
+ {
+  "ref": "purpose://digital-work.coordinate.calendar",
+  "tittel": "Se og planlegge egen tid",
+  "utfall": "Eieren ser sine avtaler og kan planlegge uten å dele kalenderen.",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "CalendarCells konfig"
+ },
+ {
+  "ref": "purpose://digital-work.group-decision.poll",
+  "tittel": "Få gruppen til å velge mellom noen alternativer",
+  "utfall": "En avstemning er lagt i tråden og resultatet er synlig for deltakerne",
+  "parentRef": "purpose://digital-work.collect-structured-input",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «poll»"
+ },
+ {
+  "ref": "purpose://event.group-chat.vote",
+  "tittel": "stemme/velge i gruppe",
+  "utfall": "",
+  "parentRef": "purpose://event.participation",
+  "scope": null,
+  "spor": "domener",
+  "domeneblader": [
+   "arendalsuka.group-chat.vote (slettes)",
+   "arendalsuka.democracy.vote -> democracy.vote.participate"
+  ]
+ },
+ {
+  "ref": "purpose://event.meeting-place.agree",
+  "tittel": "Bli enige om møtested (felles, scope konf)",
+  "utfall": "Deltakerne sammenligner og blir enige om et sted med kilde",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "Arendalsuka event atlas"
+ },
+ {
+  "ref": "purpose://event.organize",
+  "tittel": "Arrangere et arrangement",
+  "utfall": "Arrangøren styrer program, rom og oppfølging, og ser bare samtykket innsikt",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "Konferanse: arrangør, sponsor og offentlig nettside"
+ },
+ {
+  "ref": "purpose://event.participant.onboarding",
+  "tittel": "Komme i gang som deltaker via Butler",
+  "utfall": "Deltakeren beskriver formålet sitt, velger interesser og gir eller avslår samtykke til matching i én samtale",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "Arendalsuka butler-inngang (guidet onboarding)"
+ },
+ {
+  "ref": "purpose://event.participant.own-interests",
+  "tittel": "Deltakeren styrer egne interesser og formål",
+  "utfall": "Deltakeren ser, endrer og sletter interessene matching bruker",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "Arendalsuka deltakerprofil"
+ },
+ {
+  "ref": "purpose://event.participation.onboarding",
+  "tittel": "Kom i gang som deltaker på et arrangement",
+  "utfall": "Deltakeren har profil, interesser og samtykke på plass før programmet vises",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "copilot-gui",
+  "enhet": "Onboarding: conference-participant-v1 / arendalsuka-participant-v1"
+ },
+ {
+  "ref": "purpose://event.program.navigate",
+  "tittel": "Finne fram i programmet",
+  "utfall": "Deltakeren finner, filtrerer og lagrer arrangementer i sitt eget program",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "Arendalsuka deltakerprogram"
+ },
+ {
+  "ref": "purpose://event.publish",
+  "tittel": "Publisere et arrangement",
+  "utfall": "Arrangementet blir synlig i katalogen først når eieren publiserer, og kan trekkes tilbake",
+  "parentRef": "purpose://publication.publish-own-work",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "EventPlatform (publisere arrangementer)"
+ },
+ {
+  "ref": "purpose://event.registration",
+  "tittel": "Melde seg på et arrangement",
+  "utfall": "Deltakeren får bekreftet plass og kan melde seg av",
+  "parentRef": "purpose://reservation.time-and-place",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "ConferenceRegistrationCell (påmelding)"
+ },
+ {
+  "ref": "purpose://event.session-discussion.chat",
+  "tittel": "Snakke om en sesjon med andre deltakere",
+  "utfall": "Deltakere i samme sesjon kan skrive sammen etter eksplisitt invitasjon",
+  "parentRef": "purpose://event.participation",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "Arendalsuka deltakerchat"
+ },
+ {
+  "ref": "purpose://grounding.cell-intent-manifest",
+  "tittel": "Cellen forteller hva den er til for",
+  "utfall": "Explore-manifestet lister bare stabile purposeRefs (fra discovery.purposeRefs og descriptor), og fritekst går i purposeDescription.",
+  "parentRef": "purpose://grounding",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "ExploreManifest.Intent.purposeRefs"
+ },
+ {
+  "ref": "purpose://grounding.configuration-declares-purpose",
+  "tittel": "Konfigurasjonen sier hvilket formål den tjener",
+  "utfall": "Hver CellConfiguration har minst én purposeRef som finnes i Book 23 eller godkjent tre; fritekst er bare visningstekst.",
+  "parentRef": "purpose://grounding",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "CellConfigurationDiscovery (purpose / purposeDescription / purposeRefs)"
+ },
+ {
+  "ref": "purpose://grounding.runtime-purpose-ref",
+  "tittel": "Runtime-formål peker til kunnskapsbasen",
+  "utfall": "Hver Purpose-instans bærer purposeRef til en node i Book 23 eller godkjent tre.",
+  "parentRef": "purpose://grounding",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "Purpose (klasse, Perspective-modellen)"
+ },
+ {
+  "ref": "purpose://grounding.verify-action-plan",
+  "tittel": "Sjekk at en foreslått handling er trygg og mulig før den kjøres",
+  "utfall": "Planen har gyldig mål, tilganger og risiko, og en tørrkjøring er vist før noe skjer",
+  "parentRef": "purpose://grounding",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "ExecutablePurposeGroundingCell"
+ },
+ {
+  "ref": "purpose://gui.catalog.browse",
+  "tittel": "Bla i flatene jeg kan ta i bruk",
+  "utfall": "Brukeren finner og åpner en flate uten å kjenne navnet",
+  "parentRef": "purpose://gui.quality.functional-accessible",
+  "scope": "gui",
+  "spor": "copilot-gui",
+  "enhet": "Personal Co-Pilot approved catalog"
+ },
+ {
+  "ref": "purpose://gui.surface.author",
+  "tittel": "Lag eller endre en flate selv",
+  "utfall": "Brukeren har en flate som rendrer og er lagret som egen variant",
+  "parentRef": "purpose://digital-work",
+  "scope": "gui",
+  "spor": "copilot-gui",
+  "enhet": "CellConfiguration redigering (CellConfigurationStudio)"
+ },
+ {
+  "ref": "purpose://haven.network.health",
+  "tittel": "Hjemmelinjen holder seg frisk",
+  "utfall": "Varsel bare ved skadelig flom eller vedvarende tap, ikke ved vanlig metning",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "benk",
+  "spor": "benk",
+  "enhet": "NetworkSentinel (purpose://haven.network.health)"
+ },
+ {
+  "ref": "purpose://human-agency.exchange",
+  "tittel": "Handle, ansette og investere på like vilkår",
+  "utfall": "Personen kan kjøpe, selge, ansette eller investere med uttalt formål og uten skjult rangering av mennesker.",
+  "parentRef": "purpose://human-agency",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "commons purpose.buy / sell / hire / invest"
+ },
+ {
+  "ref": "purpose://human-agency.learn",
+  "tittel": "Personen lærer",
+  "utfall": "Personen finner og forstår kunnskap i eget tempo.",
+  "parentRef": "purpose://human-agency",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "commons purpose.learn / research"
+ },
+ {
+  "ref": "purpose://human-agency.resolve-admission-requirement",
+  "tittel": "Brukeren forstår hva som mangler for å slippe inn",
+  "utfall": "Brukeren ser hvilken betingelse som ikke er oppfylt (bevis, grant, vilkår) og hva hen kan gjøre, før nytt forsøk.",
+  "parentRef": "purpose://human-agency",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "ProvedClaimCondition hjelpekonfig"
+ },
+ {
+  "ref": "purpose://knowledge.docs-lookup",
+  "tittel": "Slå opp i dokumentasjonen",
+  "utfall": "Svaret viser til kilden det bygger på",
+  "parentRef": "purpose://knowledge",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «docs-rag»"
+ },
+ {
+  "ref": "purpose://knowledge.learn-with-ai-group",
+  "tittel": "Lær HAVEN sammen med flere KI-lærere",
+  "utfall": "Brukeren får forklaringer fra flere modeller side om side og ser hvem som sa hva",
+  "parentRef": "purpose://knowledge",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "HAVEN Teaching Group Chat"
+ },
+ {
+  "ref": "purpose://knowledge.map.visualize",
+  "tittel": "Se hvor ting er på et kart",
+  "utfall": "Relevante steder vises på kart med kilde",
+  "parentRef": "purpose://knowledge",
+  "scope": "gui",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «spatial-map»"
+ },
+ {
+  "ref": "purpose://knowledge.notes-and-links",
+  "tittel": "Eieren holder notater og lenker mellom dem",
+  "utfall": "Notater og rettede lenker lagres i eierens celle og kan søkes og vises som graf.",
+  "parentRef": "purpose://knowledge",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "VaultCell (notatgraf)"
+ },
+ {
+  "ref": "purpose://knowledge.reproducible-analysis",
+  "tittel": "Analyse som kan etterprøves",
+  "utfall": "Datasett fryses med hash, analysen kjøres avgrenset, og figur og resultat kan verifiseres byte for byte.",
+  "parentRef": "purpose://knowledge",
+  "scope": "benk",
+  "spor": "protokoll",
+  "enhet": "PyResearchScaffold DatasetCell"
+ },
+ {
+  "ref": "purpose://learning.supported-practice",
+  "tittel": "Lære ved å lage, med modellhjelp innen en grense",
+  "utfall": "Eleven får hjelp innen en dagsgrense, og læreren ser forbruk uten å se innholdet",
+  "parentRef": "purpose://human-agency",
+  "scope": "pers",
+  "spor": "domener",
+  "enhet": "Studentflater og Mistral-kvote (PDD)"
+ },
+ {
+  "ref": "purpose://order.goods-and-services",
+  "tittel": "bestille varer/mat",
+  "utfall": "",
+  "parentRef": "purpose://human-agency",
+  "scope": null,
+  "spor": "domener",
+  "domeneblader": [
+   "purpose://palazzo.guest.order-from-phone",
+   "purpose://palazzo.staff.take-order-at-table",
+   "purpose://publication.artwork.sell (selgersiden)"
+  ]
+ },
+ {
+  "ref": "purpose://organization.self-administered",
+  "tittel": "Organisasjonen administrerer seg selv uten globale roller",
+  "utfall": "Medlemskap er en tidsavgrenset avtale med eksakte kapabiliteter, og personens data ligger i personens entitet",
+  "parentRef": "purpose://governance",
+  "scope": "data",
+  "spor": "domener",
+  "enhet": "OrganizationScaffold (OrgScaffoldKit)"
+ },
+ {
+  "ref": "purpose://palazzo.actor.own-entity",
+  "tittel": "Hver aktør eier sin egen Palazzo-entitet",
+  "utfall": "Besøk, bestillinger, formål og interesser lagres bare i aktørens egen entitet, og bare aktøren eier den",
+  "parentRef": "purpose://self-determination.data.scope",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "PalazzoEntityCell"
+ },
+ {
+  "ref": "purpose://palazzo.articles.build-interest",
+  "tittel": "Artikler bygger gjestens egne interesser",
+  "utfall": "Gjestens reaksjon på en artikkel lagres som interesse eller formål i gjestens egen entitet",
+  "parentRef": "purpose://palazzo.family-belonging",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Sicilia-artikler"
+ },
+ {
+  "ref": "purpose://palazzo.family-belonging",
+  "tittel": "Palazzo: gjesten kjenner seg som familie",
+  "utfall": "Gjester ved Palazzo Comunale blir tatt imot riktig ut fra det de selv har delt, og huset holder ingenting om dem som de ikke kan se",
+  "parentRef": "purpose://human-agency",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Palazzo domenenode (kode-KB)"
+ },
+ {
+  "ref": "purpose://palazzo.guest.offer-from-own-interests",
+  "tittel": "Huset tilbyr noe som passer gjestens egne interesser",
+  "utfall": "Et tilbud vises bare når gjestens egne poster gir minst ett positivt treff, og en avvisning lukker tilbudet",
+  "parentRef": "purpose://recommendation.from-own-interests",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Signalgraf og signalmatching"
+ },
+ {
+  "ref": "purpose://palazzo.guest.order-from-phone",
+  "tittel": "Gjesten bestiller mat fra egen telefon",
+  "utfall": "Gjesten sender en bestilling fra egen telefon som når kjøkkenet uten at huset lagrer gjesten",
+  "parentRef": "purpose://order.goods-and-services",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Gjestebestilling fra egen telefon (PDD)"
+ },
+ {
+  "ref": "purpose://palazzo.guest.see-own-entity-and-access",
+  "tittel": "Gjesten ser sitt eget og hvem som har innsyn",
+  "utfall": "Gjesten ser på én skjerm husets løfte, sin egen entitet og hvilke avtaler som gir innsyn nå",
+  "parentRef": "purpose://self-determination.data.exercisability",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "PalazzoGuestShellCell + gjestekonfigurasjon"
+ },
+ {
+  "ref": "purpose://palazzo.guest.trustworthy-answers",
+  "tittel": "Gjesten får svar hun kan stole på",
+  "utfall": "Hvert svar har kilde og dato, og spørsmål om allergener og priser gir aldri et gjettet svar",
+  "parentRef": "purpose://palazzo.family-belonging",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Palazzo-conciergen (svar med kilder)"
+ },
+ {
+  "ref": "purpose://palazzo.house.query-own-numbers",
+  "tittel": "Huset spør sine egne tall",
+  "utfall": "Huset får summer og formler fra egne data, og rader deles bare med egen grant",
+  "parentRef": "purpose://palazzo.family-belonging",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "PalazzoSheetCell (husets regneark)"
+ },
+ {
+  "ref": "purpose://palazzo.integration.house-systems",
+  "tittel": "Palazzo snakker med husets egne systemer",
+  "utfall": "Kasse, bordbok og vaktliste lander i husets regneark uten at legitimasjon lagres i celler",
+  "parentRef": "purpose://palazzo.family-belonging",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Husets integrasjoner (OrderX, GastroPlanner, Planday)"
+ },
+ {
+  "ref": "purpose://palazzo.staff.guest-brief-from-consent",
+  "tittel": "Kelneren får gjestebrief bare fra det gjesten har delt",
+  "utfall": "Briefen viser delte fakta og «ikke delt» for resten; ingenting lagres hos kelneren",
+  "parentRef": "purpose://self-determination.data.use-purpose",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "PalazzoStaffShellCell (gjestebrief)"
+ },
+ {
+  "ref": "purpose://palazzo.staff.take-order-at-table",
+  "tittel": "Kelneren tar bestilling ved bordet",
+  "utfall": "Kelneren registrerer gjestens bestilling på egen eller delt enhet ved bordet",
+  "parentRef": "purpose://palazzo.family-belonging",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "palazzo.staff.serve-at-table (token «bordbestilling»)"
+ },
+ {
+  "ref": "purpose://palazzo.table.reserve",
+  "tittel": "Reservere bord uten at huset lagrer gjesten",
+  "utfall": "Et bord kan reserveres, endres og avbestilles uten dobbeltbooking, og huset lagrer verken navn eller kontaktdata",
+  "parentRef": "purpose://reservation.time-and-place",
+  "scope": "palazzo",
+  "spor": "domener",
+  "enhet": "Bordbestilling (PDD, kode på upushet gren)"
+ },
+ {
+  "ref": "purpose://personal-context.nearby-discovery",
+  "tittel": "Finn det som er relevant i nærheten",
+  "utfall": "Personen ser steder, media og tilstedeværelse i nærheten filtrert på uttalt formål, uten at egen posisjon lekker.",
+  "parentRef": "purpose://personal-context.semantic-state",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "SpatialProjectionCell"
+ },
+ {
+  "ref": "purpose://personal-context.weighted-purposes",
+  "tittel": "Co-Piloten husker hva jeg faktisk bruker den til, bare når jeg vil",
+  "utfall": "Bekreftede formål vektes privat; eieren kan slå av og slette alt lært",
+  "parentRef": "purpose://preference.owner-controlled",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "PerspectiveCell (CellScaffold, Butler-intensjon og formålslæring)"
+ },
+ {
+  "ref": "purpose://personal-work.reminder",
+  "tittel": "Bli minnet på noe til riktig tid",
+  "utfall": "Eieren får varsel på valgt tidspunkt, og påminnelsen kan endres eller slettes",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «reminder»"
+ },
+ {
+  "ref": "purpose://personal-work.todo-add",
+  "tittel": "Legg noe på oppgavelista mi",
+  "utfall": "Oppgaven står på eierens egen liste, eventuelt med frist",
+  "parentRef": "purpose://digital-work.coordinate",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «todo»"
+ },
+ {
+  "ref": "purpose://preference.owner-controlled.notification-devices",
+  "tittel": "Eieren bestemmer hvilke enheter som får varsler",
+  "utfall": "Eieren kan registrere, se og fjerne enheter som mottar varsler; et varsel går bare til enheter eieren har godkjent.",
+  "parentRef": "purpose://preference.owner-controlled",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "DeviceRegistrationCell (push-enheter)"
+ },
+ {
+  "ref": "purpose://project-work.work-items.capture",
+  "tittel": "Registrer en feil eller oppgave i et prosjekt",
+  "utfall": "Arbeidsposten er opprettet i riktig prosjekt med kilde",
+  "parentRef": "purpose://project-work.work-items",
+  "scope": "copilot",
+  "spor": "copilot-gui",
+  "enhet": "Butler-hjelper «work-item»"
+ },
+ {
+  "ref": "purpose://publication.artwork.sell",
+  "tittel": "Selge eget verk med lisensbevis",
+  "utfall": "Kjøperen får signert lisensbevis, og kunstneren får betalt etter egen pris",
+  "parentRef": "purpose://publication.publish-own-work",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "ArtistSalesChannel (selge kunstverk)"
+ },
+ {
+  "ref": "purpose://publication.managed-artist-import",
+  "tittel": "Publisere for en artist som ikke har bruker ennå",
+  "utfall": "Artisten kan senere ta over verket og alt som er lagret om det",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "ManagedArtistImport (artist uten bruker)"
+ },
+ {
+  "ref": "purpose://publication.music.release",
+  "tittel": "Gi ut egen musikk",
+  "utfall": "Artisten gir ut et spor eller album med metadata, pris og beskyttet avspilling, og kan trekke det tilbake",
+  "parentRef": "purpose://publication.publish-own-work",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "Musikkpubliseringskonsollen"
+ },
+ {
+  "ref": "purpose://publication.page",
+  "tittel": "Publisere en side om deg, prosjektet eller organisasjonen",
+  "utfall": "Siden blir offentlig på egen adresse først når eieren publiserer eksplisitt",
+  "parentRef": "purpose://publication.publish-own-work",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "Publication (sidebyggeren)"
+ },
+ {
+  "ref": "purpose://publication.publish-own-work",
+  "tittel": "Publisere eget verk",
+  "utfall": "Eieren bestemmer hva som blir offentlig, i hvilken rekkefølge og form, og kan trekke det tilbake",
+  "parentRef": "purpose://human-agency",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "Musikk-PDD-er (album-felles-cover, musikkstatistikk, innholdsvern-lyd, rekkefolge-publisert-liste)"
+ },
+ {
+  "ref": "purpose://publication.shared-collection",
+  "tittel": "Dele media i en invitert samling",
+  "utfall": "Inviterte legger til referanser uten at rådata kopieres inn i flaten",
+  "parentRef": "purpose://publication.publish-own-work",
+  "scope": "publ",
+  "spor": "domener",
+  "enhet": "Delt mediesamling"
+ },
+ {
+  "ref": "purpose://recommendation.from-own-interests",
+  "tittel": "anbefale fra egne interesser",
+  "utfall": "",
+  "parentRef": "purpose://personal-context.semantic-state",
+  "scope": null,
+  "spor": "domener",
+  "domeneblader": [
+   "purpose://palazzo.guest.offer-from-own-interests",
+   "purpose://event.agenda.recommendation",
+   "purpose://event.privacy-preserving-networking"
+  ]
+ },
+ {
+  "ref": "purpose://reservation.time-and-place",
+  "tittel": "reservere tid/plass",
+  "utfall": "",
+  "parentRef": "purpose://human-agency",
+  "scope": null,
+  "spor": "domener",
+  "domeneblader": [
+   "purpose://palazzo.table.reserve",
+   "purpose://event.registration",
+   "purpose://event.meeting.draft-request"
+  ]
+ },
+ {
+  "ref": "purpose://scaffold.join",
+  "tittel": "Bli med i eller installere et scaffold",
+  "utfall": "En ny maskin eller person kommer inn i et navngitt scaffold med eierbundet nøkkel og eksakt valgt artefakt",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "prot",
+  "spor": "domener",
+  "enhet": "sprout: installere og bli med i scaffold"
+ },
+ {
+  "ref": "purpose://scaffold.operations.local-storage-and-index",
+  "tittel": "Lokal lagring og indeks for eierens data",
+  "utfall": "Vault og GraphIndex lagrer og finner eierens data lokalt uten ekstern tjeneste.",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "EntityAtlas-deskriptorer (CellBase)"
+ },
+ {
+  "ref": "purpose://scaffold.operations.owner-bootstrap",
+  "tittel": "Scaffoldet får en stabil eier ved første oppstart",
+  "utfall": "Første installasjon gir én eier som kan bevises, og samme flate er startpunkt for senere lenking.",
+  "parentRef": "purpose://scaffold.operations",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "Scaffold setup og identity linking (CellConfiguration)"
+ },
+ {
+  "ref": "purpose://self-determination.data.duration.consent-receipt",
+  "tittel": "Et samtykke har en kvittering og kan trekkes",
+  "utfall": "Hvert samtykke lagres med kvittering som viser hva, til hvem og hvor lenge, og kan trekkes med ny kvittering.",
+  "parentRef": "purpose://self-determination.data.duration",
+  "scope": "konf",
+  "spor": "korr-data",
+  "enhet": "ConsentReceiptCell (samtykkekvitteringer)"
+ },
+ {
+  "ref": "purpose://self-determination.data.duration.relationship-expiry",
+  "tittel": "Eieren varsles før relasjonen slettes",
+  "utfall": "Før utløp får hver part et varsel med frist og to signerte valg (forleng, slett nå med kvittering); ingenting slettes uten at varselet er levert.",
+  "parentRef": "purpose://self-determination.data.duration",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "Varsel om utløpende relasjon"
+ },
+ {
+  "ref": "purpose://self-determination.data.duration.spatial-publication",
+  "tittel": "Posisjon deles bare så lenge eieren vil",
+  "utfall": "En stedspublisering har utløp og kan trekkes tilbake, og forsvinner fra søk når den utløper.",
+  "parentRef": "purpose://self-determination.data.duration",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "SpatialRegistryCell / SpatialArtifactCell"
+ },
+ {
+  "ref": "purpose://self-determination.data.entity-anchor",
+  "tittel": "Entitetens data endres bare med eierbevis og etterlater spor",
+  "utfall": "Lesing og skriving krever bevis mot denne entiteten; hver endring har spor og formål; ukjent formål avvises.",
+  "parentRef": "purpose://self-determination.data",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "EntityAnchorCell"
+ },
+ {
+  "ref": "purpose://self-determination.data.exercisability.agreement-workbench",
+  "tittel": "Eieren kan lese, endre og forstå en avtale før den gjelder",
+  "utfall": "En avtale bygges fra mal, grants og betingelser vises både i vanlig språk og maskinlesbart, og ingenting gjelder før eieren signerer.",
+  "parentRef": "purpose://self-determination.data.exercisability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "AgreementWorkbench"
+ },
+ {
+  "ref": "purpose://self-determination.data.exercisability.entity-studio",
+  "tittel": "Eieren ser og retter sine egne entitetsdata",
+  "utfall": "Eieren ser entitetsdata, relasjoner og avtaler og endrer dem bare via eksplisitt utkast og bruk.",
+  "parentRef": "purpose://self-determination.data.exercisability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "EntityStudio"
+ },
+ {
+  "ref": "purpose://self-determination.data.guardian-approval",
+  "tittel": "Foresatt godkjenner for et barn",
+  "utfall": "Ingenting om eller av en mindreårig deles før en foresatt har godkjent, og godkjenningen kan trekkes tilbake",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "data",
+  "spor": "domener",
+  "enhet": "Foresattes samtykke (OrgPolicy R6) og foresattes godkjenning (spillverksted)"
+ },
+ {
+  "ref": "purpose://self-determination.data.locality.blind-relationship-host",
+  "tittel": "Relasjoner kan huses av en vert som verken leser eller slipper inn",
+  "utfall": "En vert lagrer konvolutter og deltakerbeskrivelser varig; den har ingen eiernøkkel, ser aldri klartekst og kan ikke utstede grants.",
+  "parentRef": "purpose://self-determination.data.locality",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "CorrespondenceRelationshipHost / HostedCorrespondenceCell"
+ },
+ {
+  "ref": "purpose://self-determination.data.locality.choose-storage-service",
+  "tittel": "Eieren velger hvor filene lagres",
+  "utfall": "Eieren ser tilgjengelige tjenester med region, pris og begrensninger og kan bytte uten ny kode; filer lagret før byttet kan fortsatt leses.",
+  "parentRef": "purpose://self-determination.data.locality",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "StorageServiceRegistryCell (tjenesteregister)"
+ },
+ {
+  "ref": "purpose://self-determination.data.locality.owner-attach",
+  "tittel": "Entitetsutvidelser lagres kryptert der eieren har festet dem",
+  "utfall": "Utvidelser lagres kryptert til eieren og kan bare åpnes med eierens nøkkel.",
+  "parentRef": "purpose://self-determination.data.locality",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "OwnerAttachEncryptedStore"
+ },
+ {
+  "ref": "purpose://self-determination.data.locality.persist-via-storage-cell",
+  "tittel": "Filer lagres gjennom lagringscellen, ikke på verten",
+  "utfall": "En fil sendes til konfigurert tjeneste og gir referanse med sha256 og størrelse; vertens disk vokser ikke.",
+  "parentRef": "purpose://self-determination.data.locality",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "ObjectStorageAdapterCell (lagringscelle)"
+ },
+ {
+  "ref": "purpose://self-determination.data.manner.preview-before-processing",
+  "tittel": "Se hva som skjer med persondata før det skjer",
+  "utfall": "Forslag, kilder, planlagte eksterne kall og lagringstid vises, og Entity-lagring og deling er separate valg før noe utføres.",
+  "parentRef": "purpose://self-determination.data.manner",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "PersonalDataTrustPackage"
+ },
+ {
+  "ref": "purpose://self-determination.data.recipients.contract",
+  "tittel": "Kontrakten avgjør hvem som får hva",
+  "utfall": "En utstedt Contract binder subjekt, domene, varighet og avtalens formål i én signatur; tilbakekalling stopper videre bruk.",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "Contract (signaturePurpose)"
+ },
+ {
+  "ref": "purpose://self-determination.data.recipients.correspondence-approval",
+  "tittel": "Eieren avgjør hvem som får korrespondere",
+  "utfall": "Hver ventende forespørsel vises med principal, nøkkelfingeravtrykk og omfang, og avgjøres av eieren fra hvilken som helst av hans enheter; avslag og godkjenning gir kvittering.",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "Korrespondanse-godkjenning (CellConfiguration)"
+ },
+ {
+  "ref": "purpose://self-determination.data.recipients.correspondence-grant",
+  "tittel": "Korrespondanseavtalen gir bare fire meldingsoperasjoner",
+  "utfall": "En motpart kan liste, lese, sende og kvittere i én relasjon og ingenting annet; alt utenfor de fire avvises av resolveren.",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "korr",
+  "spor": "korr-data",
+  "enhet": "CorrespondenceAgreementTemplates"
+ },
+ {
+  "ref": "purpose://self-determination.data.recipients.group-membership",
+  "tittel": "Gruppen avgjør selv hvem som er medlem",
+  "utfall": "En moderator kan ta inn medlemmer etter gruppens styringsregel; medlemsbevis kan trekkes tilbake.",
+  "parentRef": "purpose://self-determination.data.recipients",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "OrganizationVault / OwnershipAgreement / GovernancePolicy"
+ },
+ {
+  "ref": "purpose://self-determination.data.scope.keypath-grant",
+  "tittel": "Tilgang avgrenset til felt og handling",
+  "utfall": "Hver grant navngir keypath og rwxs-rettighet og arver avtalens formål; ingen grant gjelder uten et formål.",
+  "parentRef": "purpose://self-determination.data.scope",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "Grant"
+ },
+ {
+  "ref": "purpose://self-determination.data.use-purpose.agreement-declares-purpose",
+  "tittel": "Avtalen sier hva tilgangen er til for",
+  "utfall": "Hver Agreement har ett primærformål (purpose://) som eieren aksepterte; signert sammen med grants, og et nytt formål krever ny avtale.",
+  "parentRef": "purpose://self-determination.data.use-purpose",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "Agreement"
+ },
+ {
+  "ref": "purpose://self-determination.data.use-purpose.purpose-condition",
+  "tittel": "Formålsbetingelse i avtalen",
+  "utfall": "En Condition av type 'purpose' er oppfylt bare når kallet oppgir et purposeRef som er lik (eller eksplisitt tillatt etterkommer av) avtalens formål; ukjent eller manglende formål gir nei.",
+  "parentRef": "purpose://self-determination.data.use-purpose",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "ConditionType / Condition (9 typer)"
+ },
+ {
+  "ref": "purpose://self-determination.data.use-purpose.recording-consent",
+  "tittel": "Ingen opptak uten at alle deltakere har samtykket",
+  "utfall": "Opptak starter bare med kvittering fra hver deltaker, og hver deltaker kan stoppe det.",
+  "parentRef": "purpose://self-determination.data.use-purpose",
+  "scope": "prot",
+  "spor": "korr-data",
+  "enhet": "MeetingConsentSession (samtykke til opptak)"
+ },
+ {
+  "ref": "purpose://self-determination.data.use-purpose.resolver-enforces",
+  "tittel": "Resolveren nekter bruk uten formål",
+  "utfall": "Et kall uten gyldig purposeRef, eller med formål utenfor kontraktens, avvises av resolveren og logges.",
+  "parentRef": "purpose://self-determination.data.use-purpose",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "CellResolver"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.agent-enrollment",
+  "tittel": "Agentens identitet er stabil og kan bevises",
+  "utfall": "Agenten har én stabil identitet og utsteder signerte innrulleringsattester som en annen part kan verifisere uten å stole på lageret.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "AgentIdentityCell"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.genesis-seal",
+  "tittel": "Første kjøring forsegler entiteten til den som startet den",
+  "utfall": "Ankeret festes til initiatorens nøkkel med en signert lenke som kan verifiseres uten å stole på lageret.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "EntityGenesis"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.owner-held-keys",
+  "tittel": "Nøklene som beviser hvem du er, ligger hos deg",
+  "utfall": "Signering og åpning skjer med nøkler i eierens egen vault; ingen tjener eller felles register holder eller utsteder dem.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "IdentityVaultProtocol"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.portable-receipt",
+  "tittel": "Brukeren får en kvittering hun kan ta med seg",
+  "utfall": "Hver behandling gir en signert kvittering som kan verifiseres uten tjenesten som laget den.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "TrustPacketWorkbench"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.same-entity-link",
+  "tittel": "Flere enheter kan opptre som samme entitet etter bevis",
+  "utfall": "En identitet handler som entiteten bare etter verifisert fullføring med eierens godkjenning; registeret er lokalt for runtime og kan ikke fylles utenfra.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "IdentityLinkRegistry / IdentityLinkCompletion"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.signed-statement",
+  "tittel": "Sende et signert utsagn en mottaker kan verifisere",
+  "utfall": "Et utsagn signeres for én mottaker med utløp og nonce, og mottakeren kan verifisere avsender og innhold uten å kontakte avsender.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "AgentSignatureStatement (signerte utsagn)"
+ },
+ {
+  "ref": "purpose://self-determination.data.verifiability.trusted-issuer",
+  "tittel": "Bevis fra godkjent utsteder",
+  "utfall": "Et bevis godtas bare når utstederen står på gruppens liste over godkjente utstedere.",
+  "parentRef": "purpose://self-determination.data.verifiability",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "TrustedIssuerCell gruppeentitet-betingelse"
+ },
+ {
+  "ref": "purpose://test.acceptance.event-role-story",
+  "tittel": "Rollehistorier for konferansen",
+  "utfall": "Hver rolle når sitt formål i en kjørbar historie med readiness-sjekk",
+  "parentRef": "purpose://test.acceptance",
+  "scope": "konf",
+  "spor": "domener",
+  "enhet": "ConferenceDemoStoryCell"
+ },
+ {
+  "ref": "purpose://test.acceptance.skeleton-purpose-coverage",
+  "tittel": "Hvert klikkbart element tjener flatens formål",
+  "utfall": "En test går gjennom interaktive elementer og bekrefter at purposeRef finnes og er etterkommer av flatens CellConfiguration.purposeRefs.",
+  "parentRef": "purpose://test.acceptance",
+  "scope": "gui",
+  "spor": "protokoll",
+  "enhet": "SkeletonModifiers.purposeRef (skeleton-formålskontrakt)"
+ },
+ {
+  "ref": "purpose://validation.cross-runtime-parity",
+  "tittel": "Protokollen virker likt i flere språk",
+  "utfall": "Python-runtime består samme kontrakt- og bro-tester som Swift-runtime.",
+  "parentRef": "purpose://validation",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "PyResearchScaffold RuntimeCell / ResearchRuntime"
+ },
+ {
+  "ref": "purpose://validation.goal-evaluation",
+  "tittel": "Målt om et formål er oppfylt",
+  "utfall": "For hvert GoalDefinition med gyldig purposeRef rapporterer cellen oppfylt/i fare/blokkert ut fra bevis.",
+  "parentRef": "purpose://validation",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "GoalEvaluationCell"
+ },
+ {
+  "ref": "purpose://value-and-commons.paid-access",
+  "tittel": "Betalt tilgang gir bare det som er betalt for",
+  "utfall": "Et betalingsbevis åpner én ressurs i avtalt tid og ingenting mer.",
+  "parentRef": "purpose://value-and-commons",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "DiMyAccessRuntimeCell"
+ },
+ {
+  "ref": "purpose://value-and-commons.payment-reconciliation",
+  "tittel": "Betaling og brukskvote kan etterprøves",
+  "utfall": "Captured beløp, intern kreditering og brukskvote vises med avvik og datadekning, uten å hevde komplett regnskap.",
+  "parentRef": "purpose://value-and-commons",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "PaymentAccountingProjectionCell"
+ },
+ {
+  "ref": "purpose://value-and-commons.price-visible-before-use",
+  "tittel": "Prisen er kjent før brukeren bestemmer seg",
+  "utfall": "Pris og grunnlag vises før en betalt handling, og en handling koster aldri mer enn vist pris.",
+  "parentRef": "purpose://value-and-commons",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "DiMyPricingPolicyCell"
+ },
+ {
+  "ref": "purpose://value-and-commons.sdg",
+  "tittel": "Bærekraftsmål som formål",
+  "utfall": "Hver SDG-term mappes til en Book 23-node under value-and-commons.",
+  "parentRef": "purpose://value-and-commons",
+  "scope": "prot",
+  "spor": "protokoll",
+  "enhet": "commons haven.sdg (45 termer)"
+ },
+ {
+  "ref": "purpose://value-and-commons.value-flow-transparency",
+  "tittel": "Se hvor verdien går",
+  "utfall": "Verdiflyt mellom deltakere vises med kilde, uten persondata ut over avtalen.",
+  "parentRef": "purpose://value-and-commons",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "ValueFlowViewerCell"
+ },
+ {
+  "ref": "purpose://value-and-commons.wallet",
+  "tittel": "Eieren holder og bruker forhåndsbetalt verdi",
+  "utfall": "Saldo er bundet til én mint-nøkkel, synlig for eieren, og kan bare brukes med eierens signatur.",
+  "parentRef": "purpose://value-and-commons",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "DiMyWalletRuntimeCell"
+ },
+ {
+  "ref": "purpose://value-and-commons.wallet-top-up",
+  "tittel": "Fylle på lommeboken",
+  "utfall": "Påfyll går via godkjent betalingstjeneste og vises som kreditering med kvittering.",
+  "parentRef": "purpose://value-and-commons.wallet",
+  "scope": "data",
+  "spor": "korr-data",
+  "enhet": "PaymentResolutionSupport (påfyll)"
+ },
+ {
+  "ref": "purpose://workbench-assistant",
+  "tittel": "Arbeidsbenk-assistenten (mønster)",
+  "utfall": "Enhver arbeidsbenk kan ta i bruk assistenten med en profil: forslag først, mennesket bestemmer",
+  "parentRef": "purpose://digital-work",
+  "scope": "benk",
+  "spor": "domener",
+  "enhet": "Arbeidsbenk-assistent og verktøybibliotek i Book 23"
+ }
+]

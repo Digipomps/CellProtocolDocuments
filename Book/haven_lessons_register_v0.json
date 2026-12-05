@@ -936,7 +936,7 @@
       "lessonRef": "lesson.read-origin-main-before-writing-a-mechanism",
       "date": "2026-09-22",
       "severity": "major",
-      "symptom": "Runde 1 av PDD_entitetsdata skrev en egen resolver for lenkede identiteter (EntityLinkAuthorizer, ny CellAuthorizationPath.linkedIdentity, ny hook pa GeneralCell). Da patchen ble lagt mot origin/main viste det seg at IdentityLinkRegistry og GeneralCell.authorizationEvidence allerede gjorde det samme, landet av en annen oppgave (purpose://candidate.entity-link.resolver-honours-link). Hele resolveren ble forkastet.",
+      "symptom": "Runde 1 av PDD_entitetsdata skrev en egen resolver for lenkede identiteter (EntityLinkAuthorizer, ny CellAuthorizationPath.linkedIdentity, ny hook pa GeneralCell). Da patchen ble lagt mot origin/main viste det seg at IdentityLinkRegistry og GeneralCell.authorizationEvidence allerede gjorde det samme, landet av en annen oppgave (purpose://entity-link.resolver-honours-link). Hele resolveren ble forkastet.",
       "cause": "Kildene ble lest fra den lokale grenen som var sjekket ut (pdd/tillitspakke-agentflaate), 70-100 linjer bak main i akkurat de filene. Formalsspesifikasjonens brief-audit sa «retrieved» om noe som var lest fra feil revisjon. En mekanisme som finnes pa main er usynlig fra en gammel gren.",
       "prevention": "Brief-audit skal si HVILKEN revisjon noe ble lest fra, og for et formal som skal endre en mekanisme skal kilden vaere origin/main (git show origin/main:<fil>), ikke utsjekket. Preflight-skriptet sjekker na at patchen passer mot origin/main i et eget worktree for noe legges pa. Og: for du skriver en mekanisme, grep pa main etter navnet pa det den skal gjore (her: sameEntity, linkedIdentity) - ikke bare etter typen du planlegger a lage.",
       "purposeRefs": [
@@ -1226,7 +1226,7 @@
       "cause": "CellTextView i CellProtocol-versjonen HAVEN-bygget brukte (957d65f, tilstanden fra 16.09) legger teksten i .frame(maxWidth: .infinity, alignment: .center) før modifikatorene, og VStack/HStack er .center. hAlignment virker bare på rammen utenpå. Paritetsendringen som gjør den venstrestilt (6218ed5/fa7982d, portet som 410a0c6 i codex/prod-complete-20260917) var ikke med.",
       "prevention": "Før en skisse godkjennes: finn CellProtocol-committen HAVEN-bygget bruker, les hvordan Text/VStack/HStack rendres der, og list i §3 hva den ikke kan (her: venstrestilt tekst). Et HTML-bilde er ikke bevis for at rendreren kan det samme.",
       "purposeRefs": [
-        "purpose://candidate.testflyt-verktoycelle.haven-lenke-begge-veier"
+        "purpose://testflyt-verktoycelle.haven-lenke-begge-veier"
       ],
       "tags": [
         "gui",
@@ -1246,7 +1246,7 @@
       "cause": "applySkeletonModifiers bruker maxHeight: maxH ?? .infinity når maxWidthInfinity er satt, så elementet blir strekkbart også i høyden. Hvorfor det presser teksten i en LazyVStack-rad er ikke kartlagt.",
       "prevention": "Ikke sett maxWidthInfinity på elementer i listerader. Se etter «…» i skjermbildet av hver rad med lang tekst, i et smalt vindu.",
       "purposeRefs": [
-        "purpose://candidate.testflyt-verktoycelle.haven-lenke-begge-veier"
+        "purpose://testflyt-verktoycelle.haven-lenke-begge-veier"
       ],
       "tags": [
         "gui",
@@ -1265,7 +1265,7 @@
       "cause": "HStack med wrap (FlowLayout) gir hvert element sin ideelle bredde (sizeThatFits(.unspecified)) og bryter aldri tekst i et element.",
       "prevention": "Knapper i vanlig HStack, som kan krympe og bryte teksten; wrap bare for korte merkelapper. Se på flaten i et smalt vindu før den vises fram.",
       "purposeRefs": [
-        "purpose://candidate.testflyt-verktoycelle.haven-lenke-begge-veier"
+        "purpose://testflyt-verktoycelle.haven-lenke-begge-veier"
       ],
       "tags": [
         "gui",
@@ -1284,7 +1284,7 @@
       "cause": "En tom List eller en tom Text tar fortsatt plass i en VStack og får mellomrom på begge sider (i tillegg til faste høyder på listene); en rad som er skjult med scope: .item tar ingen plass.",
       "prevention": "Én liste per kort, der cellen bestemmer radene (`kind`) og en rad med en kort linje står der det ellers ville vært tomt. Ingen faste høyder på lister, og ingen tekst på toppnivå som kan bli tom.",
       "purposeRefs": [
-        "purpose://candidate.testflyt-verktoycelle.haven-lenke-begge-veier"
+        "purpose://testflyt-verktoycelle.haven-lenke-begge-veier"
       ],
       "tags": [
         "gui",
@@ -1339,7 +1339,7 @@
       "cause": "Tekstfeltet sender .string(tekst) til targetKeypath; extension.beginRequest leste bare {audience: …}.",
       "prevention": "For hvert tekstfelt: en kontraktstest som sender feltets egen payload (.string) til targetKeypath og venter et svar som ikke er feil.",
       "purposeRefs": [
-        "purpose://candidate.testflyt-verktoycelle.haven-lenke-begge-veier"
+        "purpose://testflyt-verktoycelle.haven-lenke-begge-veier"
       ],
       "tags": [
         "gui",

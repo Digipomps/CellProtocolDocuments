@@ -57,16 +57,16 @@ class PurposeTreeTests(unittest.TestCase):
         self.assertEqual(tree["title"], "eksempel")
         self.assertEqual(tree["anchorRef"], "purpose://human-agency")
         self.assertEqual(tree["anchorNote"], "felles lesing")
-        self.assertEqual(tree["rootRef"], "purpose://candidate.eksempel.root")
+        self.assertEqual(tree["rootRef"], "purpose://eksempel.root")
         refs = {n["code"]: n["ref"] for n in tree["nodes"]}
         self.assertEqual(refs, {
-            "ex.root": "purpose://candidate.eksempel.root",
-            "ex.read": "purpose://candidate.eksempel.read",
-            "ex.read.share": "purpose://candidate.eksempel.read.share-link",
-            "ex.read.mark": "purpose://candidate.eksempel.read.mark",
+            "ex.root": "purpose://eksempel.root",
+            "ex.read": "purpose://eksempel.read",
+            "ex.read.share": "purpose://eksempel.read.share-link",
+            "ex.read.mark": "purpose://eksempel.read.mark",
         })
         mark = next(n for n in tree["nodes"] if n["code"] == "ex.read.mark")
-        self.assertEqual(mark["parentRef"], "purpose://candidate.eksempel.read")
+        self.assertEqual(mark["parentRef"], "purpose://eksempel.read")
         self.assertEqual(mark["outcome"], "Et merket avsnitt kan siteres")
         self.assertEqual(mark["verifier"], "T-A2")
         self.assertEqual(mark["status"], "candidate")
@@ -93,10 +93,10 @@ class PurposeTreeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tree, notes = pt.parse_spec_with_notes(make_pdd(tmp, spec), packages_path=os.devnull)
         by_ref = {n["ref"]: n for n in tree["nodes"]}
-        self.assertEqual(tree["rootRef"], "purpose://candidate.eksempel.root")
-        self.assertEqual(by_ref["purpose://candidate.eksempel.read"]["parentRef"], tree["rootRef"])
-        self.assertEqual(by_ref["purpose://candidate.eksempel.read.mark"]["parentRef"],
-                         "purpose://candidate.eksempel.read")
+        self.assertEqual(tree["rootRef"], "purpose://eksempel.root")
+        self.assertEqual(by_ref["purpose://eksempel.read"]["parentRef"], tree["rootRef"])
+        self.assertEqual(by_ref["purpose://eksempel.read.mark"]["parentRef"],
+                         "purpose://eksempel.read")
         self.assertTrue(any(n.startswith("ex.read:") and "under roten" in n for n in notes), notes)
 
     def test_headings_become_branches_when_a_table_has_no_parent_column(self):
@@ -121,10 +121,10 @@ class PurposeTreeTests(unittest.TestCase):
             tree, notes = pt.parse_spec_with_notes(make_pdd(tmp, spec, name="PDD_nokkel_2026-09-12"),
                                                    packages_path=os.devnull)
         by_ref = {n["ref"]: n for n in tree["nodes"]}
-        branch = by_ref["purpose://candidate.nokkel.myndigheten-er-en-celle"]
+        branch = by_ref["purpose://nokkel.myndigheten-er-en-celle"]
         self.assertEqual(branch["title"], "Myndigheten er en celle")
         self.assertEqual(branch["parentRef"], tree["rootRef"])
-        self.assertEqual(by_ref["purpose://candidate.nokkel.grant-is-owned"]["parentRef"], branch["ref"])
+        self.assertEqual(by_ref["purpose://nokkel.grant-is-owned"]["parentRef"], branch["ref"])
         self.assertEqual(tree["anchorRef"], "purpose://access.audit.privacy")
         self.assertIsNone(pt.validation_problem(tree))
 
@@ -151,14 +151,14 @@ class PurposeTreeTests(unittest.TestCase):
             tree, notes = pt.parse_spec_with_notes(make_pdd(tmp, spec, name="PDD_godkjenninger_2026-10-07"),
                                                    packages_path=os.devnull)
         by_ref = {n["ref"]: n for n in tree["nodes"]}
-        root = "purpose://candidate.workbench-approvals.control"
+        root = "purpose://workbench-approvals.control"
         self.assertEqual(tree["rootRef"], root)
         self.assertEqual(tree["anchorRef"], "purpose://human-agency")
-        self.assertEqual(by_ref["purpose://candidate.workbench-approvals.find"]["parentRef"], root)
-        self.assertEqual(by_ref["purpose://candidate.workbench-approvals.decide"]["parentRef"], root)
-        self.assertEqual(by_ref["purpose://candidate.workbench-approvals.privacy"]["parentRef"], root)
-        self.assertIn("purpose://access.audit.privacy", by_ref["purpose://candidate.workbench-approvals.privacy"]["why"])
-        self.assertNotIn("purpose://candidate.workbench-approvals.ignored", by_ref)
+        self.assertEqual(by_ref["purpose://workbench-approvals.find"]["parentRef"], root)
+        self.assertEqual(by_ref["purpose://workbench-approvals.decide"]["parentRef"], root)
+        self.assertEqual(by_ref["purpose://workbench-approvals.privacy"]["parentRef"], root)
+        self.assertIn("purpose://access.audit.privacy", by_ref["purpose://workbench-approvals.privacy"]["why"])
+        self.assertNotIn("purpose://workbench-approvals.ignored", by_ref)
         self.assertEqual(len(tree["nodes"]), 4)
         self.assertTrue(any("access.audit.privacy" in n for n in notes), notes)
         self.assertTrue(any("mer enn én gang" in n for n in notes), notes)
@@ -191,12 +191,12 @@ class PurposeTreeTests(unittest.TestCase):
             tree, notes = pt.parse_spec_with_notes(make_pdd(tmp, spec, name="PDD_bibliotek_2026-10-07"),
                                                    packages_path=str(path))
         by_ref = {n["ref"]: n for n in tree["nodes"]}
-        self.assertEqual(tree["rootRef"], "purpose://candidate.bibliotek.root")
+        self.assertEqual(tree["rootRef"], "purpose://bibliotek.root")
         self.assertTrue(any("ingen rot" in n for n in notes), notes)
         self.assertEqual(by_ref["purpose://quality.build-and-regression"]["parentRef"], tree["rootRef"])
-        self.assertEqual(by_ref["purpose://candidate.bibliotek.restore"]["parentRef"],
+        self.assertEqual(by_ref["purpose://bibliotek.restore"]["parentRef"],
                          "purpose://quality.build-and-regression")
-        branch = by_ref["purpose://candidate.bibliotek.pkg.std"]
+        branch = by_ref["purpose://bibliotek.pkg.std"]
         visible = by_ref["purpose://quality.work-is-visible"]
         self.assertEqual(visible["parentRef"], branch["ref"])
         self.assertEqual(visible["reused"], "purpose://quality.work-is-visible")
@@ -214,8 +214,8 @@ class PurposeTreeTests(unittest.TestCase):
             tree["revision"] = 3
             tree["nodes"] = [n for n in tree["nodes"] if n["code"] != "ex.read.mark"]
             tree["nodes"][1]["title"] = "Alle har boken på telefonen"
-            tree["nodes"].append({"ref": "purpose://candidate.eksempel-2026-10-22.boken-kan-lanes-ut",
-                                  "parentRef": "purpose://candidate.eksempel.read", "title": "Boken kan lånes ut",
+            tree["nodes"].append({"ref": "purpose://eksempel-2026-10-22.boken-kan-lanes-ut",
+                                  "parentRef": "purpose://eksempel.read", "title": "Boken kan lånes ut",
                                   "status": "candidate"})
             exported = Path(tmp, "export.json")
             exported.write_text(json.dumps({"selected": {"id": tree["id"], "revision": 3, "tree": tree}}), encoding="utf-8")
@@ -227,7 +227,7 @@ class PurposeTreeTests(unittest.TestCase):
         self.assertIn("## Lagt til", text)
         self.assertIn("boken-kan-lanes-ut", text)
         self.assertIn("## Fjernet", text)
-        self.assertIn("purpose://candidate.eksempel.read.mark", text)
+        self.assertIn("purpose://eksempel.read.mark", text)
         self.assertIn('title: "Alle har boken" → "Alle har boken på telefonen"', text)
 
     def test_unchanged_export_says_so(self):

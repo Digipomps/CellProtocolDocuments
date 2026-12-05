@@ -70,10 +70,22 @@ def all_purpose_refs(kb, pk):
 
 def composition_context(kb, pk, taskdir=None):
     """Combine definitions without changing canonical nodes or inventing defaults."""
-    nodes = list(kb.get("nodes", []))
+    # Kandidater og utgåtte noder fra andre PDD-er er ikke kanoniske og skal ikke påvirke portene
+    # til en oppgave; de står i registeret for oppslag og godkjenning (én skrivemåte, 2026-12-04).
+    nodes = [n for n in kb.get("nodes", []) if n.get("status") not in ("candidate", "retired")]
     documents = [kb, pk]
+    # Pakkeformålene står også i Book 23 (én skrivemåte, ett register). Pakken er kilden for sin egen
+    # node, så kopien i Book 23 byttes ut med pakkens definisjon i stedet for å telles to ganger.
+    index = {n.get("purposeRef"): i for i, n in enumerate(nodes)}
     for package in pk.get("packages", []):
-        nodes.extend(package.get("purposes", []))
+        for purpose in package.get("purposes", []):
+            at = index.get(purpose.get("purposeRef"))
+            if at is not None and (nodes[at].get("provenance") or {}).get("source") == "Book/haven_purpose_packages_v0.json":
+                merged = dict(nodes[at])
+                merged.update(purpose)
+                nodes[at] = merged
+            else:
+                nodes.append(purpose)
     task = {}
     load_errors = []
     if taskdir:
@@ -166,6 +178,8 @@ def validate(taskdir=None):
             if ir not in refs:
                 errors.append(f"{pref}: inheritedPurposeRef '{ir}' finnes ikke")
 
+    from purpose_notation import Notation, NotationError
+    notation = Notation(nodes=kb.get("nodes", []))
     for l in ls["lessons"]:
         lref = l.get("lessonRef", "?")
         for key in ls["entryRules"]["required"]:
@@ -173,7 +187,12 @@ def validate(taskdir=None):
                 errors.append(f"{lref}: mangler '{key}'")
         for pr in l.get("purposeRefs", []):
             if pr not in refs:
-                errors.append(f"{lref}: purposeRef '{pr}' finnes ikke")
+                try:
+                    canon = notation.normalize(pr)
+                except NotationError as exc:
+                    errors.append(f"{lref}: purposeRef '{pr}' finnes ikke ({exc.code})")
+                else:
+                    warnings.append(f"{lref}: purposeRef '{pr}' er gammel form; skriv '{canon}'")
         if l.get("cause", "").strip().lower() in ("", "?"):
             warnings.append(f"{lref}: cause er tom — skriv 'ukjent' eksplisitt")
 
@@ -384,9 +403,9 @@ Oppgavemappe: `{dirname}` · Opprettet {date} · Iterasjon 0 (ikke godkjent)
 
 | purposeRef | Tittel | Forelder | Goal (outcome) | Verifier | Status |
 |---|---|---|---|---|---|
-| purpose://candidate.{slug}.root | | | | | candidate |
+| purpose://{slug}.root | | | | | candidate |
 
-Regler: velg fra Book 23 og pakkene først; nye noder får `purpose://candidate.…` og navngis her, aldri av en modell.
+Regler: velg fra Book 23 og pakkene først; nye noder får `purpose://<slug>.<navn>` med status candidate (statusen står i kolonnen, aldri i navnet; Book/haven_purpose_notation_v1.json) og navngis her, aldri av en modell.
 Hvert bladformål skal ha en test i §5. Et formål uten observerbart Goal er ikke klart til arbeid.
 
 ## 2. Avgrensning og avhengigheter

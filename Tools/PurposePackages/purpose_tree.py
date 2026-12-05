@@ -59,7 +59,9 @@ def _clean(text):
 
 
 def _strip_ref(ref):
-    return ref.rstrip(".,;:)")
+    """Kanonisk form (Book/haven_purpose_notation_v1.json): candidate er status, ikke del av navnet."""
+    ref = ref.rstrip(".,;:)")
+    return "purpose://" + ref[len("purpose://candidate."):] if ref.startswith("purpose://candidate.") else ref
 
 
 def folder_parts(taskdir):
@@ -158,7 +160,7 @@ def table_rows(lines, notes=None):
 def _identity(raw, slug):
     """(kode, ref) fra purposeRef-cellen."""
     text = _clean(raw)
-    base = f"purpose://candidate.{slug}."
+    base = f"purpose://{slug}."
     full = REF_RE.search(text)
     first = text.split(" ")[0] if text else ""
     code = first if CODE_RE.match(first) else None
@@ -301,7 +303,7 @@ def _place_nodes(nodes, by_ref, by_code, package_refs, slug, text, notes):
     if root is None:
         title_line = next((l for l in text.splitlines() if l.startswith("# ")), "")
         title = re.sub(r"^#\s*(Formålsspesifikasjon\s*[—-]\s*)?", "", title_line).strip() or slug
-        root = {"ref": f"purpose://candidate.{slug}.root", "parentRef": None, "code": "root", "title": title,
+        root = {"ref": f"purpose://{slug}.root", "parentRef": None, "code": "root", "title": title,
                 "status": "candidate", "signals": []}
         if root["ref"] in by_ref:
             raise ValueError(f"§1 har ingen rot, og {root['ref']} finnes allerede")
