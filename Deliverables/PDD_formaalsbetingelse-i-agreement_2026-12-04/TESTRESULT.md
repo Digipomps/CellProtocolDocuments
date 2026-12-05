@@ -1,8 +1,8 @@
 # TESTRESULT — formålsbetingelse i Agreement
 
-Kjørt på Kjetils Mac (Backup/HavenBygg) gjennom Astra-køen, bestilt av tråden «Fikse åpning av Victoria-post i admin-flaten». Ingen GitHub Actions, ingen push fra kjøringen.
-Logger på Macen: `/Volumes/HavenBygg/qmsbcd-20261204/kjoring-20261204T134001Z/` (r1) og `/Volumes/HavenBygg/qmsbcd-20261204/kjoring-r2-20261204T141643Z/` (r2).
-Tallene nedenfor er slik den kjørende tråden rapporterte dem 04.12. De er ikke lest fra loggfilene i denne økten.
+Kjørt på Kjetils Mac (Backup/HavenBygg). r1–r2 gikk gjennom Astra-køen 04.12, bestilt av tråden «Fikse åpning av Victoria-post i admin-flaten». r4–r5 gikk 05.12 gjennom en Remote Control-økt fra denne tråden (Kjetils ja 05.12 kl. 17:00), jobb HD-0552. Ingen GitHub Actions, ingen push fra kjøringene.
+Logger på Macen: r1/r2 under `/Volumes/HavenBygg/qmsbcd-20261204/` (finnes ikke lenger); r4 `/Volumes/HavenBygg/qmsbcd-20261205/kjoring-20261205T160206Z/` (`cs-main-test.log`, `cs-gren-test.log`); r5 `/Volumes/HavenBygg/qmsbcd-20261205/kjoring-r5-20261205T165910Z/cs-flett-test.log`. Svarfiler i `HAVEN-Deploy/_handoff/QMSBCD-20261204/`.
+Tallene er slik de kjørende øktene rapporterte dem. De er ikke lest fra loggfilene i skyøkten.
 
 ## #build
 
@@ -10,7 +10,9 @@ Tallene nedenfor er slik den kjørende tråden rapporterte dem 04.12. De er ikke
 |---|---|---|
 | r1 | CellProtocol branch 04a7d2f | Bygget ikke: `CellSecurityEvent.swift:323` switch manglet `.deniedPurpose` (funksjonen kom med #53 etter at branchen ble laget). Rettet i 6cb9729. |
 | r2 | CellProtocol branch 6cb9729 (main 4e4a9c8 merget inn) | Bygger |
-| r3 | CellScaffold e6b4d6e mot CellProtocol 6cb9729 | Venter i køen. r2 stoppet i pakkeoppløsningen fordi testoppsettet manglet DiMyMicropayments og DiMyMint ved siden av CellProtocol. Feilen var i oppsettet, ikke i koden. |
+| r3 | CellScaffold e6b4d6e mot CellProtocol 6cb9729 | Kjørte aldri (Mac-økten som hadde den gikk offline 04.12 kl. 16:34). Et tidligere forsøk stoppet i pakkeoppløsningen fordi oppsettet manglet DiMyMicropayments og DiMyMint; feil i oppsettet, ikke i koden. |
+| r4 | CellScaffold e6b4d6e | Bygget ikke: `ConferencePublicConfigurationPolicy.swift:51` og `:122` manglet `.DateInput`/`.TimeInput` fordi branchen lå bak main (Skeleton-spec). Ikke fra formålsbetingelsen. Rettet ved å flette main 4b80308 inn (276054a). |
+| r5 | CellScaffold 276054a mot CellProtocol 98cb39c + 6cb9729 flettet lokalt (DiMyMicropayments 3eaee11, DiMyMint dd176ff) | Bygger |
 
 ## #regression
 
@@ -19,7 +21,13 @@ Tallene nedenfor er slik den kjørende tråden rapporterte dem 04.12. De er ikke
 | CellProtocol main 4e4a9c8 (baseline) | 2132 | 0 | 6 |
 | CellProtocol branch 6cb9729 | 2144 | 0 | 6 |
 
-Differansen er 12. Det stemmer med antall nye testmetoder: 11 i `PurposeConditionTests` og 1 i `CorrespondenceRelationshipTests`. Ingen eksisterende test ble endret.
+| CellScaffold main 4b80308 mot CellProtocol 98cb39c (baseline, filter*) | 84 | 0 | 0 |
+| CellScaffold branch 276054a mot flettet CellProtocol (r5, filter*) | 85 | 0 | 0 |
+| CellScaffold hele suiten, main og branch (r6) | venter | | |
+
+\* Filter: `ContactEndpointCellTests|AssistantCorrespondence|CorrespondenceRelationshipHost|AdminCorrespondenceParticipant`. FORMAALSSPEC §3 krever hele `swift test` i CellScaffold; den kjøringen (r6) er bestilt 05.12.
+
+CellProtocol: differansen er 12. Det stemmer med antall nye testmetoder: 11 i `PurposeConditionTests` og 1 i `CorrespondenceRelationshipTests`. Ingen eksisterende test ble endret.
 
 ## #contract, #auth, #admission
 
@@ -46,5 +54,6 @@ Merknad om parent-only: Med den felles skrivemåten er en ref et navn og ikke en
 |---|---|
 | CorrespondenceRelationshipTests/testCorrespondencePurposeIsDecidedByTheAgreementCondition | grønn (r2) |
 | Eksisterende Correspondence-tester | grønne (inngår i 2144/0) |
-| ContactEndpointCellTests/testMissingUnknownAndUnlistedPurposesAreRejected | blocked: venter på r3 |
-| AssistantCorrespondence*-testene | blocked: venter på r3 |
+| ContactEndpointCellTests/testMissingUnknownAndUnlistedPurposesAreRejected | grønn (r5, 0,021 s) |
+| AssistantCorrespondence*-testene | grønne (r5, inngår i 85/0) |
+| Eksisterende ContactEndpoint-tester (nå med `purpose` i forespørselen) | grønne (r5) |
