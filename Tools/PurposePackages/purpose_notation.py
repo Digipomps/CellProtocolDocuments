@@ -36,6 +36,8 @@ class Notation:
     def __init__(self, notation=None, nodes=None, commons_map=None):
         self.n = notation or load_notation()
         self.pattern = re.compile(self.n["ref"]["pattern"])
+        if self.n["ref"].get("maxLengthUnit", "unicodeScalars") != "unicodeScalars":
+            raise ValueError(f"ukjent maxLengthUnit {self.n['ref']['maxLengthUnit']!r}")
         self.reserved = set(self.n["ref"]["reservedFirstSegments"])
         self.scopes = list(self.n["scope"]["values"])
         self.scope_names = self.n["scope"]["names"]
@@ -59,6 +61,7 @@ class Notation:
         """Returnerer None når ref-en har kanonisk form, ellers NotationError."""
         if not isinstance(ref, str) or not ref.startswith("purpose://"):
             return NotationError("not-a-purpose-ref", ref)
+        # len() på str teller kodepunkter, det samme som Unicode-skalarer (ref.maxLengthUnit).
         if len(ref) > self.n["ref"]["maxLength"]:
             return NotationError("too-long", ref)
         if not self.pattern.match(ref):
@@ -193,6 +196,13 @@ def run_fixtures(path=FIXTURES_PATH):
         ok = got == exp
         fails += not ok
         print(("ok  " if ok else "FEIL"), json.dumps(case["input"], ensure_ascii=False), "->", got, "" if ok else f"(ventet {exp})")
+    for case in fx.get("syntax", []):
+        err = n.check_syntax(case["input"])
+        got = {"ok": True} if err is None else {"error": err.code}
+        exp = {"ok": True} if case.get("ok") else {"error": case["error"]}
+        ok = got == exp
+        fails += not ok
+        print(("ok  " if ok else "FEIL"), "syntax", json.dumps(case["input"], ensure_ascii=False), "->", got, "" if ok else f"(ventet {exp})")
     for case in fx["validateNode"]:
         errs = n.validate_node(case["node"])
         ok = bool(errs) == (not case["valid"])
