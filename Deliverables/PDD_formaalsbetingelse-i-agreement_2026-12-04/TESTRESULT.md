@@ -23,9 +23,11 @@ Tallene er slik de kjørende øktene rapporterte dem. De er ikke lest fra loggfi
 
 | CellScaffold main 4b80308 mot CellProtocol 98cb39c (baseline, filter*) | 84 | 0 | 0 |
 | CellScaffold branch 276054a mot flettet CellProtocol (r5, filter*) | 85 | 0 | 0 |
-| CellScaffold hele suiten, main og branch (r6) | venter | | |
+| CellScaffold main 4b80308 mot CellProtocol 98cb39c, hele suiten (r6) | 4000 | 42 | 26 |
+| CellScaffold branch 276054a mot flettet CellProtocol, hele suiten (r6) | 4001 | 42 | 26 |
+| CellProtocol c35bc5b (oppå PurposeRefNotation qs586y 5bcae7d) og CellScaffold 90184ff, hele suitene (r7) | venter | | |
 
-\* Filter: `ContactEndpointCellTests|AssistantCorrespondence|CorrespondenceRelationshipHost|AdminCorrespondenceParticipant`. FORMAALSSPEC §3 krever hele `swift test` i CellScaffold; den kjøringen (r6) er bestilt 05.12.
+\* Filter: `ContactEndpointCellTests|AssistantCorrespondence|CorrespondenceRelationshipHost|AdminCorrespondenceParticipant`. FORMAALSSPEC §3 krever hele `swift test` i CellScaffold; r6 kjørte den 05.12 (ferdig 21:24 Oslo). De 42 feilene er de samme på main og branchen; ingen feil finnes bare på branchen. Fordeling: 11 Conference-/Arendalsuka-ruter, 8 BookReferenceRoutes, 4 MarkdownRendererCell, 4 AIAssistantThreadCell, 3 ContractChallenge-/Micropayments-MVP-ruter, 2 ButterpopStudioProduct, 2 SkeletonElementParityMatrix, 2 SkeletonRuntimeSource, 6 Conference-celler, 1 MusicPublishingCells, 1 PortholeConfigurationLoading. Navneliste: `/Volumes/HavenBygg/qmsbcd-20261205/kjoring-r6-20261205T194700Z/rode-main.txt`. De må rettes før G3 (regelen om at hele suiten skal være grønn). r7 kjører på den nye basen (main d90e392) og viser hvor mange som fortsatt er røde der.
 
 CellProtocol: differansen er 12. Det stemmer med antall nye testmetoder: 11 i `PurposeConditionTests` og 1 i `CorrespondenceRelationshipTests`. Ingen eksisterende test ble endret.
 
