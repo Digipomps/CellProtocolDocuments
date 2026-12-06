@@ -81,7 +81,8 @@
       "properties": {
         "purposeRef": {
           "type": "string",
-          "pattern": "^purpose://.+"
+          "pattern": "^purpose://.+",
+          "description": "Kanonisk form i Book/haven_purpose_notation_v1.json ref.pattern; full validering i purpose_notation.py / PurposeRefNotation"
         },
         "parentRef": {
           "anyOf": [
@@ -104,6 +105,85 @@
             "pattern": "^purpose://.+"
           },
           "uniqueItems": true
+        },
+        "scope": {
+          "enum": [
+            "commons",
+            "protocol",
+            "service",
+            "domain",
+            "scaffold",
+            "personal"
+          ],
+          "description": "Book/haven_purpose_notation_v1.json scope.values; ikke bredere enn forelderen"
+        },
+        "scopeName": {
+          "type": "string",
+          "description": "påkrevd for service/domain/scaffold/personal; gyldige navn i notation scope.names"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "draft",
+            "active",
+            "retired"
+          ]
+        },
+        "formerRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^purpose://.+"
+          },
+          "uniqueItems": true
+        },
+        "replacedBy": {
+          "type": "string",
+          "pattern": "^purpose://[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)*$"
+        },
+        "matchingHints": {
+          "type": "object",
+          "properties": {
+            "aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tokens": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "frames": {
+              "type": "object",
+              "properties": {
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "objects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "questionWords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "normalForm": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
         }
       },
       "required": [
