@@ -53,6 +53,32 @@ Each case should contain:
 
 ## Baselines
 
+### Rebase an experiment after a taxonomy migration
+
+Keep the original measurement frozen. Fetch the current main revision and replay
+the same corpus on both the original baseline and current main before attributing
+a score change to a new candidate. Record corpus hashes, raw per-case failures,
+and changed first choices. A candidate with zero new failures is regression-neutral;
+it does not make an already failing baseline green.
+
+Port the new node and scoring changes individually. Preserve the current notation,
+scope and parentRef fields and every pre-existing node. Generate the index with
+`derive_purpose_index.mjs`, validate the registry with `purpose_notation.py`, and
+check that a second generation produces identical bytes. Do not apply a frozen
+experiment's generated index over a migrated registry. Keep fitted weights fixed
+when replaying its control set, and label reused controls as reused.
+
+Measured 2026-12-06 (HD-0566): the identical 65-case corpus scored 55/65 on
+`c861f312` and 49/65 on the PR 74 baseline `fb0244d5`. The evidence candidate
+preserved all 745 existing nodes, added one notation-valid candidate, scored
+49/65 with no new issues or changed corpus first choices, and improved the
+six positive controls from zero to five with no false positives among six
+negative controls. These are reference-resolver results; an adapter replay is
+not an App XCTest result or evidence of improved generated answers.
+
+Evidence: `Deliverables/PDD_modelltest-evidens_2026-12-06/TESTRESULT.md` and
+`maaling/upstream-baseline-drift.json` beneath that deliverable.
+
 Run these in order:
 
 1. `haven-deterministic`: `node Tools/PurposeKnowledge/evaluate_purpose_cases.mjs`
