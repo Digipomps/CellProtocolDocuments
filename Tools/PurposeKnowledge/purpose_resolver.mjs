@@ -46,6 +46,12 @@ export class PurposeKnowledgeResolver {
     }
     this.aliasEntries = Object.entries(index.aliasMap ?? {}).sort((left, right) => right[0].length - left[0].length);
     this.crossCuttingRoots = DEFAULT_CROSS_CUTTING_ROOTS;
+    this.weightedSignals = this.nodes.flatMap(node =>
+      (node.matchingHints?.weightedSignals ?? []).map(signal => ({
+        ...signal, ref: node.purposeRef,
+        context: signal.context.map(normalize), question: signal.question.map(normalize)
+      }))
+    );
   }
 
   resolvePrompt(prompt, options = {}) {
@@ -90,6 +96,15 @@ export class PurposeKnowledgeResolver {
       }
     }
 
+    // Require both an evidence context and a question about the inferred outcome.
+    const words = " " + normalizedPrompt.replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    const containsPhrase = phrase => words.includes(" " + phrase + " ");
+    const isQuestion = prompt.includes("?") || ["spor", "sporsmal", "wonder", "asking"].some(containsPhrase);
+    for (const signal of isQuestion ? this.weightedSignals : []) {
+      if (signal.context.some(containsPhrase) && signal.question.some(containsPhrase)) {
+        this.addScore(scores, reasons, signal.ref, signal.weight, `evidence:${signal.id}`);
+      }
+    }
     this.applyNegationGuards(normalizedPrompt, scores, reasons);
 
     const ranked = [...scores.entries()]
