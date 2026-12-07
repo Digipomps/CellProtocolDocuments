@@ -64,6 +64,7 @@ This avoids a structural fork. New branches such as `purpose://human-agency`, `p
 Kjetil decided on 2026-12-04 that HAVEN has one way of writing a purpose: «Vi skal ha en skrivemåte. Formål handler mye om normalisering.» The rule is machine-readable in [`haven_purpose_notation_v1.json`](haven_purpose_notation_v1.json). Every validator reads it from there and has no regex of its own.
 
 - A ref is `purpose://` followed by lower-case segments separated by dots, for example `purpose://contact.invitation`. The ref is a name, not a path. Tools never derive the parent from it, and it does not change when the node moves.
+- A ref is at most 128 Unicode scalars long (`maxLengthUnit`), not 128 graphemes or bytes.
 - Hierarchy lives only in `parentRef`. Every node except `purpose://root` has one, and it must exist.
 - `scope` is one of `commons`, `protocol`, `service`, `domain`, `scaffold` or `personal`, broadest first. A node is never broader than its parent. `service`, `domain`, `scaffold` and `personal` also need a `scopeName`.
 - Status is a field: `candidate`, `draft`, `active` or `retired`. It is never part of the ref, so `purpose://candidate.x` is an old form.
@@ -72,7 +73,7 @@ Kjetil decided on 2026-12-04 that HAVEN has one way of writing a purpose: «Vi s
   - [`Tools/PurposePackages/purpose_notation.py`](../Tools/PurposePackages/purpose_notation.py)
   - `PurposeRefNotation` in CellBase
 
-  Both pass [`haven_purpose_notation_v1.fixtures.json`](haven_purpose_notation_v1.fixtures.json).
+  Both pass [`haven_purpose_notation_v1.fixtures.json`](haven_purpose_notation_v1.fixtures.json): its `normalize`, `syntax` (form only, no trimming) and `validateNode` sections.
 - A field named `purposeRef` or `purposeRefs` carries only refs. Free text goes in `purposeText`.
 
 A purpose still narrows a right and never grants one. The notation does not change that.
