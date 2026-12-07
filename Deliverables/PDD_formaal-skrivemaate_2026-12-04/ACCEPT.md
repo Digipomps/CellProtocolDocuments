@@ -1,6 +1,6 @@
 # ACCEPT — én skrivemåte for formål
 
-Skrevet 07.12.2026. Forventningen er FORMAALSSPEC §3, slik den ble godkjent i G1 (04.12) og G2 (05.12). Tallene står i TESTRESULT.md. Rapporten er lest av en uavhengig kontroll 07.12; den fant ni avvik, som er rettet eller ført opp under. G3 er Kjetils.
+Skrevet 07.12.2026. Forventningen er FORMAALSSPEC §3, slik den ble godkjent i G1 (04.12) og G2 (05.12). Tallene står i TESTRESULT.md. Rapporten er lest av en uavhengig kontroll 07.12; den fant ni avvik, som er rettet eller ført opp under. G3 godkjent av Kjetil 07.12 kl. 16:49.
 
 ## Forventning mot faktisk
 
