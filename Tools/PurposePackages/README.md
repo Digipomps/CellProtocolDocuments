@@ -28,9 +28,9 @@ Eksempel: `--scope korr` skriver `scope=service` og `scopeName=correspondence`.
 Med `--scope service` må navnet oppgis som `--scope-name correspondence`.
 En legacy-kodes navn kan ikke overstyres med et annet navn.
 
-§1-tabellen får `parentRef`, `scope` og `scopeName`. Malens eksisterende
-`purpose://candidate.<slug>.root` beholdes; kun kopien som sendes til
-`Notation.validate_node` normaliseres. Status er `candidate`. Intensjonen
+§1-tabellen får `parentRef`, `scope` og `scopeName`. Malen skriver
+`purpose://<slug>.root`; status `candidate` står i kolonnen, aldri i ref-en
+(`Book/haven_purpose_notation_v1.json`). Intensjonen
 fyller foreløpig outcome; verifier og øvrige mål må fortsatt utarbeides før G1.
 
 `validate TASKDIR` krever én entydig rot i §1-tabellen, også for gamle mapper.

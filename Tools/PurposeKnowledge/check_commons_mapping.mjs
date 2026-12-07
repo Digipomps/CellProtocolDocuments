@@ -13,6 +13,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const [, , taxonomiesDir, knowledgePath = "Book/haven_purpose_knowledge_base_v0.json"] = process.argv;
 if (!taxonomiesDir) {
@@ -20,7 +21,11 @@ if (!taxonomiesDir) {
   process.exit(2);
 }
 
-const REF = /^purpose:\/\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$/;
+// Regelen står ett sted: Book/haven_purpose_notation_v1.json. Ingen egen regex her.
+const notationPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "Book", "haven_purpose_notation_v1.json");
+const notation = JSON.parse(fs.readFileSync(notationPath, "utf8"));
+const refPattern = new RegExp(notation.ref.pattern);
+const REF = { test: (ref) => typeof ref === "string" && ref.length <= notation.ref.maxLength && refPattern.test(ref) };
 const kb = JSON.parse(fs.readFileSync(knowledgePath, "utf8"));
 const nodes = new Map(kb.nodes.map((n) => [n.purposeRef, n]));
 const errors = [];
