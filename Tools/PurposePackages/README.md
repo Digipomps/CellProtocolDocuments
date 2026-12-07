@@ -3,7 +3,8 @@
 Implementerer Book 36 for kunnskapsbasen, formålene i pakkene og lokale oppgaver.
 Kjør fra en vilkårlig arbeidsmappe med Python 3.9 eller nyere; verktøy og tester
 bruker bare standardbiblioteket. Behold `purpose_dev.py` og
-`purpose_composition.py` i samme mappe når verktøyet kopieres til Cowork-VM-en.
+`purpose_composition.py` og `purpose_notation.py` i samme mappe når verktøyet
+kopieres til Cowork-VM-en, med de tilhørende Book-JSON-filene i samme relative struktur.
 
 ```sh
 python3 Tools/PurposePackages/purpose_dev.py validate
@@ -11,6 +12,56 @@ python3 Tools/PurposePackages/purpose_dev.py validate /sti/til/oppgave
 python3 Tools/PurposePackages/purpose_dev.py gates /sti/til/oppgave
 python3 -m unittest discover -s Tools/PurposePackages/tests -v
 ```
+
+## Opprette og validere PDD-roten
+
+```sh
+python3 Tools/PurposePackages/purpose_dev.py new eksempel --intent "Eksplisitt forankring" --parent purpose://root --scope protocol
+python3 Tools/PurposePackages/purpose_dev.py lookup --tags purpose,validation,agent-job,catalog,matcher --surfaces cell,scaffold,binding,python,codex
+```
+
+`new` krever `--parent` og `--scope` før filer opprettes. Forelderen normaliseres
+mot registeret med `purpose_notation.Notation`; en avvisning viser notasjonens
+feilkode. Scope-verdier og legacy-koder leses fra
+`Book/haven_purpose_notation_v1.json`; `_`-nøkler er metadata, ikke koder.
+Eksempel: `--scope korr` skriver `scope=service` og `scopeName=correspondence`.
+Med `--scope service` må navnet oppgis som `--scope-name correspondence`.
+En legacy-kodes navn kan ikke overstyres med et annet navn.
+
+§1-tabellen får `parentRef`, `scope` og `scopeName`. Malens eksisterende
+`purpose://candidate.<slug>.root` beholdes; kun kopien som sendes til
+`Notation.validate_node` normaliseres. Status er `candidate`. Intensjonen
+fyller foreløpig outcome; verifier og øvrige mål må fortsatt utarbeides før G1.
+
+`validate TASKDIR` krever én entydig rot i §1-tabellen, også for gamle mapper.
+Roten har en forelder utenfor tabellen; manglende forelder blir en feil, ikke
+en antatt registerrot. `Forelder`, `parent` og `parentRef` godtas som kolonnetittel.
+Scope og eventuelt scopeName må være gyldige. Barnets scope kan ikke være bredere
+enn forelderens når forelderen har gyldig scope i registeret. Registeret på WP1s
+grunnlinje mangler scope på alle 106 noder; bredde kan derfor ikke sammenlignes
+mot disse før registereieren har lagt inn scope. Verktøyet fyller ikke inn antatt scope.
+
+Global `validate` uten mappe skanner ikke gamle PDD-er. `gates` bruker de samme
+rotkravene for mapper med FORMAALSSPEC eller navn `PDD_*`; selvstendige
+composition-logger beholder artefakt- og composition-kontroll uten PDD-krav.
+
+## Relevante lærdommer og foreldreforslag
+
+`lookup` og `new` godtar både mellomroms- og kommaseparerte tags/surfaces.
+Minst ett treff i lærdommens tags eller surfaces kreves når et filter er oppgitt.
+Historiske lærdommer har flaten i `tags`, så også disse sammenlignes med surfaces.
+Ved tomt filter beholdes lærdomsoppslag via tilknyttede purposeRefs.
+Foreldreforslag sammenligner tags og surfaces med Book 23s matchingHints.
+Dette er leksikalske forslag, ikke verifisert egnethet som forelder.
+
+Fallgruven bak WP1: `nargs="*"` deler ikke kommaer. Hele filterlisten ble ett
+søkeord og ga ingen Book 23-treff. Samtidig hentet OR-grenen for purposeRefs
+lærdommer via brede, alltid tilknyttede pakker uten at filteret traff. Et eksplisitt
+filter får derfor ikke lenger omgås av et felles pakkeformål. Regresjonstestene er
+`tests/test_purpose_dev_parent_scope.py`; rapport og rød-først-bevis ligger i
+`Deliverables/PDD_purposeref-paakrevd_2026-12-04/wp1/LEVERANSE.md` fra repo-roten.
+
+## Formålssammensetning og porter
 
 `validate` gir inntil videre **advarsel** for hver ikke-løvnode uten
 `composition`, med samlet antall og antall Book 23-noder. Feltet får ingen
