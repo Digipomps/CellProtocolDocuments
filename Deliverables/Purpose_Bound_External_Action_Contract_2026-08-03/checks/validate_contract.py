@@ -363,8 +363,13 @@ def check_purpose_ref_definitions(failures: list[str]) -> None:
         "pattern": ref["pattern"],
         "not": {"pattern": f"^purpose://(?:{reserved})(?:\\.|$)"},
     }
-    for relative in ("schemas/PurposeBoundActionIntent.schema.json", "schemas/CellExecutionPolicy.schema.json"):
-        document = load_json(DELIVERY_ROOT / relative, failures)
+    for path in (
+        DELIVERY_ROOT / "schemas/PurposeBoundActionIntent.schema.json",
+        DELIVERY_ROOT / "schemas/CellExecutionPolicy.schema.json",
+        REPOSITORY_ROOT / "Deliverables/PDD_butler-onboarding-og-formaalsforstaaelse_2026-09-23/contract/butler_purpose_graph_v1.schema.json",
+    ):
+        relative = path.relative_to(REPOSITORY_ROOT).as_posix()
+        document = load_json(path, failures)
         definition = document.get("$defs", {}).get("purposeRef") if isinstance(document, dict) else None
         add(failures, definition == expected, f"{relative}: $defs.purposeRef differs from Book/haven_purpose_notation_v1.json")
     fixtures = load_json(REPOSITORY_ROOT / "Book/haven_purpose_notation_v1.fixtures.json", failures)
