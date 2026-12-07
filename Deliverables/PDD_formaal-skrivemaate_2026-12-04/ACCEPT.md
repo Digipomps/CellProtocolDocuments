@@ -39,7 +39,7 @@ Ikke relevant: ingen celle og ingen handler er laget.
 
 ## Det som ikke er oppfylt eller ikke bekreftet
 
-1. **Sammensatt main er ikke testet.** `43efa05` (#126) og `ff67a6f` (#125) gikk inn med `[skip ci]`. Mac-testen gjaldt `5bcae7d`, som har samme kode som `43efa05` (forskjellen er en README). `ff67a6f` endrer 17 filer og er ikke kjørt.
+1. **Sammensatt main er testet av en annen tråd, ikke av denne.** `43efa05` (#126) og `ff67a6f` (#125) gikk inn med `[skip ci]`. Mac-testen gjaldt `5bcae7d`, som har samme kode som `43efa05` (forskjellen er en README). `ff67a6f` endrer 17 filer. Tråden «Gjøre purposeRef påkrevd overalt» melder 07.12 at kildetreet er likt `4ea1a1a6`, som ble kjørt på Macen med 2 177 tester og 0 feil (kvittering `HAVEN-Deploy/_handoff/PURPOSEREF-20261204/wp0v2-suite-r2.svar.md`). Jeg har ikke lest kvitteringen selv.
 2. **Terskelen for kjøretid er ikke satt.** Den lar seg ikke overføre mellom de to skriverne, og 30 meldinger uten formål er for få. Den trenger et større sett uten formål.
 3. **CellScaffold har egne ref-mønstre og prefiks-sjekker** (se #regel).
 4. **Importfila er ikke lastet i Formål-fanen.**
