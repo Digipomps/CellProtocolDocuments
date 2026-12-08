@@ -394,6 +394,56 @@ Palazzo and later the moved conference scaffolds. Production has its own data
 root and ceremony after staging verification. Publishing-access restoration
 and legal assessment of organizational affiliation remain separate work.
 
+## 10. Group entities on a node (iteration 6, 2026-12-04) <a id="group-entities"></a>
+
+A group entity (for example the research group Informasjonssystemer at Ifi,
+UiO) is an organization entity with its own key, owners and governance policy.
+It is not a scaffold administrator: the administrator registry in section 9
+still holds one `administratorEntityRef`, and a group needs none. The node
+hosts the group; the group owns its own cells.
+
+**Status:** built and tested on Linux on branches only. Nothing under
+`Sources/CellBase/Organization/GroupEntity/` is on CellProtocol `main`
+(`256ea62`, 2026-12-03), no pull request exists for the iteration 6 branches,
+and no group exists on staging. Branches (heads on 2026-12-04):
+CellProtocol `claude/cellbase-group-entity` (`7090ad4`), CellScaffold
+`claude/gruppeentitet-vertskobling` (`63fdc731`, pinning CellProtocol
+`4b8d851`), PyCellProtocol and GoCellProtocol
+`claude/group-entity-parity-a` (`47d167f`, `a4025fb`).
+
+| Part | Code path (CellProtocol unless noted) |
+|---|---|
+| Group cell, the owners act through it (label `group`) | `Sources/CellBase/Organization/GroupEntity/GroupEntityCell*.swift` |
+| Vault cell, holds the group key and signs only when the rule is met (label `vault`) | `GroupEntity/OrganizationVaultCell.swift`, `Organization/OrganizationVault.swift` |
+| Membership cell, moderators admit and remove members (label `membership`) | `GroupEntity/GroupMembershipCell.swift` |
+| Node directory `cell:///Groups` and the node ledger | `GroupEntity/GroupDirectoryCell*.swift`, `GroupEntity/GroupNodeLedger.swift` |
+| Host per resolver | `GroupEntity/GroupEntityHost*.swift`, `GroupEntity/GroupResolverTable.swift` |
+| Agreement condition "holds a role from this group" | `GroupEntity/GroupRoleCondition.swift`, `GroupCredentialStatusCheck.swift`, `GroupStatusMirror.swift` |
+| Localized labels and message codes | `GroupEntity/GroupLabels.swift`, `GroupEntity/GroupMessages.swift` |
+| Contracts | `GroupEntity/GroupEntityContract.swift`; `fixtures/interop/v1/group.contract.json`, `group.membership-contract.json` |
+| Scaffold wiring (CellScaffold) | `Sources/App/Support/GroupEntityHostWiring.swift`, `Sources/GroupEntityWebHost/` |
+| Python and Go (formats, hashes, ledger, verdicts; no host, no cells) | PY `src/cellprotocol/interop/group.py`, `group_labels.py`, `organization.py`; GO `interop/group_*.go`, `interop/organization.go` |
+
+Iteration 6 ("a role is a node") in short: role, rule and template ids carry no
+meaning; what a role may reach is what the Agreements that accept it grant.
+The policy names its owner and member roles (`ownerRoleID`, `memberRoleID`).
+Role names on screen are labels per language in the group's role catalogue,
+and the signed summary is a message code with ids, so a new translation
+changes no hash. Access to every cell is by Agreement only, and the group cell
+stays the owners' cell. A role credential is accepted by a target cell only if
+the node owner lists the group as trusted for the condition's context
+(`trust.list`) and a fresh mirrored status list says it is not revoked.
+
+Known gap: no code yet places a credential read from `credentials.mine` in the
+holder's identity, where `GroupRoleCondition` reads it.
+
+Evidence and the full edge list: the PDD
+[`PDD_informasjonssystemer-gruppeentitet_2026-11-17`](../Deliverables/PDD_informasjonssystemer-gruppeentitet_2026-11-17/),
+its [`dataflow.md`](../Deliverables/PDD_informasjonssystemer-gruppeentitet_2026-11-17/dataflow.md),
+[`contract/`](../Deliverables/PDD_informasjonssystemer-gruppeentitet_2026-11-17/contract/README.md)
+and [`ACCEPT.md`](../Deliverables/PDD_informasjonssystemer-gruppeentitet_2026-11-17/ACCEPT.md)
+(G3 not approved).
+
 ## Binding refusal diagnostics (2026-10-07)
 
 GeneralCell's additive diagnostic contract is documented in
