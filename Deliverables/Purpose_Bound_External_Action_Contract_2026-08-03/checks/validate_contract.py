@@ -19,7 +19,20 @@ from typing import Any
 DELIVERY_ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_ROOT = DELIVERY_ROOT.parents[1]
 DIGEST_RE = re.compile(r"^sha256:[a-f0-9]{64}$")
-PURPOSE_RE = re.compile(r"^purpose://[a-z0-9][a-z0-9._/-]*$")
+sys.path.insert(0, str(REPOSITORY_ROOT / "Tools" / "PurposePackages"))
+from purpose_notation import Notation  # noqa: E402  (én skrivemåte: Book/haven_purpose_notation_v1.json)
+
+NOTATION = Notation()
+
+
+class _PurposeRefForm:
+    """Formålsnotasjonen (purpose_notation.check_syntax) med samme grensesnitt som et regex-mønster."""
+
+    def fullmatch(self, value: str) -> bool:
+        return NOTATION.check_syntax(value) is None
+
+
+PURPOSE_RE = _PurposeRefForm()
 OPAQUE_REF_RE = re.compile(r"^[a-z][a-z0-9+.-]*://\S+$")
 BINDING_KEYS = {
     "purposeDigest",
@@ -66,7 +79,7 @@ def object_with_keys(
     return value
 
 
-def require_string(value: Any, label: str, problems: list[str], pattern: re.Pattern[str] | None = None) -> None:
+def require_string(value: Any, label: str, problems: list[str], pattern: Any = None) -> None:
     add(problems, isinstance(value, str) and bool(value), f"{label}: expected non-empty string")
     if isinstance(value, str) and pattern is not None:
         add(problems, bool(pattern.fullmatch(value)), f"{label}: invalid format")
@@ -340,6 +353,39 @@ def check_schema_documents(failures: list[str]) -> None:
         add(failures, isinstance(properties, dict) and properties.get("schema", {}).get("const") == wire_schema, f"{label}: schema discriminator mismatch")
 
 
+def check_purpose_ref_definitions(failures: list[str]) -> None:
+    """Schemaenes purposeRef og validatoren skal følge formålsnotasjonen, ikke et eget mønster."""
+    ref = NOTATION.n["ref"]
+    reserved = "|".join(ref["reservedFirstSegments"])
+    expected = {
+        "type": "string",
+        "maxLength": ref["maxLength"],
+        "pattern": ref["pattern"],
+        "not": {"pattern": f"^purpose://(?:{reserved})(?:\\.|$)"},
+    }
+    for path in (
+        DELIVERY_ROOT / "schemas/PurposeBoundActionIntent.schema.json",
+        DELIVERY_ROOT / "schemas/CellExecutionPolicy.schema.json",
+        REPOSITORY_ROOT / "Deliverables/PDD_butler-onboarding-og-formaalsforstaaelse_2026-09-23/contract/butler_purpose_graph_v1.schema.json",
+    ):
+        relative = path.relative_to(REPOSITORY_ROOT).as_posix()
+        document = load_json(path, failures)
+        definition = document.get("$defs", {}).get("purposeRef") if isinstance(document, dict) else None
+        add(failures, definition == expected, f"{relative}: $defs.purposeRef differs from Book/haven_purpose_notation_v1.json")
+    fixtures = load_json(REPOSITORY_ROOT / "Book/haven_purpose_notation_v1.fixtures.json", failures)
+    cases = fixtures.get("syntax", []) if isinstance(fixtures, dict) else []
+    add(failures, bool(cases), "notation fixtures: syntax section missing")
+    schema_pattern = re.compile(ref["pattern"])
+    schema_not = re.compile(expected["not"]["pattern"])
+    for case in cases:
+        value = case["input"]
+        validator_ok = PURPOSE_RE.fullmatch(value)
+        schema_ok = (isinstance(value, str) and len(value) <= ref["maxLength"]
+                     and schema_pattern.fullmatch(value) is not None and schema_not.search(value) is None)
+        add(failures, validator_ok == case.get("ok", False), f"notation fixture {value!r}: validator gives {validator_ok}, expected {case.get('ok', False)}")
+        add(failures, schema_ok == case.get("ok", False), f"notation fixture {value!r}: schema purposeRef gives {schema_ok}, expected {case.get('ok', False)}")
+
+
 def check_markdown_links(failures: list[str]) -> None:
     link_re = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+[^)]*)?\)")
     for path in DELIVERY_ROOT.rglob("*.md"):
@@ -358,6 +404,7 @@ def check_markdown_links(failures: list[str]) -> None:
 def main() -> int:
     failures: list[str] = []
     check_schema_documents(failures)
+    check_purpose_ref_definitions(failures)
     for path in DELIVERY_ROOT.rglob("*.json"):
         load_json(path, failures)
     manifest_path = DELIVERY_ROOT / "fixtures/fixture-manifest.json"

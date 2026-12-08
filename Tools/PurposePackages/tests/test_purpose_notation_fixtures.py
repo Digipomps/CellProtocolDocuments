@@ -42,6 +42,14 @@ class NotationFixtures(unittest.TestCase):
         self.assertEqual(self.n.check_syntax(ref).code, "too-long")
         self.assertTrue(any(c["input"] == ref for c in self.fx["syntax"]), "tilfellet må stå i den delte fila")
 
+    def test_trailing_line_break_is_bad_syntax(self):
+        # Pythons `$` godtar et avsluttende linjeskift; Swift (CellBase) gjør det ikke.
+        for ref in ("purpose://exchange.buy\n", "purpose://root\n", "purpose://prompt.unknown\n"):
+            with self.subTest(ref=ref):
+                err = self.n.check_syntax(ref)
+                self.assertIsNotNone(err)
+                self.assertEqual(err.code, "bad-syntax")
+
     def test_validate_node(self):
         for case in self.fx["validateNode"]:
             with self.subTest(name=case["name"]):

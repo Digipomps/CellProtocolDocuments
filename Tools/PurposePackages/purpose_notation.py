@@ -64,7 +64,7 @@ class Notation:
         # len() på str teller kodepunkter, det samme som Unicode-skalarer (ref.maxLengthUnit).
         if len(ref) > self.n["ref"]["maxLength"]:
             return NotationError("too-long", ref)
-        if not self.pattern.match(ref):
+        if not self.pattern.fullmatch(ref):  # fullmatch: `$` alene godtar et avsluttende linjeskift
             hint = "purpose://" + re.sub(r"[^a-z0-9.\-]+", "-", ref[10:].lower()).strip("-.")
             return NotationError("bad-syntax", ref, hint)
         first = ref[10:].split(".")[0]
