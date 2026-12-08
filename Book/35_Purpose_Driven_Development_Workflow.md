@@ -30,8 +30,8 @@ Three recurring failures are on record and each has a mechanism here:
 Same shape as `haven.purpose-knowledge-base.v0` nodes (Chapter 23):
 `purposeRef`, `parentRef`, `title`, `summary`, `status`, `goal{goalRef, lifecycle,
 outcome, successSignals[], verifier}`, `matchingHints`. Package nodes add
-`derivedTests[]` (below). New task-local nodes are `purpose://candidate.<slug>.<name>`
-with `status: candidate`; they enter Book 23 only through the capture process in
+`derivedTests[]` (below). New task-local nodes are `purpose://<slug>.<name>`
+with `status: candidate` (the status is a field, never part of the ref; Chapter 23 §2.1); they enter Book 23 only through the capture process in
 Chapter 23 §8, never by side effect.
 
 Decomposition is **classification first**: choose from Book 23 and the packages,
@@ -71,7 +71,7 @@ performs it; `purpose_dev.py validate` rejects anything outside the vocabulary
 | `changesState` | `keypath` | `equals` | after the action the cell's state at `keypath` changed, optionally to `equals` |
 
 ```json
-{ "purposeRef": "purpose://candidate.game-workshop.project.create-from-wish",
+{ "purposeRef": "purpose://game-workshop.project.create-from-wish",
   "observable": [ { "kind": "dispatches", "actionKeypath": "gameHelper.ask", "payloadShape": { "text": "string" } },
                   { "kind": "showsState", "keypath": "gameHelper.helper.state.message" } ] }
 ```

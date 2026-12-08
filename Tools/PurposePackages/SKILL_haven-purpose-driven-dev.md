@@ -62,7 +62,8 @@ scaffold, read the source and cite the path — this is `lesson.bridge-inferred-
    **before** writing a single purpose. Quote the relevant ones in §4.
 2. Build the tree in §1. For each node:
    - Prefer an existing `purpose://` node from Book 23 or a package as parent or as
-     the node itself. New nodes are `purpose://candidate.<slug>.<name>` and are named
+     the node itself. New nodes are `purpose://<slug>.<name>` with status `candidate` (never in the ref;
+     `Book/haven_purpose_notation_v1.json`) and are named
      by you, never left to a model to invent (`lesson.decomposition-is-classification`).
    - Goal = `outcome` + `successSignals` + `verifier`, in the Book 23 shape. A node
      whose success cannot be observed is not ready; say so instead of padding it.
