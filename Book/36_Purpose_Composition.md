@@ -107,6 +107,29 @@ Formaliseres som status, ikke som samling.
 
 ---
 
+### 3.7 Deler andre steder i treet (`members`)
+
+Lagt til 2026-12-08 etter Kjetils valg «Barn som standard, liste ved behov».
+
+Uten `members` gjelder en samling nodens egne barn, som før. Med `members`
+gjelder den formålene i lista, selv om de ligger i andre grener:
+
+    "composition": { "kind": "allOf", "members": ["purpose://a.x", "purpose://b.y"] }
+    "composition": { "kind": "anyOf", "min": 2, "members": [...] }
+
+- Bare `allOf` og `anyOf`. `sequence`, `firstOf` og `invariant` gjelder fortsatt
+  bare egne barn, fordi rekkefølge og forsøkskontroll er knyttet til `childOrder`.
+- Et formål har fortsatt én forelder. `members` flytter ingenting og gir ingen
+  ny forelder, ingen arv av scope og ingen rettigheter.
+- En node har enten egne barn eller `members`, ikke begge.
+- `anyOf.min` regnes mot antall deler.
+- En del kan selv være en samling. Sirkler avvises.
+
+Felles prøvetilfeller for Python og CellBase:
+`Book/haven_purpose_composition_members_v0.fixtures.json`.
+
+---
+
 ## 4 Verifikasjon
 
 En samling er grønn bare når dens `composition` sier den er det. Reglene:
@@ -135,6 +158,8 @@ det er heller ikke `green` — det skal rapporteres som sin egen tilstand med
 4. `firstOf` som er rapportert grønn uten registrert gren
 5. `invariant` uten `over`, eller med `over` som peker utenfor treet
 6. en samling rapportert grønn i strid med tabellen i §4
+7. `members` på annet enn `allOf`/`anyOf`, sammen med egne barn, tom, med
+   gjentatt, ukjent eller egen ref, eller som danner en sirkel
 
 ---
 

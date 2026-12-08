@@ -317,6 +317,43 @@ class GateTable(unittest.TestCase):
         self.assertTrue(Composition(nodes).errors)
 
 
+class MembersAcrossBranches(unittest.TestCase):
+    """Book 36 §3.7 and validate rule 7, driven by the fixtures CellBase reads too."""
+    FIXTURES = json.loads((TOOLS.parents[1] / 'Book' / 'haven_purpose_composition_members_v0.fixtures.json').read_text())
+
+    def test_shared_fixtures(self):
+        self.assertGreaterEqual(len(self.FIXTURES['cases']), 12)
+        for case in self.FIXTURES['cases']:
+            with self.subTest(case['name']):
+                states = case.get('leafStates', {})
+                log = dict(attempts=[attempt(ref, 1, 4) for ref in states],
+                           measurements=[measure(ref, state, 5) for ref, state in states.items()])
+                engine = Composition(copy.deepcopy(case['nodes']), log)
+                if not case['valid']:
+                    self.assertTrue(any('regel 7' in e or 'ukjente felt' in e or 'regel 3' in e for e in engine.errors), engine.errors)
+                    self.assertEqual(engine.evaluate(case['composed'])['state'], 'unverified')
+                    continue
+                self.assertEqual(engine.errors, [])
+                self.assertEqual(engine.evaluate(case['composed'])['state'], case['expected'])
+
+    def test_members_do_not_change_the_tree_or_the_parents_conclusion(self):
+        case = self.FIXTURES['cases'][0]
+        engine = Composition(copy.deepcopy(case['nodes']), {})
+        self.assertNotIn(case['composed'], [r for refs in engine.children.values() for r in refs
+                                           if r in engine.members.get(case['composed'], [])])
+        for member in engine.members[case['composed']]:
+            self.assertNotEqual(engine.nodes[member]['parentRef'], case['composed'])
+
+    def test_measurement_on_a_members_collection_is_rejected(self):
+        case = self.FIXTURES['cases'][0]
+        engine = Composition(copy.deepcopy(case['nodes']), dict(measurements=[measure(case['composed'])]))
+        self.assertTrue(any('reports, ikke measurements' in e for e in engine.errors))
+
+    def test_schema_allows_members_only_on_allof_and_anyof(self):
+        variants = json.loads((TOOLS.parents[1] / 'Book' / 'haven_purpose_composition_v0.schema.json').read_text())['$defs']['composition']['oneOf']
+        self.assertEqual({v['properties']['kind']['const'] for v in variants if 'members' in v['properties']}, {'allOf', 'anyOf'})
+
+
 class CommandLineAndSchema(unittest.TestCase):
     def test_validate_repository_warning_count_and_preserved_canonical_nodes(self):
         output = io.StringIO()

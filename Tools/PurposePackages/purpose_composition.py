@@ -8,6 +8,7 @@ from __future__ import annotations
 import datetime as dt
 
 KINDS = {'allOf', 'sequence', 'anyOf', 'firstOf', 'invariant'}
+MEMBER_KINDS = {'allOf', 'anyOf'}  # may list parts elsewhere in the tree instead of own children
 STATES = {'green', 'red', 'blocked', 'unverified'}
 LOG_FIELDS = ('attempts', 'measurements', 'reports', 'opinions')
 
@@ -32,6 +33,7 @@ class Composition:
     def __init__(self, nodes, execution=None):
         self.nodes = {}
         self.children = {}
+        self.members = {}
         self.errors = []
         self.warnings = []
         self.missing_composition = []
@@ -88,8 +90,23 @@ class Composition:
                 continue
             kind = comp['kind']
             allowed = {'kind'} | ({'min'} if kind == 'anyOf' else {'over'} if kind == 'invariant' else set())
+            if kind in MEMBER_KINDS:
+                allowed |= {'members'}
             if set(comp) - allowed:
                 self.errors.append(f'{ref}: ukjente felt i composition: {sorted(set(comp) - allowed)}')
+            if 'members' in comp and kind in MEMBER_KINDS:
+                members = comp['members']
+                if (not isinstance(members, list) or not members
+                        or not all(isinstance(v, str) for v in members) or len(set(members)) != len(members)):
+                    self.errors.append(f'{ref}: composition.members må liste minst én del, hver nøyaktig én gang (regel 7)')
+                    continue
+                if children:
+                    self.errors.append(f'{ref}: composition.members kan ikke kombineres med egne barn (regel 7)')
+                if ref in members or any(v not in self.nodes for v in members):
+                    self.errors.append(f'{ref}: composition.members må peke på andre formål i treet (regel 7)')
+                    continue
+                self.members[ref] = list(members)
+                children = self.members[ref]
             if not children:
                 self.errors.append(f'{ref}: composition trenger minst ett barn')
             order = node.get('childOrder')
@@ -106,6 +123,25 @@ class Composition:
                 if (not isinstance(target, str) or target not in self.nodes or target == ref
                         or self._root(target) != self._root(ref) or not self.children.get(target)):
                     self.errors.append(f'{ref}: invariant.over må peke på en annen samling i samme tre (regel 5)')
+
+        for ref in self.members:
+            if self._member_cycle(ref):
+                self.errors.append(f'{ref}: composition.members danner en sirkel (regel 7)')
+
+    def _parts(self, ref):
+        """The parts a composition is evaluated over: declared members, otherwise tree children."""
+        return self.members.get(ref) or self.children.get(ref, [])
+
+    def _member_cycle(self, start):
+        seen, queue = set(), list(self._parts(start))
+        while queue:
+            ref = queue.pop()
+            if ref == start:
+                return True
+            if ref not in seen:
+                seen.add(ref)
+                queue.extend(self._parts(ref))
+        return False
 
     def _validate_execution(self):
         if set(self.execution) - set(LOG_FIELDS):
@@ -162,7 +198,7 @@ class Composition:
                             self.errors.append(f'{ref}: tvetydige {field} på samme tidspunkt')
                         seen.add(identity)
                     if field == 'measurements':
-                        if self.children.get(ref):
+                        if self._parts(ref):
                             self.errors.append(f'{ref}: samlingens slutning hører hjemme i reports, ikke measurements')
                         if ('phase' in entry) != ('attemptRef' in entry):
                             self.errors.append(f'{ref}: invariantmåling krever både phase og attemptRef')
@@ -201,7 +237,7 @@ class Composition:
         if ref not in self.nodes or ref in stack:
             return outcome('unverified', 'ukjent referanse eller sirkulær evaluering')
         node = self.nodes[ref]
-        children = self.children.get(ref, [])
+        children = self._parts(ref)
         if not children:
             measurement = self._latest('measurements', ref, at)
             attempt = self._latest('attempts', ref, at)
