@@ -1,37 +1,35 @@
 # ACCEPT: forslag til G3 for purposeRef lest og påkrevd
 
-PDD: `purposeref-paakrevd` · 8. desember 2026, revidert 21Z · G3: **ikke gitt.**
-Dette er et forslag til Kjetils G3. Det sier ikke at et formål er oppnådd. Det avgjør Kjetil.
+PDD: `purposeref-paakrevd` · 8. desember 2026, revidert 21Z og 9. desember 13Z (bevisradene) · G3: **godkjent 2026-12-09 13:20Z** (Kjetil, beslutningskort: «G3 godkjent, T7b i runde 3»).
+Dokumentet var forslaget Kjetil vurderte ved G3. Vurderingen er hans, ikke Claudes. T7b (punkt 2 under) er flyttet til runde 3. Rådata: `wp6/evidence/`.
 Bygd bare fra `TESTRESULT.md` i denne mappen og fra GitHub (`gh pr view`, lest 2026-12-08 21Z).
 
 Vurderingene betyr:
 - **bevis foreligger:** verifikatoren i §5 er grønn på kode som er merget, og kilden er navngitt.
 - **delvis:** noe er grønt, men koden er ikke merget eller landet, eller en del av verifikatoren mangler.
 - **mangler bevis:** verifikatoren er ikke grønn, eller den finnes ikke i bevisfilene.
-- **blocked:** beviset er bestilt som jobb i Losen-køen og venter på bygg (kø/disk). Jobb-id står i TESTRESULT. «Ikke køet» betyr at jobben ikke er lagt inn ennå; grunnen står i TESTRESULT, «Åpne punkter».
-- **bevis foreligger for grønn … rød først: blocked:** grønt er vist på merget kode, men den røde kjøringen før implementasjon venter på bygg.
 
-§3-leveransene: #hd finnes (fra kast-klone, ikke levende kø). #dekning finnes. #katalog har «før», «etter» er blocked. #agentjob er blocked.
-Rød først for CS T1/T2/T3/T5/T13 og HAGD T9/T11/T12 er blocked. Se «Åpent før G3».
+§3-leveransene: #hd finnes (fra kast-klone, ikke levende kø). #dekning finnes. #katalog har før og etter (etter: 35 av 35 refs gyldige, 0 pseudo-refs). #agentjob finnes (fire avvist, én godtatt og slettet).
+Rød først 09.12: CS T1/T2/T3/T5/T13 er kompileringsrøde på proben e069a1d97 (API-ene kommer med #545). HAGD T9/T11/T12 er røde på proben 9f29146 (9 av 10, se TESTRESULT T9). Ingen rader står som blocked.
 
 ## Formålstreet
 
 | Id | Formål | Test | Bevis | PR | Vurdering |
 |---|---|---|---|---|---|
 | F0 | Én felles sjekk av en ref | T0 | [TESTRESULT#f0](TESTRESULT.md#f0) | CP #125 merget ff67a6f5; CPD #76 merget b5a5c726; CP #128 og CPD #77 åpne | **delvis.** Swift grønn. Python bare i PR-tekst. Validatorene (#128, #77) er ikke merget. |
-| A1 | Katalogen bruker `discovery.purposeRefs` | T1 | [TESTRESULT#katalog](TESTRESULT.md#katalog) | CS #545 merget eed653ab1 | **bevis foreligger** for grønn (begge gatene, lokalt 8/8). Rød først: blocked. Kontrakt etter: blocked. Kontrakt før: 163 kontrakter, 0 med bare gyldige refs. |
-| A2 | Co-Pilot-lageret bruker samme refs | T2 | [TESTRESULT#copilot](TESTRESULT.md#copilot) | CS #545 merget | **bevis foreligger** for grønn. Rød først: blocked. |
-| A3 | Ruteren slipper ikke pseudo-refs inn | T3 | [TESTRESULT#ruter](TESTRESULT.md#ruter) | CS #545 merget | **bevis foreligger** for grønn. To tester. Rød først: blocked. |
+| A1 | Katalogen bruker `discovery.purposeRefs` | T1 | [TESTRESULT#katalog](TESTRESULT.md#katalog) | CS #545 merget eed653ab1 | **bevis foreligger** for grønn (begge gatene, lokalt 8/8). Rød først: kompileringsrød på probe. Kontrakt før: 163 kontrakter, 756 refs, 732 ugyldige, 0 med bare gyldige. Etter (CS main 672b662ca): 35 refs, 35 gyldige, 0 pseudo, 16 med bare gyldige, 147 uten ref. |
+| A2 | Co-Pilot-lageret bruker samme refs | T2 | [TESTRESULT#copilot](TESTRESULT.md#copilot) | CS #545 merget | **bevis foreligger.** Rød først: kompileringsrød på probe. |
+| A3 | Ruteren slipper ikke pseudo-refs inn | T3 | [TESTRESULT#ruter](TESTRESULT.md#ruter) | CS #545 merget | **bevis foreligger** for grønn. To tester. Rød først: kompileringsrød på probe. |
 | A4 | Binding rangerer på refs | T4 | [TESTRESULT#binding](TESTRESULT.md#binding) | Binding #50 merget adbfb7be8 | **bevis foreligger.** Rød på 23096f03e (kompilering), `HavenSurfaceRelevanceTests` grønn på a5afdd356. Hel suite: samme tre røde som main, 0 nye (HD-0601). Ingen Binding-konfigurasjon har refs ennå (0 av 3). |
-| A5 | Butler-evner har formål | T5 | [TESTRESULT#butler](TESTRESULT.md#butler) | CS #545 merget; CS #546 merget e31235cc1 | **bevis foreligger.** Rød på main-koden (gate 48017880374), grønn på #546-hodet (gate 48032289035). 16 av 16 evner har registrert ref. Rød før impl.: blocked. |
+| A5 | Butler-evner har formål | T5 | [TESTRESULT#butler](TESTRESULT.md#butler) | CS #545 merget; CS #546 merget e31235cc1 | **bevis foreligger.** Rød på main-koden (gate 48017880374), grønn på #546-hodet (gate 48032289035). 16 av 16 evner har registrert ref. Før impl.: kompileringsrød på probe. |
 | A6 | Skjelettets formål leses | T6 | [TESTRESULT#skjelett](TESTRESULT.md#skjelett) | CP #125 merget; CS #545 merget | **bevis foreligger.** Rød c588cd4, grønn på 4ea1a1a6 og 181f807. Katalogdelen bare gjennom T1. |
 | A7 | Konfigurasjonens refs har riktig form | T7 | [TESTRESULT#form](TESTRESULT.md#form) | CP #125 merget; CS #545 merget | **delvis.** Konfigurasjonsfeltene (T7a): CS 44 av 44 gyldige etter, 0 før. Resten av koden (T7b): 1756 refs med ugyldig form i CS. Kjetil avgjør om T7b hører til A7. |
-| B1 | hd-poster | T8 | [TESTRESULT#hd](TESTRESULT.md#hd) | Ingen PR. Lokal gren `codex/purposeref-wp2` i `_worktrees/deploy-purposeref-wp2` | **delvis.** 14 tester med 16 feil rødt, 22/22 grønt, og terminalutskrift fra kast-klone. Endringen finnes bare på den lokale grenen. Merge inn i HAVEN-Deploy krever Kjetils ord. |
-| B2 | Agentjobber | T9 | [TESTRESULT#agentjob](TESTRESULT.md#agentjob) | HAGD #55 merget 0afcccb5; #56 merget e9799703 | **bevis foreligger** for testene (16 XCTest, 0 feil). Rød først: blocked. MCP-utskrift: blocked. |
+| B1 | hd-poster | T8 | [TESTRESULT#hd](TESTRESULT.md#hd) | HAVEN-Deploy main aa99f06 (Kjetils «merge hd» 08.12) | **bevis foreligger** for testene: 14 tester med 16 feil rødt, 22/22 grønt, terminalutskrift fra kast-klone. Landet i main. Prøven mot den levende `hd` står i tabellen under. |
+| B2 | Agentjobber | T9 | [TESTRESULT#agentjob](TESTRESULT.md#agentjob) | HAGD #55 merget 0afcccb5; #56 merget e9799703 | **bevis foreligger.** 16 XCTest + 2 Swift Testing grønn på e979970. Rød på probe 9f29146. MCP: uten ref, `purpose:fritekst`, `candidate.foo` og uregistrert ref avvist; gyldig ref godtatt (jobben slettet). |
 | B3 | Inntakene arver riktig formål | T10 | [TESTRESULT#inntak](TESTRESULT.md#inntak) | HAGD #55 merget | **bevis foreligger.** Rød først bare for cutoff-delen. |
-| B4 | Prompt-køen | T11 | [TESTRESULT#prompt](TESTRESULT.md#prompt) | HAGD #55 merget | **bevis foreligger** for grønn. Rød først: blocked. |
-| B5 | Planlagte jobber | T12 | [TESTRESULT#planlagt](TESTRESULT.md#planlagt) | HAGD #55 merget | **bevis foreligger** for grønn. Rød først: blocked. |
-| B6 | Arbeidsposter | T13 | [TESTRESULT#workitem](TESTRESULT.md#workitem) | CS #545 merget | **bevis foreligger** for grønn. Tre tester. Rød først: blocked. |
+| B4 | Prompt-køen | T11 | [TESTRESULT#prompt](TESTRESULT.md#prompt) | HAGD #55 merget | **bevis foreligger.** Rød på probe 9f29146. |
+| B5 | Planlagte jobber | T12 | [TESTRESULT#planlagt](TESTRESULT.md#planlagt) | HAGD #55 merget | **bevis foreligger.** Rød på probe 9f29146. |
+| B6 | Arbeidsposter | T13 | [TESTRESULT#workitem](TESTRESULT.md#workitem) | CS #545 merget | **bevis foreligger** for grønn. Tre tester. Rød først: kompileringsrød på probe. |
 | B7 | PDD-verktøyet | T14 | [TESTRESULT#pdd](TESTRESULT.md#pdd) | CPD #75 merget e6772beb | **bevis foreligger.** T14 32/32 og hel suite 79/79 grønn på merget e6772bebd. Forbehold: den røde kjøringen (32 tester, 46 feil) er fra en arbeidskopi uten commit. |
 | Hele suiten | Regresjon | alle | [TESTRESULT#regresjon](TESTRESULT.md#regresjon) | | **delvis.** Grønn på merget kode i CP (#125), CPD (#75), HAGD og CS-gaten på #546. HAVEN-Deploy er bare grønn i klonen (ikke landet). CP #128 og CPD #77 er ikke merget, og #77 har ingen suite i bevisfilene. Binding: 0 nye røde, tre røde fra main (HD-0601). |
 
@@ -62,14 +60,12 @@ Merk: #545 ble merget 08:21Z. Gaten for hodet ble ferdig 09:06Z og var rød på 
 
 ## Åpent før G3
 
-1. **Blocked, venter på bygg (kø/disk).** Fylles inn i TESTRESULT og her når jobbene er ferdige:
-   katalogkontrakt etter og rød først for CS T1/T2/T3/T5/T13 (jobb `purposeref-wp3-rodforst-r6`),
-   rød først for HAGD T9/T11/T12 (`purposeref-wp5-rodforst-r3`), agentjobb gjennom MCP (`purposeref-wp6-agentjob-r3`).
-2. **B1/T8.** Land WP2 i HAVEN-Deploy. Krever Kjetils ord. I dag finnes commitene bare i klonen `_worktrees/deploy-purposeref-wp2`.
-3. **F0.** Ta stilling til CP #128 og CPD #77. Lukk de erstattede #124 (CP) og #73 (CPD).
-4. **A7/T7b.** Avgjør om refs utenfor konfigurasjonsfeltene (1756 i CS, mest `Tools/ButlerParity/`) hører til A7.
-5. **Binding main** har tre røde fra før. De rettes i HD-0601, ikke her.
-6. **Usikkert flagg.** CP #125 ble merget på b9777113, som ikke er kjørt selv (treet er likt 4ea1a1a6 utenom en README, ifølge PR-teksten).
+1. **Rødt er på prober, ikke på de opprinnelige røde commitene.** CS: e069a1d97 (main før #545 + testfila), rødt som kompileringsfeil. HAGD: 9f29146 (4a998f0 + to byggrettinger, lokal gren `claude/wp6-hagd-rodprobe`). Kjetil avgjør om det holder som rød først.
+2. **A7/T7b → runde 3** (Kjetil ved G3): refs utenfor konfigurasjonsfeltene (1756 i CS, mest `Tools/ButlerParity/`) tas i en egen runde.
+3. **Katalogen:** 147 av 163 kontrakter har ingen ref, og 54 gyldige refs er uregistrerte og holdes utenfor. Det er dekning, ikke feil, men det er tallet etter.
+4. **Binding main** har tre røde fra før. Rettet i HD-0601, Binding #52 (åpen).
+5. **Usikkert flagg.** CP #125 ble merget på b9777113, som ikke er kjørt selv (treet er likt 4ea1a1a6 utenom en README, ifølge PR-teksten).
+6. F0 (CP #128, CPD #77) er merget 08.12. De erstattede #124 og #73 er lukket.
 
 ## Hva Kjetil sjekker ved G3
 

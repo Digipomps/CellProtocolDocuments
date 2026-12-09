@@ -1,6 +1,6 @@
 # TESTRESULT: purposeRef lest og påkrevd (WP6)
 
-PDD: `purposeref-paakrevd` · 8. desember 2026, revidert 21Z · G3: ikke gitt.
+PDD: `purposeref-paakrevd` · 8. desember 2026, revidert 21Z og 9. desember 13Z (bevisradene) · G3: ikke gitt.
 Skrevet av Claude (WP6) bare fra bevisfilene og GitHub. Hvert tall er kopiert fra en navngitt kilde.
 Står det «Ikke i bevisfilene», finnes ikke tallet i noen av kildene under. Da er det ikke anslått.
 Står det **«blocked: venter på bygg (kø/disk)»**, er beviset bestilt som en jobb i Losen-køen, men ikke kjørt ferdig. Jobb-id står ved siden av.
@@ -15,6 +15,7 @@ Står det i tillegg «ikke køet», er jobben ikke lagt inn ennå, og grunnen st
 | PR-utkast | `HAVEN-Deploy/_handoff/PURPOSEREF-20261204/pr/*.md` |
 | WP1-bevis | `wp1/LEVERANSE.md` og `wp1/evidence/*` i denne mappen |
 | WP6-bevis | `HAVEN-Deploy/_handoff/PURPOSEREF-20261204/wp6/*.svar.md` og `wp6/*.log` (kjørt 08.12 for denne fila) |
+| WP6-bevis i repoet | `wp6/evidence/` i denne mappen: svar-filene for 09.12-kjøringene, skriptene og `WP6KATALOG`-linjene fra katalogloggene (de fulle loggene er 0,6 MB hver og ligger bare lokalt) |
 | WP2-bevis | klonen `_worktrees/deploy-purposeref-wp2`, gren `codex/purposeref-wp2`, mappen `_handoff/PURPOSEREF-20261204/` |
 | Gate rød | CellScaffold run 48017880374, jobb 147311876288, hode 71042332c, runner `haven-bygg-vert-midlertidig`: https://github.com/Digipomps/CellScaffold/actions/runs/48017880374 |
 | Gate grønn | CellScaffold run 48032289035, jobb 147360764342, hode c313e8566, runner `haven-bygg-midlertidig`: https://github.com/Digipomps/CellScaffold/actions/runs/48032289035 |
@@ -61,10 +62,10 @@ Antall røde tester under er talt som `rød:`-linjer i svar-fila.
 |---|---|
 | Repo | CellScaffold |
 | Test | `PurposeRefRequiredTests.testT1CatalogContractRefsAreConfigurationRefsNotTitleTokens` |
-| Rød først | **blocked: venter på bygg (kø/disk), jobb `purposeref-wp3-rodforst-r6`.** Den røde commiten 9615d9d8d kompilerer ikke på CP-pinnen 07ae223: `cannot find 'PurposeRefFormat' in scope` (`wp6/wp3-rodforst-r2.svar.md:7–21`). `PurposeRefFormat` kom fra CP #124, som aldri ble merget. Derfor er proben e069a1d97 laget: main før #545 + `PurposeRefRequiredTests.swift` fra c313e8566. r5 av proben nådde levetiden etter 5412 s uten byggeutskrift (`wp6/wp3-rodforst-r5.svar.md:6`). r6 er ikke køet: /Volumes/HavenBygg har 43 GiB ledig (08.12 21Z), diskvakta krever om lag 50. |
+| Rød først | Rød (kompilering), 09.12. Proben e069a1d97 (main før #545 + `PurposeRefRequiredTests.swift` fra c313e8566) kompilerer ikke: `value of type 'ButlerSignalMatch' … has no member 'purposeRef'` (`:140`) og `'entityExtensionPurposeRefs' is inaccessible due to 'private' protection level` (`:71`), `EXIT=1` (`wp6/wp3-rodforst-r5.svar.md:5–18`). Begge API-ene legges til av #545 (eed653ab1, `git diff eed653ab1^1 eed653ab1`). Rødt her er altså at testen ikke kan bygges uten funksjonen, ikke en feilende assertion. Tidligere forsøk: den røde commiten 9615d9d8d kompilerer ikke på CP-pinnen 07ae223 (`cannot find 'PurposeRefFormat' in scope`, `wp6/wp3-rodforst-r2.svar.md:7–21`), og r5 08.12 nådde levetiden. |
 | Grønn | Gate 48017880374 og 48032289035 (10:27:13.3948Z). Lokalt på c313e8566 med filter `PurposeRefRequiredTests`: «Executed 8 tests, with 0 failures» (`wp6/groenn-c313e8566.utdrag.log:9–20`), med T1 navngitt på linje 12. |
 | Commits | 9615d9d8d (rød), 31b7151ee (impl.), merget via #545 (eed653ab1) |
-| Status | **Grønn. Rødbevis blocked.** Katalogkontrakten før og etter: se [#katalog-utdrag](#katalog-utdrag). |
+| Status | **Grønn. Rød først: kompileringsrød på proben.** Katalogkontrakten før og etter: se [#katalog-utdrag](#katalog-utdrag). |
 
 <a id="copilot"></a>
 ## T2: Co-Pilot-lageret bruker samme refs (A2)
@@ -73,9 +74,9 @@ Antall røde tester under er talt som `rød:`-linjer i svar-fila.
 |---|---|
 | Repo | CellScaffold |
 | Test | `PurposeRefRequiredTests.testT2EntityExtensionRefsAreWrittenRefsOnly` |
-| Rød først | Testen er ikke med i den røde commiten 9615d9d8d. Proben e069a1d97 tar den med: **blocked: venter på bygg (kø/disk), jobb `purposeref-wp3-rodforst-r6`.** |
+| Rød først | Testen er ikke med i den røde commiten 9615d9d8d. Proben e069a1d97 tar den med og kompilerer ikke uten #545 (se T1, `wp6/wp3-rodforst-r5.svar.md:5–18`). |
 | Grønn | Passed i begge gatene (48032289035: 10:27:13.3952Z). |
-| Status | **Grønn. Rødbevis blocked.** |
+| Status | **Grønn. Rød først: kompileringsrød på proben.** |
 
 <a id="ruter"></a>
 ## T3: ruteren slipper ikke pseudo-refs inn (A3)
@@ -84,9 +85,9 @@ Antall røde tester under er talt som `rød:`-linjer i svar-fila.
 |---|---|
 | Repo | CellScaffold |
 | Tester | `testT3RouterTurnsFreeTextPurposeIntoUnknownNotPseudoRef`, `testT3RouterKeepsWrittenRefAndAddsNoPseudoRef` |
-| Rød først | **blocked: venter på bygg (kø/disk), jobb `purposeref-wp3-rodforst-r6`** (se T1). |
+| Rød først | Kompileringsrød på proben e069a1d97 (se T1, `wp6/wp3-rodforst-r5.svar.md:5–18`). |
 | Grønn | Begge passed i begge gatene (48032289035: 10:27:13.3957Z og .3961Z). |
-| Status | **Grønn. Rødbevis blocked.** |
+| Status | **Grønn. Rød først: kompileringsrød på proben.** |
 
 <a id="binding"></a>
 ## T4: Binding rangerer på refs (A4)
@@ -113,7 +114,7 @@ Antall røde tester under er talt som `rød:`-linjer i svar-fila.
 | Årsak | Ifølge `pr/cs-t5-fix.md`: testen leste `purposeRef` med `Mirror`, som ikke ser en beregnet egenskap etter #541. |
 | Grønn | Gate 48032289035 på c313e8566 (#546): passed (10:27:13.3967Z). |
 | Merget | #546 merget 2026-12-08 12:50Z, merge-commit e31235cc1. Gaten kjørte på hodet c313e8566, ikke på merge-commiten. |
-| Rød først | Rød på main-koden finnes (over). En rød kjøring før impl. er **blocked: venter på bygg (kø/disk), jobb `purposeref-wp3-rodforst-r6`.** |
+| Rød først | Rød på main-koden finnes (over). Før impl.: proben e069a1d97 kompilerer ikke uten #545 (se T1). |
 | Status | **Grønn, merget.** |
 
 <a id="skjelett"></a>
@@ -159,11 +160,11 @@ Antall røde tester under er talt som `rød:`-linjer i svar-fila.
 |---|---|
 | Repo | HavenAgentD |
 | Tester | `testT9MCPRejectsMissingMalformedUnknownAndSentinel`, `testT9RegistryMissingFailsClosedAndPDDRootIsAccepted`, `testT9ClaudeBridgeRejectsMissingRefBeforeLaunch`, `testT9LegacyJobFixtureStillDecodes`, `testT9JobSchemaRequiresRefAndValidatesExample`, `testT9FormatCodesLegacyNormalizationAndSentinel`, `testT9ClaudeRejectsMalformedAndUnknownBeforeProcessLaunch` |
-| Rød først | **blocked: venter på bygg (kø/disk), jobb `purposeref-wp5-rodforst-r3`.** Bygget av den røde commiten 4a998f0 («WP5 tester røde først: T9–T12») nådde levetiden på 3600 s i både r2 og r3 (`BUILD_EXIT=142`, 3603 s og 3601 s: `wp6/wp5-rodforst-r2.svar.md:6`, `wp6/wp5-rodforst-r3.svar.md:6`). Ny runde med lengre levetid følger. Tidligere: r2–r6 av suiten stoppet på kompileringsfeil, og første XCTest-kjøring (r7, 9ce536a) var 16/0 (`wp5-suite-r7.svar.md:7`). |
-| Grønn | `wp5-suite-r9.svar.md:12`: `tester=16 feil=0` (XCTest) på 5da9043. |
+| Rød først | Rød, 09.12, på proben 9f29146 (lokal gren `claude/wp6-hagd-rodprobe`): 4a998f0 «WP5 tester røde først: T9–T12» pluss to byggrettinger. (1) Testmålet `HavenAgentCellRuntimeTests` er fjernet: det kolliderer med CellBase i CP-pinnen 7ab7000 (`'FlowPlacementRunner' is ambiguous`, `wp6/wp5-rodforst-r6.svar.md:5–15`; `ambiguous use of 'IdentityLinkClient'`, `wp6/wp5-rodforst-r8.svar.md:5–21`). Målet har ingen purposeRef-tester. (2) `setAttributes(_:atPath:)` er rettet til `ofItemAtPath:` i `PurposeRefRequiredTests.swift:140`, slik main har det (`wp6/wp5-rodforst-r9.svar.md:5–8`). Resultat: bygget gikk (`BUILD_EXIT=0`), og 9 av 10 tester er røde (`wp6/wp5-rodforst-r10.svar.md:5–16`): «Executed 10 tests, with 51 failures» (`:26`). Den ene grønne er `testT9LegacyJobFixtureStillDecodes` (`:29`), som sjekker at gamle jobbfiler fortsatt kan leses. Den skal være grønn også før endringen. |
+| Grønn | `wp5-suite-r9.svar.md:12`: `tester=16 feil=0` (XCTest) på 5da9043. Igjen 09.12 på main e979970: «Executed 16 tests, with 0 failures» og «Test run with 2 tests in 1 suite passed» (`wp6/wp5-rodforst-r8.svar.md:23–35`). |
 | Hvordan 16 er knyttet til T9–T12 | Ved 5da9043 finnes `XCTestCase` bare i `PurposeRefSchemaTests.swift` (1), `PurposeRefAdmissionEdgeTests.swift` (6) og `PurposeRefRequiredTests.swift` (9) = 16 (`git grep` i `_worktrees/hagd-purposeref-wp5`). |
 | Commits | 5da9043, merget som #55 (hode 31958a7 er en tom commit oppå 5da9043; merge 0afcccb5) |
-| Status | **Grønn. Rødbevis blocked.** Terminalutskrift: se [#agentjob-utskrift](#agentjob-utskrift) (blocked). |
+| Status | **Grønn. Rød først på proben 9f29146.** Terminalutskrift: se [#agentjob-utskrift](#agentjob-utskrift). |
 
 <a id="inntak"></a>
 ## T10: inntakene arver riktig formål (B3)
@@ -179,15 +180,15 @@ Antall røde tester under er talt som `rød:`-linjer i svar-fila.
 ## T11: prompt-køen (B4)
 
 Tester: `testT11PromptQueueRequiresRefAndPreservesWireRef`, `testT11LegacyPromptDecodesAndRefFilterIgnoresFreeText`.
-Grønn: de 16 XCTest i `wp5-suite-r9.svar.md:12`. Rød først: **blocked: venter på bygg (kø/disk), jobb `purposeref-wp5-rodforst-r3`** (se T9).
-Status: **Grønn. Rødbevis blocked.**
+Grønn: de 16 XCTest i `wp5-suite-r9.svar.md:12`. Rød først: rød på proben 9f29146 (se T9, `wp6/wp5-rodforst-r10.svar.md:5–16`).
+Status: **Grønn. Rød først.**
 
 <a id="planlagt"></a>
 ## T12: planlagte jobber (B5)
 
 Tester: `testT12ScheduledDefinitionWithoutValidRefDoesNotLoad`, `testT12MixedDefinitionsLoadOnlyValidAndExposeReason`.
-Grønn: de 16 XCTest i `wp5-suite-r9.svar.md:12`. Rød først: **blocked: venter på bygg (kø/disk), jobb `purposeref-wp5-rodforst-r3`** (se T9).
-Status: **Grønn. Rødbevis blocked.**
+Grønn: de 16 XCTest i `wp5-suite-r9.svar.md:12`. Rød først: rød på proben 9f29146 (se T9, `wp6/wp5-rodforst-r10.svar.md:5–16`).
+Status: **Grønn. Rød først.**
 
 <a id="workitem"></a>
 ## T13: arbeidsposter (B6)
@@ -196,10 +197,10 @@ Status: **Grønn. Rødbevis blocked.**
 |---|---|
 | Repo | CellScaffold |
 | Tester | `testT13WorkItemWithoutRefAndWithoutProjectRefIsRejected`, `testT13WorkItemKeepsValidRefAndRejectsWrongForm`, `testT13WorkItemInheritsProjectRef` |
-| Rød først | **blocked: venter på bygg (kø/disk), jobb `purposeref-wp3-rodforst-r6`** (se T1). |
+| Rød først | Kompileringsrød på proben e069a1d97 (se T1, `wp6/wp3-rodforst-r5.svar.md:5–18`). |
 | Regresjon underveis | `WorkItemCellTests.testWorkItemDraftCaptureAndEvidence` rød på 664ccef74 (`wp3-suite-r4.svar.md:16, :33`). Ikke rød i r5 (`wp3-suite-r5.svar.md:22–26`). Commit 4d605fb77: «draft capture inherits the project's purposeRef». |
 | Grønn | Alle tre passed i begge gatene (48032289035: 10:27:13.393Z), og lokalt på c313e8566 (`wp6/groenn-c313e8566.utdrag.log:9–11`). |
-| Status | **Grønn. Rødbevis blocked.** |
+| Status | **Grønn. Rød først: kompileringsrød på proben.** |
 
 <a id="pdd"></a>
 ## T14: PDD-verktøyet (B7)
@@ -254,12 +255,18 @@ Ved avvisning ble ingen post skrevet: bare HD-0082 og HD-0083 er nye filer i `qu
 <a id="agentjob-utskrift"></a>
 ### Agentjobb uten ref sendt til HavenAgentD
 
-**blocked: venter på bygg (kø/disk), jobb `purposeref-wp6-agentjob-r3`.**
-Skriptet `wp6/agentjob-mcp.sh` bygger HavenAgentD e979970 (inneholder #55) på /Volumes/HavenBygg, starter en testdaemon
-med eget register og sender `agent.jobs.submit` gjennom MCP i fire varianter: uten ref, `purpose:fritekst`, `purpose://finnes.ikke-her` og gyldig ref.
-r1 stoppet før bygget (Backup ikke montert, EXIT=75). r2 stoppet i bygget: `BUILD_EXIT=153` (128 + SIGXFSZ) etter 2445 s (`wp6/agentjob-mcp-r2.svar.md:6`).
-Årsaken er køens filgrense på 2 GiB for skript-jobber (`_losen-queue/inbox-prhagd/purposeref-wp6-agentjob-r3.prompt.md:2`). r3 løfter grensen og ligger i køen.
-Det som finnes nå: testen `testT9MCPRejectsMissingMalformedUnknownAndSentinel` (grønn i r9).
+Kjørt 09.12 (`wp6/agentjob-mcp-r7.svar.md`, skript `wp6/agentjob-mcp-v2.sh`). HavenAgentD e979970 (inneholder #55) bygget på /Volumes/HavenBygg. `haven-agentd-mcp` startet med egen rot i kjøremappa og registeret fra CellProtocolDocuments dc6940a0. Rota har en config fra `haven-agentd print-example-config` med agentJobs slått på og bare kjøremappa som tillatt arbeidsrot. Ingen daemon kjørte, så en godtatt jobb ble bare registrert, aldri utført.
+
+| Variant | purposeRef | Svar | Kilde |
+|---|---|---|---|
+| uten ref | – | `isError=True`: «purposeRef: missing» | `:11–16` |
+| ugyldig form | `purpose:fritekst` | `isError=True`: «invalid form (not-a-purpose-ref)» | `:18–23` |
+| reservert første ledd | `purpose://candidate.foo` | `isError=True`: «unknown in registry» | `:25–30` |
+| ikke i registeret | `purpose://finnes.ikke-her` | `isError=True`: «unknown in registry» | `:32–37` |
+| gyldig og registrert | `purpose://purpose-taxonomy.capture-and-place` | `isError=False`: «Accepted asynchronous job wp6-bevis-…-6ee7b903» | `:39–43` |
+
+Den godtatte jobben ble slettet etterpå: `slettet HAVENAgent/Jobs/wp6-bevis-…` og ingen filer igjen (`:51–52`).
+Tidligere runder stoppet på oppsett, ikke på koden: filgrensen (r2), delt scratch (r3), Backup borte (r4), manglende config.json (r5) og manglende `executablePath` (r6).
 
 <a id="katalog-utdrag"></a>
 ### Katalogkontrakten før og etter
@@ -277,9 +284,15 @@ Refs-listen er ord fra tittelen. Eksempler:
 | Admin Copilot Workspace | admin, rådgivningsutkast |
 | Admin Korrespondanse | purpose:, candidate.korrespondanse, i, admin.root |
 
-**Etter (a8991678c): blocked: venter på bygg (kø/disk), jobb `purposeref-wp3-rodforst-r6`.**
-r2 mistet loggen da /Volumes/HavenBygg falt ut 15:15Z. r5 ble stoppet av diskvakta, `EXIT=75` (`wp6/wp3-rodforst-r5.svar.md:4–5`), ved 46,9 GiB ledig (`/Volumes/HavenBygg/purposeref-20261204/wp3-20261208T170023Z/katalogetter.log:1–2`).
-Det T1 viser i mellomtiden: kontrakt-refs er konfigurasjonens refs og ikke titteltokener (grønn, se [T1](#katalog)).
+**Etter (21beaf8b8 = CellScaffold main 672b662ca + dumptesten, 09.12):** 163 kontrakter, 35 refs, alle 35 med gyldig form. 0 ugyldige og 0 pseudo-refs (`purpose:<tekst>`). 16 kontrakter har bare gyldige refs, og 147 har ingen ref. 54 refs med gyldig form står utenfor registeret og er holdt utenfor kontrakten (`wp6/katalog-etter.svar.md:10–16`, `:37`). Kjøring: `wp6/wp3-katalog-r6.svar.md:5–6` (`EXIT=0`), rålogg `wp6/katalogetter-21beaf8b8.log`. Rått tellet i loggen: 0 strenger på formen `"purpose:<tekst>"` uten `//`, både før og etter.
+
+| Konfigurasjon | purposeRefs før | purposeRefs etter |
+|---|---|---|
+| Admin Copilot Workspace | admin, rådgivningsutkast | purpose://scaffold.operations |
+| Admin Korrespondanse | purpose:, candidate.korrespondanse, i, admin.root | purpose://contact.communication |
+| AI-hjelp | få, hjelp, av, en, språkmodell | – |
+
+Tidligere forsøk: r2 mistet loggen (HavenBygg falt ut), r5 08.12 og r5 09.12 ble stoppet av diskvakta (`EXIT=75`).
 
 <a id="dekning"></a>
 ### Dekningstall
@@ -295,7 +308,7 @@ Kilde: `wp6/t7-dekning.svar.md` (skanneren i [T7](#form)). «Gyldig» er form et
 | Butler-evner | CellScaffold main 8850007be | 16 | 16 | 16 | 16 | `:229` |
 | Konfigurasjoner | Binding WP4-kandidat a5afdd356 | 3 | 0 | 0 | | `wp4-binding-suite-r6.svar.md:38` |
 | Katalogkontrakter (Co-Pilot) | CellScaffold før d90e3923e | 163 | 163 | 0 med bare gyldige | | `wp6/katalog.svar.md` |
-| Katalogkontrakter | CellScaffold etter a8991678c | blocked | | | | jobb `purposeref-wp3-rodforst-r6` |
+| Katalogkontrakter | CellScaffold main 672b662ca (21beaf8b8) | 163 | 16 (35 refs) | 35 av 35, 0 pseudo | 35 (54 uregistrerte holdt utenfor) | `wp6/katalog-etter.svar.md:10–16` |
 
 Andre tall i kildene:
 
@@ -335,21 +348,15 @@ Merknader:
 
 ## Åpne punkter
 
-**Blocked: venter på bygg (kø/disk).** Fylles inn når jobbene er ferdige. Byggene går i Losen-køen uten å presse andre tråder.
-
-| Hva | Rader | Jobb | Hvorfor den venter (08.12 21Z) |
-|---|---|---|---|
-| Katalogkontrakten etter (a8991678c) | §3 #katalog-utdrag, dekning | `purposeref-wp3-rodforst-r6` (ikke køet ennå) | /Volumes/HavenBygg har 43 GiB ledig. Diskvakta krever om lag 50. |
-| Rød først CellScaffold (probe e069a1d97) | T1, T2, T3, T5, T13 | `purposeref-wp3-rodforst-r6` (samme jobb) | Som over. r5 nådde levetiden etter 5412 s uten byggeutskrift. |
-| Rød først HavenAgentD (4a998f0) | T9, T11, T12 | `purposeref-wp5-rodforst-r3` (kjører), så r4 | Bygget nådde levetiden 3600 s i r2 og r3. Mac-en bygger mye parallelt: 13 byggeprosesser og last 13 kl. 16:28Z (`_losen-queue/KOORDINERING.md:11101`). |
-| Agentjobb gjennom MCP | §3 #agentjob-utskrift | `purposeref-wp6-agentjob-r3` (i kø) | r2 stoppet på køens filgrense (2 GiB). r3 løfter den. |
+**Ingen rader står lenger som «blocked: venter på bygg».** De fire jobbene ble kjørt ferdig 09.12 (se T1, T9, #agentjob-utskrift og #katalog-utdrag).
+Rødt for CellScaffold er kompileringsrødt på en probe. Rødt for HavenAgentD er på en probe med to byggrettinger. Begge er beskrevet der de står.
 
 Andre åpne punkter:
 
-1. **WP2 (B1) er ikke landet.** Commitene ligger bare på den lokale grenen `codex/purposeref-wp2` i klonen `_worktrees/deploy-purposeref-wp2`. Merge inn i HAVEN-Deploy krever Kjetils ord. Den levende `hd` krever ikke ref.
-2. **F0-validatorene er ikke merget:** CellProtocol #128 og CellProtocolDocuments #77 er åpne.
-3. **Erstattede PR-er står åpne:** CellProtocol #124 (erstattet av #125) og CellProtocolDocuments #73 (erstattet av #75). Lukking er Kjetils.
-4. **Binding main har tre røde** som ikke kommer fra denne PDD-en. De rettes i HD-0601.
+1. **WP2 (B1):** i HAVEN-Deploy main etter Kjetils «merge hd» 08.12 (aa99f06 og c255814, fulgt av 124067b og d14d18b som leser registeret fra CPD main).
+2. **F0-validatorene:** CellProtocol #128 og CellProtocolDocuments #77 er merget (08.12).
+3. **Erstattede PR-er:** CellProtocol #124 og CellProtocolDocuments #73 er lukket etter Kjetils «lukk de gamle» (08.12).
+4. **Binding main har tre røde** som ikke kommer fra denne PDD-en. Rettet i HD-0601, Binding [#52](https://github.com/Digipomps/Binding/pull/52) (åpen).
 5. **T7b:** 1756 refs med ugyldig form utenfor konfigurasjonsfeltene i CellScaffold, mest i `Tools/ButlerParity/`. Om de hører til A7, avgjør Kjetil.
 6. **Python-siden av T0** og «85 tester» for #77 står bare i PR-tekst.
 7. **Rødt for T14** ble kjørt på en arbeidskopi uten commit.

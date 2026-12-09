@@ -1,7 +1,8 @@
 # STATUS purposeref-paakrevd
 - G1: godkjent 2026-12-04 (Kjetil, beslutningskort, med forslagene i §6)
 - G2: godkjent 2026-12-04 (Kjetil, beslutningskort)
-- G3: ikke startet
+- G3: godkjent 2026-12-09 13:20Z (Kjetil, beslutningskort: «G3 godkjent, T7b i runde 3»). Bevis: `TESTRESULT.md` og `ACCEPT.md`, rådata i `wp6/evidence/`.
+- Runde 3: T7b, de 1756 refs med ugyldig form utenfor konfigurasjonsfeltene i CellScaffold (mest `Tools/ButlerParity/`). Ikke startet.
 
 ## Arbeidspakker
 - WP0 (CellProtocol, Claude på Macen, HD-0538): gren `claude/purposeref-wp0`, kandidat `7ab7000` på `origin/main` `4e4a9c8`. Pushet, ingen PR.
