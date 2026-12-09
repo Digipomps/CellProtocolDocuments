@@ -371,7 +371,20 @@ class CommandLineAndSchema(unittest.TestCase):
         self.assertIn(f'{expected} noder uten composition ({expected} Book 23-noder)', output.getvalue())
         # Book 23 vokser (58 noder fra 2026-09); testen vokter at ingen kanonisk node forsvinner, ikke et fast antall.
         self.assertGreaterEqual(len(kb['nodes']), 57)
-        self.assertFalse(any('composition' in n for n in kb['nodes']))
+        # Book 36 gjelder fra 2026-12-09: noder kan ha composition. Den som har det, skal være
+        # gyldig etter Book 36 (validate over ga 0) og ha deler å gjelde over.
+        composed = {n['purposeRef']: n['composition'] for n in kb['nodes'] if 'composition' in n}
+        self.assertEqual(composed.get('purpose://copilot.guided-onboarding'), {'kind': 'allOf'})
+        self.assertEqual(composed.get('purpose://copilot.guided-onboarding.haven-basics'), {'kind': 'allOf'})
+        children = {}
+        for n in kb['nodes']:
+            children.setdefault(n.get('parentRef'), []).append(n['purposeRef'])
+        for ref, comp in composed.items():
+            self.assertTrue(comp.get('members') or children.get(ref), ref)
+        self.assertEqual(sorted(children['purpose://copilot.guided-onboarding.haven-basics']), [
+            'purpose://copilot.guided-onboarding.haven-basics.external-provider-consent',
+            'purpose://copilot.guided-onboarding.haven-basics.private-by-default',
+            'purpose://copilot.guided-onboarding.haven-basics.transparent-user-control'])
 
     def test_schema_references_resolve_and_composition_is_shared(self):
         book = TOOLS.parents[1] / 'Book'

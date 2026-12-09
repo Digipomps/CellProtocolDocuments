@@ -1,8 +1,11 @@
 # 36 — Formålssammensetning (purpose composition)
 
-Status: **forslag, venter Kjetils ord.** Skrevet 2026-09-09.
-Endrer ikke Book 23 kanonisk; se `changePolicy` i
-`Book/haven_purpose_knowledge_base_v0.json`.
+Status: **gjelder.** Skrevet 2026-09-09 som forslag. Kjetil 2026-12-09 kl. 23:45:
+«Ja, Book 36 gjelder», så sammensetninger kan stå på nodene i Book 23.
+Nodene fylles ut etter hvert som noen trenger dem; en forelder uten
+`composition` er fortsatt en advarsel i `validate`, ikke en feil.
+Kandidatgrener endrer fortsatt ikke kjøretidstaksonomien før de er vurdert;
+se `changePolicy` i `Book/haven_purpose_knowledge_base_v0.json`.
 
 ---
 
