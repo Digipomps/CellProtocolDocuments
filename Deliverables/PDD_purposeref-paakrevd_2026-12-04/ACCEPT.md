@@ -1,7 +1,7 @@
 # ACCEPT: forslag til G3 for purposeRef lest og påkrevd
 
-PDD: `purposeref-paakrevd` · 8. desember 2026, revidert 21Z og 9. desember 13Z (bevisradene) · G3: **ikke gitt.**
-Dette er et forslag til Kjetils G3. Det sier ikke at et formål er oppnådd. Det avgjør Kjetil.
+PDD: `purposeref-paakrevd` · 8. desember 2026, revidert 21Z og 9. desember 13Z (bevisradene) · G3: **godkjent 2026-12-09 13:20Z** (Kjetil, beslutningskort: «G3 godkjent, T7b i runde 3»).
+Dokumentet var forslaget Kjetil vurderte ved G3. Vurderingen er hans, ikke Claudes. T7b (punkt 2 under) er flyttet til runde 3. Rådata: `wp6/evidence/`.
 Bygd bare fra `TESTRESULT.md` i denne mappen og fra GitHub (`gh pr view`, lest 2026-12-08 21Z).
 
 Vurderingene betyr:
@@ -61,7 +61,7 @@ Merk: #545 ble merget 08:21Z. Gaten for hodet ble ferdig 09:06Z og var rød på 
 ## Åpent før G3
 
 1. **Rødt er på prober, ikke på de opprinnelige røde commitene.** CS: e069a1d97 (main før #545 + testfila), rødt som kompileringsfeil. HAGD: 9f29146 (4a998f0 + to byggrettinger, lokal gren `claude/wp6-hagd-rodprobe`). Kjetil avgjør om det holder som rød først.
-2. **A7/T7b.** Avgjør om refs utenfor konfigurasjonsfeltene (1756 i CS, mest `Tools/ButlerParity/`) hører til A7.
+2. **A7/T7b → runde 3** (Kjetil ved G3): refs utenfor konfigurasjonsfeltene (1756 i CS, mest `Tools/ButlerParity/`) tas i en egen runde.
 3. **Katalogen:** 147 av 163 kontrakter har ingen ref, og 54 gyldige refs er uregistrerte og holdes utenfor. Det er dekning, ikke feil, men det er tallet etter.
 4. **Binding main** har tre røde fra før. Rettet i HD-0601, Binding #52 (åpen).
 5. **Usikkert flagg.** CP #125 ble merget på b9777113, som ikke er kjørt selv (treet er likt 4ea1a1a6 utenom en README, ifølge PR-teksten).

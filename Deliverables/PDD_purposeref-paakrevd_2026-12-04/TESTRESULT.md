@@ -15,6 +15,7 @@ Står det i tillegg «ikke køet», er jobben ikke lagt inn ennå, og grunnen st
 | PR-utkast | `HAVEN-Deploy/_handoff/PURPOSEREF-20261204/pr/*.md` |
 | WP1-bevis | `wp1/LEVERANSE.md` og `wp1/evidence/*` i denne mappen |
 | WP6-bevis | `HAVEN-Deploy/_handoff/PURPOSEREF-20261204/wp6/*.svar.md` og `wp6/*.log` (kjørt 08.12 for denne fila) |
+| WP6-bevis i repoet | `wp6/evidence/` i denne mappen: svar-filene for 09.12-kjøringene, skriptene og `WP6KATALOG`-linjene fra katalogloggene (de fulle loggene er 0,6 MB hver og ligger bare lokalt) |
 | WP2-bevis | klonen `_worktrees/deploy-purposeref-wp2`, gren `codex/purposeref-wp2`, mappen `_handoff/PURPOSEREF-20261204/` |
 | Gate rød | CellScaffold run 48017880374, jobb 147311876288, hode 71042332c, runner `haven-bygg-vert-midlertidig`: https://github.com/Digipomps/CellScaffold/actions/runs/48017880374 |
 | Gate grønn | CellScaffold run 48032289035, jobb 147360764342, hode c313e8566, runner `haven-bygg-midlertidig`: https://github.com/Digipomps/CellScaffold/actions/runs/48032289035 |
