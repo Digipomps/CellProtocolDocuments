@@ -295,6 +295,8 @@ The accumulator should report:
 
 `purpose://candidate.game-workshop.*`, `purpose://candidate.tool-library.*`, `purpose://candidate.game.*` and `purpose://candidate.workbench-assistant.*` (48 nodes) come from the [game workshop PDD](../Deliverables/PDD_spillverksted_2026-10-09/STATUS.md). Kjetil approved them in the Formålstrær page on 2026-10-09, and they were added on 2026-10-14. The root hangs under `purpose://human-agency`. They are still candidates; adding them does not promote them to canonical runtime taxonomy.
 
+141 candidate nodes come from round 3 of the [purposeRef-required PDD](../Deliverables/PDD_purposeref-paakrevd_2026-12-04/STATUS.md) (T7b, HD-0638, 2026-12-10). CellScaffold product code used these refs without `purpose://`, for example `personal.chat.assist.*`, `arendalsuka.*`, `conference.*` and `admin.*`; the code now writes them in notation form. Each node hangs under an existing node: `purpose://event.participation`, `purpose://copilot.chat`, `purpose://publication.publish-own-work`, `purpose://preference.owner-controlled`, `purpose://knowledge` and others. The title is the ref itself and the summary names where the ref is used. Their meaning has not been reviewed: the owner sets title, Goal and verifier when moving a node from candidate to draft. 13 refs without a clear parent are not registered; they are listed in [runde3/uten-forelder.md](../Deliverables/PDD_purposeref-paakrevd_2026-12-04/runde3/uten-forelder.md). The nodes were made with [runde3/kandidater.py](../Deliverables/PDD_purposeref-paakrevd_2026-12-04/runde3/kandidater.py).
+
 ## 9. Current Runtime Bridge
 
 `CellScaffold/Sources/App/Support/PurposeKnowledgeBase.swift` contains the first
