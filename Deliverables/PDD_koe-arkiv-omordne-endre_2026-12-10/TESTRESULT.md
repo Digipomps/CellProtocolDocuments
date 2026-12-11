@@ -136,13 +136,63 @@ på rang (uten rang: opprettet-tid, som før).
 | `hd validate` mot live rot | 5769 poster, 0 problemer |
 | `hd task next` på live data | samme rekkefølge som verktøyet i drift |
 
+## agentd
+
+WP6–WP8 i HavenAgentD, lokal gren `claude/queue-control-20261211` (fra origin/main e979970), siste commit d9595ff9. Ikke
+pushet. Bygd og testet i køjobber på HavenBygg (`HAVEN-Deploy/_handoff/HD-0663/agentd-koekontroll-r2.sh`), fem runder:
+r1–r4 fant tre kompileringsfeil og to røde tester, som er rettet. r5 er grønn.
+
+| Kjøring (r5, d9595ff9) | Resultat |
+|---|---|
+| `swift build --build-tests` | exit 0 |
+| `--filter QueueControl` (samsvar, tilgang, lås, logg, format, varsel) | 11 tester grønne, hvorav 2 parametriserte × 4 køer |
+| `--filter QueuesPage` (sidemodell, bro-svar, skjermbilder) | 6 tester grønne |
+| `--filter AgentChallengeInboxTests` | 22 grønne |
+| `--filter AgentCellsTests` | 38 grønne |
+| Hele suiten | 522 Swift Testing + 47 XCTest, 0 avvik |
+
+Bevis: `evidence/agentd-r5.txt` og `evidence/agentd-r5-hele-sammendrag.txt`.
+
+### kontrakt (T1)
+
+Samme fixture (`contract/fixtures/tre-jobber.json`, kopi i HavenAgentD) kjøres mot alle fire adaptere: byggekøen via
+ko.py, hd via `hd.py` fra grenen i WP5, agent-spool og AgentJobs via sidecar. Alle åtte steg gir samme rekkefølge og samme
+avslag (rc 2) i alle fire. Arkivposten fra Swift-sidecaren har de samme nøklene som ko.py sin (r3 fant at `gammelTilstand`
+manglet; rettet).
+
+### tilgang (T10) og kjørende (T9)
+
+- En tråd som ikke er kø-eier, kan ikke flytte egen jobb foran andre og kan ikke arkivere andres. Den kan flytte sin egen
+  bakover og arkivere den.
+- En kjørende jobb kan ikke arkiveres, flyttes eller endres (`running`). Stopp går bare der køen har stopp (byggekøen);
+  ellers «ikke tilgjengelig» med grunn.
+- Byggekøen: ugyldig verdi avvises av ko.py og kommer tilbake som kontraktsfeil, uten loggføring.
+- Hver handling gir én logglinje med hvem, når, hva og grunn.
+
+### «Trenger deg» (T4)
+
+`QueueArchiveNoticeProvider` gjør hver fil i `_losen-queue/varsel/` til en sak (kilde `job`, `needsHuman`). Tom mappe gir
+tom liste, manglende kø gir «ikke koblet».
+
+### flaten «Køer» (WP8)
+
+Rendret med NSHostingView i køjobben, samme fem tilstander som de godkjente bildene: `evidence/skjermbilder/
+koer-{liste,endre,arkiver,kjorer,arkiv}-v1-render.png`. Sammenlignet med `images/koer-*-v1.png`:
+- Likt: kølista med KØER/FELLES, tittel og undertekst, fanene, tabellkolonnene, rad for «venter på Kjetil», ↑ ↓ Endre
+  Arkiver, regelboksen nederst, arkene for endre, arkivere og kjørende jobb, og arkivet på tvers med Vis/Gjenopprett.
+- Avvik: fanen «Ferdig» er ikke med (kontrakten har ingen «ferdig»-liste). Dra-håndtaket vises, men dra er ikke koblet;
+  flytt går med ↑ ↓. Arbeidsmappe, skript og argument er egne felt, ikke ett. Kjørende-arket viser ikke pid og starttid.
+  Skjermbildene er uten vinduets tittellinje.
+- I adminvinduet står «Køer» som egen side under «Post». Siden har sin egen køliste.
+
 ## Ikke dekket ennå
 
-- WP6–WP7 i HavenAgentD (gren `claude/queue-control-20261211`, commit fe77bcc, lokal): samsvarssuiten mot samme fixture for
-  byggekø, hd, spool og AgentJobs, tilgang, kjørende-lås og logg er skrevet. Bygg og tester går i køjobben
-  `koekontroll-agentd-r1`. Resultatet føres her når den er ferdig.
-- WorkItem: ikke tilgjengelig. WorkbenchConnection har ingen `update` eller `board.moveCard`, så kapabiliteten sier det med grunn.
-- Spool-runneren (`.agent-tools/agent_job_runner.py`) leser ikke rang ennå. Til den gjør det, påvirker flytt i spoolen bare
-  visningen, ikke rekkefølgen.
-- WP8 (flaten «Køer») er ikke laget.
+- Ingenting er installert. HavenAgentD-grenen er lokal og ikke pushet; den nye agenten og menyen må bygges og installeres
+  før «Køer» og varselet kan brukes.
+- hd-grenen (WP5) er lokal og ikke merget i live HAVEN-Deploy. Til den er merget, viser «Deploy-oppgaver» bare liste og sier
+  at arkiv og flytt ikke er tilgjengelig.
+- WorkItem: ikke tilgjengelig. WorkbenchConnection har ingen `update` eller `board.moveCard`.
+- Agent-spool-runneren følger rang i fila som ligger der nå, men prosessen som kjører, lastet den gamle. Den nye lastes ved
+  neste omstart av `no.digipomps.haven.agent-runner`.
 - Stopp er testet med en skriptjobb. Med Codex- og Claude-jobber er den ikke prøvd.
+- Migreringen av .hold-filene (`migrer-hold.py --utfor`) venter på Kjetils ja.
