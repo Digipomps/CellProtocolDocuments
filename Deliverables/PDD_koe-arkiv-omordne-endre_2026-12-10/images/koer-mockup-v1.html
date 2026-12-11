@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Køer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#1d1d1f;background:#e9e9ee}
+.win{width:1280px;height:800px;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bar{height:44px;border-bottom:1px solid #ddd;display:flex;align-items:center;padding:0 16px;gap:8px;background:#f6f6f8}
+.dot{width:12px;height:12px;border-radius:50%}
+.bar h1{font-size:14px;font-weight:600;margin:0 0 0 16px}
+.main{flex:1;display:flex;min-height:0}
+.side{width:230px;border-right:1px solid #e3e3e8;background:#fafafc;padding:14px 10px}
+.side h2{font-size:11px;text-transform:uppercase;color:#888;letter-spacing:.04em;margin:6px 8px 8px}
+.q{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;margin-bottom:2px}
+.q.sel{background:#0a64d8;color:#fff}
+.q small{opacity:.7}
+.content{flex:1;padding:18px 24px;overflow:hidden}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.head h2{font-size:18px;margin:0}
+.sub{color:#666;margin-bottom:14px}
+.tabs{display:flex;gap:4px;margin-bottom:12px}
+.tab{padding:5px 12px;border-radius:14px;background:#eee;font-size:12px}
+.tab.on{background:#1d1d1f;color:#fff}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-align:left;color:#888;font-weight:500;padding:6px 8px;border-bottom:1px solid #e3e3e8}
+td{padding:9px 8px;border-bottom:1px solid #f0f0f3;vertical-align:middle}
+tr.sel td{background:#eef4fe}
+.pos{font-weight:600;width:34px;color:#555}
+.grip{color:#bbb;width:18px;cursor:grab;font-size:15px}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px}
+.t-vent{background:#eef0f4;color:#445}
+.t-kj{background:#e3f4e7;color:#16692c}
+.t-kjetil{background:#fff1d6;color:#8a5a00}
+.t-hold{background:#f3e8ff;color:#6b2fb3}
+.t-ark{background:#eee;color:#777}
+.btns{display:flex;gap:4px;justify-content:flex-end}
+.b{border:1px solid #d0d0d6;background:#fff;border-radius:6px;padding:4px 9px;font-size:12px;color:#1d1d1f}
+.b.dis{color:#bbb;border-color:#eee}
+.b.pri{background:#0a64d8;color:#fff;border-color:#0a64d8}
+.b.warn{color:#b3261e;border-color:#e8b4b0}
+.muted{color:#888}
+.note{margin-top:14px;padding:10px 12px;background:#f6f8fb;border-radius:8px;color:#556;font-size:12px}
+.scrim{position:absolute;inset:44px 0 0 0;background:rgba(20,20,30,.32)}
+.ov{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:720px;background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.28);padding:20px 24px}
+.ov h3{margin:0 0 2px;font-size:17px}
+.ov .meta{color:#777;font-size:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:140px 1fr;gap:9px 14px;align-items:center}
+.grid label{color:#555;font-size:12px;text-align:right}
+.in{border:1px solid #cfcfd6;border-radius:6px;padding:6px 9px;font-size:13px;background:#fff;width:100%}
+.in.ro{background:#f5f5f7;border-color:#eee;color:#666}
+.in.chg{border-color:#0a64d8;box-shadow:0 0 0 2px #d6e5fb}
+textarea.in{height:96px;font-family:ui-monospace,Menlo,monospace;font-size:12px;resize:none}
+.row2{display:flex;gap:8px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid #eee}
+.diff{font-size:12px;color:#0a64d8}
+.warnbox{background:#fff6e5;border:1px solid #f1d39a;color:#7a5200;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px}
+</style></head><body>
+<div class="win" id="w">
+ <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><h1>HAVEN Agent · Admin · Køer</h1></div>
+ <div class="main">
+  <div class="side">
+   <h2>Køer</h2>
+   <div class="q sel"><span>Byggekøen (Mac)</span><small>4</small></div>
+   <div class="q"><span>Deploy-oppgaver (HD)</span><small>7</small></div>
+   <div class="q"><span>Agent-spool</span><small>0</small></div>
+   <div class="q"><span>Agentjobber</span><small>2</small></div>
+   <div class="q"><span>Utviklerbenkens arbeid</span><small>12</small></div>
+   <h2 style="margin-top:18px">Felles</h2>
+   <div class="q"><span>Arkiv (alle køer)</span><small>31</small></div>
+  </div>
+  <div class="content">
+   <div class="head"><h2>Byggekøen (Mac)</h2><span class="muted">_losen-queue · runner hvert minutt · maks 2 samtidig</span></div>
+   <div class="sub">Rekkefølgen under er den runneren følger. Flytt med ↑ ↓ eller dra i ⋮⋮. Endring beholder plassen.</div>
+   <div class="tabs" id="tabs"><span class="tab on">Venter (4)</span><span class="tab">Kjører (1)</span><span class="tab">Holdt (2)</span><span class="tab">Ferdig</span><span class="tab">Arkivert (31)</span></div>
+   <table id="list">
+    <tr><th></th><th>#</th><th>Jobb</th><th>Bane</th><th>Formål</th><th>Ankom</th><th>Status</th><th></th></tr>
+    <tr><td class="grip">⋮⋮</td><td class="pos">1</td><td><span class="id">butler-wp6-bygg-r3</span><div class="muted">Bygg og test CS PR 555</div></td><td>inbox-astra</td><td class="muted">butler.tilstander</td><td class="muted">10.12 11:02</td><td><span class="tag t-vent">venter</span></td><td><div class="btns"><span class="b dis">↑</span><span class="b">↓</span><span class="b">Endre</span><span class="b">Arkiver</span></div></td></tr>
+    <tr class="sel" id="r2"><td class="grip">⋮⋮</td><td class="pos">2</td><td><span class="id">formaal-rundtur-r4</span><div class="muted">Rundtur R4 på 1000 tekster</div></td><td>inbox</td><td class="muted">formaal.rundtur</td><td class="muted">10.12 11:14</td><td><span class="tag t-kjetil">venter på Kjetil</span></td><td><div class="btns"><span class="b">↑</span><span class="b">↓</span><span class="b">Endre</span><span class="b">Arkiver</span></div></td></tr>
+    <tr><td class="grip">⋮⋮</td><td class="pos">3</td><td><span class="id">jobbkort-push-r1</span><div class="muted">Push jobbkort-grenen</div></td><td>inbox-c</td><td class="muted">jobber-i-benken</td><td class="muted">10.12 11:20</td><td><span class="tag t-vent">venter</span></td><td><div class="btns"><span class="b">↑</span><span class="b">↓</span><span class="b">Endre</span><span class="b">Arkiver</span></div></td></tr>
+    <tr><td class="grip">⋮⋮</td><td class="pos">4</td><td><span class="id">kotlin-paritet-r2</span><div class="muted">Kjør Kotlin-paritetstester</div></td><td>inbox-astra</td><td class="muted">skeleton.paritet</td><td class="muted">10.12 11:27</td><td><span class="tag t-vent">venter</span></td><td><div class="btns"><span class="b">↑</span><span class="b dis">↓</span><span class="b">Endre</span><span class="b">Arkiver</span></div></td></tr>
+   </table>
+   <div class="note" id="note">Hver flytting, endring og arkivering logges med hvem, når og hvorfor (queue-events.log). Bare kø-eier og Deploy-eier kan flytte andres jobber; en tråd kan endre og arkivere sine egne ventende jobber.</div>
+  </div>
+ </div>
+ <div id="ovl"></div>
+</div>
+<script>
+const s=new URLSearchParams(location.search).get('s')||'liste';
+const ovl=document.getElementById('ovl');
+if(s==='endre'){
+ ovl.innerHTML=`<div class="scrim"></div><div class="ov">
+ <h3>Endre jobb · formaal-rundtur-r4</h3>
+ <div class="meta">Byggekøen (Mac) · plass 2 av 4 · ankom 10.12 11:14 (beholdes ved endring) · eier: tråd «Rundtur tekst→formål» · status: venter på Kjetil</div>
+ <div class="grid">
+  <label>Tittel</label><input class="in" value="Rundtur R4 på 1000 tekster">
+  <label>Formål</label><input class="in" value="purpose://candidate.formaal-rundtur.r4">
+  <label>Bane</label><div class="row2"><input class="in" value="inbox"><input class="in ro" value="Plass i køen: 2" style="width:160px"></div>
+  <label>Modus</label><div class="row2"><input class="in" value="skript"><label style="width:90px;text-align:right">Frist (min)</label><input class="in chg" value="90" style="width:90px"></div>
+  <label>Arbeidsmappe</label><input class="in" value="/Users/kjetil/Build/Digipomps/HAVEN/Losen/formaal/rundtur">
+  <label>Skript og argument</label><input class="in chg" value="rigg/rig.py --runde R4 --tekster 1000 --frø 7">
+  <label>Leveranse</label><input class="in" value="_handoff/RUNDTUR/r4/svar.md">
+  <label style="align-self:start;padding-top:6px">Oppdrag (prompt)</label><textarea class="in">Kjør R4 med de nye overlayene (r3.json + aug_r2.json).
+Rapporter treffrate per kategori og de 20 verste
+eksemplene. Ikke endre korpus.</textarea>
+  <label>Venter på Kjetil</label><div class="row2"><input class="in" value="Ja: Kjetil må godkjenne bruk av 1000 tekster"></div>
+ </div>
+ <div class="foot"><span class="diff">2 felt endret: frist 60→90, skriptargument</span><div class="btns"><span class="b warn">Arkiver…</span><span class="b">Avbryt</span><span class="b pri">Lagre</span></div></div>
+ </div>`;
+}
+if(s==='arkiver'){
+ ovl.innerHTML=`<div class="scrim"></div><div class="ov" style="width:520px;top:150px">
+ <h3>Arkiver jobb · jobbkort-push-r1</h3>
+ <div class="meta">Jobben tas ut av køen og kjøres ikke. Den kan gjenopprettes til samme plass, eller bakerst.</div>
+ <div class="grid">
+  <label>Grunn (påkrevd)</label><input class="in chg" value="Erstattet av jobbkort-push-r2">
+  <label>Erstattet av</label><input class="in" value="jobbkort-push-r2 (valgfritt)">
+  <label>Slettes</label><input class="in ro" value="Automatisk etter 30 dager · varsel 3 dager før">
+ </div>
+ <div class="foot"><span class="muted">Logges i queue-events.log</span><div class="btns"><span class="b">Avbryt</span><span class="b pri">Arkiver</span></div></div>
+ </div>`;
+}
+if(s==='kjorer'){
+ document.querySelectorAll('.tab').forEach((t,i)=>t.className='tab'+(i==1?' on':''));
+ ovl.innerHTML=`<div class="scrim"></div><div class="ov" style="width:560px;top:140px">
+ <h3>Jobb · butler-wp6-bygg-r3</h3>
+ <div class="meta">Kjører siden 11:31 i inbox-astra · pid 51244</div>
+ <div class="warnbox">En jobb som kjører kan ikke endres eller flyttes. Du kan stoppe den; da havner den under Holdt med logg, og kan endres og slippes inn igjen.</div>
+ <div class="grid">
+  <label>Tittel</label><input class="in ro" value="Bygg og test CS PR 555">
+  <label>Skript og argument</label><input class="in ro" value="bygg-test-valg.sh --pr 555">
+ </div>
+ <div class="foot"><span class="muted">Se logg · stderr</span><div class="btns"><span class="b">Lukk</span><span class="b warn">Stopp jobben…</span></div></div>
+ </div>`;
+}
+if(s==='arkiv'){
+ document.querySelector('.head h2').textContent='Arkiv (alle køer)';
+ document.querySelector('.head .muted').textContent='31 jobber · slettes automatisk 30 dager etter arkivering';
+ document.querySelector('.sub').textContent='Gjenopprett legger jobben tilbake på sin gamle plass hvis den finnes, ellers bakerst.';
+ document.getElementById('tabs').innerHTML='<span class="tab on">Alle</span><span class="tab">Byggekøen</span><span class="tab">Deploy-oppgaver</span><span class="tab">Agent-spool</span><span class="tab">Agentjobber</span>';
+ document.querySelectorAll('.q').forEach((q,i)=>q.className='q'+(i==5?' sel':''));
+ document.getElementById('list').innerHTML=`<tr><th>Jobb</th><th>Kø</th><th>Grunn</th><th>Arkivert</th><th>Slettes</th><th></th></tr>
+ <tr><td><span class="id">jobbkort-push-r1</span><div class="muted">Push jobbkort-grenen</div></td><td>Byggekøen</td><td>Erstattet av jobbkort-push-r2</td><td class="muted">10.12 11:40 · Kjetil</td><td class="muted">9. jan.</td><td><div class="btns"><span class="b">Vis</span><span class="b">Gjenopprett</span></div></td></tr>
+ <tr><td><span class="id">HD-0561</span><div class="muted">Deploy staging 1.2-rc3</div></td><td>Deploy-oppgaver</td><td>Utgått: rc4 bygget</td><td class="muted">09.12 18:02 · Deploy</td><td class="muted">8. jan.</td><td><div class="btns"><span class="b">Vis</span><span class="b">Gjenopprett</span></div></td></tr>
+ <tr><td><span class="id">korroppv-4-agent</span><div class="muted">Korrespondanse oppvarming 4</div></td><td>Byggekøen</td><td>Overført fra .hold.TRUKKET (migrert)</td><td class="muted">10.12 · migrering</td><td class="muted">9. jan. <span class="tag t-kjetil">varsel 6. jan.</span></td><td><div class="btns"><span class="b">Vis</span><span class="b">Gjenopprett</span></div></td></tr>
+ <tr><td><span class="id">wag-gui-bygg-r1</span><div class="muted">Workbench Access Grant-bygg</div></td><td>Byggekøen</td><td>Overført fra .hold.ERSTATTET-AV-r2 (migrert)</td><td class="muted">10.12 · migrering</td><td class="muted">9. jan.</td><td><div class="btns"><span class="b">Vis</span><span class="b">Gjenopprett</span></div></td></tr>`;
+ document.getElementById('note').textContent='De 47 frie .hold-suffiksene i innboksene i dag (TRUKKET, ERSTATTET-AV, flyttet-til-bane, fastlaast) flyttes én gang til arkivet med suffikset som grunn.';
+}
+</script></body></html>
