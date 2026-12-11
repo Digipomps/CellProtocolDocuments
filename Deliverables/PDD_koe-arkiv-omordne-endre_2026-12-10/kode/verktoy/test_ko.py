@@ -392,6 +392,90 @@ class MigreringTest(unittest.TestCase):
         self.assertEqual(igjen, ["reservert.job.hold.RESERVERT", "runnerhold.job.hold", "venter1.job"])
 
 
+class TtlTest(unittest.TestCase):
+    """#ttl (T4): simulert klokke. Varsel ved 27 d, sletting ved 30 d, én gang per time fra runneren."""
+
+    def setUp(self):
+        self.k = Kobygger(self._testMethodName)
+        self.gammel = os.environ.get("KO_NAA")
+
+    def tearDown(self):
+        if self.gammel is None:
+            os.environ.pop("KO_NAA", None)
+        else:
+            os.environ["KO_NAA"] = self.gammel
+        self.k.rydd()
+
+    def klokke(self, s):
+        os.environ["KO_NAA"] = s
+
+    def test_varsel_ved_27_og_sletting_ved_30_dager(self):
+        self.k.jobb("g1")
+        self.k.jobb("g2")
+        self.klokke("2026-12-01T12:00:00Z")
+        self.k.ko("arkiver", "g1", "--som", "deploy", "--grunn", "gammel")
+        self.klokke("2026-12-05T12:00:00Z")
+        self.k.ko("arkiver", "g2", "--som", "deploy", "--grunn", "nyere")
+        v = self.k.q / "varsel" / "arkiv-t--g1.json"
+        self.klokke("2026-12-28T11:59:59Z")
+        self.k.ko("feie", "--som", "runner")
+        self.assertFalse(v.exists(), "ikke varsel før 27 d")
+        self.klokke("2026-12-28T12:00:00Z")
+        rc, ut, _ = self.k.ko("feie", "--som", "runner")
+        self.assertEqual(rc, 0)
+        self.assertTrue(v.exists())
+        n = json.loads(v.read_text())
+        self.assertEqual(n["schema"], "haven.losen-queue.notice.v1")
+        self.assertEqual(n["slettesEtter"], "2026-12-31T12:00:00Z")
+        self.assertEqual(n["grunn"], "gammel")
+        self.assertFalse((self.k.q / "varsel" / "arkiv-t--g2.json").exists())
+        self.k.ko("feie", "--som", "runner")   # ingen ny linje
+        self.klokke("2026-12-31T11:59:59Z")
+        self.k.ko("feie", "--som", "runner")
+        self.assertTrue((self.k.q / "arkiv" / "t" / "g1").exists(), "ikke slettet før 30 d")
+        self.klokke("2026-12-31T12:00:00Z")
+        self.k.ko("feie", "--som", "runner")
+        self.assertFalse((self.k.q / "arkiv" / "t" / "g1").exists())
+        self.assertFalse(v.exists(), "varselet går bort med jobben")
+        self.assertTrue((self.k.q / "arkiv" / "t" / "g2").exists())
+        h = [x for x in self.k.hendelser() if x["jobb"] == "g1"]
+        self.assertEqual([x["handling"] for x in h if x["handling"] != "meta-opprettet"], ["arkiver", "varslet", "slettet"])
+
+    def test_gjenopprett_fjerner_varselet(self):
+        self.k.jobb("g1")
+        self.klokke("2026-12-01T12:00:00Z")
+        self.k.ko("arkiver", "g1", "--som", "deploy", "--grunn", "x")
+        self.klokke("2026-12-29T00:00:00Z")
+        self.k.ko("feie", "--som", "runner")
+        self.assertTrue((self.k.q / "varsel" / "arkiv-t--g1.json").exists())
+        self.assertEqual(self.k.ko("gjenopprett", "g1", "--som", "deploy")[0], 0)
+        self.assertFalse((self.k.q / "varsel" / "arkiv-t--g1.json").exists())
+
+    def test_hoyst_en_gang_i_timen_og_tilgang(self):
+        self.k.jobb("g1")
+        self.klokke("2026-12-01T12:00:00Z")
+        self.k.ko("arkiver", "g1", "--som", "deploy", "--grunn", "x")
+        self.assertEqual(self.k.ko("feie", "--som", "claude")[0], 2)
+        self.klokke("2026-12-31T11:30:00Z")
+        self.k.ko("feie", "--som", "runner", "--hoyst-hver", "3600")
+        self.assertTrue((self.k.q / "varsel" / "arkiv-t--g1.json").exists())
+        self.klokke("2026-12-31T12:15:00Z")   # forbi slettesEtter, men bare 45 min siden forrige feiing
+        self.k.ko("feie", "--som", "runner", "--hoyst-hver", "3600")
+        self.assertTrue((self.k.q / "arkiv" / "t" / "g1").exists())
+        self.klokke("2026-12-31T12:31:00Z")
+        self.k.ko("feie", "--som", "runner", "--hoyst-hver", "3600")
+        self.assertFalse((self.k.q / "arkiv" / "t" / "g1").exists())
+
+    def test_torrkjoring_endrer_ingenting(self):
+        self.k.jobb("g1")
+        self.klokke("2026-12-01T12:00:00Z")
+        self.k.ko("arkiver", "g1", "--som", "deploy", "--grunn", "x")
+        self.klokke("2027-02-01T00:00:00Z")
+        rc, ut, _ = self.k.ko("feie", "--som", "deploy", "--torr")
+        self.assertIn("slettet 1", ut)
+        self.assertTrue((self.k.q / "arkiv" / "t" / "g1").exists())
+
+
 @unittest.skipUnless(RUNNER.exists(), "runner mangler")
 class RunnerTest(unittest.TestCase):
     """Ende-til-ende: den ekte runner-koden (KO_RUNNER) mot en testrot."""
@@ -462,6 +546,20 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(self.k.rekke(), ["r2", "r4", "r5"])
         self.k.runner()
         self.assertEqual(self.k.startrekke(), ["r1", "r3", "r2", "r4", "r5"])
+
+    def test_runneren_feier(self):
+        (self.k.q / "verktoy").mkdir()
+        shutil.copy(HER / "ko.py", self.k.q / "verktoy" / "ko.py")
+        self.k.jobb("g1")
+        self.k.ko("arkiver", "g1", "--som", "deploy", "--grunn", "test")
+        a = self.k.q / "arkiv" / "t" / "g1" / "ARKIV.json"
+        info = json.loads(a.read_text())
+        info["slettesEtter"] = "2000-01-01T00:00:00Z"
+        a.write_text(json.dumps(info, indent=2))
+        self.k.runner(alarm=60)
+        self.assertFalse(a.parent.exists())
+        self.assertIn("slettet 1", (self.k.q / "logs" / "ko-feiing.log").read_text())
+        self.assertTrue((self.k.q / "logs" / ".ko-feiet").exists())
 
     def test_stopp_legger_jobben_tilbake_som_holdt(self):
         self.k.jobb("lang", sek=60, frist=5)

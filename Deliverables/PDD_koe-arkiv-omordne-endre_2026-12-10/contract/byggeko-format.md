@@ -81,8 +81,22 @@ Med sidecar flytter `touch` eller redigering av `.job` ikke jobben.
 }
 ```
 
-`grunn` er påkrevd. `varsel` er 27 dager og `slettesEtter` 30 dager etter `naar`. Feiing og varsel kommer i WP4. Til da
-slettes ingenting automatisk. Runneren leser bare `inbox*/`, så ingenting under `arkiv/` kan starte.
+`grunn` er påkrevd. `varsel` er 27 dager og `slettesEtter` 30 dager etter `naar`. Runneren leser bare `inbox*/`, så
+ingenting under `arkiv/` kan starte.
+
+### Feiing (TTL, WP4)
+
+`ko.py feie --som runner --hoyst-hver 3600` kalles av runneren ved hver start (hvert minutt), men gjør noe høyst én gang
+i timen (`logs/.ko-feiet` holder tidspunktet). For hver arkivert jobb:
+
+- `naa >= varsel` og ikke varslet: skriv `varsel/arkiv-<bane>--<id>.json` (skjema `haven.losen-queue.notice.v1`:
+  `id` = `arkiv-slettes:<bane>/<id>`, `type`, `jobb`, `bane`, `tittel`, `grunn`, `arkivertAv`, `arkivertNaar`,
+  `slettesEtter`, `opprettet`, `gjenopprett` (kommandoen)). `ARKIV.json` får `varslet`. Logglinje `varslet`.
+- `naa >= slettesEtter`: slett `arkiv/<bane>/<id>/` og varselet. Logglinje `slettet` med gammel grunn.
+- `gjenopprett` fjerner varselet.
+
+Agentens «Trenger deg» leser `varsel/` (kilde `job`, se QueueControl i HavenAgentD). Bare runneren og kø-eiere kan feie.
+`--torr` viser hva som ville skjedd. `KO_NAA` setter klokka i tester.
 
 ## Logg `logs/queue-events.log`
 

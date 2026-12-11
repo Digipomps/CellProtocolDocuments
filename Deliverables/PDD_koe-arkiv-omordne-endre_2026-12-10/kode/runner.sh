@@ -64,6 +64,12 @@ rm -f "$Q"/.bane-*.opptatt "$Q"/.bane-*.stanset "$Q"/.tilsyn-pider 2>/dev/null
 # Nå startes en bane bare når det finnes en jobb til den, så pulsen står her:
 #   ls -l /Users/kjetil/Build/Digipomps/HAVEN/_losen-queue/logs/.runner-puls
 touch "$Q/logs/.runner-puls" 2>/dev/null
+# FEIING (11.12, HD-0663 WP4): TTL for arkivet (`arkiv/<bane>/<id>/`). Varsel i `varsel/` (leses av agentens «Trenger deg»)
+# 27 dager etter arkivering, sletting etter 30. ko.py gjør dette høyst én gang i timen (logs/.ko-feiet), så kallet her
+# koster nesten ingenting de andre 59 minuttene. Levetid 60 s. En feil i feiingen stopper aldri køen.
+if [ -f "$Q/verktoy/ko.py" ]; then
+  perl -e 'alarm 60; exec @ARGV' "$PYTHON" -I "$Q/verktoy/ko.py" --ko "$Q" feie --som runner --hoyst-hver 3600 >> "$Q/logs/ko-feiing.log" 2>&1 || true
+fi
 
 # Hjerteslag: en levende runner holder låsen fersk, også midt i en jobb som tar en
 # time. Uten dette måtte aldersgrensen være lengre enn den lengste jobben, og da er

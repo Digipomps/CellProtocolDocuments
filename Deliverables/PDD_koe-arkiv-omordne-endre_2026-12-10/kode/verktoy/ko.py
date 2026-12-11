@@ -298,6 +298,15 @@ class KoLaas:
 
 
 # ------------------------------------------------------------------ operasjoner
+def jobbfelt(fil: Path) -> dict:
+    """Feltene i en .job-fil (linje for linje, se JOBBFELT). Tom dict hvis fila er borte."""
+    try:
+        linjer = fil.read_text(encoding="utf-8").split("\n")
+    except OSError:
+        return {}
+    return {navn: (linjer[i] if i < len(linjer) else "") for navn, i in JOBBFELT}
+
+
 def op_list(ko: Ko, a) -> int:
     with ko.laas():
         rader = ko.ventende(hvem=a.som or "ko.py", skriv=not a.ingen_skriving)
@@ -305,11 +314,19 @@ def op_list(ko: Ko, a) -> int:
     for bane, mappe in ko.baner().items():
         for j in ko.jobber_i(mappe):
             if j["tilstand"] in ("holdt", "annet", "endres"):
-                holdt.append({"id": j["id"], "bane": bane, "tilstand": j["tilstand"], "suffiks": j["suffiks"]})
+                rad = {"id": j["id"], "bane": bane, "tilstand": j["tilstand"], "suffiks": j["suffiks"]}
+                if a.detaljer:
+                    m = les_json(ko.meta_sti(mappe, j["id"]))
+                    rad.update(eier=m.get("eier"), tittel=m.get("tittel") or ko.tittel_fra_prompt(mappe / (j["id"] + ".prompt.md")) or j["id"],
+                               felt=jobbfelt(j["fil"]))
+                holdt.append(rad)
     data = {
         "venter": [{"plass": r["plass"], "id": r["id"], "bane": r["bane"], "nokkel": r["nokkel"], "kilde": r["kilde"],
                     "eier": r["meta"].get("eier"), "tittel": r["meta"].get("tittel"),
-                    "venterPaaKjetil": r["meta"].get("venterPaaKjetil", False)} for r in rader],
+                    "venterPaaKjetil": r["meta"].get("venterPaaKjetil", False),
+                    **({"purposeRef": r["meta"].get("purposeRef"), "ankomst": r["meta"].get("ankomst"),
+                        "rang": r["meta"].get("rang"), "felt": jobbfelt(r["fil"])} if a.detaljer else {})}
+                   for r in rader],
         "kjorer": ko.kjorende(),
         "holdt": holdt,
         "arkiv": [{"id": x.get("id"), "bane": x.get("bane"), "grunn": x.get("grunn"), "av": x.get("av"),
@@ -417,6 +434,7 @@ def op_gjenopprett(ko: Ko, a) -> int:
             if (kilde / n).exists():
                 os.rename(kilde / n, mappe / n)
         (kilde / "ARKIV.json").unlink()
+        fjern_varsel(ko, info["bane"], a.id)
         try:
             kilde.rmdir()
         except OSError:
@@ -648,6 +666,90 @@ def op_stopp(ko: Ko, a) -> int:
     return 0
 
 
+# ------------------------------------------------------------------ feiing (WP4, ks.arkiv TTL)
+VARSEL_SKJEMA = "haven.losen-queue.notice.v1"
+
+
+def fra_iso(s):
+    try:
+        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def varsel_sti(ko: "Ko", bane: str, jid: str) -> Path:
+    return ko.q / "varsel" / ("arkiv-%s--%s.json" % (bane, jid))
+
+
+def fjern_varsel(ko: "Ko", bane: str, jid: str) -> bool:
+    try:
+        varsel_sti(ko, bane, jid).unlink()
+        return True
+    except FileNotFoundError:
+        return False
+
+
+def op_feie(ko: Ko, a) -> int:
+    """TTL for arkivet: varsel ved `varsel` (27 d), sletting ved `slettesEtter` (30 d).
+
+    Varselet er en fil i `varsel/` som agentens «Trenger deg» leser (kilde `job`). Feiingen er idempotent:
+    et varsel skrives én gang (ARKIV.json får `varslet`), og en jobb slettes bare når fristen er passert.
+    `--hoyst-hver SEK` lar runneren kalle feiingen hvert minutt uten at den gjør noe oftere enn én gang per SEK.
+    """
+    if a.som != "runner" and not ko.er_eier(a.som):
+        raise KoFeil("bare runneren eller en kø-eier kan feie (%s)" % ", ".join(sorted(ko.eiere())))
+    t = naa()
+    merke = ko.q / "logs" / ".ko-feiet"
+    if a.hoyst_hver:
+        sist = fra_iso(merke.read_text(encoding="utf-8").strip()) if merke.exists() else None
+        if sist and (t - sist).total_seconds() < a.hoyst_hver:
+            return 0
+    varslet, slettet = [], []
+    with ko.laas():
+        for info in ko.arkivert():
+            mappe = ko.q / info["mappe"]
+            bane, jid = info.get("bane"), info.get("id")
+            naar = fra_iso(info.get("naar"))
+            frist_varsel = fra_iso(info.get("varsel")) or (naar and naar + dt.timedelta(days=ARKIV_VARSEL_D))
+            frist_slett = fra_iso(info.get("slettesEtter")) or (naar and naar + dt.timedelta(days=ARKIV_SLETT_D))
+            if not frist_slett:
+                continue
+            if t >= frist_slett:
+                if a.torr:
+                    slettet.append(jid)
+                    continue
+                shutil.rmtree(mappe)
+                fjern_varsel(ko, bane, jid)
+                ko.logg(a.som, "slettet", jid, bane, {"arkiv": info["mappe"], "slettesEtter": iso(frist_slett)}, None,
+                        "TTL: arkivert %s (%s)" % (info.get("naar"), info.get("grunn")))
+                slettet.append(jid)
+            elif frist_varsel and t >= frist_varsel and not info.get("varslet"):
+                if a.torr:
+                    varslet.append(jid)
+                    continue
+                meta = les_json(mappe / (jid + ".meta.json"))
+                (ko.q / "varsel").mkdir(exist_ok=True)
+                skriv_json(varsel_sti(ko, bane, jid), {
+                    "schema": VARSEL_SKJEMA, "id": "arkiv-slettes:%s/%s" % (bane, jid), "type": "arkiv-slettes",
+                    "jobb": jid, "bane": bane, "tittel": meta.get("tittel") or jid, "grunn": info.get("grunn"),
+                    "arkivertAv": info.get("av"), "arkivertNaar": info.get("naar"), "slettesEtter": iso(frist_slett),
+                    "opprettet": iso(t),
+                    "gjenopprett": "python3 _losen-queue/verktoy/ko.py gjenopprett %s --bane %s --som kjetil" % (jid, bane)})
+                raa = les_json(mappe / "ARKIV.json")
+                raa["varslet"] = iso(t)
+                skriv_json(mappe / "ARKIV.json", raa)
+                ko.logg(a.som, "varslet", jid, bane, None, {"slettesEtter": iso(frist_slett)},
+                        "TTL: slettes om %d d" % max(0, (frist_slett - t).days))
+                varslet.append(jid)
+        if not a.torr:
+            skriv_atomisk(merke, iso(t) + "\n")
+    if varslet or slettet or not a.hoyst_hver:
+        print("%sfeiing %s: varslet %d%s, slettet %d%s" % ("TØRR " if a.torr else "", iso(t), len(varslet),
+              (" (" + ", ".join(varslet) + ")") if varslet else "", len(slettet),
+              (" (" + ", ".join(slettet) + ")") if slettet else ""))
+    return 0
+
+
 # ------------------------------------------------------------------ CLI
 def standard_rot() -> Path:
     if os.environ.get("LOSEN_QUEUE_ROOT"):
@@ -656,7 +758,7 @@ def standard_rot() -> Path:
 
 
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="ko.py", description="Styr byggekøen: list, arkiver, gjenopprett, flytt, endre, stopp.")
+    p = argparse.ArgumentParser(prog="ko.py", description="Styr byggekøen: list, arkiver, gjenopprett, flytt, endre, stopp, feie.")
     p.add_argument("--ko", type=Path, default=None, help="kø-rot (standard: mappa over verktoy/)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -667,6 +769,7 @@ def parser() -> argparse.ArgumentParser:
     felles(s, False)
     s.add_argument("--json", action="store_true")
     s.add_argument("--ingen-skriving", action="store_true", help="ikke opprett manglende meta")
+    s.add_argument("--detaljer", action="store_true", help="med jobbfelt, purposeRef og rang (for flaten «Køer»)")
     s.set_defaults(fn=op_list)
 
     s = sub.add_parser("arkiver")
@@ -714,6 +817,12 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--grunn", required=True)
     s.add_argument("--vent", type=float, default=10.0)
     s.set_defaults(fn=op_stopp)
+
+    s = sub.add_parser("feie", help="TTL for arkivet: varsle 3 d før, slette etter 30 d")
+    felles(s)
+    s.add_argument("--hoyst-hver", type=int, default=0, help="gjør ingenting hvis forrige feiing er yngre enn SEK")
+    s.add_argument("--torr", action="store_true", help="vis bare hva som ville skjedd")
+    s.set_defaults(fn=op_feie)
     return p
 
 

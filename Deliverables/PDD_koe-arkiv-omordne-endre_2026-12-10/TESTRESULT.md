@@ -97,9 +97,52 @@ Hele utskriften ligger i `evidence/migrering-torrkjoring.txt`:
 
 Neste steg krever Kjetils ord: `migrer-hold.py --utfor --som deploy` etter at han har sett lista.
 
+## ttl
+
+WP4, 11.12 ca. 17:15Z. `ko.py feie` sender varsel 3 dager før sletting (fil i `varsel/`, lest av HavenAgentD som sak i
+«Trenger deg», kilde `job`), og sletter arkivmappa ved `slettesEtter`, logget. Runneren kaller den høyst én gang i timen.
+Testet med simulert klokke (`KO_NAA`) i `TtlTest` (4 tester) og i `RunnerTest.test_runneren_feier`.
+
+| Kjøring | Resultat | Bevis |
+|---|---|---|
+| Hele test_ko.py mot kandidaten med feiing | 31 av 31 grønne (76 s) | `evidence/test-kandidat-3.txt` |
+
+sha256 for filene som ble testet og så satt i drift:
+
+| Fil | sha256 |
+|---|---|
+| runner.sh (i drift fra 17:19:48Z, `kode/runner.sh`) | ad61ac5096c67b8a70d76776cb7e00a2acb277f7721428b9c078b44410078533 |
+| verktoy/ko.py | 58e1f7fee0c61a41df48ac7b721c31cf991e3d131deb05e1e08eb1a22e258a8b |
+| verktoy/test_ko.py | ab659fffae59096c0d894d9dd6149a7bce26d04b7c6680be3367ecead09e2d89 |
+
+## bytte
+
+runner.sh ble byttet 11.12 17:19:48Z, da køen var tom og ingen RESERVASJON ventet (SLUTT for forrige jobb 17:17:34Z).
+Forrige runner ligger som `_losen-queue/runner.sh.forrige-20261211` (f03ffe58…). Tilbake: `cp -p runner.sh.forrige-20261211
+runner.sh`. Runneren i drift har feid: `logs/.ko-feiet` = 2026-12-11T17:20:39Z. Neste jobb (delt-valg-bygg-r10, 17:23Z)
+startet som før.
+
+## hd
+
+WP5 på lokal gren `claude/hd-koekontroll-20261211` i HAVEN-Deploy, commit 892ffc6f (ikke merget i live `HAVEN-Deploy`, ingen
+remote). `hd task archive/restore/move/edit`, felt `rank`, status ARCHIVED med `archived_from`, `task next` og dispatch sorterer
+på rang (uten rang: opprettet-tid, som før).
+
+| Kjøring | Resultat |
+|---|---|
+| `tests/test_queuectl.py` | 10 av 10 grønne (også med /usr/bin/python3 3.9) |
+| Hele hd-suiten (`unittest discover`) | grønn |
+| `hd validate` i worktreet | 724 poster, 0 problemer |
+| `hd validate` mot live rot | 5769 poster, 0 problemer |
+| `hd task next` på live data | samme rekkefølge som verktøyet i drift |
+
 ## Ikke dekket ennå
 
-- WP4 (TTL-feiing og varsel), WP5 (hd), WP6 (spool, AgentJobs, WorkItem), WP7 (signert avsender, QueueControl-celle) og WP8
-  (flaten «Køer») er ikke laget.
+- WP6–WP7 i HavenAgentD (gren `claude/queue-control-20261211`, commit fe77bcc, lokal): samsvarssuiten mot samme fixture for
+  byggekø, hd, spool og AgentJobs, tilgang, kjørende-lås og logg er skrevet. Bygg og tester går i køjobben
+  `koekontroll-agentd-r1`. Resultatet føres her når den er ferdig.
+- WorkItem: ikke tilgjengelig. WorkbenchConnection har ingen `update` eller `board.moveCard`, så kapabiliteten sier det med grunn.
+- Spool-runneren (`.agent-tools/agent_job_runner.py`) leser ikke rang ennå. Til den gjør det, påvirker flytt i spoolen bare
+  visningen, ikke rekkefølgen.
+- WP8 (flaten «Køer») er ikke laget.
 - Stopp er testet med en skriptjobb. Med Codex- og Claude-jobber er den ikke prøvd.
-- Byttet av runner.sh i drift: se STATUS.md.
