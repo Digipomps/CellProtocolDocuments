@@ -1,6 +1,6 @@
 # ACCEPT — kø-arkiv, omordning og endring (HD-0663)
 
-Bygget fra bevisfilene i `evidence/`, 11.12.2026 ca. 20:10Z. HavenAgentD `claude/queue-control-20261211` @ 5255076
+Bygget fra bevisfilene i `evidence/`, 11.12.2026 ca. 20:10Z. HavenAgentD `claude/queue-control-20261211` @ 16685f8 (hele suiten sist kjørt på 5255076; 16685f8 endrer bare Endre-arket, Køer-testene kjørt)
 (lokal, ikke pushet, ikke installert). ko.py i `_losen-queue/verktoy` (sha256 3d02a6d3…, kopi i `kode/verktoy/`).
 Utfører: Claude (Losen-tråden på Mac-en). Dette er grunnlaget for G3. Om formålet er oppnådd, avgjør Kjetil.
 
@@ -37,7 +37,8 @@ Rendringene viser at siden tegnes riktig. Klikk i en installert app er ikke prø
 | Alle feltene redigerbare, plass og ankomst beholdes | lik; bare endrede felt sendes, plass uendret | `editSendsOnlyChangedFields`, ko.py `test_endre_ti_ganger_og_touch_tre_ganger` |
 | Endringslinje nederst | «Ingen felt endret» / antall og hvilke | rendring |
 | Endring virker i ekte kø | `arg` 5→3 via cellen; jobben sov 4 s | `e2e-koetest-r7.txt` |
-| Avvik | ett felt per rad: Bane og «Plass i køen» står ikke side om side, Modus og Frist ikke på samme rad, Skript og Argument er to felt | |
+| Bane + «Plass i køen», Modus + «Frist (min)» på samme rad | lik (rettet 11.12 ca. 21:05 lokal tid, HavenAgentD 16685f8, køjobb r10: 10 Køer-tester grønne) | rendring, `editRowsPairModeWithDeadline`, `evidence/agentd-r10.txt` |
+| Avvik | Skript og Argument er to felt (bildet: ett), fordi køen lagrer dem hver for seg; etiketten «Eier» står tett inntil «Oppdrag (prompt)» | |
 
 ### 3. Arkiver-dialog med påkrevd grunn og TTL
 
