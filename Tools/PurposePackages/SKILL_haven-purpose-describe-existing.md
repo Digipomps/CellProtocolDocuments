@@ -30,7 +30,8 @@ If the task changes behaviour, stop and use `haven-purpose-driven-dev`.
    write `intent: unknown` and ask. Never infer intent from behaviour.
 2. **Classify before naming.** Choose from the Book 23 knowledge base and the
    purpose packages first. When nothing fits, you may propose a new node as
-   `purpose://candidate.<slug>.<name>`. It is a proposal only: not valid, not
+   `purpose://<slug>.<name>` with status `candidate`, never with a status word in
+   the ref (`Book/haven_purpose_notation_v1.json`). It is a proposal only: not valid, not
    referenced from code, and not added to the knowledge base until Digipomps has
    approved the name. (This differs from the FORMAALSSPEC template, which says
    new names are given by Losen; for descriptions of existing code the owner has
