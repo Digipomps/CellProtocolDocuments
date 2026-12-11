@@ -103,3 +103,4 @@ Bildene er HTML-skisser i 1280×800 (kilde `images/koer-mockup-v1.html`). Jobben
 - v1 10.12.2026: første utkast etter kartlegging. Q1–Q3 avgjort etter anbefaling (Kjetil 10.12 11:36Z «Gjør det som gjenstår og dine anbefalinger»).
 - 11.12.2026 13:21Z: Kjetil «G1 og G1-GUI godkjent».
 - 11.12.2026 16:41Z: Kjetil «G2 godkjent. Push PPD».
+- 11.12.2026 17:06Z: WP1–WP3 levert og testet (HD-0663, TESTRESULT.md). Funn om rekkefølgen når en bane nettopp er blitt ledig (finnes også i runneren før 11.12) er lagt som egen oppgave HD-0664 hos Deploy-eieren.
