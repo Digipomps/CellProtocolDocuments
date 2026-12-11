@@ -80,7 +80,7 @@ og arkivere egne jobber men ikke andres, kan flytte egne jobber nedover, og `KO-
 `MigreringTest`: tørrkjøringen endrer ingenting. `--utfor` krever kø-eier, antall arkivert er lik antall i planen,
 grunnen er suffikset, og runnerens egne hold (`.job.hold`, `.job.hold.RESERVERT`) blir liggende. 2 av 2 grønne.
 
-Tørrkjøring mot den ekte køen 11.12 ca. 17:20Z. Bare lesing, ingen filer endret, `--utfor` ikke kjørt.
+Tørrkjøring mot den ekte køen 11.12 16:54Z. Bare lesing, ingen filer endret, `--utfor` ikke kjørt.
 Hele utskriften ligger i `evidence/migrering-torrkjoring.txt`:
 
 - **57 jobber ville blitt arkivert**: 26 fra innboksene med frie suffikser og 31 fra `arkiv-20261110/`.
