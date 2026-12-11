@@ -583,5 +583,69 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(self.k.ko("stopp", "lang", "--som", "deploy", "--grunn", "x")[0], 2)
 
 
+class FerdigOgKjorerTest(unittest.TestCase):
+    """«Ferdig» og kjørende-detaljer i list --detaljer (flaten «Køer», WP8)."""
+
+    def setUp(self):
+        self.k = Kobygger("ferdig")
+
+    def tearDown(self):
+        shutil.rmtree(self.k.rot, ignore_errors=True)
+
+    def lag_ferdig(self, jid, rc, t):
+        d = self.k.q / "done"
+        (d / (jid + ".job")).write_text(".\nskript\nut/x.txt\n5\nHAVEN-Deploy/_handoff/ko-test.sh\n0\n")
+        (d / (jid + ".prompt.md")).write_text("# Ferdig %s\n" % jid)
+        (d / (jid + ".svar.md")).write_text("ok\nEXIT=%d\n" % rc)
+        (self.k.q / "logs" / (jid + ".stdout.log")).write_text("ut\n")
+        (d / (jid + ".done")).write_text("")
+        os.utime(d / (jid + ".done"), (t, t))
+
+    def test_ferdig_er_nyeste_forst_med_exit_og_svar(self):
+        self.lag_ferdig("f1", 0, 1765400100)
+        self.lag_ferdig("f2", 3, 1765400200)
+        self.lag_ferdig("f3", 0, 1765400300)
+        rc, ut, _ = self.k.ko("list", "--json", "--detaljer", "--ferdig", "2")
+        self.assertEqual(rc, 0)
+        f = json.loads(ut)["ferdig"]
+        self.assertEqual([x["id"] for x in f], ["f3", "f2"])
+        self.assertEqual(f[1]["exit"], 3)
+        self.assertEqual(f[0]["tittel"], "Ferdig f3")
+        self.assertEqual(f[0]["svar"], "done/f3.svar.md")
+        self.assertEqual(f[0]["logg"], "logs/f3.stdout.log")
+        self.assertTrue(f[0]["ferdig"].startswith("2025-12-10T"))
+
+    def test_uten_detaljer_ingen_ferdig(self):
+        self.lag_ferdig("f1", 0, 1765400100)
+        self.assertNotIn("ferdig", json.loads(self.k.ko("list", "--json")[1]))
+
+    def test_kjorende_har_starttid_fra_runnerloggen_og_bane(self):
+        self.k.jobb("k1")
+        os.rename(self.k.q / "inbox-t" / "k1.job", self.k.q / "running" / "k1.job")
+        os.rename(self.k.q / "inbox-t" / "k1.prompt.md", self.k.q / "running" / "k1.prompt.md")
+        (self.k.q / "logs" / "runner.log").write_text(
+            "2026-12-11T10:00:00Z START k1 bane=gammel cwd=. sandbox=skript\n"
+            "2026-12-11T11:31:00Z START k1 bane=astra cwd=. sandbox=skript\n")
+        rc, ut, _ = self.k.ko("list", "--json", "--detaljer")
+        d = json.loads(ut)
+        self.assertEqual(d["kjorer"], ["k1"])
+        k = d["kjorerDetaljer"][0]
+        self.assertEqual((k["id"], k["startet"], k["bane"], k["tittel"]), ("k1", "2026-12-11T11:31:00Z", "astra", "Testjobb k1"))
+        self.assertEqual(k["pider"], [])
+        self.assertEqual(k["felt"]["skript"], "HAVEN-Deploy/_handoff/ko-test.sh")
+
+    def test_pid_fra_etterkommerlista_naar_miljoet_er_skjult(self):
+        # launchd-startede jobber viser ikke miljøet i ps -E; runneren fører etterkommere med starttid.
+        p = subprocess.Popen(["sleep", "30"])
+        try:
+            l = subprocess.run(["ps", "-o", "lstart=", "-p", str(p.pid)], capture_output=True, text=True).stdout
+            (self.k.q / "logs" / "k2.etterkommere").write_text(
+                "%d|%s\n%d|Mon Jan  1 00:00:00 2001\n" % (p.pid, l.rstrip("\n"), os.getpid()))
+            self.assertEqual(ko.jobbprosesser("k2", self.k.q), [p.pid])
+        finally:
+            p.kill()
+            p.wait()
+
+
 if __name__ == "__main__":
     unittest.main()

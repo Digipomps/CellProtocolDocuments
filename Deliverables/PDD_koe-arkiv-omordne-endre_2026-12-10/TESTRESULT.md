@@ -138,61 +138,70 @@ på rang (uten rang: opprettet-tid, som før).
 
 ## agentd
 
-WP6–WP8 i HavenAgentD, lokal gren `claude/queue-control-20261211` (fra origin/main e979970), siste commit d9595ff9. Ikke
-pushet. Bygd og testet i køjobber på HavenBygg (`HAVEN-Deploy/_handoff/HD-0663/agentd-koekontroll-r2.sh`), fem runder:
-r1–r4 fant tre kompileringsfeil og to røde tester, som er rettet. r5 er grønn.
+WP6–WP8 i HavenAgentD, lokal gren `claude/queue-control-20261211` (fra origin/main e979970), siste commit 5255076.
+Ikke pushet. Bygd og testet i køjobber på HavenBygg (`HAVEN-Deploy/_handoff/HD-0663/agentd-koekontroll-r*.sh`).
+r1–r4 fant tre kompileringsfeil og to røde tester, rettet; r5 var grønn før WP8-avvikene ble rettet; r6–r9 etter.
 
-| Kjøring (r5, d9595ff9) | Resultat |
+| Kjøring | Resultat |
 |---|---|
-| `swift build --build-tests` | exit 0 |
-| `--filter QueueControl` (samsvar, tilgang, lås, logg, format, varsel) | 11 tester grønne, hvorav 2 parametriserte × 4 køer |
-| `--filter QueuesPage` (sidemodell, bro-svar, skjermbilder) | 6 tester grønne |
-| `--filter AgentChallengeInboxTests` | 22 grønne |
-| `--filter AgentCellsTests` | 38 grønne |
-| Hele suiten | 522 Swift Testing + 47 XCTest, 0 avvik |
+| r9 (5255076) `swift build --build-tests` | exit 0 |
+| r9 `--filter QueueControl` (samsvar, tilgang, lås, logg, format, varsel, Ferdig/kjørende fra ko.py) | 12 tester grønne |
+| r9 `--filter QueuesPage` (sidemodell, dra, Ferdig, kjørende-linje, bro-svar, 6 skjermbilder) | 9 grønne |
+| r9 `--filter AgentChallengeInboxTests` / `AgentCellsTests` | 22 / 39 grønne |
+| r9 hele suiten | 527 Swift Testing + 47 XCTest, 0 avvik |
+| r7 (3502023) ende-til-ende gjennom cellen i den ekte køen | grønn, se #ende-til-ende |
 
-Bevis: `evidence/agentd-r5.txt` og `evidence/agentd-r5-hele-sammendrag.txt`.
+**Én ustabil test, ikke rettet:** `losenQueueToolCountEqualsListFilteredBySource` (HavenAgentDMCPTests) var rød i hele
+suiten i r6 og r7, grønn i r5 og r9, og grønn 4 av 4 ganger kjørt alene (r8). Testen og koden den prøver er ikke endret
+i denne grenen. Trolig årsak er tester som endrer `HAVEN_ROOT` og `CELLPROTOCOL_DOCUMENTS_ROOT` med `setenv` mens andre
+leser dem; det er ikke bevist. Ført som HD-0667. Grenen har nå feltutskrift når testen feiler.
+
+Bevis: `evidence/agentd-r5.txt` … `agentd-r9.txt`, `evidence/agentd-r9-hele-sammendrag.txt`.
 
 ### kontrakt (T1)
 
-Samme fixture (`contract/fixtures/tre-jobber.json`, kopi i HavenAgentD) kjøres mot alle fire adaptere: byggekøen via
-ko.py, hd via `hd.py` fra grenen i WP5, agent-spool og AgentJobs via sidecar. Alle åtte steg gir samme rekkefølge og samme
-avslag (rc 2) i alle fire. Arkivposten fra Swift-sidecaren har de samme nøklene som ko.py sin (r3 fant at `gammelTilstand`
-manglet; rettet).
+Samme fixture (`contract/fixtures/tre-jobber.json`) kjøres mot alle fire adaptere: byggekøen via ko.py, hd via `hd.py` fra
+grenen i WP5, agent-spool og AgentJobs via sidecar. Alle åtte steg gir samme rekkefølge og samme avslag i alle fire.
+Arkivposten fra Swift-sidecaren har de samme nøklene som ko.py sin.
 
 ### tilgang (T10) og kjørende (T9)
 
-- En tråd som ikke er kø-eier, kan ikke flytte egen jobb foran andre og kan ikke arkivere andres. Den kan flytte sin egen
-  bakover og arkivere den.
-- En kjørende jobb kan ikke arkiveres, flyttes eller endres (`running`). Stopp går bare der køen har stopp (byggekøen);
-  ellers «ikke tilgjengelig» med grunn.
-- Byggekøen: ugyldig verdi avvises av ko.py og kommer tilbake som kontraktsfeil, uten loggføring.
-- Hver handling gir én logglinje med hvem, når, hva og grunn.
+- En tråd som ikke er kø-eier, kan ikke flytte egen jobb foran andre og kan ikke arkivere andres.
+- En kjørende jobb kan ikke arkiveres, flyttes eller endres (`running`); en ferdig jobb kan bare vises (`invalid`).
+- **Stopp i den ekte køen, 19:58Z:** `ko.py stopp` (samme kall som adapteren gjør) på en ufarlig jobb (`sleep 120`) fant
+  2 prosesser, runneren la jobben tilbake som `.job.hold.STOPPET` med rc=143, og én linje i queue-events.log.
+  **Funn:** før rettingen fant stopp 0 prosesser i jobber launchd har startet, fordi `ps -E` ikke viser miljøet deres.
+  Rettet ved å lese pid-ene runneren alt fører i `logs/<id>.etterkommere` (med starttid, så gjenbrukte pid-er skånes).
+  ko.py-testene: 35/35 grønne med ekte runner (`kode/verktoy/test_ko.py`).
 
-### «Trenger deg» (T4)
+### ende-til-ende
 
-`QueueArchiveNoticeProvider` gjør hver fil i `_losen-queue/varsel/` til en sak (kilde `job`, `needsHuman`). Tom mappe gir
-tom liste, manglende kø gir «ikke koblet».
+Køjobb r7, `QueueControlCellEndToEndTests` gjennom `QueueControlCell` (get `queue.build.jobs`, set move/edit/archive/
+restore), mot den ekte `_losen-queue`, testbane `inbox-koetest`. Fire ufarlige jobber (`e2e-sov.sh`: sleep og echo):
+nr. 0 holdt banen i 60 s, nr. 1–3 sov 5 s.
+
+| Steg | Observert |
+|---|---|
+| flytt nr. 3 til plassen til nr. 1 | plass 4 → 2 (queue-events.log `flytt`) |
+| endre nr. 1 `arg` 5 → 3 | `endre` i loggen; jobben sov 4 s (19:53:26–30) |
+| arkiver og gjenopprett nr. 2 | `arkiver`, `gjenopprett` med samme rang |
+| runner.log, startrekkefølge | 0 (19:52:20), **3** (19:53:21), 1 (19:53:26), 2 (19:53:30) |
+
+Testjobbene er tatt ut av køen etterpå (kopi i `/Volumes/HavenBygg/koe-arkiv-20261211/e2e-rester/`). r6 brukte banenavnet
+`koekontroll-e2e`; runneren og ko.py godtar bare `[a-z0-9]`, så ingenting skjedde og filene ble flyttet ut.
+Handlingene står i loggen med `kjetil` som hvem, fordi cellen handler som kø-eier. Bevis: `evidence/e2e-koetest-r7.txt`.
 
 ### flaten «Køer» (WP8)
 
-Rendret med NSHostingView i køjobben, samme fem tilstander som de godkjente bildene: `evidence/skjermbilder/
-koer-{liste,endre,arkiver,kjorer,arkiv}-v1-render.png`. Sammenlignet med `images/koer-*-v1.png`:
-- Likt: kølista med KØER/FELLES, tittel og undertekst, fanene, tabellkolonnene, rad for «venter på Kjetil», ↑ ↓ Endre
-  Arkiver, regelboksen nederst, arkene for endre, arkivere og kjørende jobb, og arkivet på tvers med Vis/Gjenopprett.
-- Avvik: fanen «Ferdig» er ikke med (kontrakten har ingen «ferdig»-liste). Dra-håndtaket vises, men dra er ikke koblet;
-  flytt går med ↑ ↓. Arbeidsmappe, skript og argument er egne felt, ikke ett. Kjørende-arket viser ikke pid og starttid.
-  Skjermbildene er uten vinduets tittellinje.
-- I adminvinduet står «Køer» som egen side under «Post». Siden har sin egen køliste.
+Se `ACCEPT.md`: hvert bilde ved siden av sin rendring, med forventet og faktisk per §3-rad.
 
 ## Ikke dekket ennå
 
 - Ingenting er installert. HavenAgentD-grenen er lokal og ikke pushet; den nye agenten og menyen må bygges og installeres
-  før «Køer» og varselet kan brukes.
-- hd-grenen (WP5) er lokal og ikke merget i live HAVEN-Deploy. Til den er merget, viser «Deploy-oppgaver» bare liste og sier
-  at arkiv og flytt ikke er tilgjengelig.
+  før «Køer» og varselet kan brukes i appen. Knappene er prøvd gjennom cellen og modellen, ikke ved klikk i en installert app.
+- hd-grenen (WP5) er lokal og ikke merget i live HAVEN-Deploy.
 - WorkItem: ikke tilgjengelig. WorkbenchConnection har ingen `update` eller `board.moveCard`.
-- Agent-spool-runneren følger rang i fila som ligger der nå, men prosessen som kjører, lastet den gamle. Den nye lastes ved
-  neste omstart av `no.digipomps.haven.agent-runner`.
-- Stopp er testet med en skriptjobb. Med Codex- og Claude-jobber er den ikke prøvd.
+- Agent-spool-runneren følger rang i fila som ligger der nå; prosessen som kjører, laster den ved neste omstart.
+- Stopp er prøvd med en skriptjobb, ikke med en Codex- eller Claude-jobb.
+- HD-0667: én ustabil MCP-test i hele suiten.
 - Migreringen av .hold-filene (`migrer-hold.py --utfor`) venter på Kjetils ja.

@@ -307,6 +307,57 @@ def jobbfelt(fil: Path) -> dict:
     return {navn: (linjer[i] if i < len(linjer) else "") for navn, i in JOBBFELT}
 
 
+def kjorende_detaljer(ko: Ko) -> list:
+    """Kjørende jobber med starttid og bane fra runner.log (siste START-linje) og pid-er fra prosesslista."""
+    starter = {}
+    try:
+        with open(ko.q / "logs" / "runner.log", encoding="utf-8", errors="replace") as f:
+            for l in f:
+                deler = l.split()
+                if len(deler) >= 3 and deler[1] == "START":
+                    bane = next((d[5:] for d in deler[3:] if d.startswith("bane=")), None)
+                    starter[deler[2]] = (deler[0], bane)
+    except OSError:
+        pass
+    ut = []
+    for jid in ko.kjorende():
+        startet, bane = starter.get(jid, (None, None))
+        meta = les_json(ko.q / "running" / (jid + ".meta.json")) or {}
+        ut.append({"id": jid, "bane": bane, "startet": startet, "pider": jobbprosesser(jid, ko.q),
+                   "eier": meta.get("eier"),
+                   "tittel": meta.get("tittel") or ko.tittel_fra_prompt(ko.q / "running" / (jid + ".prompt.md")) or jid,
+                   "felt": jobbfelt(ko.q / "running" / (jid + ".job"))})
+    return ut
+
+
+def ferdige(ko: Ko, antall: int) -> list:
+    """De siste `antall` ferdige jobbene i done/, nyeste først, med EXIT fra svaret og stier til svar og logg."""
+    d = ko.q / "done"
+    if antall <= 0 or not d.is_dir():
+        return []
+    merker = sorted(d.glob("*.done"), key=lambda f: (f.stat().st_mtime, f.name), reverse=True)[:antall]
+    ut = []
+    for m in merker:
+        jid = m.name[:-5]
+        rc = None
+        try:
+            for l in (d / (jid + ".svar.md")).read_text(encoding="utf-8", errors="replace").splitlines()[::-1]:
+                if l.startswith("EXIT="):
+                    rc = int(l[5:].strip()) if l[5:].strip().lstrip("-").isdigit() else None
+                    break
+        except OSError:
+            pass
+        meta = les_json(d / (jid + ".meta.json")) or {}
+        rad = {"id": jid, "exit": rc, "ferdig": iso(dt.datetime.fromtimestamp(m.stat().st_mtime, dt.timezone.utc)),
+               "tittel": meta.get("tittel") or ko.tittel_fra_prompt(d / (jid + ".prompt.md")) or jid,
+               "eier": meta.get("eier"), "svar": "done/%s.svar.md" % jid if (d / (jid + ".svar.md")).exists() else None,
+               "felt": jobbfelt(d / (jid + ".job"))}
+        for navn, fil in (("logg", jid + ".stdout.log"), ("stderr", jid + ".stderr.log")):
+            rad[navn] = "logs/" + fil if (ko.q / "logs" / fil).exists() else None
+        ut.append(rad)
+    return ut
+
+
 def op_list(ko: Ko, a) -> int:
     with ko.laas():
         rader = ko.ventende(hvem=a.som or "ko.py", skriv=not a.ingen_skriving)
@@ -333,6 +384,9 @@ def op_list(ko: Ko, a) -> int:
                    "naar": x.get("naar"), "slettesEtter": x.get("slettesEtter"), "mappe": x.get("mappe")}
                   for x in ko.arkivert()],
     }
+    if a.detaljer:
+        data["kjorerDetaljer"] = kjorende_detaljer(ko)
+        data["ferdig"] = ferdige(ko, a.ferdig)
     if a.json:
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return 0
@@ -618,7 +672,30 @@ def op_endre(ko: Ko, a) -> int:
     return 0
 
 
-def jobbprosesser(jid: str) -> list:
+def jobbprosesser(jid: str, q: Path | None = None) -> list:
+    """Prosessene til en kjørende jobb: de med HAVEN_JOB_ID=<jid> i miljøet, og (med kø-rot `q`) de runneren har ført i
+    logs/<jid>.etterkommere som fortsatt lever med samme starttid. Det siste trengs fordi ps -E ikke viser miljøet til
+    prosesser launchd har startet (11.12: stopp fant 0 prosesser i en ekte jobb)."""
+    pider = _jobbprosesser_miljo(jid)
+    if q is not None:
+        try:
+            linjer = (q / "logs" / (jid + ".etterkommere")).read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            linjer = []
+        sett = set()
+        for l in linjer:
+            p, _, start = l.partition("|")
+            if not p.strip().isdigit() or int(p) in sett:
+                continue
+            sett.add(int(p))
+            naa_start = subprocess.run(["ps", "-o", "lstart=", "-p", p.strip()], capture_output=True, text=True,
+                                       timeout=10).stdout.strip()
+            if naa_start and naa_start == start.strip() and int(p) != os.getpid() and int(p) not in pider:
+                pider.append(int(p))
+    return pider
+
+
+def _jobbprosesser_miljo(jid: str) -> list:
     ut = subprocess.run(["ps", "-Eww", "-axo", "pid=,command="], capture_output=True, text=True, timeout=30).stdout
     monster = re.compile(r"(^|\s)HAVEN_JOB_ID=%s(\s|$)" % re.escape(jid))
     selv = os.getpid()
@@ -644,16 +721,16 @@ def op_stopp(ko: Ko, a) -> int:
         sd = ko.q / "stopp"
         sd.mkdir(exist_ok=True)
         skriv_json(sd / a.id, {"av": a.som, "grunn": a.grunn, "naar": iso(naa())})
-        pider = jobbprosesser(a.id)
+        pider = jobbprosesser(a.id, ko.q)
         for p in pider:
             try:
                 os.kill(p, signal.SIGTERM)
             except ProcessLookupError:
                 pass
         frist = time.time() + a.vent
-        while time.time() < frist and jobbprosesser(a.id):
+        while time.time() < frist and jobbprosesser(a.id, ko.q):
             time.sleep(0.5)
-        rest = jobbprosesser(a.id)
+        rest = jobbprosesser(a.id, ko.q)
         for p in rest:
             try:
                 os.kill(p, signal.SIGKILL)
@@ -770,6 +847,7 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.add_argument("--ingen-skriving", action="store_true", help="ikke opprett manglende meta")
     s.add_argument("--detaljer", action="store_true", help="med jobbfelt, purposeRef og rang (for flaten «Køer»)")
+    s.add_argument("--ferdig", type=int, default=20, help="antall ferdige jobber med --detaljer (standard 20)")
     s.set_defaults(fn=op_list)
 
     s = sub.add_parser("arkiver")
