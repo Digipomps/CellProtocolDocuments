@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — Palazzo: innlegg fra huset etter et arrangement
 
-Oppgavemappe: `PDD_palazzo-innlegg-etter-arrangement_2026-12-11` · Opprettet 2026-12-11 · Iterasjon 1 (G1 spurt, ikke godkjent)
+Oppgavemappe: `PDD_palazzo-innlegg-etter-arrangement_2026-12-11` · Opprettet 2026-12-11 · Iterasjon 2 (§6 besvart 2026-12-11; G1-ordet ikke gitt ennå)
 Utfører: Claude (prosjekttråd «PalazzoComunaleScaffold», Opus 5.5). Bestiller: Kjetil.
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
@@ -26,7 +26,7 @@ Funn om koden som endrer hva som er nytt (lest denne økten):
 | Transkripsjonen går på enheten | retrieved: eneste lovlige `processingRoute` er `apple-speech-on-device`, `locale` nb-NO som standard; rå lyd lever høyst 24 t | samme fil |
 | Norsk tale på enheten er god nok til en faglig oppsummering | unavailable: målt bare med syntetisk tale (79 tester grønne 13.10). Ingen måling på ekte samtale i et rom med bakgrunnsstøy | `PDD_palazzo-binding-og-samtykket-tale_2026-10-12/STATUS.md`; STT-målingene i `PDD_palazzo-highend-mangler_2026-10-09/evidence/stt-benchmark/` gjelder andre motorer |
 | Opptakeren er i HAVEN-appen Kjetil og verten har | recalled/ikke sjekket: installert på Kjetils iPhone, iPad og Mac 18.11 fra Binding-gren `claude/meeting-nearby-20261117`. Om den er på Binding main eller hos verten, er ikke sjekket | samme STATUS.md |
-| Samtalen i går ble tatt opp | unavailable: ikke kjent om den ble tatt opp, med hva, eller om gjesten sa ja | spørsmål 3 i §6 |
+| Samtalen i går ble tatt opp | **contradicted**: Kjetil 13:03Z «den ble ikke tatt opp» | §6 svar 3 |
 | Palazzo har en meny/vinliste huset kan velge rettene fra | recalled: concierge-korpuset har menydata (`PalazzoConciergeCorpusCell`). Om dagens meny for et arrangement finnes som data, er ikke lest | PalazzoScaffold origin/main 7ddebdb |
 | Gjesten har et eget sted for refleksjon etter besøket | retrieved: `PalazzoPostVisit` (tre spørsmål, signert i gjestens entitet, b15e275 04.12). Det er gjestens tekst til huset, ikke husets tekst til gjestene | `PalazzoScaffold/Sources/App/Models/PalazzoPostVisit.swift` |
 | Tale til tekst skal være troverdig og etterprøvbart konfidensiell, helst på enheten | retrieved: Kjetils ord 09.10, pc.stt i highend-PDD-en (G1 godkjent 10.10) | `PDD_palazzo-highend-mangler_2026-10-09/FORMAALSSPEC.md` linje 16, 58–65 |
@@ -260,9 +260,13 @@ Hva dette IKKE er:
 4. **Gjest uten HAVEN-appen og opptak.** Møteopptakeren krever i dag at alle som tas opp har HAVEN med signeringsnøkkel. Anbefalt: bygg ja/nei via den personlige invitasjonslenken (formålet `.opptak.gjest-uten-app`). Alternativ: bare gjester med appen kan tas opp.
 5. **Hvem er «huset».** Anbefalt: Palazzos vertskonto (samme som i arrangementschatten), med deg på lik tilgang under test.
 
+**Kjetils svar 2026-12-11 13:03Z (ordrett):** «1. ja 2. ja 3. den ble ikke tatt opp 4. God ide 5. Riktig»
+Følger: (1) skive 1 = innlegg uten opptak, skive 2 = opptak; (2) mottakere = alle i arrangementskanalen unntatt dem som har trykket «Slutt å vise meg» eller sa nei; (3) gårsdagens samtale finnes ikke som opptak, så ingenting skal transkriberes, og en oppsummering av den kvelden skrives for hånd av huset; (4) `.opptak.gjest-uten-app` bygges i skive 2; (5) huset = Palazzos vertskonto, Kjetil lik tilgang under test.
+
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-11 | Opprettet | Claude |
 | 1 | 2026-12-11 | Tre, avgrensning, audit og spørsmål skrevet fra Kjetils melding 12:46Z; G1 spurt | Claude |
+| 2 | 2026-12-11 | §6 besvart av Kjetil 13:03Z; svarene ført inn, audit-rad om opptaket rettet. Treet uendret | Claude |
