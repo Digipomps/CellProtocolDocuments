@@ -79,10 +79,10 @@ Hva dette IKKE er:
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| Vertens utkast-flate (tom, fylt, publisert) i Palazzo-designet | bilde | `images/vert-innlegg-{tom,fylt,publisert}-v1.png` | rendres etter G1, fra skjelett-JSON med CellScaffolds web-renderer | nei |
-| Gjestens kort i arrangementskanalen og det åpne innlegget | bilde | `images/gjest-{kort,innlegg}-v1.png` | etter G1 | nei |
-| Ja/nei til omtale for den som nevnes | bilde | `images/omtale-{spoersmaal,ja,nei}-v1.png` | etter G1 | nei |
-| Skive 2: samtykke til opptak for gjest uten app (web) | bilde | `images/opptak-websamtykke-{plan,ja,trukket}-v1.png` | etter G1 | nei |
+| Vertens utkast-flate (tom, fylt, publisert) i Palazzo-designet | bilde | `images/vert-innlegg-{tom,fylt,klar,publisert}-{web,app}-v1.png` | rendret 2026-12-11 fra `skeleton/vert-innlegg.cellconfiguration.json` | nei |
+| Gjestens kort i arrangementskanalen og det åpne innlegget | bilde | `images/gjest-{kort,innlegg}-{web,app}-v1.png` | rendret 2026-12-11 | nei |
+| Ja/nei til omtale for den som nevnes | bilde | `images/omtale-{spoersmaal,ja,nei}-{web,app}-v1.png` | rendret 2026-12-11 | nei |
+| Skive 2: samtykke til opptak for gjest uten app (web) | bilde | `images/opptak-websamtykke-{plan,ja,trukket}-v1.png` | rendres når skive 2 starter | nei |
 | Innlegget publisert på staging, sett av syntetisk gjest | kjørende flate + skjermbilde | ACCEPT.md | stagingprøve | nei |
 | Ordfeilrate på ekte opptak i rommet (skive 2) | måling | `evidence/wer-i-rommet.md` | — | nei |
 
@@ -270,3 +270,4 @@ Følger: (1) skive 1 = innlegg uten opptak, skive 2 = opptak; (2) mottakere = al
 | 0 | 2026-12-11 | Opprettet | Claude |
 | 1 | 2026-12-11 | Tre, avgrensning, audit og spørsmål skrevet fra Kjetils melding 12:46Z; G1 spurt | Claude |
 | 2 | 2026-12-11 | §6 besvart av Kjetil 13:03Z; svarene ført inn, audit-rad om opptaket rettet. Treet uendret | Claude |
+| 3 | 2026-12-11 | G1-GUI-bilder v1 for skive 1 (4 flater, 9 tilstander, 18 bilder); §3 peker på dem | Claude |
