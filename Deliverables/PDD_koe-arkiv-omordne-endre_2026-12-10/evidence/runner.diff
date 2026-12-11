@@ -1,0 +1,93 @@
+--- runner.sh	2026-12-09 16:30:56
++++ runner.sh.kandidat-20261211	2026-12-11 17:48:59
+@@ -89,6 +89,7 @@
+   avvis() {
+     mv "$job" "$Q/done/$id.job.AVVIST"
+     [ -f "$prompt" ] && mv "$prompt" "$Q/done/$id.prompt.md.AVVIST"
++    [ -f "$INBOX/$id.meta.json" ] && mv "$INBOX/$id.meta.json" "$Q/done/$id.meta.json.AVVIST"
+     echo "$(date -u +%FT%TZ) $id avvist: $1" >> "$Q/logs/runner.log"
+   }
+   # job-format: linje 1 = cwd (relativ til ROOT), linje 2 = sandbox, resten ignoreres
+@@ -206,8 +207,11 @@
+     echo "$(date -u +%FT%TZ) $id RESERVERT for $(sed -n '1p' "$Q/RESERVASJON" 2>/dev/null): holdt tilbake før start, bane=$BANE" >> "$Q/logs/runner.log"
+     return 0
+   fi
++  # META (11.12, HD-0663): <id>.meta.json (rang, ankomst, eier) følger jobben til running/ og done/, og tilbake ved hold.
++  [ -f "$INBOX/$id.meta.json" ] && mv "$INBOX/$id.meta.json" "$Q/running/$id.meta.json"
+   mv "$job" "$Q/running/$id.job"; mv "$prompt" "$Q/running/$id.prompt.md"
+   if reservert; then
++    [ -f "$Q/running/$id.meta.json" ] && mv -n "$Q/running/$id.meta.json" "$INBOX/$id.meta.json"
+     mv -n "$Q/running/$id.prompt.md" "$INBOX/$id.prompt.md"; mv -n "$Q/running/$id.job" "$INBOX/$id.job.hold.RESERVERT"
+     echo "$(date -u +%FT%TZ) $id RESERVERT for $(sed -n '1p' "$Q/RESERVASJON" 2>/dev/null): tilbakeført fra running/ før start, bane=$BANE" >> "$Q/logs/runner.log"
+     return 0
+@@ -291,12 +295,24 @@
+     echo "$(date -u +%FT%TZ) $id TTL: ryddet etterlatte prosesser:$rester" >> "$Q/logs/runner.log"
+   fi
+   unset HAVEN_JOB_ID HAVEN_JOB_DEADLINE
++  # STOPP (11.12, HD-0663): `verktoy/ko.py stopp <id>` skriver $Q/stopp/<id> og avslutter jobbens prosesser. Da legges
++  # jobben tilbake i sin innboks som <id>.job.hold.STOPPET (prompt og meta ved siden av), ikke i done/. Svaret så langt
++  # flyttes til logs/<id>.svar-stoppet.md, og stoppfila til logs/<id>.stoppet.json.
++  if [ -f "$Q/stopp/$id" ]; then
++    [ -f "$Q/done/$id.svar.md" ] && mv "$Q/done/$id.svar.md" "$Q/logs/$id.svar-stoppet.md"
++    [ -f "$Q/running/$id.meta.json" ] && mv "$Q/running/$id.meta.json" "$INBOX/$id.meta.json"
++    mv "$Q/running/$id.prompt.md" "$INBOX/$id.prompt.md"; mv "$Q/running/$id.job" "$INBOX/$id.job.hold.STOPPET"
++    mv "$Q/stopp/$id" "$Q/logs/$id.stoppet.json"
++    echo "$(date -u +%FT%TZ) $id STOPPET (rc=$rc): lagt tilbake som $id.job.hold.STOPPET, bane=$BANE" >> "$Q/logs/runner.log"
++    return 0
++  fi
+   # 2026-09-29 (Losen): tom Codex-kvote. `codex exec` svarer straks «You’ve hit your usage limit … try again at …».
+   # Før dette ble jobben flyttet til done/ som om den var kjørt, og 29.09 11:30Z brant fire jobber på fire minutter.
+   # Nå legges jobben tilbake i sin innboks som <id>.job.hold (prompten ved siden av); fjern .hold når kvoten er tilbake.
+   # 2026-09-30 (Losen): sjekk bare Codex' egen feillinje på slutten av stderr. Codex skriver også innholdet i filer den
+   # leser til stderr; 29.09 17:56Z leste A1-jobben en STATUS.md som siterte feilmeldingen, og ble holdt tilbake etter 4 t arbeid.
+   if [ "$sandbox" != "skript" ] && [ "$sandbox" != "claude" ] && tail -n 30 "$Q/logs/$id.stderr.log" 2>/dev/null | grep -q "^ERROR: .*hit your usage limit"; then
++    [ -f "$Q/running/$id.meta.json" ] && mv "$Q/running/$id.meta.json" "$INBOX/$id.meta.json"
+     mv "$Q/running/$id.prompt.md" "$INBOX/$id.prompt.md"; mv "$Q/running/$id.job" "$INBOX/$id.job.hold"
+     rm -f "$Q/done/$id.svar.md"
+     echo "$(date -u +%FT%TZ) $id KVOTE TOM ($(tail -n 30 "$Q/logs/$id.stderr.log" | grep "^ERROR: " | grep -o 'try again at [^.]*' | head -1)): lagt tilbake som $id.job.hold" >> "$Q/logs/runner.log"
+@@ -304,6 +320,7 @@
+   fi
+   if [ "$sandbox" = "skript" ]; then cp "$ROOT/${outpath#/}" "$Q/done/$id.svar.md" 2>/dev/null; fi
+   echo "EXIT=$rc" >> "$Q/done/$id.svar.md"
++  [ -f "$Q/running/$id.meta.json" ] && mv "$Q/running/$id.meta.json" "$Q/done/$id.meta.json"
+   mv "$Q/running/$id.job" "$Q/done/$id.job"; mv "$Q/running/$id.prompt.md" "$Q/done/$id.prompt.md"
+   touch "$Q/done/$id.done"
+   if [ -n "${outpath// }" ]; then
+@@ -321,16 +338,30 @@
+ 
+ # TAK OG FIFO (Deploy 08.12 tak; 09.12 FIFO etter Kjetil 13:18Z: «…ordren? …som var First In First Out»).
+ # En jobb starter bare når færre enn MAKS_SAMTIDIGE (fil, standard 2) jobber står i running/. Rekkefølgen er ankomsttid
+-# (jobbfilas mtime), både i en bane og mellom baner: en bane får ikke plass så lenge en annen ledig bane har en eldre
++# (fra 11.12: rang i <id>.meta.json, ellers jobbfilas mtime; se eldste_i), både i en bane og mellom baner: en bane får ikke plass så lenge en annen ledig bane har en eldre
+ # ventende jobb. Filnavn betyr ingenting for rekkefølgen. Prioritering: fila FORAN (se eldste_i). Banen «vindu» (holdejobber) er unntatt. Fila PRIORITET brukes
+ # ikke lenger. Før 09.12 ble jobber tatt alfabetisk i banen og banene i alfabetisk rekkefølge.
+-eldste_i() {   # skriver «mtime<TAB>sti» for den eldste .job i mappen, ingenting hvis tom
+-  local d="$1" f m n best="" bm=""
+-  for f in "$d"/*.job; do m=$(stat -f %m "$f" 2>/dev/null) || continue
+-    # FORAN (09.12, Kjetil 15:30Z: FIFO er standard, men det skal gå an å prioritere og endre rekkefølgen): står jobbens
+-    # navn (uten .job) i fila FORAN, én per linje, teller linjenummeret som ankomsttid. Linje 1 går først, og alle i
+-    # FORAN går foran jobber som ikke står der.
++eldste_i() {   # skriver «nøkkel<TAB>sti» for den .job i mappen som skal først, ingenting hvis tom
++  # RANG (11.12, HD-0663, PDD_koe-arkiv-omordne-endre G2): nøkkelen er den første av
++  #   1. linjenummeret i FORAN (09.12, Kjetil 15:30Z: FIFO er standard, men det skal gå an å prioritere): linje 1 først,
++  #      og alt i FORAN går foran alt annet;
++  #   2. "rang" i <id>.meta.json (verktoy/ko.py flytt). Samme skala som ankomst: millisekunder siden epoken;
++  #   3. "ankomstMs" i <id>.meta.json;
++  #   4. jobbfilas mtime × 1000 (oppførselen før 11.12).
++  # Med meta flytter verken touch eller endring av .job jobben bakover. Lavest nøkkel går først. Kontrakt:
++  # CellProtocolDocuments/Deliverables/PDD_koe-arkiv-omordne-endre_2026-12-10/contract/byggeko-format.md.
++  local d="$1" f m n mf best="" bm=""
++  for f in "$d"/*.job; do [ -f "$f" ] || continue
++    m=""
+     if [ -f "$Q/FORAN" ]; then n=$(grep -nxF "$(basename "$f" .job)" "$Q/FORAN" 2>/dev/null | head -1 | cut -d: -f1); [ -n "$n" ] && m="$n"; fi
++    if [ -z "$m" ]; then
++      mf="${f%.job}.meta.json"
++      if [ -f "$mf" ]; then
++        m=$(sed -n 's/^[[:space:]]*"rang":[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$mf" 2>/dev/null | head -1)
++        [ -n "$m" ] || m=$(sed -n 's/^[[:space:]]*"ankomstMs":[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$mf" 2>/dev/null | head -1)
++      fi
++      if [ -z "$m" ]; then m=$(stat -f %m "$f" 2>/dev/null) || continue; m=$((m * 1000)); fi
++    fi
+     if [ -z "$bm" ] || [ "$m" -lt "$bm" ]; then bm="$m"; best="$f"; fi; done
+   [ -n "$best" ] && printf '%s\t%s\n' "$bm" "$best"
+ }

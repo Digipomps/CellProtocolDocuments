@@ -1,0 +1,20 @@
+{
+  "schema": "haven.queue-control.fixture.v1",
+  "beskrivelse": "Tre ventende jobber i to baner. Samme steg og forventet rekkefølge skal holde for hver adapter (byggekø nå; hd, spool, AgentJobs og WorkItem i WP5–WP6).",
+  "start": [
+    {"id": "fa", "bane": "t", "mtime": 1765400010},
+    {"id": "fb", "bane": "t", "mtime": 1765400020},
+    {"id": "fc", "bane": "u", "mtime": 1765400030}
+  ],
+  "forventet_start": ["fa", "fb", "fc"],
+  "steg": [
+    {"args": ["list"], "forventet": ["fa", "fb", "fc"]},
+    {"args": ["flytt", "fc", "--som", "deploy", "--forst"], "forventet": ["fc", "fa", "fb"]},
+    {"args": ["arkiver", "fa", "--som", "deploy", "--grunn", "fixture"], "forventet": ["fc", "fb"]},
+    {"args": ["gjenopprett", "fa", "--som", "deploy"], "forventet": ["fc", "fa", "fb"]},
+    {"args": ["endre", "fb", "--som", "deploy", "--frist", "77", "--tittel", "Ny tittel"], "forventet": ["fc", "fa", "fb"]},
+    {"args": ["flytt", "fb", "--som", "claude", "--forst"], "rc": 2, "forventet": ["fc", "fa", "fb"]},
+    {"args": ["flytt", "fa", "--som", "deploy", "--til", "3"], "forventet": ["fc", "fb", "fa"]},
+    {"args": ["arkiver", "fb", "--som", "deploy", "--grunn", ""], "rc": 2, "forventet": ["fc", "fb", "fa"]}
+  ]
+}
