@@ -4,7 +4,7 @@
 - tags: admin, chat, document-analysis, entity-register, import, invitation, payment, privacy, writing
 
 ## Porter
-- G1: venter        (formålsspesifikasjon godkjent av Kjetil)
+- G1: godkjent 2026-12-12 (Kjetil 13:19Z: «G1 godkjent. PR 86 er merget»)        (formålsspesifikasjon godkjent av Kjetil)
 - G1-GUI: venter        (rendret bilde godkjent — bare for GUI-oppgaver)
 - G2: venter        (plan godkjent; arbeidspakker 1:1 mot bladformål)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
@@ -17,3 +17,5 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 ## Logg
 - 2026-12-11: opprettet
 - 2026-12-11: FORMAALSSPEC iterasjon 1 (13 formål, 15 tester, 5 spørsmål i §6) skrevet etter audit av CellScaffold main 208aa91ec / prod dbbd9611, CellProtocol main og DocumentToolScaffold. Venter på G1. Ingen kode endret.
+- 2026-12-12 13:19Z: G1 godkjent av Kjetil, iterasjon 1 (merget som CPD PR 86, b99a4b68). Ingen merknader; anbefalingene i §6 spm. 1, 2, 3 og 5 gjelder (koordinatorens lesning, ikke Kjetils ord). §6 spm. 4 (kolonneoverskrifter) ubesvart. hd-oppgave HD-0675. Neste: G1-GUI.
+- 2026-12-12: G1-GUI v1 sendt Kjetil: 16 bilder i images/ (README med renderingserklæring), skeleton/ (render.js, flater.v1.json, tilstander.v1.json). Syntetiske data. Venter på G1-GUI.
