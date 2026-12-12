@@ -1,0 +1,23 @@
+{
+  "contract": "event-recap", "version": 1, "status": "candidate (ikke implementert)",
+  "cell": "EventRecapCell", "scope": "én celle per arrangement; eier er arrangementets vert",
+  "roles": {"host": "event.isHost", "participant": "thread.isParticipant", "mentioned": "uuid står i mentions"},
+  "get": {"recap.state": {"host": "utkast + publisert", "participant": "bare publisert innhold", "mentioned": "egen omtaletekst + publisert", "andre": "denied"}},
+  "actions": {
+    "recap.served.add.food": {"role": "host", "payload": "string"},
+    "recap.served.add.drink": {"role": "host", "payload": "string"},
+    "recap.served.remove": {"role": "host", "payload": {"id": "string"}},
+    "recap.summary.set": {"role": "host", "payload": "string"},
+    "recap.mention.add": {"role": "host", "payload": "string (navn på deltaker)"},
+    "recap.mention.ask": {"role": "host", "payload": {"uuid": "string"}},
+    "recap.mention.remove": {"role": "host", "payload": {"uuid": "string"}},
+    "recap.mention.yes": {"role": "mentioned", "payload": {}},
+    "recap.mention.no": {"role": "mentioned", "payload": {}},
+    "recap.mention.change": {"role": "mentioned", "payload": {}},
+    "recap.publish": {"role": "host", "requires": "minst én rad eller tekst; alle mentions har yes"},
+    "recap.edit": {"role": "host"}, "recap.withdraw": {"role": "host"}, "recap.preview": {"role": "host"}
+  },
+  "flow": {"recap.changed": {"payload": {"eventID": "string", "revision": "integer"}, "to": "abonnenter med lesetilgang"}},
+  "projection": {"eventPinnedRows": {"when": "published", "to": "participant", "row": ["fromText", "title", "teaser", "openPayload"]}},
+  "fixtures": {"positive": ["fixtures/publish-ok.json"], "negative": ["fixtures/publish-mention-pending.json", "fixtures/guest-cannot-publish.json", "fixtures/outsider-denied.json"]}
+}

@@ -1,0 +1,800 @@
+{
+  "name": "Innlegg etter arrangementet",
+  "description": "Fortelle gjestene hva som ble servert og hva kvelden handlet om.",
+  "discovery": {
+    "sourceCellEndpoint": "cell:///PalazzoEventRecap",
+    "sourceCellName": "PalazzoEventRecapCell (ny celle, ett innlegg per arrangement, eid av huset)",
+    "purpose": "Innlegg etter arrangementet",
+    "purposeDescription": "Fortelle gjestene hva som ble servert og hva kvelden handlet om."
+  },
+  "skeleton": {
+    "VStack": {
+      "spacing": 14,
+      "elements": [
+        {
+          "HStack": {
+            "spacing": 8,
+            "elements": [
+              {
+                "VStack": {
+                  "spacing": 4,
+                  "elements": [
+                    {
+                      "Text": {
+                        "text": "Etter Torsdagsklubben",
+                        "modifiers": {
+                          "fontStyle": "title",
+                          "fontWeight": "bold"
+                        }
+                      }
+                    },
+                    {
+                      "Text": {
+                        "keypath": "recap.state.subtitle",
+                        "modifiers": {
+                          "fontStyle": "callout"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Spacer": {}
+              },
+              {
+                "Button": {
+                  "keypath": "butler.open",
+                  "label": "Spør Butleren",
+                  "payloadKeypath": "recap.state.butlerPayload",
+                  "modifiers": {
+                    "controlStyle": "plain",
+                    "fontStyle": "callout"
+                  }
+                }
+              }
+            ],
+            "modifiers": {
+              "vAlignment": "top",
+              "styleRole": "pz-hero",
+              "layoutVariants": [
+                {
+                  "maxAvailableWidth": 700,
+                  "axis": "vertical"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "recap.state.notice",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 4,
+                "elements": [
+                  {
+                    "Text": {
+                      "keypath": "title",
+                      "modifiers": {
+                        "fontStyle": "subheadline",
+                        "fontWeight": "semibold",
+                        "foregroundColorKeypath": "titleColor"
+                      }
+                    }
+                  },
+                  {
+                    "Text": {
+                      "keypath": "text",
+                      "modifiers": {
+                        "fontStyle": "callout",
+                        "foregroundColor": "#832c03"
+                      }
+                    }
+                  }
+                ],
+                "modifiers": {
+                  "background": "#832c0318",
+                  "cornerRadius": 10,
+                  "padding": 12
+                }
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 8,
+              "rowDecoration": "none"
+            }
+          }
+        },
+        {
+          "Text": {
+            "keypath": "recap.state.eventText",
+            "modifiers": {
+              "fontStyle": "callout",
+              "foregroundColor": "#57687e"
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "recap.state.draftRows",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 0,
+                "elements": [
+                  {
+                    "VStack": {
+                      "spacing": 10,
+                      "elements": [
+                        {
+                          "Text": {
+                            "text": "Dette ble servert",
+                            "modifiers": {
+                              "fontStyle": "headline"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "text": "Mat",
+                            "modifiers": {
+                              "fontStyle": "caption",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "food",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 0,
+                                "elements": [
+                                  {
+                                    "VStack": {
+                                      "spacing": 0,
+                                      "elements": [
+                                        {
+                                          "HStack": {
+                                            "spacing": 8,
+                                            "elements": [
+                                              {
+                                                "VStack": {
+                                                  "spacing": 2,
+                                                  "elements": [
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "name",
+                                                        "modifiers": {
+                                                          "fontStyle": "body",
+                                                          "fontWeight": "semibold"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "detail",
+                                                        "modifiers": {
+                                                          "fontStyle": "callout",
+                                                          "foregroundColor": "#57687e"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "Spacer": {}
+                                              },
+                                              {
+                                                "Button": {
+                                                  "keypath": "recap.served.remove",
+                                                  "label": "Fjern",
+                                                  "payloadKeypath": "removePayload",
+                                                  "modifiers": {
+                                                    "controlStyle": "plain",
+                                                    "foregroundColor": "#57687e",
+                                                    "fontStyle": "callout"
+                                                  }
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "paddingInsets": {
+                                                "top": 10,
+                                                "bottom": 10,
+                                                "leading": 0,
+                                                "trailing": 0
+                                              }
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Divider": {}
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 0,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "foodEmpty",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 4,
+                                "elements": [
+                                  {
+                                    "Text": {
+                                      "keypath": "title",
+                                      "modifiers": {
+                                        "fontStyle": "subheadline",
+                                        "fontWeight": "semibold",
+                                        "foregroundColorKeypath": "titleColor"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "Text": {
+                                      "keypath": "text",
+                                      "modifiers": {
+                                        "fontStyle": "callout",
+                                        "foregroundColor": "#57687e"
+                                      }
+                                    }
+                                  }
+                                ],
+                                "modifiers": {
+                                  "background": "#f8f5f2",
+                                  "cornerRadius": 10,
+                                  "padding": 12
+                                }
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 8,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "TextField": {
+                            "targetKeypath": "recap.served.add.food",
+                            "placeholder": "Legg til en rett (Enter)",
+                            "modifiers": {
+                              "maxWidthInfinity": true
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "text": "Drikke",
+                            "modifiers": {
+                              "fontStyle": "caption",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "drink",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 0,
+                                "elements": [
+                                  {
+                                    "VStack": {
+                                      "spacing": 0,
+                                      "elements": [
+                                        {
+                                          "HStack": {
+                                            "spacing": 8,
+                                            "elements": [
+                                              {
+                                                "VStack": {
+                                                  "spacing": 2,
+                                                  "elements": [
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "name",
+                                                        "modifiers": {
+                                                          "fontStyle": "body",
+                                                          "fontWeight": "semibold"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "detail",
+                                                        "modifiers": {
+                                                          "fontStyle": "callout",
+                                                          "foregroundColor": "#57687e"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "Spacer": {}
+                                              },
+                                              {
+                                                "Button": {
+                                                  "keypath": "recap.served.remove",
+                                                  "label": "Fjern",
+                                                  "payloadKeypath": "removePayload",
+                                                  "modifiers": {
+                                                    "controlStyle": "plain",
+                                                    "foregroundColor": "#57687e",
+                                                    "fontStyle": "callout"
+                                                  }
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "paddingInsets": {
+                                                "top": 10,
+                                                "bottom": 10,
+                                                "leading": 0,
+                                                "trailing": 0
+                                              }
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Divider": {}
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 0,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "drinkEmpty",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 4,
+                                "elements": [
+                                  {
+                                    "Text": {
+                                      "keypath": "title",
+                                      "modifiers": {
+                                        "fontStyle": "subheadline",
+                                        "fontWeight": "semibold",
+                                        "foregroundColorKeypath": "titleColor"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "Text": {
+                                      "keypath": "text",
+                                      "modifiers": {
+                                        "fontStyle": "callout",
+                                        "foregroundColor": "#57687e"
+                                      }
+                                    }
+                                  }
+                                ],
+                                "modifiers": {
+                                  "background": "#f8f5f2",
+                                  "cornerRadius": 10,
+                                  "padding": 12
+                                }
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 8,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "TextField": {
+                            "targetKeypath": "recap.served.add.drink",
+                            "placeholder": "Legg til drikke (Enter)",
+                            "modifiers": {
+                              "maxWidthInfinity": true
+                            }
+                          }
+                        },
+                        {
+                          "HStack": {
+                            "spacing": 8,
+                            "elements": [
+                              {
+                                "Button": {
+                                  "keypath": "recap.served.fromMenu",
+                                  "label": "Hent fra kveldens meny",
+                                  "payloadKeypath": "menuPayload",
+                                  "modifiers": {
+                                    "controlStyle": "plain",
+                                    "foregroundColor": "#832c03",
+                                    "fontStyle": "callout"
+                                  }
+                                }
+                              },
+                              {
+                                "Spacer": {}
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Divider": {}
+                        },
+                        {
+                          "Text": {
+                            "text": "Det faglige",
+                            "modifiers": {
+                              "fontStyle": "headline"
+                            }
+                          }
+                        },
+                        {
+                          "TextArea": {
+                            "sourceKeypath": "summary",
+                            "targetKeypath": "recap.summary.set",
+                            "placeholder": "Hva handlet kvelden om? Skriv det gjestene skal sitte igjen med.",
+                            "modifiers": {
+                              "maxWidthInfinity": true
+                            }
+                          }
+                        },
+                        {
+                          "Divider": {}
+                        },
+                        {
+                          "Text": {
+                            "text": "Personer som nevnes",
+                            "modifiers": {
+                              "fontStyle": "headline"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "text": "En person står bare med navn i innlegget når vedkommende har sagt ja til teksten.",
+                            "modifiers": {
+                              "fontStyle": "callout",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "mentions",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 0,
+                                "elements": [
+                                  {
+                                    "VStack": {
+                                      "spacing": 0,
+                                      "elements": [
+                                        {
+                                          "HStack": {
+                                            "spacing": 8,
+                                            "elements": [
+                                              {
+                                                "VStack": {
+                                                  "spacing": 2,
+                                                  "elements": [
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "name",
+                                                        "modifiers": {
+                                                          "fontStyle": "body",
+                                                          "fontWeight": "semibold"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "statusText",
+                                                        "modifiers": {
+                                                          "fontStyle": "callout",
+                                                          "foregroundColorKeypath": "statusColor"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "Spacer": {}
+                                              },
+                                              {
+                                                "Button": {
+                                                  "keypath": "recap.mention.ask",
+                                                  "label": "Spør",
+                                                  "payloadKeypath": "askPayload",
+                                                  "modifiers": {
+                                                    "fontStyle": "callout",
+                                                    "visibility": {
+                                                      "when": {
+                                                        "scope": "item",
+                                                        "keypath": "canAsk",
+                                                        "equals": true
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "Button": {
+                                                  "keypath": "recap.mention.remove",
+                                                  "label": "Fjern",
+                                                  "payloadKeypath": "removePayload",
+                                                  "modifiers": {
+                                                    "controlStyle": "plain",
+                                                    "foregroundColor": "#57687e",
+                                                    "fontStyle": "callout"
+                                                  }
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "paddingInsets": {
+                                                "top": 10,
+                                                "bottom": 10,
+                                                "leading": 0,
+                                                "trailing": 0
+                                              }
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Divider": {}
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 0,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "mentionsEmpty",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 4,
+                                "elements": [
+                                  {
+                                    "Text": {
+                                      "keypath": "title",
+                                      "modifiers": {
+                                        "fontStyle": "subheadline",
+                                        "fontWeight": "semibold",
+                                        "foregroundColorKeypath": "titleColor"
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "Text": {
+                                      "keypath": "text",
+                                      "modifiers": {
+                                        "fontStyle": "callout",
+                                        "foregroundColor": "#57687e"
+                                      }
+                                    }
+                                  }
+                                ],
+                                "modifiers": {
+                                  "background": "#f8f5f2",
+                                  "cornerRadius": 10,
+                                  "padding": 12
+                                }
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 8,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "TextField": {
+                            "targetKeypath": "recap.mention.add",
+                            "placeholder": "Legg til person (Enter)",
+                            "modifiers": {
+                              "maxWidthInfinity": true
+                            }
+                          }
+                        },
+                        {
+                          "Divider": {}
+                        },
+                        {
+                          "Text": {
+                            "keypath": "publishHint",
+                            "modifiers": {
+                              "fontStyle": "callout",
+                              "foregroundColorKeypath": "publishHintColor"
+                            }
+                          }
+                        },
+                        {
+                          "HStack": {
+                            "spacing": 16,
+                            "elements": [
+                              {
+                                "Button": {
+                                  "keypath": "recap.publish",
+                                  "label": "Publiser til gjestene",
+                                  "payloadKeypath": "publishPayload",
+                                  "modifiers": {
+                                    "visibility": {
+                                      "when": {
+                                        "scope": "item",
+                                        "keypath": "canPublish",
+                                        "equals": true
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "recap.preview",
+                                  "label": "Se som gjest",
+                                  "payloadKeypath": "previewPayload",
+                                  "modifiers": {
+                                    "controlStyle": "plain",
+                                    "foregroundColor": "#832c03"
+                                  }
+                                }
+                              },
+                              {
+                                "Spacer": {}
+                              }
+                            ],
+                            "modifiers": {
+                              "layoutVariants": [
+                                {
+                                  "maxAvailableWidth": 700,
+                                  "axis": "vertical"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "modifiers": {
+                        "background": "#f8f5f2",
+                        "cornerRadius": 12,
+                        "padding": 16,
+                        "styleRole": "pz-card"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 12,
+              "rowDecoration": "none"
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "recap.state.publishedRows",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 0,
+                "elements": [
+                  {
+                    "VStack": {
+                      "spacing": 10,
+                      "elements": [
+                        {
+                          "Text": {
+                            "keypath": "publishedText",
+                            "modifiers": {
+                              "fontStyle": "callout",
+                              "foregroundColor": "#556b3f"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "reachText",
+                            "modifiers": {
+                              "fontStyle": "callout",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "HStack": {
+                            "spacing": 16,
+                            "elements": [
+                              {
+                                "Button": {
+                                  "keypath": "recap.open",
+                                  "label": "Åpne innlegget",
+                                  "payloadKeypath": "openPayload"
+                                }
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "recap.edit",
+                                  "label": "Rett innlegget",
+                                  "payloadKeypath": "editPayload",
+                                  "modifiers": {
+                                    "controlStyle": "plain",
+                                    "foregroundColor": "#832c03"
+                                  }
+                                }
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "recap.withdraw",
+                                  "label": "Trekk tilbake",
+                                  "payloadKeypath": "withdrawPayload",
+                                  "modifiers": {
+                                    "controlStyle": "plain",
+                                    "foregroundColor": "#57687e"
+                                  }
+                                }
+                              },
+                              {
+                                "Spacer": {}
+                              }
+                            ],
+                            "modifiers": {
+                              "layoutVariants": [
+                                {
+                                  "maxAvailableWidth": 700,
+                                  "axis": "vertical"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "modifiers": {
+                        "background": "#f8f5f2",
+                        "cornerRadius": 12,
+                        "padding": 16,
+                        "styleRole": "pz-card"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 12,
+              "rowDecoration": "none"
+            }
+          }
+        }
+      ],
+      "modifiers": {
+        "padding": 16
+      }
+    }
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "name": "Torsdagsklubben",
+  "description": "Snakke med alle gjestene på arrangementet i én kanal.",
+  "discovery": {
+    "sourceCellEndpoint": "cell:///PersonalChatHub",
+    "sourceCellName": "PersonalCopilotCell (samtalebutikken i CellScaffold)",
+    "purpose": "Torsdagsklubben",
+    "purposeDescription": "Snakke med alle gjestene på arrangementet i én kanal."
+  },
+  "skeleton": {
+    "VStack": {
+      "spacing": 14,
+      "elements": [
+        {
+          "HStack": {
+            "spacing": 8,
+            "elements": [
+              {
+                "VStack": {
+                  "spacing": 4,
+                  "elements": [
+                    {
+                      "Text": {
+                        "text": "Torsdagsklubben",
+                        "modifiers": {
+                          "fontStyle": "title",
+                          "fontWeight": "bold"
+                        }
+                      }
+                    },
+                    {
+                      "Text": {
+                        "keypath": "event.state.subtitle",
+                        "modifiers": {
+                          "fontStyle": "callout"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Spacer": {}
+              },
+              {
+                "Button": {
+                  "keypath": "butler.open",
+                  "label": "Spør Butleren",
+                  "payloadKeypath": "event.state.butlerPayload",
+                  "modifiers": {
+                    "controlStyle": "plain",
+                    "fontStyle": "callout"
+                  }
+                }
+              }
+            ],
+            "modifiers": {
+              "vAlignment": "top",
+              "styleRole": "pz-hero",
+              "layoutVariants": [
+                {
+                  "maxAvailableWidth": 700,
+                  "axis": "vertical"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "event.state.notice",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 4,
+                "elements": [
+                  {
+                    "Text": {
+                      "keypath": "title",
+                      "modifiers": {
+                        "fontStyle": "subheadline",
+                        "fontWeight": "semibold",
+                        "foregroundColorKeypath": "titleColor"
+                      }
+                    }
+                  },
+                  {
+                    "Text": {
+                      "keypath": "text",
+                      "modifiers": {
+                        "fontStyle": "callout",
+                        "foregroundColor": "#832c03"
+                      }
+                    }
+                  }
+                ],
+                "modifiers": {
+                  "background": "#832c0318",
+                  "cornerRadius": 10,
+                  "padding": 12
+                }
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 8,
+              "rowDecoration": "none"
+            }
+          }
+        },
+        {
+          "HStack": {
+            "spacing": 14,
+            "elements": [
+              {
+                "Text": {
+                  "keypath": "event.state.eventText",
+                  "modifiers": {
+                    "fontStyle": "callout",
+                    "foregroundColor": "#57687e"
+                  }
+                }
+              },
+              {
+                "Spacer": {}
+              },
+              {
+                "Button": {
+                  "keypath": "event.event.showPeople",
+                  "label": "Deltakere",
+                  "payloadKeypath": "event.state.peoplePayload",
+                  "modifiers": {
+                    "controlStyle": "plain",
+                    "foregroundColor": "#832c03",
+                    "fontStyle": "callout"
+                  }
+                }
+              },
+              {
+                "Button": {
+                  "keypath": "event.event.newGroup",
+                  "label": "Ny gruppe",
+                  "payloadKeypath": "event.state.newGroupPayload",
+                  "modifiers": {
+                    "fontStyle": "callout"
+                  }
+                }
+              }
+            ],
+            "modifiers": {
+              "layoutVariants": [
+                {
+                  "maxAvailableWidth": 700,
+                  "axis": "vertical"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "event.state.pinnedRows",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 0,
+                "elements": [
+                  {
+                    "VStack": {
+                      "spacing": 10,
+                      "elements": [
+                        {
+                          "Text": {
+                            "keypath": "fromText",
+                            "modifiers": {
+                              "fontStyle": "caption",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "title",
+                            "modifiers": {
+                              "fontStyle": "title3",
+                              "fontWeight": "bold"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "teaser",
+                            "modifiers": {
+                              "fontStyle": "callout"
+                            }
+                          }
+                        },
+                        {
+                          "HStack": {
+                            "spacing": 8,
+                            "elements": [
+                              {
+                                "Button": {
+                                  "keypath": "recap.open",
+                                  "label": "Les innlegget",
+                                  "payloadKeypath": "openPayload"
+                                }
+                              },
+                              {
+                                "Spacer": {}
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "modifiers": {
+                        "background": "#f8f5f2",
+                        "cornerRadius": 12,
+                        "padding": 16,
+                        "styleRole": "pz-card"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 12,
+              "rowDecoration": "none"
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "event.state.messages",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 0,
+                "elements": [
+                  {
+                    "VStack": {
+                      "spacing": 3,
+                      "elements": [
+                        {
+                          "Text": {
+                            "keypath": "author",
+                            "modifiers": {
+                              "fontStyle": "caption",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "body",
+                            "modifiers": {
+                              "fontStyle": "body"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "meta",
+                            "modifiers": {
+                              "fontStyle": "caption",
+                              "foregroundColorKeypath": "metaColor"
+                            }
+                          }
+                        }
+                      ],
+                      "modifiers": {
+                        "backgroundKeypath": "background",
+                        "cornerRadius": 12,
+                        "padding": 10
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 8,
+              "rowDecoration": "none"
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "event.state.composerRows",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 0,
+                "elements": [
+                  {
+                    "VStack": {
+                      "spacing": 8,
+                      "elements": [
+                        {
+                          "TextArea": {
+                            "sourceKeypath": "draft",
+                            "targetKeypath": "event.message.send",
+                            "submitOnEnter": true,
+                            "placeholder": "Skriv til alle på Torsdagsklubben …",
+                            "modifiers": {
+                              "maxWidthInfinity": true
+                            }
+                          }
+                        },
+                        {
+                          "HStack": {
+                            "spacing": 8,
+                            "elements": [
+                              {
+                                "Spacer": {}
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "event.message.send",
+                                  "label": "Send",
+                                  "payloadKeypath": "sendPayload"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 0,
+              "rowDecoration": "none"
+            }
+          }
+        }
+      ],
+      "modifiers": {
+        "padding": 16
+      }
+    }
+  }
+}

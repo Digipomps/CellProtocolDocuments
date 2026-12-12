@@ -1,0 +1,290 @@
+{
+  "name": "Omtale i husets innlegg",
+  "description": "Lese det som står om deg, og si ja eller nei før det publiseres.",
+  "discovery": {
+    "sourceCellEndpoint": "cell:///PalazzoEventRecap",
+    "sourceCellName": "PalazzoEventRecapCell (ny celle, ett innlegg per arrangement, eid av huset)",
+    "purpose": "Omtale i husets innlegg",
+    "purposeDescription": "Lese det som står om deg, og si ja eller nei før det publiseres."
+  },
+  "skeleton": {
+    "VStack": {
+      "spacing": 14,
+      "elements": [
+        {
+          "HStack": {
+            "spacing": 8,
+            "elements": [
+              {
+                "VStack": {
+                  "spacing": 4,
+                  "elements": [
+                    {
+                      "Text": {
+                        "text": "Omtale",
+                        "modifiers": {
+                          "fontStyle": "title",
+                          "fontWeight": "bold"
+                        }
+                      }
+                    },
+                    {
+                      "Text": {
+                        "keypath": "recap.mention.state.subtitle",
+                        "modifiers": {
+                          "fontStyle": "callout"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Spacer": {}
+              },
+              {
+                "Button": {
+                  "keypath": "butler.open",
+                  "label": "Spør Butleren",
+                  "payloadKeypath": "recap.mention.state.butlerPayload",
+                  "modifiers": {
+                    "controlStyle": "plain",
+                    "fontStyle": "callout"
+                  }
+                }
+              }
+            ],
+            "modifiers": {
+              "vAlignment": "top",
+              "styleRole": "pz-hero",
+              "layoutVariants": [
+                {
+                  "maxAvailableWidth": 700,
+                  "axis": "vertical"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "recap.mention.state.notice",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 4,
+                "elements": [
+                  {
+                    "Text": {
+                      "keypath": "title",
+                      "modifiers": {
+                        "fontStyle": "subheadline",
+                        "fontWeight": "semibold",
+                        "foregroundColorKeypath": "titleColor"
+                      }
+                    }
+                  },
+                  {
+                    "Text": {
+                      "keypath": "text",
+                      "modifiers": {
+                        "fontStyle": "callout",
+                        "foregroundColor": "#832c03"
+                      }
+                    }
+                  }
+                ],
+                "modifiers": {
+                  "background": "#832c0318",
+                  "cornerRadius": 10,
+                  "padding": 12
+                }
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 8,
+              "rowDecoration": "none"
+            }
+          }
+        },
+        {
+          "List": {
+            "keypath": "recap.mention.state.cards",
+            "flowElementSkeleton": {
+              "VStack": {
+                "spacing": 0,
+                "elements": [
+                  {
+                    "VStack": {
+                      "spacing": 10,
+                      "elements": [
+                        {
+                          "Text": {
+                            "keypath": "fromText",
+                            "modifiers": {
+                              "fontStyle": "caption",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "text": "Kan huset nevne deg i innlegget?",
+                            "modifiers": {
+                              "fontStyle": "title2",
+                              "fontWeight": "bold"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "whoSees",
+                            "modifiers": {
+                              "fontStyle": "callout"
+                            }
+                          }
+                        },
+                        {
+                          "Divider": {}
+                        },
+                        {
+                          "Text": {
+                            "text": "Dette står om deg",
+                            "modifiers": {
+                              "fontStyle": "headline"
+                            }
+                          }
+                        },
+                        {
+                          "List": {
+                            "keypath": "quotes",
+                            "flowElementSkeleton": {
+                              "VStack": {
+                                "spacing": 0,
+                                "elements": [
+                                  {
+                                    "Text": {
+                                      "keypath": "text",
+                                      "modifiers": {
+                                        "fontStyle": "body"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "modifiers": {
+                              "itemSpacing": 8,
+                              "rowDecoration": "none"
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "notText",
+                            "modifiers": {
+                              "fontStyle": "callout",
+                              "foregroundColor": "#57687e"
+                            }
+                          }
+                        },
+                        {
+                          "HStack": {
+                            "spacing": 16,
+                            "elements": [
+                              {
+                                "Button": {
+                                  "keypath": "recap.mention.yes",
+                                  "label": "Ja, dette er greit",
+                                  "payloadKeypath": "yesPayload",
+                                  "modifiers": {
+                                    "visibility": {
+                                      "when": {
+                                        "scope": "item",
+                                        "keypath": "canAnswer",
+                                        "equals": true
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "recap.mention.no",
+                                  "label": "Nei, ikke nevn meg",
+                                  "payloadKeypath": "noPayload",
+                                  "modifiers": {
+                                    "controlStyle": "plain",
+                                    "foregroundColor": "#57687e",
+                                    "visibility": {
+                                      "when": {
+                                        "scope": "item",
+                                        "keypath": "canAnswer",
+                                        "equals": true
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "recap.mention.change",
+                                  "label": "Endre svaret",
+                                  "payloadKeypath": "changePayload",
+                                  "modifiers": {
+                                    "controlStyle": "plain",
+                                    "foregroundColor": "#832c03",
+                                    "visibility": {
+                                      "when": {
+                                        "scope": "item",
+                                        "keypath": "canChange",
+                                        "equals": true
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "modifiers": {
+                              "layoutVariants": [
+                                {
+                                  "maxAvailableWidth": 700,
+                                  "axis": "vertical"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "Text": {
+                            "keypath": "answerText",
+                            "modifiers": {
+                              "fontStyle": "callout",
+                              "foregroundColorKeypath": "answerColor"
+                            }
+                          }
+                        }
+                      ],
+                      "modifiers": {
+                        "background": "#f8f5f2",
+                        "cornerRadius": 12,
+                        "padding": 16,
+                        "styleRole": "pz-card"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "modifiers": {
+              "itemSpacing": 12,
+              "rowDecoration": "none"
+            }
+          }
+        }
+      ],
+      "modifiers": {
+        "padding": 16
+      }
+    }
+  }
+}
