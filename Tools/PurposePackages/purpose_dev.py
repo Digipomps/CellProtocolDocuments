@@ -16,6 +16,10 @@ Kommandoer
   tree TASKDIR [--out PATH] [--gate G] [--title T] [--stdout]
                               FORMAALSSPEC §1 som tree.json (haven.purpose-review.v0) for fanen «Formål» i
                               Developer Workbench (cell:///PurposeReview). Standard: TASKDIR/formaalsside/tree.json.
+  spec TASKDIR [--out PATH]  Hele PDD-en som haven.purpose-spec.v0 (tre, porter, §0–§7, interesser, merknader) for
+                              fanen «Formålsspesifikasjoner». Skriver til stdout med mindre --out er gitt;
+                              skriver aldri i PDD-mappa.
+  spec --measure [ROOT]      Hvor mange FORMAALSSPEC under ROOT (standard Deliverables) som leses, og hvorfor resten feiler.
   treediff TASKDIR EXPORT.json
                               Hva treet i Workbench (tree.json eller review.state) har endret i forhold til §1.
 
@@ -739,6 +743,8 @@ def main(argv):
     ju.add_argument("taskdir"); ju.add_argument("--run"); ju.add_argument("--batch-size", type=int, default=0, help="0 = alle; positivt tall for delrunder")
     tr = sub.add_parser("tree", help="FORMAALSSPEC §1 som tree.json for Developer Workbench")
     tr.add_argument("taskdir"); tr.add_argument("--out"); tr.add_argument("--gate", choices=GATES); tr.add_argument("--title"); tr.add_argument("--stdout", action="store_true")
+    sp = sub.add_parser("spec", help="hele PDD-en som haven.purpose-spec.v0")
+    sp.add_argument("taskdir", nargs="?"); sp.add_argument("--out"); sp.add_argument("--measure", action="store_true")
     td = sub.add_parser("treediff", help="hva treet i Workbench har endret i forhold til §1")
     td.add_argument("taskdir"); td.add_argument("exported")
     a = ap.parse_args(argv)
@@ -758,6 +764,27 @@ def main(argv):
             if a.cmd == "tree":
                 return purpose_tree.write_tree(a.taskdir, a.out, a.gate, a.title, a.stdout)
             return purpose_tree.diff_command(a.taskdir, a.exported)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            print("FEIL:", exc); return 1
+    if a.cmd == "spec":
+        import purpose_spec
+        try:
+            if a.measure:
+                root = a.taskdir or DELIVERABLES
+                m = purpose_spec.measure(root)
+                print(f"{m['parsed']} av {m['total']} leses ({m['withNotes']} med merknader), {m['failed']} feiler")
+                for pdd, note in m["failures"]:
+                    print(f"  {pdd}: {note}")
+                return 0
+            if not a.taskdir:
+                print("FEIL: oppgi TASKDIR eller --measure"); return 1
+            text = json.dumps(purpose_spec.build(a.taskdir), ensure_ascii=False, indent=1)
+            if a.out:
+                with open(a.out, "w", encoding="utf-8") as fh:
+                    fh.write(text + "\n")
+            else:
+                print(text)
+            return 0
         except (ValueError, OSError, json.JSONDecodeError) as exc:
             print("FEIL:", exc); return 1
     if a.cmd == "judge":

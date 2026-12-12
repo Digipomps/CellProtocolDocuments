@@ -216,3 +216,21 @@ reproduserbare målinger er beskrevet i
 `purpose_judgments.py`-validatoren støtter bare delmengden dette schemaet bruker,
 pluss kontroll av referanser, duplikater og rekkefølge for `repeatOf`.
 Ta med begge filene hvis `judge` skal kjøres fra en kopi av verktøymappen.
+
+## Hele spesifikasjonen til Developer Workbench (`spec`)
+
+`purpose_dev.py spec TASKDIR [--out PATH]` gjør en PDD om til `haven.purpose-spec.v0`. Det er dataene fanen
+«Formålsspesifikasjoner» i Developer Workbench viser (PDD `PDD_formaalsspec-i-workbench_2026-11-19`). Resultatet har:
+- treet fra `purpose_tree.py`, altså det samme som `tree` gir;
+- portene fra STATUS.md, og hvilken port som er klar. Det er den første som venter, og bare når dokumentet den gjelder finnes;
+- §0, §2, §3, §5, §6 og §7 som tabeller og tekst;
+- filas sha256;
+- interessene, både egne og arvede langs ankeret i `Book/haven_purpose_knowledge_base_v0.json`;
+- merknader om alt som ikke kunne leses.
+
+En fil som ikke kan leses, gir `tree: null` og en merknad. Utdata går til stdout, og verktøyet skriver aldri i PDD-mappa.
+
+`purpose_dev.py spec --measure [ROOT]` teller hvor mange FORMAALSSPEC som leses, og skriver hvorfor resten feiler.
+
+Når §1 mangler Forelder-kolonne, plasseres koder som `A1` og `A1a` under `A`, og `A` og `B` under roten (`_code_parent` i `purpose_tree.py`).
+Tester: `tests/test_purpose_spec.py`.

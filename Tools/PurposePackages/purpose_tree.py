@@ -256,6 +256,18 @@ def _prefix_parent(ref, by_ref):
     return None
 
 
+def _code_parent(code, by_code):
+    """Kodekonvensjonen i mange PDD-er uten Forelder-kolonne: A1 og A1a under A, A og B under roten.
+    Gir ref til forelderen, "root", eller None."""
+    code = (code or "").strip()
+    m = re.match(r"^([A-Z]{1,2})\d+[a-z]?$", code)
+    if m and m.group(1) in by_code:
+        return by_code[m.group(1)]["ref"]
+    if re.match(r"^[A-Z]{1,2}$", code) and code != "R":
+        return "root"
+    return None
+
+
 def _heading_title(heading):
     title = re.sub(r"^\d+(\.\d+)*\s*", "", heading)
     title = re.sub(r"^(Gren|Branch)\s+\w+\s*[—:–-]\s*", "", title, flags=re.I)
@@ -284,8 +296,13 @@ def _place_nodes(nodes, by_ref, by_code, package_refs, slug, text, notes):
         kind, target = _parent_target(parent, node, by_ref, by_code)
         if kind == "none":
             prefix = _prefix_parent(node["ref"], by_ref)
+            letters = _code_parent(node.get("code"), by_code)
             if prefix:
                 kind, target = "node", prefix
+            elif letters == "root":
+                kind = "root"
+            elif letters:
+                kind, target = "node", letters
             elif node.get("_heading"):
                 kind = "heading"
         placed[node["ref"]] = (kind, target, parent)
