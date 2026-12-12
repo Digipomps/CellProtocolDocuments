@@ -94,7 +94,7 @@ tilgjengelig, med grunn.
 
 ### 7. Migreringsrapport
 
-TESTRESULT#migrering: tørrkjøring er gjort. Den ekte kjøringen venter på Kjetils «ja, migrer».
+TESTRESULT#migrering: utført 12.12 11:15Z etter Kjetils «ja, migrer»; 57 inn = 57 arkivert. Runnerens egne hold (25) ligger igjen med vilje.
 
 ## Ikke prøvd
 

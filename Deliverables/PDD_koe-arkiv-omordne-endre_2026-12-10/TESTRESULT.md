@@ -95,7 +95,11 @@ Hele utskriften ligger i `evidence/migrering-torrkjoring.txt`:
   `inbox-c/c1-ikon-20260929.prompt.md`, `inbox-c/c2-oncomplete-20260929.prompt.md`,
   `inbox-d/d-selftest-b1-r12-3.prompt.md` og `inbox-ttl/g-ttl-r1-20261117.prompt.md`.
 
-Neste steg krever Kjetils ord: `migrer-hold.py --utfor --som deploy` etter at han har sett lista.
+**Utført 12.12 11:15Z** etter Kjetils «ja, migrer» (11:14Z): `migrer-hold.py --utfor --som kjetil`. 57 jobber arkivert,
+57 `ARKIV.json` og 57 `arkiver`-linjer i queue-events.log, likt med planen. Igjen i innboksene: 25 av runnerens egne hold
+(`.job.hold`, `.job.hold.RESERVERT`), med vilje. Igjen i `arkiv-20261110/`: bare to filer som ikke er jobber. De 5 løse
+promptene er urørt. Kopi av innboksene før migreringen: `/Volumes/HavenBygg/koe-arkiv-20261211/migrering-foer-20261212`.
+Bevis: `evidence/migrering-utfort.txt`. Arkiverte jobber slettes etter 30 dager (11.01.2027), med varsel 3 dager før.
 
 ## ttl
 
@@ -204,4 +208,3 @@ Se `ACCEPT.md`: hvert bilde ved siden av sin rendring, med forventet og faktisk 
 - Agent-spool-runneren følger rang i fila som ligger der nå; prosessen som kjører, laster den ved neste omstart.
 - Stopp er prøvd med en skriptjobb, ikke med en Codex- eller Claude-jobb.
 - HD-0667: én ustabil MCP-test i hele suiten.
-- Migreringen av .hold-filene (`migrer-hold.py --utfor`) venter på Kjetils ja.
