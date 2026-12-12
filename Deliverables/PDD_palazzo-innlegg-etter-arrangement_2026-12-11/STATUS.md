@@ -6,7 +6,7 @@
 ## Porter
 - G1: godkjent 2026-12-12 (Kjetil 12:06Z: «G1 og G1-GUI godkjent»; treet i FORMAALSSPEC iterasjon 3 med svarene i §6)
 - G1-GUI: godkjent 2026-12-12 (samme melding; gjelder images/*-v1.png for skive 1)
-- G2: venter        (plan godkjent; arbeidspakker 1:1 mot bladformål)
+- G2: godkjent 2026-12-12 (Kjetil 12:11Z: «G2 godkjent»; etter forespørselen betyr det ja til ja-listen punkt 1–5 og 7. Punkt 6, betinget prod, er ikke skrevet: prod krever eget ja)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -21,3 +21,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-11: G1-GUI-bilder v1 for skive 1 rendret (images/, skeleton/, theme/) og sendt Kjetil. G1 og G1-GUI spurt samlet.
 - 2026-12-12 12:06Z: G1 og G1-GUI godkjent av Kjetil («G1 og G1-GUI godkjent»). Neste: måle de to avhengighetene i §2 (festet kort i kanalen, meny som data), så PLAN.md til G2.
 - 2026-12-12: Målt før G2 (CS dbbd9611, PZ 7ddebdb): arrangementsblokken ligger i Samtaler-skjelettet i CellScaffold og får data fra `eventSurfaceObject`; festet kort krever én ny liste der. Palazzos meny finnes bare i concierge-korpuset i PalazzoScaffold, ikke per arrangement. PLAN.md, dataflow.md, contract/, handoff/ skrevet. G2 spurt med ja-liste (7 punkter).
+- 2026-12-12 12:11Z: G2 godkjent av Kjetil («G2 godkjent»). Ja til: plan, meny-knappen ut av skive 1, EventRecapCell i CellScaffold, staging med syntetisk testpar, PR for PDD-en, avgrensning i omtale. Ikke gitt: prod. Neste: PR, base-SHA fra Deploy (regel C), AP1.
