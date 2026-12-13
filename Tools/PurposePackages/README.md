@@ -234,3 +234,28 @@ En fil som ikke kan leses, gir `tree: null` og en merknad. Utdata går til stdou
 
 Når §1 mangler Forelder-kolonne, plasseres koder som `A1` og `A1a` under `A`, og `A` og `B` under roten (`_code_parent` i `purpose_tree.py`).
 Tester: `tests/test_purpose_spec.py`.
+
+### Skrivevei A: publisere og hente beslutninger (`publish`, `decisions`)
+
+Ingen verktøy på Mac-en kan i dag skrive til eierens `PurposeReview` på staging eller prod. Derfor går veien
+gjennom eieren (Kjetil 2026-12-13: «A så B»; B er delegert agenttilgang, en senere skive):
+
+```bash
+python3 Tools/PurposePackages/purpose_dev.py publish --bundle | pbcopy
+```
+
+Pakken (`haven.purpose-spec-bundle.v0`) har alle PDD-mapper med en port som er klar nå, eller mappene du nevner.
+Lim den inn under «Legg inn fra Mac-en» i fanen «Formålsspesifikasjoner» og trykk «Legg inn». Ny sha gir ny revisjon.
+`sha256` dekker FORMAALSSPEC.md og dokumentet den klare porten gjelder.
+
+Beslutningene kopieres fra «Beslutninger til Mac-en» til en fil:
+
+```bash
+python3 Tools/PurposePackages/purpose_dev.py decisions --from-file beslutninger.json --dry-run
+python3 Tools/PurposePackages/purpose_dev.py decisions --from-file beslutninger.json
+```
+
+Hver beslutning føres i `<PDD>/beslutninger.jsonl` (én gang per id). Godkjent setter porten i STATUS.md bare når den
+fortsatt venter og sha-en er lik fila nå. Avvist lar porten vente og fører kommentaren i loggen.
+`purpose_dev.py gates <mappe>` viser siste beslutning.
+

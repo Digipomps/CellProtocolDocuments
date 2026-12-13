@@ -169,3 +169,74 @@ class PurposeSpecTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublishAndDecisionsTests(unittest.TestCase):
+    """Skrivevei A (Kjetil 2026-12-13: «A så B»): test.fs.publish og test.fs.decision-written."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def decision(self, d, outcome="godkjent", gate="G1-GUI", comment="", sha=None, did="d-1"):
+        return {"schema": ps.DECISIONS_SCHEMA, "decisions": [{
+            "schema": ps.DECISION_SCHEMA, "kind": "spec", "id": did, "specID": os.path.basename(d),
+            "pdd": os.path.basename(d), "gate": gate, "decision": outcome, "comment": comment,
+            "sha256": sha or ps.content_sha(d, gate), "revision": 1, "at": "2026-12-13T19:05:00Z", "by": "uuid-eier"}]}
+
+    def test_publish_bundle_only_ready_folders_and_never_writes(self):
+        ready = make(self.tmp, images=True)
+        make(self.tmp, name="PDD_uten-bilder_2026-12-12")
+        before = sorted(os.listdir(ready))
+        self.assertEqual(ps.publishable(self.tmp), [ready])
+        b = ps.bundle(ps.publishable(self.tmp), KB, now="2026-12-13T00:00:00Z")
+        self.assertEqual(b["schema"], ps.BUNDLE_SCHEMA)
+        self.assertEqual([s["id"] for s in b["specs"]], ["PDD_eks_2026-12-12"])
+        self.assertEqual(b["specs"][0]["readyGate"], "G1-GUI")
+        self.assertEqual(sorted(os.listdir(ready)), before)
+        b2 = ps.bundle([ready, os.path.join(self.tmp, "ikke-pdd")], KB)
+        self.assertEqual(b2["skipped"], [["ikke-pdd", "ikke en PDD-mappe"]])
+
+    def test_sha_covers_the_gate_document(self):
+        d = make(self.tmp, images=True)
+        before = ps.build(d, KB)
+        Path(d, "images", "b.png").write_bytes(b"\x89PNG2")
+        after = ps.build(d, KB)
+        self.assertNotEqual(before["sha256"], after["sha256"])
+        self.assertEqual(before["specSha256"], after["specSha256"])
+
+    def test_approval_sets_gate_once_and_keeps_description(self):
+        d = make(self.tmp, images=True)
+        export = self.decision(d, comment="[A2] fint")
+        dry = ps.apply_decisions(export, self.tmp, dry_run=True)
+        self.assertIn("satt til godkjent", dry[0][1])
+        self.assertEqual(ps.gate_status(d)["G1-GUI"], "venter")
+        ps.apply_decisions(export, self.tmp)
+        status = Path(d, "STATUS.md").read_text(encoding="utf-8")
+        self.assertIn("- G1-GUI: godkjent 2026-12-13 (eier i Workbench 19:05Z: «[A2] fint»; revisjon 1", status)
+        self.assertIn("        (bilde)", status)
+        self.assertTrue(ps.gate_status(d)["G1-GUI"].startswith("godkjent 2026-12-13"))
+        self.assertEqual(ps.gate_status(d)["G2"], "venter")
+        self.assertTrue(ps.last_decision(d)["applied"])
+        again = ps.apply_decisions(export, self.tmp)
+        self.assertIn("allerede ført inn", again[0][1])
+        self.assertEqual(len(ps._read_decisions(d)), 1)
+
+    def test_changed_file_or_rejection_never_sets_the_gate(self):
+        d = make(self.tmp, images=True)
+        stale = ps.apply_decisions(self.decision(d, sha="0" * 64, did="d-stale"), self.tmp)
+        self.assertIn("annen versjon", stale[0][1])
+        rejected = ps.apply_decisions(self.decision(d, outcome="avvist", did="d-avvist"), self.tmp)
+        self.assertIn("venter fortsatt", rejected[0][1])
+        self.assertEqual(ps.gate_status(d)["G1-GUI"], "venter")
+        status = Path(d, "STATUS.md").read_text(encoding="utf-8")
+        self.assertIn("G1-GUI avvist i Workbench uten kommentar", status)
+        self.assertEqual([r["applied"] for r in ps._read_decisions(d)], [False, True])
+
+    def test_bad_input_is_refused(self):
+        d = make(self.tmp, images=True)
+        with self.assertRaises(ValueError):
+            ps.apply_decisions({"schema": "feil"}, self.tmp)
+        bad = self.decision(d)
+        bad["decisions"][0]["pdd"] = "../../etc"
+        bad["decisions"][0]["specID"] = "../../etc"
+        self.assertIn("ugyldig", ps.apply_decisions(bad, self.tmp)[0][1])
