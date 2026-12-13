@@ -245,10 +245,10 @@ python3 Tools/PurposePackages/purpose_dev.py publish --bundle | pbcopy
 ```
 
 Pakken (`haven.purpose-spec-bundle.v0`) har alle PDD-mapper med en port som er klar nå, eller mappene du nevner.
-Lim den inn under «Legg inn fra Mac-en» i fanen «Formålsspesifikasjoner» og trykk «Legg inn». Ny sha gir ny revisjon.
+Åpne Developer Workbench, velg fanen «formålsspesifikasjoner» (rett til venstre for «hjelper»), lim pakken inn i tekstfeltet under «Legg inn fra Mac-en» (under lista) og trykk «Legg inn». Ny sha gir ny revisjon.
 `sha256` dekker FORMAALSSPEC.md og dokumentet den klare porten gjelder.
 
-Beslutningene kopieres fra «Beslutninger til Mac-en» til en fil:
+Beslutningene: trykk «Til lista», kopier teksten under «Beslutninger til Mac-en» til en fil:
 
 ```bash
 python3 Tools/PurposePackages/purpose_dev.py decisions --from-file beslutninger.json --dry-run
