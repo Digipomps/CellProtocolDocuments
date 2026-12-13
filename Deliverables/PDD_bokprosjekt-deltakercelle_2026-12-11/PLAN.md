@@ -1,4 +1,6 @@
-# PLAN — bokprosjekt-deltakercelle (for G2)
+# PLAN — bokprosjekt-deltakercelle
+
+G2 godkjent 2026-12-13 18:55Z (Kjetil: «1. ja 2. ja 3. ja 4. ja 5. ja - men prod invitasjoner må gå fra prod. 6. ja 7. ja»).
 
 G1 godkjent 2026-12-12, G1-GUI godkjent 2026-12-13 (16 bilder v1). hd: HD-0675.
 Kilde for kodefakta: CellScaffold `origin/main` f31b109be (12.12), CellProtocol `origin/main`. Lest 2026-12-13.
@@ -47,16 +49,30 @@ Codex-delen går som hd-jobb i køen (MCP-broen til Codex var nede 11.12). Xcode
 
 Én CellScaffold-gren `pdd/bokprosjekt-deltakercelle` fra main, ingen PR før hele skiven er grønn lokalt (ingen Actions-minutter). Bygg og fokuserte tester lokalt på `/Volumes/HavenBygg` etter unntakene 05.12; full gate, image og staging gjennom Deploy-køen.
 
-## Det som krever ditt ja (alle samlet her)
+## Det som krever ditt ja (alle samlet her) — besvart 13.12: ja til alle sju
 
 1. **Start nå, selv om andre CellScaffold-skiver er i flyt** (regel C). Chat-cellen er på staging; andre tråder har CS-arbeid som ikke er det.
 2. **Ny avhengighet ZIPFoundation i CellScaffold** (V3). Alternativ: bare CSV i denne skiven.
 3. **Lenkelevetid opp til 30 døgn** for prosjektinvitasjoner (V5).
 4. **Ingen e-postutsending**: du sender invitasjonene selv fra lenkene (V4).
-5. **Staging og det syntetiske testparet** for akseptprøven (regel E).
+5. **Staging og det syntetiske testparet** for akseptprøven (regel E). *Vilkår fra Kjetil: invitasjoner til ekte deltakere går bare fra prod.*
 6. **Betinget prod-tillatelse** (regel D), hvis du vil: «prod når akseptsteg 1–7 er grønne på staging for SHA-en som står i ACCEPT.md».
 7. **DiMy betaler modellhjelp** for bokprosjektet med tak 10 per medlem per måned (som for kjernegruppa 18.11). Modellstatus i dag: valgt ikke bestemt · DiMy-nøkkel: ikke bekreftet i prod · siste vellykkede kall: ikke målt.
 
 ## Dataflyt (kort)
 
 Se `dataflow.md`. Kontrakter i `contract/`.
+
+## Regnearket (lest 13.12, bare struktur)
+
+Kjetil la ved deltakerlista i tråden. Filen ligger i Claude-opplastingsmappen på Macen og kopieres ikke inn i noe repo. Lest: overskrifter, antall og gruppeverdier, ingen navn eller adresser i dette dokumentet.
+
+- Ark: «Deltakerliste» (data) og «Ark1» (én løs rad uten overskrift). Importen leser første ark og varsler om andre ark med innhold.
+- 186 rader. Overskrifter: Navn, Oppgave i nettverket, Firma, stilling, Nr, Gruppe, Epost, Telefon, Bosted/jobb.
+- E-post: 184 utfylt, 0 duplikater, 1 ugyldig. To rader uten e-post kan ikke inviteres og vises som feilrader.
+- Gruppe: 11 verdier (KI og tillit, KI, 65+, Innov.politikk og virkemidler, Medici 1, Medici 2, Krise 1, Krise 2, Kultur, Trend og Kreativ destruksjon, Bærekraft), 8 tomme. Blir Samtaler-grupper ved import (WP9), i tillegg til «Hele bokprosjektet».
+- Oppgave i nettverket: 47 utfylt (forfatter, nestleder, gruppeledere, redaktør m.fl.), skrivemåte varierer («Forfatter»/«forfatter»).
+
+Standard tilordning (kan endres på adminflaten): Navn → navn, Epost → e-post, Oppgave i nettverket → rolle, Gruppe → gruppe. Firma og stilling: valgfrie, av som standard. Telefon, Nr og Bosted/jobb: forkastes (minimering, §1 register.privacy).
+
+Syntetiske fixtures for testene speiler denne strukturen (samme overskrifter, 186 rader, 11 grupper, 2 uten e-post, 1 ugyldig, et ekstra ark), med oppdiktede verdier.
