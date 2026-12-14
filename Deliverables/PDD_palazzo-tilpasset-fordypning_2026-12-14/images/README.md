@@ -16,6 +16,8 @@ Hvert bilde finnes i to bredder: `-mobil-` (400 px) og `-skjerm-` (1024 px).
 | `sicilia-tilpasset` | Samme gjest: artikler med treff først, «Passer fordi du liker …», 2 artikler skjult (arancini, cannoli: fritert) med «Vis dem likevel». Rekkefølge og antall er regnet av `lag_flater.py` fra husets ekte åtte artikler |
 | `artikkel-fordypning` | Etna-vin for en som kan det grunnleggende om vin: husets tekst, så «Mer om dette» med to utdrag og kreditering |
 | `artikkel-vis-mer` | Granita for en som har sagt at maten er ny: knappen «Jeg kan dette, vis mer» |
+| `samtykke-foerste-gang` (iterasjon 2) | Forespørselen gjesten får første gang hun knytter seg til Palazzo: tre ting huset vil lese, vilkåret, og de tre eksisterende valgene. Rendret med /visitt-tegneren; i drift er det samme skjelett en modal, og tegneren kan ikke vise modal |
+| `delt-med-palazzo-innstillinger` (iterasjon 2) | «Delt med Palazzo» med en rad for innstillingene, vilkåret og «Trekk tilbake». Datoen er eksempel |
 | `artikkel-ingen-treff` | Pasta con le sarde når kildesamlingen ikke har noe: «Palazzo har ikke mer om dette ennå.» (Dette bildet antar at maten er satt til «Vil ha detaljer», ikke samme gjest som de andre.) |
 
 ## Knapper og handlinger målt i kjøringen

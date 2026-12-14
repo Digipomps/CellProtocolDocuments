@@ -189,3 +189,37 @@ json.dump({"skjulte_i_tilpasset": skjult, "rekkefolge_tilpasset": [r["id"] for r
            "flater": manifest}, open(os.path.join(UT_FLATER, "manifest.json"), "w"), ensure_ascii=False, indent=1)
 print("skjult:", skjult)
 print("rekkefølge:", [r["id"] for r in s1["guest"]["sicilia"]["articles"]])
+
+# ---------- Iterasjon 2 (Kjetil 14.12 22:11Z): huset spør ved første tilknytning ----------
+def samtykke_skjelett():
+    return {"VStack": {"elements": [
+        T("Palazzo Communale ber om innsyn"),
+        T(keypath="request.purpose"),
+        {"VStack": {"elements": [T("• Interessene du har delt"), T("• Det du vil unngå"),
+                                 T("• Hvor mye du kan om Sicilia, maten, vinen og kulturen")]}},
+        T(keypath="request.condition"),
+        T(keypath="request.validity"),
+        {"HStack": {"elements": [B("Godkjenn denne gangen", "entity.consent.decide.once"),
+                                 B("Godkjenn alltid", "entity.consent.decide.always"),
+                                 B("Avslå", "entity.consent.decide.decline")]}}]}}
+
+def delt_skjelett():
+    rad = {"VStack": {"elements": [T(keypath="signalTitle"), T(keypath="explanation"), T(keypath="grantsLabel"),
+                                   T(keypath="issuedAtLabel"), B("Trekk tilbake", "entity.match.revoke")]}}
+    return {"VStack": {"elements": [section("Delt med Palazzo", [
+        T("Dette er alt Palazzo har fått fra deg gjennom treff. Hver linje er signert av deg og kan trekkes tilbake."),
+        {"List": {"keypath": "entity.shared", "flowElementSkeleton": rad}}])]}}
+
+manifest2 = []
+manifest2.append(skriv("samtykke-foerste-gang", "Palazzo samtykke", samtykke_skjelett(), {"request": {
+    "purpose": "Når du kobler deg til Palazzo første gang: får huset lese det du selv har sagt om smak og hvor mye du kan, så kelneren og samtalen kan møte deg der du er?",
+    "condition": "Bare mens du er innlogget hos Palazzo eller er her i huset.",
+    "validity": "Gyldig i 1 dag(er) om du godkjenner denne gangen. Du kan trekke tilbake når som helst."}}, []))
+manifest2.append(skriv("delt-med-palazzo-innstillinger", "Mitt besøk", delt_skjelett(), {"entity": {"shared": [
+    {"signalTitle": "Dine innstillinger for Palazzo",
+     "explanation": "Liker: vin, etna, pistasj · Unngår: fritert · Vinen: kan det grunnleggende · Maten: nytt for meg",
+     "grantsLabel": "Huset kan lese dette bare mens du er innlogget hos Palazzo eller er her i huset.",
+     "issuedAtLabel": "Godkjent alltid · [eksempeldato]"}]}}, []))
+m = json.load(open(os.path.join(UT_FLATER, "manifest.json")))
+m["flater"] = [f for f in m["flater"] if f["flate"] not in {"samtykke-foerste-gang", "delt-med-palazzo-innstillinger"}] + manifest2
+json.dump(m, open(os.path.join(UT_FLATER, "manifest.json"), "w"), ensure_ascii=False, indent=1)

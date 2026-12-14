@@ -9,7 +9,8 @@ const types = { ".html": "text/html", ".css": "text/css", ".js": "application/ja
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
   const rapport = [];
-  for (const { flate } of manifest.flater) {
+  const bare = process.env.FLATER ? process.env.FLATER.split(",") : null;
+  for (const { flate } of manifest.flater.filter(f => !bare || bare.includes(f.flate))) {
     for (const [bredde, merke] of [[400, "mobil"], [1024, "skjerm"]]) {
       const data = fs.readFileSync(path.join(FLATER, flate + ".json"));
       const page = await browser.newPage({ viewport: { width: bredde, height: 900 }, deviceScaleFactor: 2 });

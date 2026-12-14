@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — Min Palazzo speiler meg, og Sicilia kan fordypes
 
-Oppgavemappe: `PDD_palazzo-tilpasset-fordypning_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 1 · G1 godkjent 2026-12-14 15:14Z · hd: registreres etter merge (hd leser PDD fra CPD main)
+Oppgavemappe: `PDD_palazzo-tilpasset-fordypning_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 2 · G1 på iterasjon 1 godkjent 2026-12-14 15:14Z; endringen i iterasjon 2 venter på G1 · hd: registreres etter merge (hd leser PDD fra CPD main)
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -11,6 +11,12 @@ Kjetil, 2026-12-14 15:03Z, i prosjektet PalazzoComunaleScaffold:
 
 > Vi må ha med at egne innstillinger er gjenspeilet i Min Palazzo side. Når man har lært det grunnleggende kan det være interresant å få vite mer detaljer. Det kan være at vi burde bygge er RAD eller i det minste kontekst for mer viten om Sicilia, maten, vinen og kulturen der.  Er sikkert masse offentlig tilgjengelig viten.
 
+Kjetil, 2026-12-14 22:11Z, i prosjektchatten, om valg 2:
+
+> Hvordan huset vet at du kan det grunnleggende: Huset kan spørre gjestens entitet om preferanser for palazzo. Gjesten må godta forespørselen for at huset skal få lese. Huset bør spørre om å få godkjenning til disse spørringene når gjesten første gang knytter sin entitet til Palazzo. Og det kan ha vilkåret at gjesten må være aktivt inne på Palazzo eller fysisk på palazzo. Huset bør sikre seg spørring etter telefonnummer eller epost for gjester som har bordbestilling eller som har vært det mye.
+
+Lesning av den (min): nivået er fortsatt det gjesten selv sier (2A står); det nye er at **huset kan lese** interesser, unngå og nivå, med gjestens ja gitt ved første tilknytning, og bare mens hun er aktiv hos Palazzo eller fysisk der. Siste setning (spørring etter telefon eller e-post) leses som en egen sak, se §2 og §6.
+
 Lesning (min, ikke Kjetils ord): «RAD» leses som RAG (oppslag i en kildesamling som et svar bygges på). «Egne innstillinger» leses som det gjesten selv har sagt i sin entitet: interesser, det hun vil unngå, formål, og (nytt) hvor mye hun kan om et emne. Spørsmål 1 og 2 i §6 avgjør lesningen.
 
 | Påstand i intensjonen / antatt kapabilitet | Audit | Kilde |
@@ -20,6 +26,9 @@ Lesning (min, ikke Kjetils ord): «RAD» leses som RAG (oppslag i en kildesamlin
 | Innstillingene vises allerede på Min Palazzo | **ikke vist**: gjesteskjelettet har seksjonene «Palazzo husker» (treff mot menyen), «Delt med Palazzo», «Din egen entitet», «Hvem kan spørre», men ingen seksjon som lister interessene/unngå-lista slik gjesten selv kan se og endre dem. Lest i kode, ikke målt på staging | PZ `Sources/App/Skeleton/PalazzoGuestConfigurationFactory.swift` |
 | «Fra Sicilia» kan tilpasses | retrieved: seksjonen viser alle artiklene i `house.articles` i fast rekkefølge, uten hensyn til gjestens interesser. Åtte artikler i frøet (`artikler_v1.json`), ett nivå per artikkel (`title`, `subtitle`, `detail`, `region`, `origin`, `tags`) | PZ `PalazzoArticleModels.swift`, `Tests/AppTests/Fixtures/artikler_v1.json` |
 | «Når man har lært det grunnleggende» kan måles | **contradicted av gjeldende formål**: `purpose://palazzo-sicilia.no-reading-surveillance` (G1 07.09) forbyr post, event eller telling per gjest av hvilke artikler som er åpnet. Systemet kan derfor ikke selv slutte at hun har lært noe av lesing. Det hun *sier* (en innstilling eller «jeg kan dette») er tillatt | `Deliverables/PDD_palazzo-sicilia-artikler_2026-09-07/FORMAALSSPEC.md` linje 35 |
+| Huset kan be om innsyn og få signert avtale med vilkår | retrieved: `PalazzoAccessContractCell` lager `Agreement` med vilkår (`LookupCondition`) og godkjenner automatisk når vilkåret holder, ellers legges en samtykkeforespørsel i gjestens entitet med «Godkjenn denne gangen / Godkjenn alltid / Avslå»; `insight.*`-nøkler er avtalbare | PZ `Cells/PalazzoAccessContractCell.swift:1–30`, `Skeleton/PalazzoConsentConfigurationFactory.swift`, `Support/PalazzoScaffoldContract.swift` |
+| Vilkåret «aktivt inne på Palazzo eller fysisk på Palazzo» | **unavailable som ferdig vilkår**: en aktiv /visitt-økt finnes (informasjonskapsel, 1 time); noe som registrerer at gjesten er fysisk i huset er ikke funnet i denne lesingen. Måles i AP0 | PZ `Controllers/PalazzoWebVisitRoutes.swift` |
+| Huset finner gjestens entitet etter telefon eller e-post | **contradicted av gjeldende formål**: `purpose://palazzo.table.reserve` («Reservere bord uten at huset lagrer gjesten») og Kjetil 2.10 («all gjestens data ligger hos gjesten») | Book 23; `PDD_palazzo-formaalstilgang_2026-12-08/FORMAALSSPEC.md` §0 |
 | Formål og interesser hentes inn med samtykke | retrieved (bygget, ikke i prod): HD-0606 tilgangsflyt, G1–G2 godkjent 08.12, CS 2d58ff9a7 | `Deliverables/PDD_palazzo-formaalstilgang_2026-12-08/STATUS.md` |
 | Det finnes en kildetro oppslagscelle uten modell | retrieved: `CommonsLibrarianCell` (Kallimachos) i CS main, `ScaffoldKit/CommonsLibrarian/`, korpus som git-øyeblikksbilde med kildemanifest (`include` med `audience`), persona «source-faithful», korpusrot fra `HAVEN_COMMONS_CORPUS_ROOT`. Korpuset i dag er HAVEN-dokumentasjon, ikke Sicilia | CS origin/main `Sources/ScaffoldKit/CommonsLibrarian/CommonsLibrarianCorpus.swift:75`, `CommonsLibrarianModels.swift:122` |
 | Det finnes en Palazzo-kunnskapsbank | retrieved: Python-prototype fra 28.05 med kilder, påstander, regioner, viner og svarkonvolutt (`answer`, `citations`, `last_verified`, `audience`); ikke en celle, ikke koblet til Palazzo | `Deliverables/Palazzo_Concierge_Knowledge_Bank_2026-05-28/Implementation_Notes.md` |
@@ -40,16 +49,19 @@ Lesning (min, ikke Kjetils ord): «RAD» leses som RAG (oppslag i en kildesamlin
 | purpose://palazzo-tilpasset-fordypning.sources-public-licensed | En kildesamling om Sicilia med lov til bruk | purpose://palazzo-tilpasset-fordypning.root | commons | palazzo | En kuratert samling av offentlige kilder om Sicilia, maten, vinen og kulturen, der hver kilde har adresse, lisens, hentedato og hva lisensen krever (kreditering, del-på-samme-vilkår). En kilde uten avklart lisens tas ikke inn. | test.fordyp.license-manifest | candidate |
 | purpose://palazzo-tilpasset-fordypning.cited-or-silent | Kilde på alt, eller «det vet vi ikke» | purpose://palazzo-tilpasset-fordypning.sources-public-licensed | domain | palazzo | Hvert fordypningsavsnitt viser kilde og lisens (lenke). Finnes ikke treff i samlingen, står det at huset ikke har mer om dette ennå, aldri en oppdiktet tekst. Husets egne artikler merkes som husets. | test.fordyp.citations | candidate |
 | purpose://palazzo-tilpasset-fordypning.reuse-librarian | Oppslaget er en celle vi har | purpose://palazzo-tilpasset-fordypning.sources-public-licensed | service | palazzo | Oppslaget i kildesamlingen gjøres av en eksisterende kildetro celle (CommonsLibrarianCell med et eget Sicilia-manifest, eller kunnskapsbank-prototypen gjort til celle; valget i §6), ikke ny logikk i Palazzo-klienten. | test.fordyp.cell-boundary | candidate |
-| purpose://palazzo-tilpasset-fordypning.house-sees-nothing-new | Huset får ikke mer enn før | purpose://palazzo-tilpasset-fordypning.root | domain | palazzo | Innstillinger og nivå ligger i gjestens entitet. Huset leser dem bare gjennom samtykkeflyten som finnes (HD-0606, «Hvem kan spørre»). Ingen ny logg hos huset med gjest + artikkel/nivå. | test.fordyp.house-negative | candidate |
+| purpose://palazzo-tilpasset-fordypning.house-asks-at-first-link | Huset spør én gang, når jeg kobler meg til | purpose://palazzo-tilpasset-fordypning.root | domain | palazzo | Første gang gjesten knytter entiteten sin til Palazzo, får hun én forespørsel om at huset kan lese interesser, unngå og nivå. Hun kan godkjenne denne gangen, godkjenne alltid eller avslå. Svaret blir en signert avtale i hennes entitet (eksisterende samtykkeflyt, ikke ny). Avslår hun, spørres hun ikke igjen ved neste besøk. | test.fordyp.first-link-consent | candidate |
+| purpose://palazzo-tilpasset-fordypning.house-reads-only-while-present | Huset leser bare mens jeg er der | purpose://palazzo-tilpasset-fordypning.house-asks-at-first-link | domain | palazzo | Avtalen har vilkåret at gjesten har en aktiv økt hos Palazzo eller er registrert til stede i huset. Utenfor vilkåret avvises husets lesing, også med «Godkjenn alltid». Uten avtale avvises den alltid. Ingen ny logg hos huset med gjest + artikkel. | test.fordyp.house-negative | candidate |
+| purpose://palazzo-tilpasset-fordypning.house-share-visible | Jeg ser hva huset har fått | purpose://palazzo-tilpasset-fordypning.house-asks-at-first-link | domain | palazzo | «Delt med Palazzo» viser innstillingene huset kan lese, vilkåret og når de ble godkjent, med «Trekk tilbake». Etter tilbaketrekking avvises neste lesing. | test.fordyp.share-revoke | candidate |
 | purpose://gui.butler-access-on-every-surface | Butler nås fra flaten | purpose://palazzo-tilpasset-fordypning.root | gui | palazzo | Min Palazzo har fortsatt én virkende vei til Butler; de nye delene legger ikke til en ny. | test.gui.butler-access | active |
 
-Utenfor treet (på «neste»-lista, §2): spørsmål i fritekst til husets modell eller bibliotekaren om Sicilia (RAG i samtalen), anbefaling av retter fra fordypning, flere språk.
+Utenfor treet (på «neste»-lista, §2): at huset finner gjestens entitet etter telefonnummer eller e-post (egen PDD anbefalt, se §6), spørsmål i fritekst til husets modell eller bibliotekaren om Sicilia (RAG i samtalen), anbefaling av retter fra fordypning, flere språk.
 
 ## 2. Avgrensning og avhengigheter
 
 Hva dette IKKE er:
 - Ikke en chat om Sicilia i denne skiven. Fordypningen kommer som tekst på artikkelen. RAG i den private samtalen er neste skive, og bygger på samme kildesamling (anbefaling i §6).
 - Ikke at huset lærer hva gjesten har lest. Ingen lesestatistikk.
+- Ikke oppslag etter telefon eller e-post i denne skiven. Det strider mot to gjeldende formål (§0) og bør avgjøres i en egen PDD.
 - Ikke modelltekst i første skive, med mindre Kjetil velger det i §6: utdrag fra kilden vises ordrett med kreditering. Det unngår både oppdiktning og spørsmålet om bearbeidet CC BY-SA-tekst.
 - Ikke en ny side. Min Palazzo får én ny seksjon og «Fra Sicilia» endres.
 - Ikke «Mine arrangementer» på samme side; den bygges i tråden «Revider PalazzoScaffold mot prodklar pilot» (PDD_palazzo-mine-arrangementer_2026-12-14). Denne PDD-en rører ikke den seksjonen og tar plass under «Fra Sicilia».
@@ -62,7 +74,9 @@ Kapabiliteter og avhengigheter:
 | Artikkelmodellen | PZ `Models/PalazzoArticleModels.swift` | ett nivå per artikkel; emne-felt mangler (tagger finnes) | nei, utvides i skiven |
 | Kildetro oppslagscelle | CS `ScaffoldKit/CommonsLibrarian/` | korpus er git-øyeblikksbilde av CPD; Sicilia-korpus finnes ikke; kjører i CS, ikke i PZ | ja: må nås fra PZ (bro) eller kjøres i PZ, avgjøres i PLAN |
 | Kunnskapsbank-prototype | `Deliverables/Palazzo_Concierge_Knowledge_Bank_2026-05-28/` (Python) | ikke celle, ikke koblet | alternativ |
-| Samtykkeflyt HD-0606 | `PDD_palazzo-formaalstilgang_2026-12-08` | ikke i prod per 14.12 | nei: denne skiven deler ingenting nytt |
+| Samtykkeflyt i PZ (avtaler med vilkår) | `Cells/PalazzoAccessContractCell.swift` | finnes; ny nøkkel og nytt vilkår kreves | ja |
+| Tilstede-vilkår | ikke funnet | aktiv /visitt-økt finnes; fysisk tilstede må måles (AP0) | ja |
+| Samtykkeflyt HD-0606 (Perspective i CS) | `PDD_palazzo-formaalstilgang_2026-12-08` | ikke i prod per 14.12; gjelder formål i Butler, ikke Palazzo-innstillinger | nei |
 | Lisens per kilde | Wikipedia CC BY-SA 4.0; Wikidata CC0; eAmbrosia vilkår ikke funnet | må avklares per kilde | ja |
 | Regel C (én skive i flyt per produkt) | rot-CLAUDE.md | Palazzo har skiver i flyt (mine-arrangementer, etterinnlegg, HD-0603) | bygging starter først når forrige Palazzo-skive er på staging eller stoppet; G1/G1-GUI/G2 kan gjøres nå |
 
@@ -74,6 +88,8 @@ Lisenskilder sjekket 14.12: [Wikipedia flytter til CC 4.0](https://creativecommo
 |---|---|---|---|---|
 | Min Palazzo, «Dine innstillinger»: tom, fylt, mens hun endrer | bilde (G1-GUI) | `images/` | `images/innstillinger-{tom,fylt}-{mobil,skjerm}-v1.png` | nei |
 | «Fra Sicilia» tilpasset: uten innstillinger, med interesser + skjulte, artikkel med «Mer om dette» og kilde, artikkel uten treff | bilde (G1-GUI) | `images/` | `images/sicilia-{standard,tilpasset}-*-v1.png`, `images/artikkel-{fordypning,vis-mer,ingen-treff}-*-v1.png` | nei |
+| Samtykke ved første tilknytning | bilde (G1-GUI, iterasjon 2) | `images/` | `images/samtykke-foerste-gang-{mobil,skjerm}-v1.png` | nei |
+| «Delt med Palazzo» med innstillingene | bilde (G1-GUI, iterasjon 2) | `images/` | `images/delt-med-palazzo-innstillinger-{mobil,skjerm}-v1.png` | nei |
 | Kildemanifest for Sicilia med lisens per kilde | fil | `contract/kilder-sicilia.json` (utkast, 5 kilder, 1 uten avklart lisens) | — | nei |
 | Tegneren tar knappetekst fra feltet | kodeendring | PZ `Public/js/palazzo-visitt.js` | `images/kilde/tegner-submitlabel.patch` | nei |
 | Kjørende flate på staging, innlogget som syntetisk testpar | kjørende flate | staging `/visitt` | skjermbilder mot G1-GUI | nei |
@@ -223,7 +239,9 @@ Lisenskilder sjekket 14.12: [Wikipedia flytter til CC 4.0](https://creativecommo
 | test.fordyp.license-manifest | purpose://palazzo-tilpasset-fordypning.sources-public-licensed | Validator: hver kilde har url, lisens, hentedato, krav; kilde uten lisens avvises (negativ fixture) | TESTRESULT.md#license | venter |
 | test.fordyp.citations | purpose://palazzo-tilpasset-fordypning.cited-or-silent | Hvert vist avsnitt har kilde+lisens som finnes i manifestet; emne uten treff gir «ikke mer ennå»; 20 spørsmål skrevet av en annen enn forfatteren gir null tekst uten kilde | TESTRESULT.md#citations | venter |
 | test.fordyp.cell-boundary | purpose://palazzo-tilpasset-fordypning.reuse-librarian | Inspeksjon: oppslaget går gjennom cellen (Explore-keypath), ingen kildetekst i PZ-klienten | ACCEPT.md#cell | venter |
-| test.fordyp.house-negative | purpose://palazzo-tilpasset-fordypning.house-sees-nothing-new | Husidentitet uten samtykke leser nivå/interesser: avvist (kastet `denied` godtas); med samtykke: bare det samtykket dekker | TESTRESULT.md#auth | venter |
+| test.fordyp.first-link-consent | purpose://palazzo-tilpasset-fordypning.house-asks-at-first-link | Ny testgjest knytter seg til: nøyaktig én forespørsel med de tre nøklene; «Avslå» gir ingen ny forespørsel ved neste innlogging; «Godkjenn alltid» gir signert avtale i gjestens entitet | TESTRESULT.md#first-link | venter |
+| test.fordyp.house-negative | purpose://palazzo-tilpasset-fordypning.house-reads-only-while-present | Huset leser nivå/interesser: uten avtale avvist; med avtale og aktiv økt godtatt; med avtale uten økt og uten tilstede avvist (kastet `denied` godtas, tilstand lest etterpå) | TESTRESULT.md#auth | venter |
+| test.fordyp.share-revoke | purpose://palazzo-tilpasset-fordypning.house-share-visible | «Delt med Palazzo» viser raden; «Trekk tilbake» → neste lesing avvist | TESTRESULT.md#revoke | venter |
 | test.gui.butler-access | purpose://gui.butler-access-on-every-surface | Én virkende Butler-inngang på Min Palazzo før og etter | ACCEPT.md#butler | venter |
 | test.fordyp.e2e | purpose://palazzo-tilpasset-fordypning.root | Syntetisk testpar på staging: sett interesse og nivå, se «Fra Sicilia» endre seg, åpne fordypning med kilde, logg ut og inn: alt står | TESTRESULT.md#e2e | venter |
 | test.build | purpose://quality.build-and-regression | Prosjektets byggkommando (xcodebuild / swift build / pytest) — angis i PLAN.md. | TESTRESULT.md#build | venter |
@@ -251,8 +269,14 @@ Lisenskilder sjekket 14.12: [Wikipedia flytter til CC 4.0](https://creativecommo
 
 **Svar 2026-12-14 15:14Z (Kjetil: «G1, alle A»):** 1A, 2A, 3A, 4A, 5A.
 
+**Spørsmål i iterasjon 2:**
+
+6. **Hva betyr «fysisk på Palazzo»?** A (anbefalt): huset har registrert at gjesten er kommet i dag (bordbestilling for i dag markert ankommet av kelneren); hvis det ikke finnes, gjelder bare aktiv økt til det er bygget. B: gjesten skanner en QR-kode ved bordet.
+7. **Oppslag etter telefon eller e-post:** A (anbefalt): egen PDD, fordi det strider mot «Reservere bord uten at huset lagrer gjesten» og «all gjestens data ligger hos gjesten», og trenger en egen avveining (lagres et nummer hos huset, eller spør huset HAVEN?). B: ta det inn i denne skiven.
+
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Endring |
 |---|---|---|
 | 1 | 2026-12-14 | Første tre fra Kjetils melding 15:03Z; brief-audit mot PZ 7ddebdb og CS main; fem spørsmål |
+| 2 | 2026-12-14 | Kjetil 22:11Z: huset spør ved første tilknytning og leser med vilkår. `house-sees-nothing-new` erstattet av tre formål; to nye bilder; spørsmål 6–7 |
