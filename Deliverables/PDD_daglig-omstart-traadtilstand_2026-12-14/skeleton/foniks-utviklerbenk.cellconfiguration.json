@@ -1,0 +1,1008 @@
+{
+  "name": "Developer Workbench — kandidat for Føniks (HD-0677)",
+  "description": "Kandidat til G1-GUI. Bare fanen Jobber har innhold; de andre fanene er tomme her.",
+  "skeleton": {
+    "VStack": {
+      "spacing": 12,
+      "elements": [
+        {
+          "Section": {
+            "header": {
+              "Text": {
+                "text": "Developer Workbench"
+              }
+            },
+            "content": [
+              {
+                "Text": {
+                  "text": "Prosjektene dine. Arbeidet ditt. Ett sted å fortsette."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Tabs": {
+            "activeTabStateKeypath": "workItems.state.navigation.activeTab",
+            "panels": [
+              {
+                "id": "oppgaver",
+                "content": []
+              },
+              {
+                "id": "jobber",
+                "content": [
+                  {
+                    "Grid": {
+                      "columns": [
+                        {
+                          "type": "flexible",
+                          "min": 680
+                        },
+                        {
+                          "type": "fixed",
+                          "value": 300
+                        }
+                      ],
+                      "spacing": 16,
+                      "elements": [
+                        {
+                          "VStack": {
+                            "spacing": 12,
+                            "elements": [
+                              {
+                                "Grid": {
+                                  "columns": [
+                                    {
+                                      "type": "fixed",
+                                      "value": 300
+                                    },
+                                    {
+                                      "type": "flexible",
+                                      "min": 340
+                                    }
+                                  ],
+                                  "spacing": 16,
+                                  "elements": [
+                                    {
+                                      "Section": {
+                                        "header": {
+                                          "HStack": {
+                                            "spacing": 8,
+                                            "elements": [
+                                              {
+                                                "Text": {
+                                                  "text": "Jobber"
+                                                }
+                                              },
+                                              {
+                                                "Spacer": {}
+                                              },
+                                              {
+                                                "Text": {
+                                                  "keypath": "jobGrant.jobGrant.view.jobCount"
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "styleRole": "job-list-heading"
+                                            }
+                                          }
+                                        },
+                                        "content": [
+                                          {
+                                            "List": {
+                                              "keypath": "jobGrant.jobGrant.view.jobs",
+                                              "flowElementSkeleton": {
+                                                "VStack": {
+                                                  "spacing": 6,
+                                                  "elements": [
+                                                    {
+                                                      "Button": {
+                                                        "keypath": "jobGrant.jobGrant.select",
+                                                        "label": "Velg jobb",
+                                                        "payloadKeypath": "selectPayload",
+                                                        "modifiers": {
+                                                          "styleRole": "job-select"
+                                                        },
+                                                        "labelKeypath": "title"
+                                                      }
+                                                    },
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "owner",
+                                                        "modifiers": {
+                                                          "styleRole": "job-meta"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "Text": {
+                                                        "keypath": "summary",
+                                                        "modifiers": {
+                                                          "styleRole": "job-meta"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              "modifiers": {
+                                                "styleRole": "job-list"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "Section": {
+                                              "header": {
+                                                "Text": {
+                                                  "text": "Vis"
+                                                }
+                                              },
+                                              "content": [
+                                                {
+                                                  "List": {
+                                                    "keypath": "jobGrant.jobGrant.view.modeOptions",
+                                                    "flowElementSkeleton": {
+                                                      "VStack": {
+                                                        "spacing": 8,
+                                                        "elements": [
+                                                          {
+                                                            "Button": {
+                                                              "keypath": "jobGrant.jobGrant.mode.set",
+                                                              "label": "Velg visning",
+                                                              "payloadKeypath": "payload",
+                                                              "modifiers": {
+                                                                "styleRole": "job-secondary"
+                                                              },
+                                                              "labelKeypath": "label"
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    "modifiers": {
+                                                      "styleRole": "job-mode-options",
+                                                      "rowDecoration": "none"
+                                                    }
+                                                  }
+                                                }
+                                              ],
+                                              "modifiers": {
+                                                "styleRole": "job-section"
+                                              }
+                                            }
+                                          }
+                                        ],
+                                        "modifiers": {
+                                          "styleRole": "job-sidebar"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "VStack": {
+                                        "spacing": 10,
+                                        "elements": [
+                                          {
+                                            "List": {
+                                              "keypath": "jobGrant.jobGrant.view.foniksRows",
+                                              "flowElementSkeleton": {
+                                                "VStack": {
+                                                  "spacing": 8,
+                                                  "elements": [
+                                                    {
+                                                      "HStack": {
+                                                        "spacing": 8,
+                                                        "elements": [
+                                                          {
+                                                            "Text": {
+                                                              "text": "Føniks",
+                                                              "modifiers": {
+                                                                "styleRole": "job-title"
+                                                              }
+                                                            }
+                                                          },
+                                                          {
+                                                            "Text": {
+                                                              "keypath": "summary",
+                                                              "modifiers": {
+                                                                "styleRole": "job-meta"
+                                                              }
+                                                            }
+                                                          }
+                                                        ],
+                                                        "modifiers": {
+                                                          "styleRole": "job-agent-heading"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "List": {
+                                                        "keypath": "notices",
+                                                        "flowElementSkeleton": {
+                                                          "VStack": {
+                                                            "spacing": 8,
+                                                            "elements": [
+                                                              {
+                                                                "Text": {
+                                                                  "keypath": "label",
+                                                                  "modifiers": {
+                                                                    "styleRole": "job-badge-attention"
+                                                                  }
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "modifiers": {
+                                                          "styleRole": "job-rows",
+                                                          "rowDecoration": "none"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "HStack": {
+                                                        "spacing": 8,
+                                                        "elements": [
+                                                          {
+                                                            "Text": {
+                                                              "text": "Tråd · modell"
+                                                            }
+                                                          },
+                                                          {
+                                                            "Text": {
+                                                              "text": "Formål"
+                                                            }
+                                                          },
+                                                          {
+                                                            "Text": {
+                                                              "text": "Status"
+                                                            }
+                                                          },
+                                                          {
+                                                            "Text": {
+                                                              "text": "Tid"
+                                                            }
+                                                          }
+                                                        ],
+                                                        "modifiers": {
+                                                          "styleRole": "job-agent-columns"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "List": {
+                                                        "keypath": "active",
+                                                        "flowElementSkeleton": {
+                                                          "VStack": {
+                                                            "spacing": 8,
+                                                            "elements": [
+                                                              {
+                                                                "HStack": {
+                                                                  "spacing": 8,
+                                                                  "elements": [
+                                                                    {
+                                                                      "HStack": {
+                                                                        "spacing": 8,
+                                                                        "elements": [
+                                                                          {
+                                                                            "HStack": {
+                                                                              "spacing": 8,
+                                                                              "elements": [
+                                                                                {
+                                                                                  "Text": {
+                                                                                    "keypath": "statusDots.active",
+                                                                                    "modifiers": {
+                                                                                      "styleRole": "job-agent-dot-active"
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "Text": {
+                                                                                    "keypath": "statusDots.waiting",
+                                                                                    "modifiers": {
+                                                                                      "styleRole": "job-agent-dot-waiting"
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "Text": {
+                                                                                    "keypath": "statusDots.ended",
+                                                                                    "modifiers": {
+                                                                                      "styleRole": "job-agent-dot-ended"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              ],
+                                                                              "modifiers": {
+                                                                                "styleRole": "job-agent-status"
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          {
+                                                                            "VStack": {
+                                                                              "spacing": 4,
+                                                                              "elements": [
+                                                                                {
+                                                                                  "Button": {
+                                                                                    "keypath": "jobGrant.jobGrant.foniks.select",
+                                                                                    "label": "Velg tråd",
+                                                                                    "payloadKeypath": "selectPayload",
+                                                                                    "modifiers": {
+                                                                                      "styleRole": "job-select"
+                                                                                    },
+                                                                                    "labelKeypath": "threads"
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "Text": {
+                                                                                    "keypath": "models",
+                                                                                    "modifiers": {
+                                                                                      "styleRole": "job-agent-kind"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          }
+                                                                        ],
+                                                                        "modifiers": {
+                                                                          "styleRole": "job-agent-role"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "Text": {
+                                                                        "keypath": "purpose",
+                                                                        "modifiers": {
+                                                                          "styleRole": "job-meta"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "Text": {
+                                                                        "keypath": "statusText",
+                                                                        "modifiers": {
+                                                                          "styleRole": "job-agent-waiting"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "Text": {
+                                                                        "keypath": "time",
+                                                                        "modifiers": {
+                                                                          "styleRole": "job-meta"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  ],
+                                                                  "modifiers": {
+                                                                    "styleRole": "job-agent-row"
+                                                                  }
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "modifiers": {
+                                                          "styleRole": "job-agent-active",
+                                                          "rowDecoration": "none"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "List": {
+                                                        "keypath": "unknownSections",
+                                                        "flowElementSkeleton": {
+                                                          "VStack": {
+                                                            "spacing": 8,
+                                                            "elements": [
+                                                              {
+                                                                "Section": {
+                                                                  "header": {
+                                                                    "Text": {
+                                                                      "text": "Kilder uten kjent dekning"
+                                                                    }
+                                                                  },
+                                                                  "content": [
+                                                                    {
+                                                                      "List": {
+                                                                        "keypath": "rows",
+                                                                        "flowElementSkeleton": {
+                                                                          "VStack": {
+                                                                            "spacing": 8,
+                                                                            "elements": [
+                                                                              {
+                                                                                "HStack": {
+                                                                                  "spacing": 8,
+                                                                                  "elements": [
+                                                                                    {
+                                                                                      "HStack": {
+                                                                                        "spacing": 8,
+                                                                                        "elements": [
+                                                                                          {
+                                                                                            "HStack": {
+                                                                                              "spacing": 8,
+                                                                                              "elements": [
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "statusDots.active",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-dot-active"
+                                                                                                    }
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "statusDots.waiting",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-dot-waiting"
+                                                                                                    }
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "statusDots.ended",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-dot-ended"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              ],
+                                                                                              "modifiers": {
+                                                                                                "styleRole": "job-agent-status"
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          {
+                                                                                            "VStack": {
+                                                                                              "spacing": 4,
+                                                                                              "elements": [
+                                                                                                {
+                                                                                                  "Button": {
+                                                                                                    "keypath": "jobGrant.jobGrant.foniks.select",
+                                                                                                    "label": "Velg tråd",
+                                                                                                    "payloadKeypath": "selectPayload",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-select"
+                                                                                                    },
+                                                                                                    "labelKeypath": "threads"
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "models",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-kind"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          }
+                                                                                        ],
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-agent-role"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "Text": {
+                                                                                        "keypath": "purpose",
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-meta"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "Text": {
+                                                                                        "keypath": "statusText",
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-agent-waiting"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "Text": {
+                                                                                        "keypath": "time",
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-meta"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  ],
+                                                                                  "modifiers": {
+                                                                                    "styleRole": "job-agent-row"
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            ]
+                                                                          }
+                                                                        },
+                                                                        "modifiers": {
+                                                                          "styleRole": "job-agent-active",
+                                                                          "rowDecoration": "none"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  ],
+                                                                  "modifiers": {
+                                                                    "styleRole": "job-section"
+                                                                  }
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "modifiers": {
+                                                          "styleRole": "job-rows",
+                                                          "rowDecoration": "none"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "List": {
+                                                        "keypath": "endedSections",
+                                                        "flowElementSkeleton": {
+                                                          "VStack": {
+                                                            "spacing": 8,
+                                                            "elements": [
+                                                              {
+                                                                "Section": {
+                                                                  "header": {
+                                                                    "Text": {
+                                                                      "text": "Avsluttet siste 7 dager"
+                                                                    }
+                                                                  },
+                                                                  "content": [
+                                                                    {
+                                                                      "List": {
+                                                                        "keypath": "rows",
+                                                                        "flowElementSkeleton": {
+                                                                          "VStack": {
+                                                                            "spacing": 8,
+                                                                            "elements": [
+                                                                              {
+                                                                                "HStack": {
+                                                                                  "spacing": 8,
+                                                                                  "elements": [
+                                                                                    {
+                                                                                      "HStack": {
+                                                                                        "spacing": 8,
+                                                                                        "elements": [
+                                                                                          {
+                                                                                            "HStack": {
+                                                                                              "spacing": 8,
+                                                                                              "elements": [
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "statusDots.active",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-dot-active"
+                                                                                                    }
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "statusDots.waiting",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-dot-waiting"
+                                                                                                    }
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "statusDots.ended",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-dot-ended"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              ],
+                                                                                              "modifiers": {
+                                                                                                "styleRole": "job-agent-status"
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          {
+                                                                                            "VStack": {
+                                                                                              "spacing": 4,
+                                                                                              "elements": [
+                                                                                                {
+                                                                                                  "Button": {
+                                                                                                    "keypath": "jobGrant.jobGrant.foniks.select",
+                                                                                                    "label": "Velg tråd",
+                                                                                                    "payloadKeypath": "selectPayload",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-select"
+                                                                                                    },
+                                                                                                    "labelKeypath": "threads"
+                                                                                                  }
+                                                                                                },
+                                                                                                {
+                                                                                                  "Text": {
+                                                                                                    "keypath": "models",
+                                                                                                    "modifiers": {
+                                                                                                      "styleRole": "job-agent-kind"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          }
+                                                                                        ],
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-agent-role"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "Text": {
+                                                                                        "keypath": "purpose",
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-meta"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "Text": {
+                                                                                        "keypath": "statusText",
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-agent-waiting"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "Text": {
+                                                                                        "keypath": "time",
+                                                                                        "modifiers": {
+                                                                                          "styleRole": "job-meta"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  ],
+                                                                                  "modifiers": {
+                                                                                    "styleRole": "job-agent-row"
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            ]
+                                                                          }
+                                                                        },
+                                                                        "modifiers": {
+                                                                          "styleRole": "job-agent-ended",
+                                                                          "rowDecoration": "none"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  ],
+                                                                  "modifiers": {
+                                                                    "styleRole": "job-section"
+                                                                  }
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "modifiers": {
+                                                          "styleRole": "job-rows",
+                                                          "rowDecoration": "none"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "List": {
+                                                        "keypath": "empty",
+                                                        "flowElementSkeleton": {
+                                                          "VStack": {
+                                                            "spacing": 8,
+                                                            "elements": [
+                                                              {
+                                                                "Text": {
+                                                                  "keypath": "message",
+                                                                  "modifiers": {
+                                                                    "styleRole": "job-meta"
+                                                                  }
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        },
+                                                        "modifiers": {
+                                                          "styleRole": "job-rows",
+                                                          "rowDecoration": "none"
+                                                        }
+                                                      }
+                                                    },
+                                                    {
+                                                      "Text": {
+                                                        "text": "Viser bare metadata: kort id, modell, formål, tid og status. Ingen samtaletekst, nøkler eller hele øktlenker.",
+                                                        "modifiers": {
+                                                          "styleRole": "job-meta"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              "modifiers": {
+                                                "styleRole": "job-agent-panel",
+                                                "rowDecoration": "none"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "modifiers": {
+                                    "styleRole": "job-layout"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Section": {
+                            "header": {
+                              "Text": {
+                                "keypath": "jobGrant.jobGrant.view.rightHeading"
+                              }
+                            },
+                            "content": [
+                              {
+                                "List": {
+                                  "keypath": "jobGrant.jobGrant.view.selectedFoniksRows",
+                                  "flowElementSkeleton": {
+                                    "VStack": {
+                                      "spacing": 8,
+                                      "elements": [
+                                        {
+                                          "HStack": {
+                                            "spacing": 8,
+                                            "elements": [
+                                              {
+                                                "Text": {
+                                                  "keypath": "title",
+                                                  "modifiers": {
+                                                    "styleRole": "job-title"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "Text": {
+                                                  "keypath": "statusLabel",
+                                                  "modifiers": {
+                                                    "styleRole": "job-agent-kind"
+                                                  }
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "styleRole": "job-agent-heading"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Text": {
+                                            "keypath": "metadata",
+                                            "modifiers": {
+                                              "styleRole": "job-meta"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Section": {
+                                            "header": {
+                                              "Text": {
+                                                "text": "Akkurat nå"
+                                              }
+                                            },
+                                            "content": [
+                                              {
+                                                "List": {
+                                                  "keypath": "waiting",
+                                                  "flowElementSkeleton": {
+                                                    "VStack": {
+                                                      "spacing": 8,
+                                                      "elements": [
+                                                        {
+                                                          "Text": {
+                                                            "keypath": "title"
+                                                          }
+                                                        },
+                                                        {
+                                                          "Text": {
+                                                            "keypath": "source",
+                                                            "modifiers": {
+                                                              "styleRole": "job-agent-source"
+                                                            }
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "modifiers": {
+                                                    "styleRole": "job-agent-waits",
+                                                    "rowDecoration": "none"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "List": {
+                                                  "keypath": "facts",
+                                                  "flowElementSkeleton": {
+                                                    "VStack": {
+                                                      "spacing": 8,
+                                                      "elements": [
+                                                        {
+                                                          "Text": {
+                                                            "keypath": "title"
+                                                          }
+                                                        },
+                                                        {
+                                                          "Text": {
+                                                            "keypath": "source",
+                                                            "modifiers": {
+                                                              "styleRole": "job-agent-source"
+                                                            }
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "modifiers": {
+                                                    "styleRole": "job-rows",
+                                                    "rowDecoration": "none"
+                                                  }
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "styleRole": "job-section"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Section": {
+                                            "header": {
+                                              "Text": {
+                                                "text": "Overlevering"
+                                              }
+                                            },
+                                            "content": [
+                                              {
+                                                "List": {
+                                                  "keypath": "handover",
+                                                  "flowElementSkeleton": {
+                                                    "VStack": {
+                                                      "spacing": 8,
+                                                      "elements": [
+                                                        {
+                                                          "Text": {
+                                                            "keypath": "title"
+                                                          }
+                                                        },
+                                                        {
+                                                          "Button": {
+                                                            "keypath": "jobGrant.jobGrant.foniks.handover.open",
+                                                            "label": "Åpne overleveringen",
+                                                            "payloadKeypath": "openPayload",
+                                                            "modifiers": {
+                                                              "styleRole": "job-secondary"
+                                                            },
+                                                            "labelKeypath": "openLabel"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
+                                                  "modifiers": {
+                                                    "styleRole": "job-rows",
+                                                    "rowDecoration": "none"
+                                                  }
+                                                }
+                                              }
+                                            ],
+                                            "modifiers": {
+                                              "styleRole": "job-section"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "Button": {
+                                            "keypath": "jobGrant.jobGrant.foniks.source",
+                                            "label": "Vis kilde",
+                                            "payloadKeypath": "sourcePayload",
+                                            "modifiers": {
+                                              "styleRole": "job-secondary"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "List": {
+                                            "keypath": "sourceRows",
+                                            "flowElementSkeleton": {
+                                              "VStack": {
+                                                "spacing": 8,
+                                                "elements": [
+                                                  {
+                                                    "Text": {
+                                                      "keypath": "source",
+                                                      "modifiers": {
+                                                        "styleRole": "job-agent-source"
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "modifiers": {
+                                              "styleRole": "job-rows",
+                                              "rowDecoration": "none"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "modifiers": {
+                                    "styleRole": "job-agent-detail",
+                                    "rowDecoration": "none"
+                                  }
+                                }
+                              },
+                              {
+                                "Button": {
+                                  "keypath": "addConfiguration",
+                                  "label": "🛎️ Butler",
+                                  "payload": {
+                                    "configurationLookup": {
+                                      "name": "Butler",
+                                      "sourceCellEndpoint": "cell:///Butler"
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "modifiers": {
+                              "styleRole": "job-helper"
+                            }
+                          }
+                        }
+                      ],
+                      "modifiers": {
+                        "styleRole": "job-with-helper"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "ny",
+                "content": []
+              },
+              {
+                "id": "prosjekter",
+                "content": []
+              },
+              {
+                "id": "formål",
+                "content": []
+              },
+              {
+                "id": "formålsbok",
+                "content": []
+              },
+              {
+                "id": "hjelper",
+                "content": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
