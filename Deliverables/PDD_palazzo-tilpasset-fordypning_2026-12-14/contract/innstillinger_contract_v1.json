@@ -1,0 +1,32 @@
+{
+  "schema": "palazzo.contract.v1",
+  "cell": "PalazzoEntityCell",
+  "status": "utkast til G2; endelige navn settes i AP1",
+  "owner_only": true,
+  "actions": {
+    "entity.settings.interest.add": {"value": "string (1–40 tegn)", "writes": "innstillingspost {kind: setting, label, polarity: positive}"},
+    "entity.settings.interest.remove": {"value": "label", "writes": "innstillingspost {kind: setting, label, polarity: none}"},
+    "entity.settings.interest.toAvoid": {"value": "label", "writes": "innstillingspost {kind: setting, label, polarity: negative}"},
+    "entity.settings.avoid.remove": {"value": "label", "writes": "innstillingspost {kind: setting, label, polarity: none}"},
+    "entity.settings.level.nytt|grunnleggende|detaljer": {"value": {"emne": "sicilia|mat|vin|kultur"}, "writes": "innstillingspost {kind: level, emne, nivaa}"}
+  },
+  "reads": {
+    "entity.settings.state": {"returns": {"interests": "[label]", "avoid": "[label]", "levels": "{emne: nivaa|null}"}, "owner_only": true}
+  },
+  "not_readable_by_house": ["entity.settings.state", "levels"],
+  "library": {
+    "cell": "CommonsLibrarianCell",
+    "corpus": "palazzo-sicilia",
+    "get": "library.palazzo-sicilia.excerpts",
+    "request": {"emne": "string", "artikkelTagger": "[string]"},
+    "returns": "[{utdrag, kreditering, lisens, kildeId, hentet}] eller []",
+    "audience": "public-only",
+    "model": "ingen"
+  },
+  "fixtures_negative": [
+    "fremmed identitet setter entity.settings.* → denied, tilstand uendret",
+    "huset leser entity.settings.state uten Agreement → denied",
+    "ukjent nivå eller emne → avvist",
+    "kilde uten lisens i manifestet → korpuset lastes ikke"
+  ]
+}
