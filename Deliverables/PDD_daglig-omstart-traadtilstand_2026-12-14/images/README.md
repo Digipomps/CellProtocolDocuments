@@ -1,7 +1,7 @@
 # Bilder til G1-GUI (v1, 2026-12-14)
 
 Referansebilder: `<flate>-<tilstand>-v<n>.png`. Bare bilder Kjetil har godkjent i FORMAALSSPEC.md §3 teller.
-Ingen av bildene er godkjent ennå. Alle id-er, tider, titler og tall i bildene er **eksempler** og er merket slik i bildet. Ingen tråd er fønikset.
+Kjetil godkjente alle fem bildene (v1) 14.12.2026 ca. 13:05Z, og valgte plasseringen «Under Jobber». Alle id-er, tider, titler og tall i bildene er **eksempler** og er merket slik i bildet. Ingen tråd er fønikset.
 
 ## Utviklerbenken: rendret med web-rendereren alene
 
@@ -80,6 +80,8 @@ Nytt i mockupen, finnes ikke i dag:
 Avvik fra ekte SwiftUI som må ventes: skrift, ikoner (mockupen bruker tegn, ikke SF Symbols), linjehøyder og knappestil. Innholdet i sidefeltet under KILDER og statuslinja er plassholdere merket «eksempel». Tilstandene «tom» og «ukjent dekning» er ikke tegnet for adminvinduet.
 
 ## Spørsmål bildene stiller
+
+Spørsmål 1 ble stilt og besvart ved G1-GUI: «Under Jobber». Spørsmål 2 og 3 ble ikke stilt som egne valg; bildene er godkjent slik de står.
 
 1. Skal Føniks være en tredje visning under «Vis» i Jobber (som i bildet), eller en egen rad under Oppgaver slik Astra foreslo (M4 punkt 1)?
 2. Holder fire kolonner med gammel → ny i én celle, eller vil du ha egne kolonner (krever ny CSS)?

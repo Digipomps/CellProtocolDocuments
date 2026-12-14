@@ -105,12 +105,12 @@ Tolv måter viten kan gå tapt på ved en daglig omstart, med sperren som trengs
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| Lista «Føniks» i Developer Workbench med to rader (overtatt, utsatt) | kjørende flate | staging, innlogget som eier | `images/utviklerbenk-fylt-v1.png` (lages til G1-GUI) | nei |
-| Samme liste tom, og med «ukjent dekning» for sky | bilde | `images/` | `images/utviklerbenk-tom-v1.png`, `images/utviklerbenk-ukjent-v1.png` | nei |
-| Samme liste i adminvinduet i HAVEN Agent, også «ikke koblet» | kjørende flate | installert menyapp på Kjetils Mac | `images/admin-fylt-v1.png`, `images/admin-ikke-koblet-v1.png` | nei |
+| Lista «Føniks» i Developer Workbench med to rader (overtatt, utsatt) | kjørende flate | staging, innlogget som eier | `images/utviklerbenk-fylt-v1.png` (lages til G1-GUI) | ja, 2026-12-14 (v1) |
+| Samme liste tom, og med «ukjent dekning» for sky | bilde | `images/` | `images/utviklerbenk-tom-v1.png`, `images/utviklerbenk-ukjent-v1.png` | ja, 2026-12-14 (v1) |
+| Samme liste i adminvinduet i HAVEN Agent, også «ikke koblet» | kjørende flate | installert menyapp på Kjetils Mac | `images/admin-fylt-v1.png`, `images/admin-ikke-koblet-v1.png` | ja, 2026-12-14 (v1) |
 | Overleveringen for den overtatte tråden, lesbar fra raden | fil vist i flaten | begge flater | skjema i `contract/` (G2) | nei |
 | Etterfølgerens svar ved siden av fasit, med modell før og etter | kvittering | i raden, og `ACCEPT.md#overtakelse` | — | nei |
-| Den utsatte raden med grunnen «mangler siste endring» | kjørende flate | begge flater | `images/…-fylt-v1.png` | nei |
+| Den utsatte raden med grunnen «mangler siste endring» | kjørende flate | begge flater | `images/…-fylt-v1.png` | ja, 2026-12-14 (v1) |
 | Tallet «før»: tråder siste døgn og hvor mange som har dekkende overlevering | testutdata | `TESTRESULT.md#fortegnelse` | målt 13.12: 15 Claude-økter og 37 Codex-øktfiler endret, 5 av 34 strømmer ferske | nei |
 
 Hvor mange håndgrep for Kjetil i første skive: ett (velge modell for den ene prøvetråden). Å se listene krever ingen handling.
@@ -298,7 +298,9 @@ Standardpakkene i §4 gjelder i tillegg (bygg, regresjon, dokumentasjon, bilde f
 3. **Skyøkter og Cowork.** Et skript på Mac-en når dem ikke. Forslag: de står som «ukjent dekning» i lista til en vei er målt, og du starter dem på nytt selv fra overleveringen.
 4. **Rekkefølge.** Skiven berører utviklerbenken og adminflaten, der HD-0663 og jobbkort-grenen er i flyt. Forslag: bilder (G1-GUI) og plan (G2) lages nå; kode venter til de to er på staging.
 
-**Kjetils svar 14.12.2026 (beslutningskort):** 1. «Etter kontroll». 2. «05:00 Oslo». 3. «Ukjent dekning». Spørsmål 4 ble ikke stilt på kortet og står åpent; forslaget brukes til han sier noe annet.
+**Kjetils svar 14.12.2026 (beslutningskort):** 1. «Etter kontroll». 2. «05:00 Oslo». 3. «Ukjent dekning». Spørsmål 4 ble ikke stilt på kortet.
+
+**Kjetils svar 14.12.2026 ca. 13:05Z (beslutningskort ved G1-GUI):** 4. «Vent på begge»: plan (G2) lages nå, kode starter først når HD-0663 og jobbkort-grenen er på staging eller stoppet med grunn. Plassering av lista i Developer Workbench: «Under Jobber» (tredje visning under «Vis», ved siden av Agenter).
 
 ## 7. Iterasjoner
 
@@ -306,3 +308,4 @@ Standardpakkene i §4 gjelder i tillegg (bygg, regresjon, dokumentasjon, bilde f
 |---|---|---|
 | 1 | 2026-12-14 | Første utgave. Bygger på Kjetils ord 12.12 og 13.12, vedtaket 30.11 og Astras motlesning. Astras tre hovedfunn er tatt inn: fortegnelse før skriving (`.fortegnelse`), «fønikset» krever ny tråd, tom historikk, bekreftet forståelse og eierskifte (`.kontrollert-overtakelse`, `.en-eier-om-gangen`), og journalen i skyscaffold med to lesere (`.journal-en-kilde`). Ikke tatt inn som eget formål: betinget skriving mot forrige revisjon av en strøm (går til plan som del av `.overlevering-per-traad`). |
 | — | 2026-12-14 | G1 godkjent av Kjetil. Treet er uendret. Svarene på spørsmål 1–3 er ført i §6. |
+| — | 2026-12-14 | G1-GUI godkjent av Kjetil for de fem bildene i `images/` (v1). Treet er uendret. Svar på spørsmål 4 og plassering ført i §6. |
