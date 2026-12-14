@@ -300,6 +300,23 @@ TESTRESULT.md under the anchors the tests name (`#build`, `#regression`,
 reason — never silently dropped. `pkg.std.everything-works` is always attached:
 build, full regression, docs in the same change, STATUS.md current.
 
+### Choose the route that needs no build first (Kjetil 2026-12-14)
+
+Kjetil, 14.12.2026: «Dette er en endring som kan testes uten å rekompilere - dette
+burde bare være en skeleton endring.» and «At man ikke trenger å rekompilere ved rene
+skeleton endringer har jeg bedt om å få inn i skill eller instruksjoner før.»
+
+Before any work package or fix says «build», «rebuild» or «queue a Mac job», write one
+line per change: *skeleton/configuration only* or *needs Swift, because …*. For every
+«skeleton/configuration only» line, try and test it in the running surface without a
+build (Porthole preview on web; Edit mode and the stored start configuration in
+Binding/HAVEN.app) and paste the result into TESTRESULT.md. A build is a valid route
+only for what that test could not reach: a keypath the cell does not answer, an element
+the renderer lacks, cell code that hides the element, or the native shell. The decision
+list and the concrete routes are in skill `cellconfiguration-skeleton-authoring`,
+section «Read first». Proposing a rebuild for a skeleton-only change is a process
+fault; it costs Kjetil a queue window and a wait he asked not to have.
+
 ### Observable goals on GUI elements (PDD formaal-som-gui-test, 2026-11-17)
 
 A leaf purpose that an interactive element serves names its goal in machine-readable
