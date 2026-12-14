@@ -4,9 +4,9 @@
 - tags: gui, interesse, kunnskap, lisens, palazzo, personalisering, rag
 
 ## Porter
-- G1: godkjent 2026-12-14 15:14:25Z for iterasjon 1; iterasjon 2 (Kjetil 22:11Z) venter på G1 (Kjetil: «G1, alle A»; §6 svar 1A 2A 3A 4A 5A)
-- G1-GUI: godkjent 2026-12-14 22:00:53Z (Kjetil: «G1-GUI godkjent»; images/*-v1.png, 7 flater × 2 bredder)
-- G2: venter        (plan godkjent; arbeidspakker 1:1 mot bladformål)
+- G1: godkjent 2026-12-14 15:14:25Z (iterasjon 1, «G1, alle A») og 2026-12-14 22:43:09Z (iterasjon 2, «G1, G1-GUI og G2 - og ja til staging»)
+- G1-GUI: godkjent 2026-12-14 22:00:53Z (7 flater) og 22:43:09Z (samtykke-foerste-gang, delt-med-palazzo-innstillinger)
+- G2: godkjent 2026-12-14 22:43:09Z (Kjetil: «G1, G1-GUI og G2 - og ja til staging»); staging-ja gitt samme melding; prod-setning 22:35:43Z gjelder når SHA-ene er bekreftet
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -15,6 +15,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 -
 
 ## Logg
+- 2026-12-14 22:43Z: Kjetil «G1, G1-GUI og G2 - og ja til staging» (i prosjektchatten). Spørsmål 6 og 7 ikke nevnt uttrykkelig; PLAN sa at dette svaret godtar A og A, og koordinatoren sa til ham at A og A legges til grunn med mindre han sier noe annet. AP0 og AP4 starter; PZ-kode venter på regel C.
 - 2026-12-14 22:35:43Z: Kjetil skrev prod-setningen (regel D): «rod når akseptsteg 1–4 i AP7 er grønne på staging for SHA-ene X og Y». SHA-ene er ikke navngitt ennå; tillatelsen gjelder først når han bekrefter de faktiske SHA-ene. G1 (iterasjon 2), G1-GUI (2 bilder), G2, spm 6–7 og staging-ja er ikke besvart.
 - 2026-12-14 ~22:30Z: Kjetils svar 22:11Z (huset spør ved første tilknytning, vilkår om tilstedeværelse, oppslag etter telefon/e-post) → FORMAALSSPEC iterasjon 2, to nye bilder, PLAN AP1b. G1 (endringen), G1-GUI (to bilder) og G2 spurt samlet.
 - 2026-12-14 22:00Z: Kjetil «G1-GUI godkjent». PLAN.md skrives til G2.

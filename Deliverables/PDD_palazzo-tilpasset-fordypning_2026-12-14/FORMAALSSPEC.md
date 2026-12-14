@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — Min Palazzo speiler meg, og Sicilia kan fordypes
 
-Oppgavemappe: `PDD_palazzo-tilpasset-fordypning_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 2 · G1 på iterasjon 1 godkjent 2026-12-14 15:14Z; endringen i iterasjon 2 venter på G1 · hd: registreres etter merge (hd leser PDD fra CPD main)
+Oppgavemappe: `PDD_palazzo-tilpasset-fordypning_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 2 · G1 godkjent 2026-12-14 15:14Z (iter. 1) og 22:43Z (iter. 2) · hd: registreres etter merge (hd leser PDD fra CPD main)
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -273,6 +273,8 @@ Lisenskilder sjekket 14.12: [Wikipedia flytter til CC 4.0](https://creativecommo
 
 6. **Hva betyr «fysisk på Palazzo»?** A (anbefalt): huset har registrert at gjesten er kommet i dag (bordbestilling for i dag markert ankommet av kelneren); hvis det ikke finnes, gjelder bare aktiv økt til det er bygget. B: gjesten skanner en QR-kode ved bordet.
 7. **Oppslag etter telefon eller e-post:** A (anbefalt): egen PDD, fordi det strider mot «Reservere bord uten at huset lagrer gjesten» og «all gjestens data ligger hos gjesten», og trenger en egen avveining (lagres et nummer hos huset, eller spør huset HAVEN?). B: ta det inn i denne skiven.
+
+**Svar 2026-12-14 22:43Z:** «G1, G1-GUI og G2 - og ja til staging». Spørsmål 6 og 7: A og A legges til grunn (PLAN beslutningspakke; ikke nevnt uttrykkelig).
 
 ## 7. Revisjonslogg
 
