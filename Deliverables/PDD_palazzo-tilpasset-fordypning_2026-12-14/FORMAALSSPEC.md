@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — Min Palazzo speiler meg, og Sicilia kan fordypes
 
-Oppgavemappe: `PDD_palazzo-tilpasset-fordypning_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 1 (ikke godkjent) · hd: registreres etter merge (hd leser PDD fra CPD main)
+Oppgavemappe: `PDD_palazzo-tilpasset-fordypning_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 1 · G1 godkjent 2026-12-14 15:14Z · hd: registreres etter merge (hd leser PDD fra CPD main)
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -72,9 +72,10 @@ Lisenskilder sjekket 14.12: [Wikipedia flytter til CC 4.0](https://creativecommo
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| Min Palazzo, «Dine innstillinger»: tom, fylt, mens hun endrer | bilde (G1-GUI) | `images/` | `images/innstillinger-{tom,fylt,endre}-v1.png` (lages etter G1) | nei |
-| «Fra Sicilia» tilpasset: uten innstillinger, med interesser + skjulte, artikkel med «Mer om dette» og kilde, artikkel uten treff | bilde (G1-GUI) | `images/` | `images/sicilia-{standard,tilpasset,fordypning,ingen-treff}-v1.png` | nei |
-| Kildemanifest for Sicilia med lisens per kilde | fil | `contract/kilder-sicilia.json` | — | nei |
+| Min Palazzo, «Dine innstillinger»: tom, fylt, mens hun endrer | bilde (G1-GUI) | `images/` | `images/innstillinger-{tom,fylt}-{mobil,skjerm}-v1.png` | nei |
+| «Fra Sicilia» tilpasset: uten innstillinger, med interesser + skjulte, artikkel med «Mer om dette» og kilde, artikkel uten treff | bilde (G1-GUI) | `images/` | `images/sicilia-{standard,tilpasset}-*-v1.png`, `images/artikkel-{fordypning,vis-mer,ingen-treff}-*-v1.png` | nei |
+| Kildemanifest for Sicilia med lisens per kilde | fil | `contract/kilder-sicilia.json` (utkast, 5 kilder, 1 uten avklart lisens) | — | nei |
+| Tegneren tar knappetekst fra feltet | kodeendring | PZ `Public/js/palazzo-visitt.js` | `images/kilde/tegner-submitlabel.patch` | nei |
 | Kjørende flate på staging, innlogget som syntetisk testpar | kjørende flate | staging `/visitt` | skjermbilder mot G1-GUI | nei |
 
 ## Tilknyttede formålspakker og lærdommer (auto fra purpose_dev.py lookup)
@@ -247,6 +248,8 @@ Lisenskilder sjekket 14.12: [Wikipedia flytter til CC 4.0](https://creativecommo
 3. **Første skive: tekst på artikkelen eller samtale?** A (anbefalt): «Mer om dette» på artikkelen med ordrette kildeutdrag; RAG i den private samtalen som neste skive på samme kildesamling. B: begge i én skive.
 4. **Modell eller ikke i første skive?** A (anbefalt): ingen modell, utdrag vises ordrett med kreditering. B: modell skriver om fra kildene gjennom husets vakt (da gjelder del-på-samme-vilkår for Wikipedia-tekst, og vakt-lærdommene).
 5. **Hvilken celle gjør oppslaget?** A (anbefalt): CommonsLibrarianCell med et eget Sicilia-manifest (finnes, kildetro, uten modell). B: kunnskapsbank-prototypen fra mai gjøres til celle i PalazzoScaffold.
+
+**Svar 2026-12-14 15:14Z (Kjetil: «G1, alle A»):** 1A, 2A, 3A, 4A, 5A.
 
 ## 7. Revisjonslogg
 
