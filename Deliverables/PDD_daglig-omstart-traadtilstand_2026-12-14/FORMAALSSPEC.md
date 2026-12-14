@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — daglig omstart av tråder med bevart tilstand
 
-Oppgavemappe: `PDD_daglig-omstart-traadtilstand_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 1 (ikke godkjent) · HD-0677
+Oppgavemappe: `PDD_daglig-omstart-traadtilstand_2026-12-14` · Opprettet 2026-12-14 · Iterasjon 1 (G1 godkjent 2026-12-14) · HD-0677
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -298,8 +298,11 @@ Standardpakkene i §4 gjelder i tillegg (bygg, regresjon, dokumentasjon, bilde f
 3. **Skyøkter og Cowork.** Et skript på Mac-en når dem ikke. Forslag: de står som «ukjent dekning» i lista til en vei er målt, og du starter dem på nytt selv fra overleveringen.
 4. **Rekkefølge.** Skiven berører utviklerbenken og adminflaten, der HD-0663 og jobbkort-grenen er i flyt. Forslag: bilder (G1-GUI) og plan (G2) lages nå; kode venter til de to er på staging.
 
+**Kjetils svar 14.12.2026 (beslutningskort):** 1. «Etter kontroll». 2. «05:00 Oslo». 3. «Ukjent dekning». Spørsmål 4 ble ikke stilt på kortet og står åpent; forslaget brukes til han sier noe annet.
+
 ## 7. Iterasjoner
 
 | Nr | Dato | Hva endret seg |
 |---|---|---|
 | 1 | 2026-12-14 | Første utgave. Bygger på Kjetils ord 12.12 og 13.12, vedtaket 30.11 og Astras motlesning. Astras tre hovedfunn er tatt inn: fortegnelse før skriving (`.fortegnelse`), «fønikset» krever ny tråd, tom historikk, bekreftet forståelse og eierskifte (`.kontrollert-overtakelse`, `.en-eier-om-gangen`), og journalen i skyscaffold med to lesere (`.journal-en-kilde`). Ikke tatt inn som eget formål: betinget skriving mot forrige revisjon av en strøm (går til plan som del av `.overlevering-per-traad`). |
+| — | 2026-12-14 | G1 godkjent av Kjetil. Treet er uendret. Svarene på spørsmål 1–3 er ført i §6. |
