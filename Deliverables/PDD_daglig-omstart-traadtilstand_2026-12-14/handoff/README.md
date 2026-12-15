@@ -1,0 +1,7 @@
+# Prøve og videreføring
+
+1. Fra roten av planens CellProtocolDocuments-arbeidskopi, kjør `python3 -B Tools/PurposePackages/purpose_dev.py validate Deliverables/PDD_daglig-omstart-traadtilstand_2026-12-14` og `python3 -B Tools/PurposePackages/purpose_dev.py gates Deliverables/PDD_daglig-omstart-traadtilstand_2026-12-14`. Les plan og alle G2-vedlegg. En grønn strukturkontroll gir ingen godkjenning.
+2. Kontroller faktisk G2-svar, gjeldende versjon, HD-0663 og jobbkort før kode. Sjekk `git merge-base --is-ancestor 0996e83dd <bekreftet-staging-SHA>` i CellScaffold og kontroller innholdet ved eventuell annen integrasjon. Ved dokumentert stopp, les årsak og konsekvens først.
+3. Følg rekkefølgen i planen. Prøv positive og negative data i `contract/fixtures.json` mot angitt kontrakt og hold tilbake fasiten. Start aldri to etterfølgere for samme revisjon. En egen test skal vise at en nyere rettelse blokkerer byttet.
+4. Etter tillatelse følger lokale bygg Deploy-reglene, ekstern byggedisk, frist og reservasjon. Kompiler med `swift build --build-tests` og kjør avgrenset `swift test --filter <endret suite>` etter gjeldende innslipp. Full gate per SHA, ingen produksjonsjobb. Stopp ved rødt, registrer årsak og gjenta samme prøve etter retting.
+5. Vis staging og installert menyapp side om side med godkjente bilder. Før versjon, rolle, normal inngang, målte utfall, nettbrudd, arkivsjekk og bevisplassering i akseptgrunnlaget. Uavklart eier eller modell gir «utsatt». Bare bestiller avgjør G3.
