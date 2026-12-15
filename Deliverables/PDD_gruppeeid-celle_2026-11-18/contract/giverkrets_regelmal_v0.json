@@ -1,0 +1,124 @@
+{
+  "version": 0,
+  "status": "G2 godkjent 26.11.2026; endret 10.12.2026 etter Kjetils svar «Nei, bare slippe inn» (spørsmålet: «Skal eier av listen fortsatt kunne ta ut givere alene?»). Ikke validert mot kompilert kode.",
+  "lastUpdated": "2026-12-10",
+  "lastVerifiedAgainstCode": null,
+  "templateID": "giver-circle",
+  "formedBy": "GovernancePolicy (CellProtocol Sources/CellBase/Organization/GovernancePolicy.swift): members[{identity, roles, validFrom, validUntil}], rules[{ruleID, anyOf[{requirements[{role, minimum}], distinctPersons}], actionClasses, excludedActions, limits, requiresFreshAuth}]",
+  "roles": {
+    "inviter": "Den som stiftet gruppen (eier av ønskelisten). Står i policyen, er ikke giver. Kan slippe inn givere alene. Kan ikke ta ut noen. Leser ikke cellen og ikke journalen.",
+    "owner": "En giver. Hver giver er medeier."
+  },
+  "amendmentRuleID": "regler",
+  "rules": [
+    {
+      "ruleID": "slipp-inn",
+      "actionClasses": [
+        "role.issue",
+        "owner.add",
+        "cell.admit"
+      ],
+      "anyOf": [
+        {
+          "requirements": [
+            {
+              "role": "inviter",
+              "minimum": 1
+            }
+          ],
+          "distinctPersons": true
+        },
+        {
+          "requirements": [
+            {
+              "role": "owner",
+              "minimum": 2
+            }
+          ],
+          "distinctPersons": true
+        }
+      ],
+      "roleScope": [
+        "giver"
+      ],
+      "note": "«Inviterer» alene, eller to givere i fellesskap, slipper inn en giver: gjør henne til medeier, gir rollen «giver» og lar hvelvet signere tilgang til cellen. Bare en giver (cellAccessRole owner) kan slippes inn i cellen."
+    },
+    {
+      "ruleID": "ta-ut",
+      "actionClasses": [
+        "role.revoke",
+        "owner.remove",
+        "cell.remove"
+      ],
+      "anyOf": [
+        {
+          "requirements": [
+            {
+              "role": "owner",
+              "minimum": 2
+            }
+          ],
+          "distinctPersons": true
+        }
+      ],
+      "roleScope": [
+        "giver"
+      ],
+      "note": "To givere i fellesskap tar ut en giver, trekker rollen «giver» og trekker tilbake tilgang til cellen. «Inviterer» er ikke med (Kjetil 10.12.2026). Følge: med én giver kan ingen tas ut; hun kan melde seg ut selv. Eier av listen kan ikke trekke en invitasjon når giveren først er inne."
+    },
+    {
+      "ruleID": "meld-ut",
+      "actionClasses": [
+        "owner.leave"
+      ],
+      "anyOf": [
+        {
+          "requirements": [
+            {
+              "role": "owner",
+              "minimum": 1
+            }
+          ],
+          "distinctPersons": true
+        }
+      ],
+      "cellEnforces": "approver == subject",
+      "note": "En giver melder seg selv ut. Regelmotoren sjekker ikke at den som godkjenner er den det gjelder; det må cellen gjøre."
+    },
+    {
+      "ruleID": "regler",
+      "actionClasses": [
+        "policy.amend"
+      ],
+      "anyOf": [
+        {
+          "requirements": [
+            {
+              "role": "owner",
+              "minimum": "allOwners",
+              "atLeast": 2
+            }
+          ],
+          "distinctPersons": true
+        }
+      ],
+      "note": "Alle giverne, og minst to. «Inviterer» er ikke med. Med null eller én giver kan reglene ikke endres — ellers kunne første giver alene skrive om reglene før de andre er inne. «Minst to» er strammere enn det som sto i §6 da G1 ble gitt («krever alle»); lagt frem for Kjetil ved G2."
+    }
+  ],
+  "lifecycle": {
+    "founded": "Stiftet av «inviterer» alene. Null eiere. Åpen for innslipp.",
+    "frozen": "Siste eier har meldt seg ut eller er tatt ut etter at det har vært minst én. Ingen kan lese; ingen nye slippes inn uten ny stiftelse.",
+    "enforcedBefore": "Cellen sjekker tilstanden før regelen: i tilstanden «frozen» avvises alle handlinger."
+  },
+  "expectedActionClasses": [
+    "role.issue",
+    "role.revoke",
+    "owner.add",
+    "owner.remove",
+    "cell.admit",
+    "cell.remove",
+    "owner.leave",
+    "policy.amend"
+  ],
+  "cellAccessRole": "owner"
+}

@@ -1,0 +1,386 @@
+{
+ "note": "Forventet utfall av regelmalen for giverkrets. K = inviterer (Kari). A, B, C = givere. Kjøres av validate_contract.py. «frozen»: true betyr at gruppen har hatt givere og den siste er ute. Endret 10.12.2026: «inviterer» tar ikke ut alene (Kjetil: «Nei, bare slippe inn»); 30 tilfeller.",
+ "cases": [
+  {
+   "id": "stiftet-ingen-givere-kari-slipper-inn",
+   "owners": [],
+   "action": "owner.add",
+   "approvers": [
+    "K"
+   ],
+   "expect": "accepted",
+   "rule": "slipp-inn"
+  },
+  {
+   "id": "kari-slipper-inn-nr-to",
+   "owners": [
+    "A"
+   ],
+   "action": "cell.admit",
+   "approvers": [
+    "K"
+   ],
+   "expect": "accepted",
+   "rule": "slipp-inn"
+  },
+  {
+   "id": "kari-tar-ikke-ut-av-cellen",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "cell.remove",
+   "approvers": [
+    "K"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "en-giver-alene-slipper-ikke-inn",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "owner.add",
+   "approvers": [
+    "A"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "to-givere-slipper-inn",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "owner.add",
+   "approvers": [
+    "A",
+    "B"
+   ],
+   "expect": "accepted",
+   "rule": "slipp-inn"
+  },
+  {
+   "id": "samme-giver-to-ganger",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "owner.add",
+   "approvers": [
+    "A",
+    "A"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "kari-endrer-ikke-reglene",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "K"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "kari-og-en-giver-endrer-ikke-reglene",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "K",
+    "A"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "alle-giverne-endrer-reglene",
+   "owners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "expect": "accepted",
+   "rule": "regler"
+  },
+  {
+   "id": "to-av-tre-endrer-ikke-reglene",
+   "owners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "A",
+    "B"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "ingen-givere-ingen-regelendring",
+   "owners": [],
+   "action": "policy.amend",
+   "approvers": [
+    "K"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "giver-melder-seg-ut",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "owner.leave",
+   "approvers": [
+    "A"
+   ],
+   "subject": "A",
+   "expect": "accepted",
+   "rule": "meld-ut"
+  },
+  {
+   "id": "giver-melder-ikke-ut-en-annen",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "owner.leave",
+   "approvers": [
+    "A"
+   ],
+   "subject": "B",
+   "expect": "rejected"
+  },
+  {
+   "id": "kari-melder-ikke-ut-noen-som-seg-selv",
+   "owners": [
+    "A"
+   ],
+   "action": "owner.leave",
+   "approvers": [
+    "K"
+   ],
+   "subject": "A",
+   "expect": "rejected"
+  },
+  {
+   "id": "utenforstaaende-godkjenner",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "cell.admit",
+   "approvers": [
+    "X"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "ukjent-handling",
+   "owners": [
+    "A"
+   ],
+   "action": "payment",
+   "approvers": [
+    "K"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "fryst-ingen-innslipp",
+   "owners": [],
+   "frozen": true,
+   "action": "owner.add",
+   "approvers": [
+    "K"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "to-givere-tar-ut-en-tredje",
+   "owners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "action": "owner.remove",
+   "approvers": [
+    "A",
+    "B"
+   ],
+   "expect": "accepted",
+   "rule": "ta-ut"
+  },
+  {
+   "id": "kari-tar-ikke-ut-siste-giver",
+   "owners": [
+    "A"
+   ],
+   "action": "owner.remove",
+   "approvers": [
+    "K"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "en-giver-alene-tar-ikke-ut",
+   "owners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "action": "owner.remove",
+   "approvers": [
+    "A"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "eneste-giver-endrer-ikke-reglene",
+   "owners": [
+    "A"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "A"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "to-givere-endrer-reglene",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "A",
+    "B"
+   ],
+   "expect": "accepted",
+   "rule": "regler"
+  },
+  {
+   "id": "tre-av-fire-endrer-ikke-reglene",
+   "owners": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "action": "policy.amend",
+   "approvers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "kari-gir-giverrollen",
+   "owners": [
+    "A"
+   ],
+   "action": "role.issue",
+   "approvers": [
+    "K"
+   ],
+   "role": "giver",
+   "expect": "accepted",
+   "rule": "slipp-inn"
+  },
+  {
+   "id": "kari-gir-ikke-en-annen-rolle",
+   "owners": [
+    "A"
+   ],
+   "action": "role.issue",
+   "approvers": [
+    "K"
+   ],
+   "role": "owner-admin",
+   "expect": "rejected"
+  },
+  {
+   "id": "kari-trekker-ikke-giverrollen",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "role.revoke",
+   "approvers": [
+    "K"
+   ],
+   "role": "giver",
+   "expect": "rejected"
+  },
+  {
+   "id": "to-givere-tar-ut-av-cellen",
+   "owners": [
+    "A",
+    "B",
+    "C"
+   ],
+   "action": "cell.remove",
+   "approvers": [
+    "A",
+    "B"
+   ],
+   "expect": "accepted",
+   "rule": "ta-ut"
+  },
+  {
+   "id": "to-givere-trekker-giverrollen",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "role.revoke",
+   "approvers": [
+    "A",
+    "B"
+   ],
+   "role": "giver",
+   "expect": "accepted",
+   "rule": "ta-ut"
+  },
+  {
+   "id": "kari-og-en-giver-tar-ikke-ut",
+   "owners": [
+    "A",
+    "B"
+   ],
+   "action": "owner.remove",
+   "approvers": [
+    "K",
+    "A"
+   ],
+   "expect": "rejected"
+  },
+  {
+   "id": "eneste-giver-kan-ikke-tas-ut",
+   "owners": [
+    "A"
+   ],
+   "action": "owner.remove",
+   "approvers": [
+    "A"
+   ],
+   "expect": "rejected"
+  }
+ ]
+}
