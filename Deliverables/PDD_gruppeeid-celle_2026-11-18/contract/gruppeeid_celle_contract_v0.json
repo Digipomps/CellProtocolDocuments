@@ -1,0 +1,85 @@
+{
+  "version": 0,
+  "status": "utkast (G2 venter)",
+  "lastUpdated": "2026-11-19",
+  "lastVerifiedAgainstCode": null,
+  "cell": {
+    "name": "en brukscelle eid av en gruppe (første: giverrommet i ønskelisten)",
+    "owner": "gruppens identitet (custodianKey i OrganizationGenesisSeal); aldri en person, aldri scaffold-identiteten",
+    "keys": "bare faste nøkler — Explore er ikke tilgangsstyrt",
+    "responsibility": "Denne kontrakten sier hva en gruppeeid celle skal tåle og nekte, uavhengig av hva cellen ellers gjør. Giverrommets egne nøkler (ønsker, avkrysning, samtale) hører til ønskeliste-PDD-en."
+  },
+  "principals": {
+    "group": "gruppens identitet; nøkkelen brukes bare av hvelvet mot et godkjent forslag",
+    "inviter": "står i policyen med rollen inviter; ingen avtale med cellen",
+    "giver": "eier i policyen; har en tidsbegrenset avtale med cellen, signert av gruppens nøkkel",
+    "machine": "gruppens maskinidentitet; har en avtale med snevert mandat, ingen lenke som samme entitet",
+    "operator": "scaffold-identiteten; kan stoppe cellen, ikke lese som eier etter reglene"
+  },
+  "admission": {
+    "path": "godkjent forslag (regel inn-og-ut) → hvelvet signerer avtalen for cellen → cellen tar imot avtalen som signert utenfor verten (GeneralCell acceptExternallySignedAgreement). Hvelvet i #91 har bare issueRole, revoke og amend; at det signerer en celleavtale er bedt om der.",
+    "notAllowed": "automatisk opptak på rollevilkår (krever eierens nøkkel på verten)",
+    "open": "om én godkjenning skal gi både rollebevis (role.issue) og avtale (cell.admit), eller to forslag — avklares med tråden som bygger #91"
+  },
+  "removal": {
+    "path": "godkjent forslag (inn-og-ut) eller egen utmelding (meld-ut) → hvelvet signerer tilbaketrekking → cellen avviser giveren ved neste kall (GeneralCell acceptExternallySignedRevocation). At hvelvet signerer tilbaketrekkingen er bedt om i #91-tråden.",
+    "existing": "tilbaketrekking signert utenfor verten finnes (GeneralCell ~1628-1647 på origin/main)",
+    "consequence": "Inviterer kan alene ta ut alle giverne. Når den siste er ute, fryses cellen og innholdet kan ikke leses av noen."
+  },
+  "mustDeny": [
+    {
+      "who": "inviter",
+      "what": "lese cellens tilstand, Flow og gruppens journal; endre reglene"
+    },
+    {
+      "who": "en giver alene",
+      "what": "slippe inn, ta ut andre, sette opp avskjæringer som eier; endre reglene (krever alle giverne og minst to)"
+    },
+    {
+      "who": "operator",
+      "what": "lese som eier, utstede avtaler, signere som gruppen etter reglene (teknisk mulig i fase 1; sies åpent)"
+    },
+    {
+      "who": "machine",
+      "what": "alt utenfor mandatet; eiervei"
+    },
+    {
+      "who": "utenforstående, uttatt giver, giver med utløpt avtale",
+      "what": "alt"
+    },
+    {
+      "who": "enhver",
+      "what": "lenke en identitet til gruppen som samme entitet"
+    }
+  ],
+  "states": {
+    "founded-no-givers": "åpen for innslipp; ingen kan lese",
+    "active": "minst én giver",
+    "frozen": "siste giver har gått; ingen kan lese; ingen innslipp"
+  },
+  "keyChange": "gruppens nøkkel byttes (ny policyversjon med ny custodianKey) → cellen er fortsatt gruppens, innholdet står, giverne får nye avtaler, gammel nøkkel avvises. Krever endring i GeneralCell (eieren kan ikke byttes i dag).",
+  "errorCodes": [
+    "not_member",
+    "rule_not_satisfied",
+    "group_frozen",
+    "agreement_expired",
+    "outside_mandate",
+    "wrong_vault"
+  ],
+  "testRequirements": [
+    "test.group.no-single-owner",
+    "test.group.informal-template",
+    "test.group.founder-not-member",
+    "test.group.cell-created-and-restored",
+    "test.group.member-access",
+    "test.group.membership-by-rule",
+    "test.group.acts-as-one",
+    "test.group.members-leave",
+    "test.group.journal",
+    "test.group.key-change",
+    "test.group.single-owner-unchanged",
+    "test.group.honest-copy",
+    "test.cell.contract-fixtures",
+    "test.cell.auth-negative"
+  ]
+}
