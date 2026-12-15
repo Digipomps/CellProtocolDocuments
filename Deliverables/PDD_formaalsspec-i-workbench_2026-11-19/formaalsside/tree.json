@@ -1,0 +1,369 @@
+{
+  "id": "formaalsspec-i-workbench-2026-11-19",
+  "title": "formaalsspec i workbench",
+  "pdd": "PDD_formaalsspec-i-workbench_2026-11-19",
+  "gate": "G1",
+  "anchorRef": "purpose://human-agency",
+  "anchorNote": "anchorRef",
+  "rootRef": "purpose://candidate.formaalsspec-i-workbench.root",
+  "nodes": [
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.root",
+      "parentRef": null,
+      "code": "R",
+      "title": "Formålsspesifikasjoner leses og avgjøres i alt som rendrer skeleton",
+      "outcome": "Kjetil åpner flaten i Developer Workbench på staging, prod eller lokalt, eller i Binding, velger en PDD, leser spesifikasjonen og godtar eller avviser en port, med eller uten kommentar, uten å lime inn noe",
+      "verifier": "ACCEPT.md: begge eksemplene gjennomgått på staging og i Binding",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.find",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.root",
+      "code": "A",
+      "title": "Spesifikasjonene kommer fra PDD-mappene",
+      "outcome": "Spesifikasjonene som finnes på Macen, er tilgjengelige i cellen der flaten kjører",
+      "verifier": "se A1–A3",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.find.list",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.find",
+      "code": "A1",
+      "title": "Liste over PDD-er med portstatus",
+      "outcome": "Hver rad viser tittel, dato og portstatus fra STATUS.md; de som venter på Kjetil står øverst",
+      "verifier": "test.fs.list: antall rader = antall publiserte PDD-er; portstatus lik STATUS.md i 10 stikkprøver",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.find.fresh",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.find",
+      "code": "A2",
+      "title": "Endret fil gir ny versjon",
+      "outcome": "Flaten viser sha256 og tidspunkt for fila; en ny publisering av en endret fil gir ny revisjon",
+      "verifier": "test.fs.reload: endre fixture, publiser, revisjon +1 og ny sha",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.find.publish",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.find",
+      "code": "A3",
+      "title": "Mac-en publiserer spesifikasjonene til cellen",
+      "outcome": "purpose_dev.py publish leser FORMAALSSPEC, STATUS og hvilke av PLAN/ACCEPT/images som finnes, og legger dem inn i cellen på staging, prod eller lokalt som eieren; lokal Workbench kan i tillegg lese mappene direkte",
+      "verifier": "test.fs.publish: publiser de to eksemplene til lokal kjøring og til staging; antall noder og rader likt",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.extract",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.root",
+      "code": "B",
+      "title": "Spesifikasjonen trukket ut i felles skeleton-elementer",
+      "outcome": "FORMAALSSPEC vises med elementer som både web og Binding rendrer, ikke som rå markdown",
+      "verifier": "se B1–B4",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.extract.tree",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.extract",
+      "code": "B1",
+      "title": "§1 blir et tre med riktig hierarki",
+      "outcome": "§1 vises som Tree-element (koder som A1 havner under A); et trykk på et formål viser mål, tegn og verifisering",
+      "verifier": "test.fs.tree-hierarchy: dokumentverktøyet gir R → A–G med A1–A6 under A; argumentkartet som i dag; antall flate og feilende av 121 måles før og etter",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.extract.sections",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.extract",
+      "code": "B2",
+      "title": "Resten av spesifikasjonen som faner og tabeller",
+      "outcome": "§0, §2, §3, §5, §6 og §7 vises som faner (Tabs) med Visualization kind table for tabellene og Text for resten",
+      "verifier": "test.fs.sections: for begge eksemplene har flaten like mange rader i §3 og §5 som fila",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.extract.honest",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.extract",
+      "code": "B3",
+      "title": "Det som ikke kunne leses, sies",
+      "outcome": "Parseadvarsler («A1: ingen forelder»), manglende seksjoner og stien til fila vises; en spesifikasjon som ikke kan leses gir aldri en tom flate",
+      "verifier": "test.fs.parse-warnings: fixture med brutt §1 viser advarslene og stien",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.extract.renders-everywhere",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.extract",
+      "code": "B4",
+      "title": "Samme flate i web og Binding",
+      "outcome": "Samme CellConfiguration rendres i web-rendereren og i Binding uten «støttes ikke»; web kan i tillegg vise det grafiske formålstreet (purposeTree)",
+      "verifier": "test.fs.parity: skjermbilde fra web og fra Binding (SkeletonSnapshotRenderXCTest) av samme tilstand; ingen fallback-tekst",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.decide",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.root",
+      "code": "C",
+      "title": "Godta eller avvise en port",
+      "outcome": "Kjetil avgjør en port fra flaten, og beslutningen blir stående der tråden som eier PDD-en finner den",
+      "verifier": "se C1–C5",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.decide.gate",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.decide",
+      "code": "C1",
+      "title": "Velge porten og se dokumentet den gjelder",
+      "outcome": "Bare porter som venter kan velges; G1 viser FORMAALSSPEC, G1-GUI viser bildene i images/, G2 viser PLAN.md, G3 viser ACCEPT.md",
+      "verifier": "test.fs.gate-choice: fixture med G1 godkjent og G2 venter tilbyr bare G2 og viser PLAN.md",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.decide.optional-comment",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.decide",
+      "code": "C2",
+      "title": "Godta og avvise med eller uten kommentar",
+      "outcome": "«Godta» og «Avvis» virker begge med tomt kommentarfelt; en kommentar lagres når den finnes; [A2]-henvisninger beholdes",
+      "verifier": "test.fs.decide-no-comment: avvis uten kommentar lagres; dagens test som krever kommentar skrives om (lesson retire-obsolete-tests)",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.decide.recorded",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.decide",
+      "code": "C3",
+      "title": "Beslutningen kommer tilbake til PDD-mappen",
+      "outcome": "Cellen lagrer beslutningen (port, godkjent/avvist, kommentar, sha av fila, revisjon, hvem, når) og sender Flow purpose.review.decision; purpose_dev.py decisions henter den til beslutninger.jsonl og portlinjen i STATUS.md med kilden «Workbench»",
+      "verifier": "test.fs.decision-written: beslutning på staging, hentet på Macen, filene lest tilbake",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.decide.owner-only",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.decide",
+      "code": "C4",
+      "title": "Bare eieren kan avgjøre",
+      "outcome": "En annen identitet får avslag; beslutningen gir ingen rettigheter",
+      "verifier": "test.cell.auth-negative: ikke-eier godtar, ikke-eier avviser, ikke-eier skriver STATUS",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.decide.stale",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.decide",
+      "code": "C5",
+      "title": "Endring etter beslutning vises",
+      "outcome": "Endres fila etter en godkjenning, står det «endret etter godkjenning» ved porten",
+      "verifier": "test.fs.stale: godkjenn, endre fixture, les på nytt, merket vises",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.run",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.root",
+      "code": "D",
+      "title": "Kjører på staging, prod, lokalt og i Binding",
+      "outcome": "Den samme cellen og konfigurasjonen er med i Developer Workbench i alle miljøer",
+      "verifier": "se D1–D3",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.run.workbench",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.run",
+      "code": "D1",
+      "title": "Fanen i Developer Workbench i alle miljøer",
+      "outcome": "Fanen finnes i Workbench-profilen; på staging og prod er den bare synlig for eieren; uten publiserte spesifikasjoner står det «Ingen formålsspesifikasjoner er publisert hit ennå», ikke en tom liste",
+      "verifier": "test.fs.workbench: Playwright mot lokal kjøring og staging; prod etter ditt ja til commit",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.run.agent-reads",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.run",
+      "code": "D2",
+      "title": "Tråden som eier PDD-en ser beslutningen",
+      "outcome": "purpose_dev.py gates <mappe> viser siste beslutning; Flow-eventet sendes som i dag",
+      "verifier": "test.fs.agent-reads: gates-utdata etter en beslutning på fixture",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.run.private",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.run",
+      "code": "D3",
+      "title": "Spesifikasjonene er private på delte servere",
+      "outcome": "Bare eieren kan lese og avgjøre spesifikasjoner på staging og prod; andre identiteter får avslag og ser ikke at de finnes",
+      "verifier": "test.cell.auth-negative: ikke-eier lister, leser, godtar",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.root",
+      "code": "pkg.std",
+      "title": "Standardpakker (gjenbrukt)",
+      "outcome": "Alle standardformål grønne",
+      "verifier": "§5 standardrader",
+      "status": "candidate",
+      "signals": []
+    },
+    {
+      "ref": "purpose://quality.build-and-regression",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "quality.build-and-regression",
+      "title": "Bygger og bryter ingenting",
+      "reused": "purpose://quality.build-and-regression",
+      "outcome": "Alle berørte mål bygger og eksisterende tester passerer uten at tester er fjernet eller svekket.",
+      "signals": [
+        "Byggkommando returnerer 0.",
+        "Testkommando returnerer 0 med minst like mange tester som før.",
+        "Ingen test er markert skip/disabled i endringen uten begrunnelse i PLAN.md."
+      ],
+      "verifier": "Bygg- og testkommando kjørt av Codex/Xcode; utdata limt inn i TESTRESULT.md.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://quality.docs-in-same-change",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "quality.docs-in-same-change",
+      "title": "Dokumentasjon følger endringen",
+      "reused": "purpose://quality.docs-in-same-change",
+      "outcome": "Alle dokumenter som beskriver endret oppførsel er oppdatert og datert 'Last verified against code'.",
+      "signals": [
+        "Diff inneholder doc-endringer for hver endret kontrakt.",
+        "Ingen setning beskriver uimplementert oppførsel i presens."
+      ],
+      "verifier": "Manuell inspeksjon av diff + cellprotocol-docs-and-rag-maintenance-sjekkliste.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://quality.work-is-visible",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "quality.work-is-visible",
+      "title": "Arbeidet er synlig",
+      "reused": "purpose://quality.work-is-visible",
+      "outcome": "Oppgavemappen har oppdatert STATUS.md med gate-tilstand, og et eventuelt planbytte er datert og begrunnet.",
+      "signals": [
+        "STATUS.md nevner alle porter med dato.",
+        "Planbytte har egen linje med 'hvorfor'."
+      ],
+      "verifier": "Inspeksjon av STATUS.md ved G3.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://gui.expectation-agreed-before-build",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "gui.expectation-agreed-before-build",
+      "title": "Forventningen er avstemt før bygging",
+      "reused": "purpose://gui.expectation-agreed-before-build",
+      "outcome": "Et rendret bilde per flate/tilstand er godkjent av Kjetil og lagret som referanse i oppgavemappen.",
+      "signals": [
+        "images/<flate>-v<n>.png finnes og er nevnt som 'godkjent' i FORMAALSSPEC.md §3.",
+        "Bildet er laget med Porthole-preview av skeleton-JSON når formatet tillater det, ellers HTML-mockup/design-canvas med eksplisitt merknad om hva som ikke kan rendres i dagens skeleton."
+      ],
+      "verifier": "Port G1-GUI i STATUS.md kan bare settes til godkjent når bildefilen finnes.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://gui.parity-with-approved-image",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "gui.parity-with-approved-image",
+      "title": "Resultatet ligner det godkjente bildet",
+      "reused": "purpose://gui.parity-with-approved-image",
+      "outcome": "Screenshot av faktisk flate ligger side om side med referansebildet i ACCEPT.md, og alle avvik er enten rettet eller godkjent av Kjetil med begrunnelse.",
+      "signals": [
+        "ACCEPT.md har par (referanse, faktisk) per flate.",
+        "Avvikslisten er tom eller hvert avvik har 'godkjent av Kjetil <dato>'."
+      ],
+      "verifier": "Manuell side-om-side-inspeksjon; pikseldiff når begge bildene har samme størrelse.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://gui.surface-loads-in-time",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "gui.surface-loads-in-time",
+      "title": "Flaten laster uten timeout",
+      "reused": "purpose://gui.surface-loads-in-time",
+      "outcome": "Flaten er synlig innen terskelen angitt i FORMAALSSPEC.md (standard 5 s) på det avtalte miljøet.",
+      "signals": [
+        "Målt lastetid ≤ terskel i tre påfølgende forsøk.",
+        "resolveCellConfiguration treffer på første oppslag (ingen navne-/aliasbom i logg)."
+      ],
+      "verifier": "Tidsmåling i Porthole/Binding + logginspeksjon.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://gui.ways-in-are-reachable",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "gui.ways-in-are-reachable",
+      "title": "Flaten skjuler ikke sine egne veier inn",
+      "reused": "purpose://gui.ways-in-are-reachable",
+      "outcome": "SkeletonReachabilityAudit rapporterer ingen elementer som aldri kan sees, og handlingene FORMAALSSPEC §3 navngir finnes i reachableActionKeypaths.",
+      "signals": [
+        "test.skeleton.no-unreachable-elements er gronn for hver flate i det utsendte korpuset.",
+        "Hver handling forventningskontrakten navngir staar i reachableActionKeypaths for flaten."
+      ],
+      "verifier": "SkeletonReachabilityAudit.audit + reachableActionKeypaths, kjort over menykonfigurasjoner og navigasjonsdestinasjoner - ikke bare over verifiseringshjelperens liste.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://cell.contract-explicit",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "cell.contract-explicit",
+      "title": "Kontrakten er eksplisitt og testet",
+      "reused": "purpose://cell.contract-explicit",
+      "outcome": "Book/<celle>_contract_v<n>.json finnes, og en validator kjører grønt på alle fixtures.",
+      "signals": [
+        "Minst én negativ fixture per beskyttet operasjon.",
+        "Validator returnerer 0."
+      ],
+      "verifier": "Kontraktvalidator (mønster: Purpose_Bound_External_Action_Contract/checks/validate_contract.py).",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://cell.authorization-honours-keypath",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "cell.authorization-honours-keypath",
+      "title": "Autorisasjon respekterer nøkkelstien",
+      "reused": "purpose://cell.authorization-honours-keypath",
+      "outcome": "Negative tester viser at feil requester, feil keypath og purpose://prompt.unknown alle avvises.",
+      "signals": [
+        "Tre negative tester finnes og passerer.",
+        "Ingen kodevei kaster keypath før sjekk."
+      ],
+      "verifier": "Enhetstester + kodegjennomgang av autorisasjonsstien.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://cell.no-empty-stubs",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "cell.no-empty-stubs",
+      "title": "Ingen tomme stubber leveres som ferdig",
+      "reused": "purpose://cell.no-empty-stubs",
+      "outcome": "Ingen endepunkt i kontrakten er implementert som no-op uten status 'not-implemented'.",
+      "signals": [
+        "grep etter tomme handlere gir null treff, eller hvert treff er listet i Gap_Analysis.md."
+      ],
+      "verifier": "Kodegjennomgang + Gap_Analysis-oppføring.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://cells.dataflow-declared",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "cells.dataflow-declared",
+      "title": "Dataflyten er tegnet og navngitt",
+      "reused": "purpose://cells.dataflow-declared",
+      "outcome": "dataflow.md (eller .graffle/.json) finnes med alle kanter navngitt med endepunkt/event.",
+      "signals": [
+        "Hver kant i diagrammet gjenfinnes i en kontrakt.",
+        "Ingen kant uten navngitt event/keypath."
+      ],
+      "verifier": "Kryssjekk diagram mot kontrakter ved G2.",
+      "status": "candidate"
+    },
+    {
+      "ref": "purpose://cells.capabilities-declared-with-boundary",
+      "parentRef": "purpose://candidate.formaalsspec-i-workbench.pkg.std",
+      "code": "cells.capabilities-declared-with-boundary",
+      "title": "Kapabiliteter er erklært, med avgrensning",
+      "reused": "purpose://cells.capabilities-declared-with-boundary",
+      "outcome": "FORMAALSSPEC.md §2 lister hver antatt kapabilitet med kildefil og hva den ikke dekker.",
+      "signals": [
+        "Ingen 'antar at' uten kilde.",
+        "Hver kapabilitet har Avgrensning-linje."
+      ],
+      "verifier": "Brief-audit ved G1 (retrieved/recalled/unavailable/contradicted).",
+      "status": "candidate"
+    }
+  ]
+}
