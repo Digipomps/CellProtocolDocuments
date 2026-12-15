@@ -1,0 +1,183 @@
+{
+ "status": "utkast, ikke godkjent",
+ "sourceRevision": "3e49e7a9dc15f3566d3eed50c5e865ac7439e5cc",
+ "claims": [
+  {
+   "id": "HF-04-02",
+   "heading": "Sendes spørsmålet mitt til en ekstern språkmodell?",
+   "status": "kan sies",
+   "text": "Nei, ikke som standard. Standard er svar uten språkmodell, og da sendes ingenting til noen modell. Velger du en ekstern modell, sendes spørsmålet og de utvalgte offentlige utdragene først etter at du har gitt samtykke.",
+   "limitation": "Gjelder koden på CellScaffold main. Instanser som var lagret før endringen, beholder det trinnet de hadde.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 479,
+     "quote": "var modelTier = KallimachosModelTier.native.rawValue",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 684,
+     "quote": "`native` (default; the librarian's deterministic answer is the answer and nothing is sent to any model)",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "HF-04-03",
+   "heading": "Blir jeg spurt om samtykke før noe sendes til modellen?",
+   "status": "kan sies",
+   "text": "Ja. Uten registrert samtykke for relasjonen, trinnet og mottakeren sendes ingenting. Du får se hva som ville blitt sendt og til hvem.",
+   "limitation": "Kontrollert mot koden, ikke klikket gjennom i en kjørende flate.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 818,
+     "quote": "Nothing is sent to a model before this consent exists.",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 17,
+     "quote": "returns `consent-required`, says what would be sent and to whom, and sends",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "HF-04-05",
+   "heading": "Blir modellsvaret kontrollert mot kildene?",
+   "status": "med forbehold",
+   "text": "Delvis. Påstander må vise til kilder som ble sendt, og «verifisert» krever et ordrett sitat. Svar som ikke kan leses, vises ikke.",
+   "limitation": "Det korte sammendraget er fortsatt modellens egen tekst når minst én påstand holder, og et ordrett sitat verifiserer sitatet, ikke at det er sant.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 1975,
+     "quote": "Uten ordrett sitat blir påstanden aldri merket verifisert.",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 52,
+     "quote": "static let statusContractViolation = \"contract-violation\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "HF-05-02",
+   "heading": "Hvorfor står kostnaden som 0?",
+   "status": "kan sies",
+   "text": "Når driftsoperatøren ikke har lagt inn priser, vises «pris ikke konfigurert» og målt antall token i stedet for 0.",
+   "limitation": "Gjelder nye kjøringer; eldre lagrede tall er ikke kontrollert.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 221,
+     "quote": "static let priceNotConfiguredLabel = \"pris ikke konfigurert\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "HF-05-06",
+   "heading": "Kan jeg få modellbruk dekket av stiftelsen eller DiMy?",
+   "status": "ikke ennå",
+   "text": "Ikke ennå som en generell ordning. Rekkefølgen er besluttet: svar uten modell, så egen nøkkel eller lokal modell, så allmenningskvote. DiMy kommer senere.",
+   "limitation": "Besluttet av Kjetil 2026-11-30 («Gjør B1–B8»); beslutningsnotatet er ikke en offentlig kilde. En studentmodell med tak er merget (CellScaffold #493) og gjelder bare staging. Om den er aktivert der, er ikke kontrollert.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 1657,
+     "quote": "Ingen inntektskilde er koblet i denne kjøringen.",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "ARG-L6",
+   "heading": "Trenger katalogsvar en språkmodell?",
+   "status": "med forbehold",
+   "text": "Når bibliotekaren svarer rett fra katalogen, kalles ingen språkmodell. Rådgiveren svarer nå som standard uten modell.",
+   "limitation": "Gjelder standardtrinnet. Andelen gode svar uten modell er lav i egen måling (se ARG-B3).",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 479,
+     "quote": "var modelTier = KallimachosModelTier.native.rawValue",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "ARG-L5",
+   "heading": "Kan jeg velge språkmodell og se hva jeg har valgt?",
+   "status": "med forbehold",
+   "text": "Ja, delvis. Du blir spurt før noe sendes til en modell. På flaten kan du bytte mellom tre trinn: bare bibliotekaren, lokal modell og kapabel modell. Teksten over spørsmålsfeltet sier hva det valgte trinnet innebærer.",
+   "limitation": "Det finnes ikke en egen linje som sier «Valgt: …». Under Grunnlaget vises trinnet som en kode, og egen nøkkel er ikke mulig i denne flaten.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+     "line": 530,
+     "quote": "label: \"Bare bibliotekaren\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+     "line": 537,
+     "quote": "label: \"Bytt til lokal modell\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+     "line": 544,
+     "quote": "label: \"Bytt til kapabel modell\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+     "line": 437,
+     "quote": "label: \"Gi samtykke og send\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    },
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorConfigurationFactory.swift",
+     "line": 634,
+     "quote": "labelled(\"Modelltrinn\", \"",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  },
+  {
+   "id": "HF-04-07",
+   "heading": "Finnes det en lokal modell?",
+   "status": "med forbehold",
+   "text": "Ja, flaten har en knapp for lokal modell. Om den svarer, avhenger av at noen har startet modellen på maskinen som kjører tjenesten.",
+   "limitation": "Sjekket 2026-11-30: ingen lokal modell var startet. Ellers får du bibliotekarens svar.",
+   "anchors": [
+    {
+     "repoPath": "CellScaffold/Sources/App/Cells/AI/KallimachosAdvisorCell.swift",
+     "line": 82,
+     "quote": "static let localBaseURL = \"http://127.0.0.1:8083\"",
+     "occurrences": 1,
+     "quoteChecked": true
+    }
+   ]
+  }
+ ]
+}

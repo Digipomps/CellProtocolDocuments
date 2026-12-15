@@ -7,6 +7,8 @@
 - G1: godkjent 2026-09-12        (formålsspesifikasjon godkjent av Kjetil)
 - G1-GUI: ikke relevant        (rendret bilde godkjent — bare for GUI-oppgaver)
 - G2: godkjent 2026-09-15        (Kjetils ord via Valgbenken v-formaal-g2, 09:2xZ: «2 godkjent; INN-IA og dommer følges separat» — bekreftet 09:5xZ med full ordlyd «G2 godkjent; INN-IA og dommer følges separat». PLAN.md, dataflow.md, handoff/README.md og contract/ skrevet 2026-09-12)
+- G1-tillegg (TILLEGG_KILDER_2026-11-30.md): godkjent 2026-12-15 (Kjetils ord: «G1 for tillegget godkjent»)
+- G2-tillegg: venter (PLAN_TILLEGG_KILDER.md)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -39,6 +41,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 -
 
 ## Logg
+- 2026-11-30: Kjetil ber om én kilde som tåler flere tillegg. `TILLEGG_KILDER_2026-11-30.md` skrevet som G1-tillegg (kilder med rolle, frase eies av én node, genererte kopier). **G1 godkjent 2026-12-15.** Kollisjonene i Kallimachos-sidefila rettet samme dag.
 - 2026-09-11: opprettet
 - 2026-09-11: iterasjon 2 — «node-based algorithm framework» funnet i `UniverseSimulation/Tools/nodegraph/` (Kjetils andre HAVEN-tråd). Auditraden gikk fra unavailable til retrieved; egen feil ført opp. +4 formål, +6 tester, +4 leveranser. Q3 omskrevet, Q7 lagt til. G1 venter fortsatt.
 - 2026-09-12: Codex leverte `handoff/TESTSTRATEGI_MATCHING.md` (+ `maaling/evaluer.py`, frosset korpus, 49 tester grønne) og `handoff/GRAF_OG_VEKTER.md` (+ `maaling/leksikon.py`, `laer_vekter.py`, `spredning.py`, `graf_resultater.json`). Målt mot samme fasit og k: TF-IDF er beste utrente kandidat (R+@10 0,476, MRR+ 0,642); leksikon/graf 1–3 hopp gir 0,357/0,531 — grafhopp endrer ingen topp-10; lærte vekter vinner bare på treningsoppgavene (R+@10 0,917) og taper mot TF-IDF på holdout (0,357, MRR+ 0,233). Ingen kandidat er statistisk bedre enn alternativene: fasiten dekker 4 av 19 oppgaver (15 positive par). Oppslag 6–14 ms varmt; <100 ms holder til ~4 400 lærdommer. Embedding ikke målt (ingen modell lokalt). Kravet «målbart bedre enn alternativene» er IKKE innfridd; flaskehalsen er fasit, ikke algoritme. G1 venter.
