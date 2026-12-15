@@ -1261,3 +1261,11 @@ A duration is bounded by every agreement it rests on. The same PDD proposed 90 d
 surface then showed that the representative agreement behind the mandate expired in 21 days, and
 the provisioner had no renewal path. Read those expiry dates, and check renewal, before G1. Also
 compare proposed images with a screenshot of the running surface: the button style differed.
+
+## Nothing lives only on the Mac (Kjetil, 2026-12-15)
+
+Kjetil: «Det er ikke lov å glemme slikt i en git gren eller liknende.» The giver-circle work (HD-0459) had a code commit (`37ad74d`) that was never pushed and a PDD folder (`PDD_gruppeeid-celle_2026-11-18`) that was never committed. Before a thread ends a turn that changed code or a PDD:
+
+- `git for-each-ref --format='%(refname:short) %(upstream:short) %(upstream:track)' refs/heads` in each repo you touched: every work branch has its own remote branch, not `origin/main` as upstream, and nothing is ahead.
+- `git status --short Deliverables/` in CellProtocolDocuments: your PDD folder is committed and on its way to main (PR), not untracked.
+- Pushing a work branch starts no CI in CellProtocol (workflows run on `pull_request` and push to `main`); check `.github/workflows` in other repos before pushing.
