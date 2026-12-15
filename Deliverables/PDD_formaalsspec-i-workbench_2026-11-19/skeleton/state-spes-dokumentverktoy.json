@@ -1,0 +1,809 @@
+{
+ "formaalsspec": {
+  "spec": {
+   "state": {
+    "showList": false,
+    "showSpec": true,
+    "items": [],
+    "listText": "",
+    "tabs": [
+     {
+      "id": "formaal",
+      "title": "Formål"
+     },
+     {
+      "id": "leveranser",
+      "title": "Det du får se"
+     },
+     {
+      "id": "tester",
+      "title": "Tester"
+     },
+     {
+      "id": "avgrensning",
+      "title": "Avgrensning"
+     },
+     {
+      "id": "intensjon",
+      "title": "Intensjon"
+     },
+     {
+      "id": "spoersmaal",
+      "title": "Spørsmål"
+     },
+     {
+      "id": "endringer",
+      "title": "Endringer"
+     }
+    ],
+    "activeTab": "formaal",
+    "selected": {
+     "isStale": false,
+     "staleText": "",
+     "decisions": [],
+     "decisionText": "Ingen beslutning tatt her ennå.",
+     "title": "Formålsspesifikasjon — dokumentverktøy (verktøy-scaffold for dokumentinnlesing)",
+     "folder": "CellProtocolDocuments/Deliverables/PDD_dokumentverktoy_2026-11-18/FORMAALSSPEC.md",
+     "version": "sha256 f448066b796e · endret 2026-11-19 09:52 · revisjon 1",
+     "gatesText": "G1: godkjent 2026-11-18   G1-GUI: ikke relevant   G2: godkjent 2026-11-19   G3: venter",
+     "tree": [
+      {
+       "nodeID": "n0",
+       "parentID": "",
+       "level": 1,
+       "leadingInset": 0,
+       "hasChildren": true,
+       "expanded": true,
+       "label": "R  Dokumenter leses, nummereres og gjøres modellklare én gang, natively, for alle scaffolds",
+       "code": "R",
+       "title": "Dokumenter leses, nummereres og gjøres modellklare én gang, natively, for alle scaffolds",
+       "outcome": "Et scaffold som har et dokument, får nummerert, strukturert tekst uten å skrive egen leser og uten å bruke modelltokens på innlesing",
+       "verifier": "Testene under A–D grønne; argumentkartet bruker verktøyet",
+       "ref": "purpose://candidate.dokumentverktoy.root"
+      },
+      {
+       "nodeID": "n1",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": true,
+       "expanded": true,
+       "label": "A  Lese fem formater til ett felles format",
+       "code": "A",
+       "title": "Lese fem formater til ett felles format",
+       "outcome": "docx, pdf, md, rtf og txt gir samme struktur: [Paragraph {style, text, footnotes}] + format, advarsler og kildehash",
+       "verifier": "Én fixture per format gir forventet avsnittsliste",
+       "ref": "…dokumentverktoy.read"
+      },
+      {
+       "nodeID": "n2",
+       "parentID": "n1",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "A1  Word-dokumenter",
+       "code": "A1",
+       "title": "Word-dokumenter",
+       "outcome": "Dagens DocxReader flyttet uten endret oppførsel",
+       "verifier": "test.dv.docx-unchanged: samme utdata som argumentkartets tester og Utkast 5-golden",
+       "ref": "…read.docx"
+      },
+      {
+       "nodeID": "n3",
+       "parentID": "n1",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "A2  Markdown",
+       "code": "A2",
+       "title": "Markdown",
+       "outcome": "#-overskrifter blir Heading N, lister, sitat og kodeblokker får egen stil, [^1]-fotnoter hentes",
+       "verifier": "test.dv.md-fixture",
+       "ref": "…read.markdown"
+      },
+      {
+       "nodeID": "n4",
+       "parentID": "n1",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "A3  Ren tekst",
+       "code": "A3",
+       "title": "Ren tekst",
+       "outcome": "Avsnitt skilles på tom linje; tegnkoding gjenkjennes (UTF-8, UTF-16 med BOM, Windows-1252)",
+       "verifier": "test.dv.txt-encodings (tre kodinger, samme tekst)",
+       "ref": "…read.plaintext"
+      },
+      {
+       "nodeID": "n5",
+       "parentID": "n1",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "A4  RTF",
+       "code": "A4",
+       "title": "RTF",
+       "outcome": "Egen leser: avsnitt, \\u/\\'hh-tegn, overskriftsstiler fra stilarket, \\footnote",
+       "verifier": "test.dv.rtf-fixture (fixture lagret fra Word og fra TextEdit)",
+       "ref": "…read.rtf"
+      },
+      {
+       "nodeID": "n6",
+       "parentID": "n1",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "A5  PDF med tekstlag",
+       "code": "A5",
+       "title": "PDF med tekstlag",
+       "outcome": "Poppler (pdftotext -bbox-layout for leserekkefølge og spalter, pdftohtml -xml for skrift og posisjon) kalt som egen prosess, og vårt eget lag i Swift lager avsnitt, overskrifter (skriftstørrelse/fet), fotnoter (liten skrift nederst) og fjerner sidetall. Skannet PDF uten tekstlag gir feilkoden no-text-layer, ikke tom tekst. Foreslått terskel: minst 90 % eksakte avsnitt både på Utkast 5-PDF-en og på tospaltet fixture (i dag 70,1 % og 0 % med prototypen, 60–61 % og 87,5 % for de beste verktøyene uten eget lag). Nås ikke terskelen, prøves pdfminer.six og PDFium mot samme fasit før vi velger",
+       "verifier": "test.dv.pdf-fixture (art. 3-PDF i PDD-mappen, tospaltet, Word-eksport), test.dv.pdf-scanned-refused, test.dv.pdf-alternatives (bare hvis terskelen ikke nås)",
+       "ref": "…read.pdf"
+      },
+      {
+       "nodeID": "n7",
+       "parentID": "n1",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "A6  Fiendtlig fil stopper trygt",
+       "code": "A6",
+       "title": "Fiendtlig fil stopper trygt",
+       "outcome": "Format bestemmes av innholdet (magiske byte), ikke filnavnet; størrelsestak; ingen nettverk; XML uten eksterne entiteter; feil gir kode og norsk tekst",
+       "verifier": "test.dv.hostile-inputs (zip-bombe, XXE, feil endelse, avkuttet fil, 0 byte)",
+       "ref": "…read.safe-input"
+      },
+      {
+       "nodeID": "n8",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": true,
+       "expanded": true,
+       "label": "B  Nummerere avsnitt stabilt mellom versjoner",
+       "code": "B",
+       "title": "Nummerere avsnitt stabilt mellom versjoner",
+       "outcome": "ParagraphNumbering (i dag ArgumentMapNumbering) gir A-numre, bokstavsuffiks for nye, aldri gjenbrukte numre, og endringsutfall mot forrige versjon. Prefiks kan settes (A er standard)",
+       "verifier": "test.dv.numbering-fasit: fasit artikkel 2 → 3 gir identisk resultat før og etter flyttingen",
+       "ref": "…dokumentverktoy.number"
+      },
+      {
+       "nodeID": "n9",
+       "parentID": "n8",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "B1  Versjonsdiff mellom utkast",
+       "code": "B1",
+       "title": "Versjonsdiff mellom utkast",
+       "outcome": "Liste over endret, flyttet, ny, fjernet og sammenslått med likhetsgrad, som eget resultat",
+       "verifier": "test.dv.diff-fasit mot samme fasit",
+       "ref": "…number.version-diff"
+      },
+      {
+       "nodeID": "n10",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": true,
+       "expanded": true,
+       "label": "C  Ferdig tekst til en modell",
+       "code": "C",
+       "title": "Ferdig tekst til en modell",
+       "outcome": "Én deterministisk tekst ([A12] (Heading 2) …, fotnoter under avsnittet) med hash, slik at modellen bare leser ferdig tekst",
+       "verifier": "test.dv.prepared-deterministic (samme fil → samme byte og hash)",
+       "ref": "…dokumentverktoy.model-ready"
+      },
+      {
+       "nodeID": "n11",
+       "parentID": "n10",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "C1  Deling for modellens vindu",
+       "code": "C1",
+       "title": "Deling for modellens vindu",
+       "outcome": "Tekst deles på avsnittsgrenser innen et tokenbudsjett; et avsnitt deles aldri; hver bit sier hvilke A-numre den har",
+       "verifier": "test.dv.chunks-boundaries",
+       "ref": "…model-ready.chunks"
+      },
+      {
+       "nodeID": "n12",
+       "parentID": "n10",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "C2  Tokenanslag før kjøring",
+       "code": "C2",
+       "title": "Tokenanslag før kjøring",
+       "outcome": "Anslag per dokument og per bit, merket som anslag med metode; målt mot faktisk forbruk i første kjøring",
+       "verifier": "test.dv.token-estimate-labelled; måling i argumentkartets pilot",
+       "ref": "…model-ready.token-estimate"
+      },
+      {
+       "nodeID": "n13",
+       "parentID": "n10",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "C3  Modellens A-numre finnes",
+       "code": "C3",
+       "title": "Modellens A-numre finnes",
+       "outcome": "Et svar fra en modell kan sjekkes: hvert A-nummer det nevner finnes i den teksten det fikk",
+       "verifier": "test.dv.refs-check (positiv + unknown-ref, som argumentkartets negative fixture)",
+       "ref": "…model-ready.refs-check"
+      },
+      {
+       "nodeID": "n14",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": true,
+       "expanded": true,
+       "label": "D  Andre scaffolds kan bruke det",
+       "code": "D",
+       "title": "Andre scaffolds kan bruke det",
+       "outcome": "Verktøyet finnes som Swift-bibliotek for bruk i samme prosess og som celle for bruk over CellBridge",
+       "verifier": "Ett annet scaffold enn CellScaffold bygger mot biblioteket",
+       "ref": "…dokumentverktoy.reach"
+      },
+      {
+       "nodeID": "n15",
+       "parentID": "n14",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "D1  Bibliotek uten celler",
+       "code": "D1",
+       "title": "Bibliotek uten celler",
+       "outcome": "DocumentTools i et eget Swift-pakkerepo (Kjetil 21:06) avhenger bare av Foundation, FoundationXML og ZIPFoundation; poppler-utils er en kjøretidsavhengighet bare for PDF, og uten den svarer PDF-leseren pdf-engine-missing; bygger på macOS og Linux",
+       "verifier": "test.dv.linux-build (Swift i Docker, ikke på Macens Backup-disk)",
+       "ref": "…reach.library"
+      },
+      {
+       "nodeID": "n16",
+       "parentID": "n14",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "D2  Celle med nøkkelstier",
+       "code": "D2",
+       "title": "Celle med nøkkelstier",
+       "outcome": "cell:///DocumentTools med read, number, prepare, diff; data i payload, ingen fil på disk",
+       "verifier": "test.cell.contract-fixtures, test.cell.auth-negative",
+       "ref": "…reach.cell"
+      },
+      {
+       "nodeID": "n17",
+       "parentID": "n14",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "D3  Formålene er lesbare og spørrbare",
+       "code": "D3",
+       "title": "Formålene er lesbare og spørrbare",
+       "outcome": "Formålene A–G står i README-en og i koden (DocumentToolPurposes), og cellen svarer på dem over CellProtocol: ExploreManifest.intent.purposeRefs (via EntityAtlasDescribing) og nøkkelstien purposes. Når formålsregisteret fra argumentkart WP7 finnes, annonseres de der også",
+       "verifier": "test.dv.purposes-listed (README og kode har samme liste), test.cell.explore-purposes (et annet scaffold spør og får listen), test.dv.registry-lookup",
+       "ref": "…reach.announced"
+      },
+      {
+       "nodeID": "n18",
+       "parentID": "n14",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "D4  Argumentkartet bruker verktøyet",
+       "code": "D4",
+       "title": "Argumentkartet bruker verktøyet",
+       "outcome": "ArgumentMapCell importerer DocumentTools i samme prosess; ingen endret oppførsel for kjernegruppa",
+       "verifier": "Argumentkartets testmengde uendret grønn",
+       "ref": "…reach.argumentmap-uses-it"
+      },
+      {
+       "nodeID": "n19",
+       "parentID": "n14",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "D5  AdminScaffold er inngangen til resten av HAVEN",
+       "code": "D5",
+       "title": "AdminScaffold er inngangen til resten av HAVEN",
+       "outcome": "Scaffoldet er konfigurert med AdminScaffold sitt endepunkt og bruker det som utgangspunkt for å finne andre scaffolds og formål, i stedet for egne lister. Scaffoldet melder seg der med eier, formål og instansidentitet",
+       "verifier": "test.dv.admin-entry-configured (uten admin-endepunkt starter scaffoldet med tydelig advarsel, ikke stille), test.dv.admin-registration",
+       "ref": "…reach.admin-entry"
+      },
+      {
+       "nodeID": "n20",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": true,
+       "expanded": true,
+       "label": "F  Driften er synlig for AdminScaffold",
+       "code": "F",
+       "title": "Driften er synlig for AdminScaffold",
+       "outcome": "Scaffoldet sender driftshendelser som en Flow, og AdminScaffold abonnerer på den",
+       "verifier": "se F1–F2",
+       "ref": "…dokumentverktoy.operations"
+      },
+      {
+       "nodeID": "n21",
+       "parentID": "n20",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "F1  Driftshendelser uten innhold",
+       "code": "F1",
+       "title": "Driftshendelser uten innhold",
+       "outcome": "Hendelser for start/stopp, lesing fullført, lesing feilet (feilkode), pdf-engine-missing, tidsavbrudd og helse. Hendelsene har format, størrelse, varighet og feilkode, men aldri dokumenttekst, filnavn eller kildehash",
+       "verifier": "test.dv.ops-no-content (hendelser fra Utkast 5 inneholder ingen tekst fra dokumentet), test.dv.ops-event-kinds",
+       "ref": "…operations.events"
+      },
+      {
+       "nodeID": "n22",
+       "parentID": "n20",
+       "level": 3,
+       "leadingInset": 44,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "F2  AdminScaffold abonnerer",
+       "code": "F2",
+       "title": "AdminScaffold abonnerer",
+       "outcome": "AdminScaffold kobler seg til flowen med admin.observer-bevis og viser hendelsene; uten bevis avvises abonnementet",
+       "verifier": "test.cell.ops-flow-admin (AdminScaffold får hendelsen), test.cell.ops-flow-auth-negative",
+       "ref": "…operations.admin-subscribes"
+      },
+      {
+       "nodeID": "n23",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "G  Digipomps eier scaffoldet",
+       "code": "G",
+       "title": "Digipomps eier scaffoldet",
+       "outcome": "Eier er Digipomps sin gruppeidentitet (Stiftelsen Digipomps, org.nr. 922 135 134), med Kjetil og Vegar som gruppe-eiermedlemmer. Eierskapet står i en signert tjenestebeskrivelse som AdminScaffold leser. Bare medlemmer av Digipomps kan endre koden",
+       "verifier": "test.dv.owner-declared (beskrivelsen peker på gruppeidentiteten), GitHub-innstillingene sjekket av Kjetil",
+       "ref": "…dokumentverktoy.ownership"
+      },
+      {
+       "nodeID": "n24",
+       "parentID": "n0",
+       "level": 2,
+       "leadingInset": 22,
+       "hasChildren": false,
+       "expanded": false,
+       "label": "E  Betalt bruk med mikrobetaling",
+       "code": "E",
+       "title": "Betalt bruk med mikrobetaling",
+       "outcome": "Utsatt til egen PDD. Se avgrensning i §2",
+       "verifier": "—",
+       "ref": "…dokumentverktoy.paid"
+      }
+     ],
+     "selectedID": "n2",
+     "node": {
+      "nodeID": "n2",
+      "parentID": "n1",
+      "level": 3,
+      "leadingInset": 44,
+      "hasChildren": false,
+      "expanded": false,
+      "label": "A1  Word-dokumenter",
+      "code": "A1",
+      "title": "Word-dokumenter",
+      "outcome": "Dagens DocxReader flyttet uten endret oppførsel",
+      "verifier": "test.dv.docx-unchanged: samme utdata som argumentkartets tester og Utkast 5-golden",
+      "ref": "…read.docx"
+     },
+     "warnText": "",
+     "hasWarn": false,
+     "intent": "> Vi trenger native innlesning av dokumenter som docx, pdf, md, rtf, txt og nummerering av teksten. De kan gis ferdig til ai også så vi slipper å brue tokens på det. Cellene som gjør det kan leve i et verkøy scaffold som andre scaffolds kan bruke. Kan bli betalttjeneste med mikrobetalinger. Er det andre generelle dokumenthånderingsfunksjoner vi burde støtte?\nKjetil 2026-11-18 20:24.",
+     "boundary": "Dette er ikke:\n- en analyse av argumentasjon (det er argumentkartet) eller noen modellkjøring. Verktøyet kaller aldri en modell og skriver aldri ny tekst inn i dokumentet;\n- lagring av dokumenter. Verktøyet tar data inn og gir struktur ut; lagring av forrige versjon for nummereringen eier den som kaller (argumentkartet lagrer per eier i dag);\n- OCR, oversettelse eller personvernvask (punkt 11–12 over);\n- betaling. E er parkert som egen PDD. Foreløpig klassifisering etter DiMyDocuments/ValueRedistribution/02_PRODUCT_VARIANT_AND_REGULATORY_MATRIX.md: «usage quota / access entitlement» (rad 11–12, «bruk først»), med pris per kall gjennom PaymentGateCell. Det holder seg der bare hvis kvoten ikke kan overføres, ikke kan tas ut som penger og bare gjelder hos utstederen. Stopp: P2P-overføring, uttak, kreditter som godtas av andre, markedsføring som penger eller token. Dette er ikke juridisk rådgivning, og ingenting her er regulatorisk avklart. Verdiretur til bidragsytere (dimy-value-redistribution) er ikke en del av ønsket, så den er ikke brukt.",
+     "questions": "Avklart av Kjetil 2026-11-18 21:06:\n1. Verktøyet bor i et eget pakkerepo.\n2. pdftotext (poppler) brukes, og alternativer sjekkes. Gjort samme kveld: evidence/pdf-maaling-20261118/RESULTAT.md. Poppler holder som kilde, men avsnittene må lages av vårt eget lag. Reserve er pdfminer.six (MIT) og PDFium (BSD/Apache); MuPDF frarådes fordi AGPL passer dårlig for en betalt nettjeneste.\n3. Flyttingen fra argumentkartet skjer etter at runde 2 er grønn og merget.\nKjetil 2026-11-19 09:46 (ordrett): «Nå har jeg både opprettet repo og mappe i Digipomps/HAVEN. Repoet er public men det er viktig at bare medlemmer i Digipomps kan endre. Uttrykk hva scaffoldet skal gjøre i formål som du både putter i README og tilgjengeliggjør for spørringer via CellProtocol fra andre scaffolds. Dette scaffoldet må også vite om AdminScaffold som kan være utgangspunkt for å finne ut om resten av HAVEN for DocumentToolScaffold. AdminScaffold skal abonnere på flow av drifts hendelser fra DocumentToolScaffold. Digipomps gruppe identitet skal være eier - med Vegar og meg som gruppe-eier-medlemmer.» Gir D3 (endret), D5, F og G i iterasjon 3.\nÅpent i iterasjon 3:\n- Eierskap før gruppemodellen er merget. Forslag: erklær eierskapet nå i den signerte tjenestebeskrivelsen, og håndhev det når organisasjonsmodellen er på main.\n- GitHub. Repoet er offentlig; bare de med skrivetilgang kan endre det. Forslag: beskytt main (endring bare via PR med godkjenning) og en CODEOWNERS-fil med Digipomps-teamet.\nÅpent, men endrer ikke treet:\n- Navn på repoet. Forslag Digipomps/DocumentToolScaffold. Du må lage det på GitHub (tomt, uten README) før D1 kan pushes; jeg legger det til i økten når det finnes.\n- Terskelen for PDF (90 % eksakte avsnitt) er mitt forslag. Si fra hvis du vil ha en annen.",
+     "questionsTable": {
+      "columns": [],
+      "rows": []
+     },
+     "hasQuestionsTable": false,
+     "counts": "25 formål · 7 leveranser i §3 · 11 tester i §5",
+     "s0": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Påstand eller antatt kapabilitet"
+       },
+       {
+        "key": "c1",
+        "label": "Audit"
+       },
+       {
+        "key": "c2",
+        "label": "Kilde og grense"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "docx kan leses natively",
+        "c1": "retrieved, ikke bygget",
+        "c2": "…/handoff/wp2-wp5/Sources/App/Cells/DocumentAnalysis/DocxReader.swift. Avsnitt, stilnavn (også norsk Word), fotnoter, sporede endringer (slettet tekst utelates, innsatt tas med), grense 20 MB, vern mot zip-bomber. Avhenger bare av Foundation, FoundationXML og ZIPFoundation. Ikke committet og ikke bygget: køkjøringen 18:31Z stoppet før bygg (evidence/QUEUE-OUTPUT-wp2-wp5.md: mkdir: /Volumes/Backup: Permission denied). Leser ikke sluttnoter, kommentarer eller tabeller som egen struktur."
+       },
+       {
+        "id": "r1",
+        "c0": "Teksten kan nummereres (A1, A117a) stabilt mot forrige versjon",
+        "c1": "retrieved, ikke bygget",
+        "c2": "…/ArgumentMapNumbering.swift + SequenceMatcher.swift (port av Pythons difflib). Utfall: første, uendret, endret, flyttet, ny, fjernet, sammenslått. Python-referanse tools/native.py v2 og håndkontrollert fasit checks/fasit_art2_art3.json i samme PDD."
+       },
+       {
+        "id": "r2",
+        "c0": "Koden kan flyttes til et eget verktøy",
+        "c1": "retrieved",
+        "c2": "Tråden «Gjøre dokumentanalysen klar for kjernegruppa», _losen-queue/KOORDINERING.md posten 2026-11-18T20:30Z: tre filer uten celle- eller argumentkartavhengighet."
+       },
+       {
+        "id": "r3",
+        "c0": "pdf kan leses natively",
+        "c1": "unavailable som innebygd på prod, retrieved med poppler",
+        "c2": "Prod er Linux: CellScaffold/Dockerfile (FROM swift:6.2.4-noble, kjøring FROM ubuntu:noble). PDFKit finnes bare på Apple-plattformer. Ingen pdf-leser funnet i CellScaffold, Kallimachos, DiMyDevRAG eller PyResearchScaffold. Kjetil valgte pdftotext 21:06. Målt 2026-11-18 med poppler 24.02 (samme versjon som Noble): evidence/pdf-maaling-20261118/RESULTAT.md. Ingen leser gir riktige avsnitt uten et eget lag oppå; poppler gir nok rådata til det laget."
+       },
+       {
+        "id": "r4",
+        "c0": "rtf kan leses natively",
+        "c1": "unavailable på Linux som ferdig API",
+        "c2": "NSAttributedString med RTF-import er ikke en del av swift-corelibs-foundation på Linux (recalled, ikke prøvd i dag). En egen enkel RTF-leser (kontrollord, \\par, \\u, \\'hh, \\footnote) er realistisk."
+       },
+       {
+        "id": "r5",
+        "c0": "md og txt kan leses natively",
+        "c1": "retrieved som mulig",
+        "c2": "Ren tekst; ingen avhengighet trengs. Tegnkoding (UTF-8, UTF-16, Windows-1252) må gjenkjennes."
+       },
+       {
+        "id": "r6",
+        "c0": "«Gis ferdig til AI så vi slipper tokens på det»",
+        "c1": "retrieved som mekanisme",
+        "c2": "Formatet finnes allerede i bokprosjektet: Kildetekst_Utkast5_siste_nummerert.txt ([A12] tekst). AIGatewayModels.swift:394 har estimateTokens (anslag, ikke telling). Hvor mye som spares er ikke målt."
+       },
+       {
+        "id": "r7",
+        "c0": "Andre scaffolds kan bruke cellene",
+        "c1": "delvis",
+        "c2": "Celler i CellScaffold nås fra andre scaffolds gjennom CellBridge (cell:///…), se ConferenceSharedCellBridgeSupport.swift på main. Et Swift-bibliotek inni CellScaffold-pakken kan ikke lenkes av PalazzoScaffold uten å dra med hele Vapor-pakken. Se §6 spørsmål 1."
+       },
+       {
+        "id": "r8",
+        "c0": "Et register der verktøyet kan annonsere formålet sitt",
+        "c1": "planlagt, ikke bygget",
+        "c2": "WP7 i argumentkart native: PurposeRegistryCell med announce/lookup (G2 godkjent 2026-11-18). Ligner StorageServiceRegistryCell på main (Sources/App/Cells/ObjectStorage/)."
+       },
+       {
+        "id": "r9",
+        "c0": "Mikrobetaling finnes",
+        "c1": "retrieved",
+        "c2": "Sources/App/Cells/Micropayments/PaymentGateCell.swift og PaymentGatePolicy.swift på main: pris per inngang i hele øre. Brøkøre samles i mikroøre (lagrings-PDD-en, PDD_lagringsceller-og-tjenesteregister_2026-10-05/PLAN.md punkt 5). DiMyAccess/DiMyWallet finnes i DiMyMicropayments/Sources."
+       }
+      ]
+     },
+     "s2": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Avhengighet"
+       },
+       {
+        "key": "c1",
+        "label": "Kilde"
+       },
+       {
+        "key": "c2",
+        "label": "Avgrensning"
+       },
+       {
+        "key": "c3",
+        "label": "Må virke før test?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "Argumentkartets docx-leser og nummerering bygger og er grønne",
+        "c1": "handoff wp2-wp5",
+        "c2": "Bygget stoppet 18:31Z før start. Den andre tråden melder når koden er grønn og pushet",
+        "c3": "Ja, før A1/B"
+       },
+       {
+        "id": "r1",
+        "c0": "Fasit artikkel 2 → 3",
+        "c1": "checks/fasit_art2_art3.json",
+        "c2": "Uavhengig kontroll står igjen i den PDD-en",
+        "c3": "Ja, for B"
+       },
+       {
+        "id": "r2",
+        "c0": "ZIPFoundation bygger på Linux",
+        "c1": "Package-avhengighet",
+        "c2": "Ikke prøvd på Linux i noen av PDD-ene",
+        "c3": "Ja, for D1"
+       },
+       {
+        "id": "r3",
+        "c0": "Linux-bygg uten Macens Backup-disk",
+        "c1": "Byggregelen i KOORDINERING.md (TMPDIR)",
+        "c2": "Bygg på Backup-disken gir én tillatelsesdialog per pakke; Linux-bygget tas i Docker eller i køens Linux-bane",
+        "c3": "Ja, for D1"
+       },
+       {
+        "id": "r4",
+        "c0": "poppler-utils i prod-imaget",
+        "c1": "apt-get install poppler-utils i CellScaffold/Dockerfile (ikke lagt inn)",
+        "c2": "GPL-lisens; kalles som egen prosess. Kjetil valgte løsningen 21:06",
+        "c3": "Ja, for A5 på prod"
+       },
+       {
+        "id": "r5",
+        "c0": "Formålsregisteret (argumentkart WP7)",
+        "c1": "PLAN.md i argumentkart native",
+        "c2": "Ikke bygget; D3 venter på det",
+        "c3": "Bare for D3"
+       },
+       {
+        "id": "r6",
+        "c0": "CellBridge mellom scaffolds",
+        "c1": "ConferenceSharedCellBridgeSupport.swift",
+        "c2": "Brukt for konferansecellene; ikke prøvd med store payloader (20 MB base64)",
+        "c3": "Ja, for D2 fra et annet scaffold"
+       },
+       {
+        "id": "r7",
+        "c0": "Gruppeidentitet for Digipomps",
+        "c1": "CellProtocol/Docs/Organization_Entities_and_Group_Signing_NO.md (G1-forslag 2026-10-08), GRUPPEENTITETER-20261116.md",
+        "c2": "Organisasjonsmodellen (GovernancePolicy) finnes bare i worktreen _wt-organization-governance-20261008, ikke på main. Før den er merget kan eierskapet bare erklæres, ikke håndheves",
+        "c3": "Nei for erklæring, ja for håndheving"
+       },
+       {
+        "id": "r8",
+        "c0": "AdminScaffold tar imot driftshendelser",
+        "c1": "CellScaffold/Documentation/AdminScaffold_Administration_2026-11-01/SCAFFOLDS_DROP_TARGETS_OG_BUTLER.md §2",
+        "c2": "Registeret «Scaffolds og formål» er foreslått, ikke bygget. Nærmeste mønster i dag er NodeAdminAgent (signerte admin.node.snapshot.envelope.v1 til AdminNodeFleet). F2 krever endring i CellScaffold (AdminScaffold)",
+        "c3": "Ja, for F2"
+       }
+      ]
+     },
+     "s3": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Leveranse"
+       },
+       {
+        "key": "c1",
+        "label": "Type"
+       },
+       {
+        "key": "c2",
+        "label": "Hvor"
+       },
+       {
+        "key": "c3",
+        "label": "Referanse"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "Biblioteket DocumentTools med fem lesere, nummerering og modellklar tekst",
+        "c1": "kode + testutdata",
+        "c2": "eget Swift-pakkerepo (navn i §6); TESTRESULT.md",
+        "c3": "§5"
+       },
+       {
+        "id": "r1",
+        "c0": "PDF-måling gjentatt med det ferdige laget, samme tabell som i dag",
+        "c1": "testutdata",
+        "c2": "evidence/pdf-maaling-<dato>/RESULTAT.md",
+        "c3": "evidence/pdf-maaling-20261118/RESULTAT.md"
+       },
+       {
+        "id": "r2",
+        "c0": "Fem nummererte tekster laget fra fixtures, én per format",
+        "c1": "filer",
+        "c2": "evidence/prepared/.txt i PDD-mappen",
+        "c3": "fixtures/"
+       },
+       {
+        "id": "r3",
+        "c0": "Fasit artikkel 2 → 3 kjørt før og etter flyttingen, med diff som skal være tom",
+        "c1": "testutdata",
+        "c2": "TESTRESULT.md#numbering",
+        "c3": "checks/fasit_art2_art3.json"
+       },
+       {
+        "id": "r4",
+        "c0": "Utkast 5 artikkel 3 som modellklar tekst, med tokenanslag",
+        "c1": "fil",
+        "c2": "evidence/prepared/utkast5-art3.txt (bare i PDD-mappen, aldri i repoet)",
+        "c3": "Kildetekst_Utkast5_siste_nummerert.txt til sammenligning"
+       },
+       {
+        "id": "r5",
+        "c0": "Celle cell:///DocumentTools kalt fra et annet scaffold over CellBridge",
+        "c1": "testutdata",
+        "c2": "TESTRESULT.md#bridge",
+        "c3": "§5 D2"
+       },
+       {
+        "id": "r6",
+        "c0": "Argumentkartets tester uendret grønne med verktøyet inne",
+        "c1": "testutdata",
+        "c2": "TESTRESULT.md#argumentmap",
+        "c3": "argumentkartets testmengde"
+       }
+      ]
+     },
+     "s5": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Test"
+       },
+       {
+        "key": "c1",
+        "label": "Type"
+       },
+       {
+        "key": "c2",
+        "label": "Formål"
+       },
+       {
+        "key": "c3",
+        "label": "Hvordan"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "test.dv.docx-unchanged",
+        "c1": "command",
+        "c2": "A1",
+        "c3": "Argumentkartets docx-tester + Utkast 5-golden (ARGUMENTKART_GOLDEN_DIR) mot biblioteket"
+       },
+       {
+        "id": "r1",
+        "c0": "test.dv.md-fixture, test.dv.txt-encodings, test.dv.rtf-fixture",
+        "c1": "command",
+        "c2": "A2–A4",
+        "c3": "Syntetiske fixtures uten artikkeltekst"
+       },
+       {
+        "id": "r2",
+        "c0": "test.dv.pdf-fixture, test.dv.pdf-scanned-refused",
+        "c1": "command + measurement",
+        "c2": "A5",
+        "c3": "Tospaltet og enkel PDF; avsnittstreff mot fasit oppgitt som tall; skannet side gir no-text-layer"
+       },
+       {
+        "id": "r3",
+        "c0": "test.dv.hostile-inputs",
+        "c1": "command",
+        "c2": "A6",
+        "c3": "Zip-bombe, XXE, feil endelse, avkuttet, 0 byte"
+       },
+       {
+        "id": "r4",
+        "c0": "test.dv.numbering-fasit, test.dv.diff-fasit",
+        "c1": "command",
+        "c2": "B, B1",
+        "c3": "Fasit artikkel 2 → 3, før og etter flyttingen"
+       },
+       {
+        "id": "r5",
+        "c0": "test.dv.prepared-deterministic, test.dv.chunks-boundaries, test.dv.token-estimate-labelled, test.dv.refs-check",
+        "c1": "command",
+        "c2": "C–C3",
+        "c3": "Samme fil to ganger → samme hash; ingen bit deler et avsnitt; anslag merket; ukjent A-nummer avvises"
+       },
+       {
+        "id": "r6",
+        "c0": "test.dv.linux-build",
+        "c1": "command",
+        "c2": "D1",
+        "c3": "swift build og swift test i Swift 6.2-container"
+       },
+       {
+        "id": "r7",
+        "c0": "test.cell.contract-fixtures, test.cell.auth-negative, test.cell.stub-scan",
+        "c1": "command / inspection",
+        "c2": "D2",
+        "c3": "Kontrakt med fixtures; feil requester og ukjent formål avvises"
+       },
+       {
+        "id": "r8",
+        "c0": "test.dv.bridge-call",
+        "c1": "command",
+        "c2": "D2",
+        "c3": "Et annet scaffold kaller read over CellBridge med en 5 MB docx"
+       },
+       {
+        "id": "r9",
+        "c0": "test.dv.registry-lookup",
+        "c1": "command",
+        "c2": "D3",
+        "c3": "Oppslag på formålet gir pekeren"
+       },
+       {
+        "id": "r10",
+        "c0": "test.build, test.regression",
+        "c1": "command",
+        "c2": "alle",
+        "c3": "Full testmengde i berørte repoer"
+       }
+      ]
+     },
+     "s7": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Iterasjon"
+       },
+       {
+        "key": "c1",
+        "label": "Dato"
+       },
+       {
+        "key": "c2",
+        "label": "Endring"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "1",
+        "c1": "2026-11-18",
+        "c2": "Første versjon: tre A–E, funksjonsliste med prioritet, tre spørsmål."
+       },
+       {
+        "id": "r1",
+        "c0": "3",
+        "c1": "2026-11-19",
+        "c2": "Kjetils melding 09:46: formålene i README og spørrbare over CellProtocol (D3), AdminScaffold som inngang (D5), driftshendelser som Flow med AdminScaffold som abonnent (F), Digipomps gruppeidentitet som eier (G)."
+       },
+       {
+        "id": "r2",
+        "c0": "2",
+        "c1": "2026-11-18",
+        "c2": "Kjetils tre svar (eget repo, pdftotext med alternativer, flytting etter runde 2). PDF-måling av fem lesere; A5 bygger på to poppler-verktøy og eget lag med terskel 90 %; poppler-utils som kjøretidsavhengighet."
+       }
+      ]
+     },
+     "hasNode": true,
+     "readyText": "G3 venter, men ACCEPT.md finnes ikke ennå. Ingenting å avgjøre nå.",
+     "gate": {
+      "options": [],
+      "selected": "",
+      "doc": "G3 venter, men ACCEPT.md finnes ikke ennå. Ingenting å avgjøre nå.",
+      "comment": "",
+      "canDecide": false
+     }
+    }
+   }
+  }
+ }
+}

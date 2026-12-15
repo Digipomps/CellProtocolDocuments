@@ -1,0 +1,566 @@
+{
+ "name": "Formålsspesifikasjoner",
+ "endpoint": "cell:///DeveloperWorkbench",
+ "purposeRef": "purpose://candidate.formaalsspec-i-workbench.root",
+ "skeleton": {
+  "VStack": {
+   "spacing": 12,
+   "elements": [
+    {
+     "Section": {
+      "header": {
+       "Text": {
+        "text": "Formålsspesifikasjoner",
+        "modifiers": {
+         "fontStyle": "title3",
+         "fontWeight": "semibold"
+        }
+       }
+      },
+      "content": [
+       {
+        "Text": {
+         "keypath": "formaalsspec.spec.state.listText",
+         "modifiers": {
+          "fontStyle": "footnote"
+         }
+        }
+       },
+       {
+        "List": {
+         "keypath": "formaalsspec.spec.state.items",
+         "flowElementSkeleton": {
+          "VStack": {
+           "spacing": 2,
+           "elements": [
+            {
+             "HStack": {
+              "spacing": 8,
+              "elements": [
+               {
+                "Text": {
+                 "keypath": "title",
+                 "modifiers": {
+                  "fontStyle": "headline"
+                 }
+                }
+               },
+               {
+                "Spacer": {}
+               },
+               {
+                "Text": {
+                 "keypath": "date",
+                 "modifiers": {
+                  "fontStyle": "footnote"
+                 }
+                }
+               }
+              ]
+             }
+            },
+            {
+             "Text": {
+              "keypath": "gates",
+              "modifiers": {
+               "fontStyle": "footnote"
+              }
+             }
+            },
+            {
+             "HStack": {
+              "spacing": 8,
+              "elements": [
+               {
+                "Button": {
+                 "keypath": "formaalsspec.spec.open",
+                 "label": "Åpne",
+                 "payloadKeypath": "openPayload"
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "readyText"
+                }
+               },
+               {
+                "Spacer": {}
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      ],
+      "modifiers": {
+       "visibility": {
+        "when": {
+         "keypath": "formaalsspec.spec.state.showList",
+         "equals": true,
+         "scope": "root"
+        }
+       }
+      }
+     }
+    },
+    {
+     "VStack": {
+      "spacing": 8,
+      "modifiers": {
+       "visibility": {
+        "when": {
+         "keypath": "formaalsspec.spec.state.showSpec",
+         "equals": true,
+         "scope": "root"
+        }
+       }
+      },
+      "elements": [
+       {
+        "HStack": {
+         "elements": [
+          {
+           "Button": {
+            "keypath": "formaalsspec.spec.close",
+            "label": "Til lista"
+           }
+          },
+          {
+           "Spacer": {}
+          }
+         ]
+        }
+       },
+       {
+        "Text": {
+         "keypath": "formaalsspec.spec.state.selected.title",
+         "modifiers": {
+          "fontStyle": "title3",
+          "fontWeight": "semibold"
+         }
+        }
+       },
+       {
+        "Text": {
+         "keypath": "formaalsspec.spec.state.selected.folder",
+         "modifiers": {
+          "fontStyle": "footnote"
+         }
+        }
+       },
+       {
+        "Text": {
+         "keypath": "formaalsspec.spec.state.selected.version",
+         "modifiers": {
+          "fontStyle": "footnote"
+         }
+        }
+       },
+       {
+        "Text": {
+         "keypath": "formaalsspec.spec.state.selected.gatesText"
+        }
+       },
+       {
+        "Text": {
+         "keypath": "formaalsspec.spec.state.selected.counts",
+         "modifiers": {
+          "fontStyle": "footnote"
+         }
+        }
+       },
+       {
+        "Section": {
+         "header": {
+          "Text": {
+           "text": "Dette kunne ikke leses helt",
+           "modifiers": {
+            "fontStyle": "title3",
+            "fontWeight": "semibold"
+           }
+          }
+         },
+         "content": [
+          {
+           "Text": {
+            "keypath": "formaalsspec.spec.state.selected.warnText"
+           }
+          },
+          {
+           "Text": {
+            "text": "Les hele fila på stien over."
+           }
+          }
+         ],
+         "modifiers": {
+          "visibility": {
+           "when": {
+            "keypath": "formaalsspec.spec.state.selected.hasWarn",
+            "equals": true,
+            "scope": "root"
+           }
+          }
+         }
+        }
+       },
+       {
+        "Section": {
+         "header": {
+          "Text": {
+           "text": "Endret etter godkjenning",
+           "modifiers": {
+            "fontStyle": "title3",
+            "fontWeight": "semibold"
+           }
+          }
+         },
+         "content": [
+          {
+           "Text": {
+            "keypath": "formaalsspec.spec.state.selected.staleText"
+           }
+          }
+         ],
+         "modifiers": {
+          "visibility": {
+           "when": {
+            "keypath": "formaalsspec.spec.state.selected.isStale",
+            "equals": true,
+            "scope": "root"
+           }
+          }
+         }
+        }
+       },
+       {
+        "Tabs": {
+         "tabsKeypath": "formaalsspec.spec.state.tabs",
+         "activeTabStateKeypath": "formaalsspec.spec.state.activeTab",
+         "selectionActionKeypath": "formaalsspec.spec.selectTab",
+         "idKeypath": "id",
+         "labelKeypath": "title",
+         "panels": [
+          {
+           "id": "formaal",
+           "content": [
+            {
+             "Tree": {
+              "keypath": "formaalsspec.spec.state.selected.tree",
+              "idKeypath": "nodeID",
+              "parentIDKeypath": "parentID",
+              "levelKeypath": "level",
+              "leadingInsetKeypath": "leadingInset",
+              "hasChildrenKeypath": "hasChildren",
+              "expandedKeypath": "expanded",
+              "selectedIDStateKeypath": "formaalsspec.spec.state.selected.selectedID",
+              "selectionActionKeypath": "formaalsspec.spec.selectPurpose",
+              "expansionActionKeypath": "formaalsspec.spec.expandPurpose",
+              "disclosureModifiers": {
+               "foregroundColor": "#7fb8b5"
+              },
+              "rowSkeleton": {
+               "VStack": [
+                {
+                 "Text": {
+                  "keypath": "label"
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "VStack": {
+              "spacing": 4,
+              "modifiers": {
+               "visibility": {
+                "when": {
+                 "keypath": "formaalsspec.spec.state.selected.hasNode",
+                 "equals": true,
+                 "scope": "root"
+                }
+               }
+              },
+              "elements": [
+               {
+                "Divider": {}
+               },
+               {
+                "Text": {
+                 "keypath": "formaalsspec.spec.state.selected.node.label",
+                 "modifiers": {
+                  "fontStyle": "headline"
+                 }
+                }
+               },
+               {
+                "Text": {
+                 "text": "Mål",
+                 "modifiers": {
+                  "fontStyle": "footnote"
+                 }
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "formaalsspec.spec.state.selected.node.outcome"
+                }
+               },
+               {
+                "Text": {
+                 "text": "Slik sjekkes det",
+                 "modifiers": {
+                  "fontStyle": "footnote"
+                 }
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "formaalsspec.spec.state.selected.node.verifier"
+                }
+               },
+               {
+                "Text": {
+                 "text": "Interesser",
+                 "modifiers": {
+                  "fontStyle": "footnote"
+                 }
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "formaalsspec.spec.state.selected.node.interestText"
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "formaalsspec.spec.state.selected.node.ref",
+                 "modifiers": {
+                  "fontStyle": "footnote"
+                 }
+                }
+               }
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "id": "formaalstre",
+           "content": [
+            {
+             "Text": {
+              "keypath": "formaalsspec.spec.state.selected.interestText",
+              "modifiers": {
+               "fontStyle": "footnote"
+              }
+             }
+            },
+            {
+             "Visualization": {
+              "kind": "graph",
+              "keypath": "formaalsspec.spec.state.selected.graph",
+              "actionKeypath": "formaalsspec.spec.selectPurpose"
+             }
+            }
+           ]
+          },
+          {
+           "id": "leveranser",
+           "content": [
+            {
+             "Visualization": {
+              "kind": "table",
+              "keypath": "formaalsspec.spec.state.selected.s3"
+             }
+            }
+           ]
+          },
+          {
+           "id": "tester",
+           "content": [
+            {
+             "Visualization": {
+              "kind": "table",
+              "keypath": "formaalsspec.spec.state.selected.s5"
+             }
+            }
+           ]
+          },
+          {
+           "id": "avgrensning",
+           "content": [
+            {
+             "Text": {
+              "keypath": "formaalsspec.spec.state.selected.boundary"
+             }
+            },
+            {
+             "Visualization": {
+              "kind": "table",
+              "keypath": "formaalsspec.spec.state.selected.s2"
+             }
+            }
+           ]
+          },
+          {
+           "id": "intensjon",
+           "content": [
+            {
+             "Text": {
+              "keypath": "formaalsspec.spec.state.selected.intent"
+             }
+            },
+            {
+             "Visualization": {
+              "kind": "table",
+              "keypath": "formaalsspec.spec.state.selected.s0"
+             }
+            }
+           ]
+          },
+          {
+           "id": "spoersmaal",
+           "content": [
+            {
+             "Text": {
+              "keypath": "formaalsspec.spec.state.selected.questions"
+             }
+            }
+           ]
+          },
+          {
+           "id": "endringer",
+           "content": [
+            {
+             "Visualization": {
+              "kind": "table",
+              "keypath": "formaalsspec.spec.state.selected.s7"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "Section": {
+         "header": {
+          "Text": {
+           "text": "Din beslutning",
+           "modifiers": {
+            "fontStyle": "title3",
+            "fontWeight": "semibold"
+           }
+          }
+         },
+         "content": [
+          {
+           "Text": {
+            "keypath": "formaalsspec.spec.state.selected.readyText"
+           }
+          },
+          {
+           "VStack": {
+            "spacing": 8,
+            "modifiers": {
+             "visibility": {
+              "when": {
+               "keypath": "formaalsspec.spec.state.selected.gate.canDecide",
+               "equals": true,
+               "scope": "root"
+              }
+             }
+            },
+            "elements": [
+             {
+              "Picker": {
+               "label": "Port",
+               "keypath": "formaalsspec.spec.state.selected.gate.options",
+               "optionLabelKeypath": "label",
+               "selectionValueKeypath": "id",
+               "selectionStateKeypath": "formaalsspec.spec.state.selected.gate.selected",
+               "selectionActionKeypath": "formaalsspec.spec.selectGate",
+               "allowsEmptySelection": false
+              }
+             },
+             {
+              "TextArea": {
+               "placeholder": "Kommentar (valgfri). Vis til et formål med [A2].",
+               "sourceKeypath": "formaalsspec.spec.state.selected.gate.comment",
+               "targetKeypath": "formaalsspec.spec.setDraftComment",
+               "minLines": 3
+              }
+             },
+             {
+              "HStack": {
+               "spacing": 8,
+               "elements": [
+                {
+                 "Button": {
+                  "keypath": "formaalsspec.spec.approve",
+                  "label": "Godta"
+                 }
+                },
+                {
+                 "Button": {
+                  "keypath": "formaalsspec.spec.reject",
+                  "label": "Avvis"
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "Text": {
+            "keypath": "formaalsspec.spec.state.selected.decisionText"
+           }
+          },
+          {
+           "List": {
+            "keypath": "formaalsspec.spec.state.selected.decisions",
+            "flowElementSkeleton": {
+             "VStack": {
+              "elements": [
+               {
+                "Text": {
+                 "keypath": "head",
+                 "modifiers": {
+                  "fontStyle": "headline"
+                 }
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "comment"
+                }
+               },
+               {
+                "Text": {
+                 "keypath": "meta",
+                 "modifiers": {
+                  "fontStyle": "footnote"
+                 }
+                }
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

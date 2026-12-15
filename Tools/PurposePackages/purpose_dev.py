@@ -16,6 +16,16 @@ Kommandoer
   tree TASKDIR [--out PATH] [--gate G] [--title T] [--stdout]
                               FORMAALSSPEC §1 som tree.json (haven.purpose-review.v0) for fanen «Formål» i
                               Developer Workbench (cell:///PurposeReview). Standard: TASKDIR/formaalsside/tree.json.
+  spec TASKDIR [--out PATH]  Hele PDD-en som haven.purpose-spec.v0 (tre, porter, §0–§7, interesser, merknader) for
+                              fanen «Formålsspesifikasjoner». Skriver til stdout med mindre --out er gitt;
+                              skriver aldri i PDD-mappa.
+  spec --measure [ROOT]      Hvor mange FORMAALSSPEC under ROOT (standard Deliverables) som leses, og hvorfor resten feiler.
+  publish --bundle [TASKDIR …] [--out PATH]
+                              Skrivevei A: pakke (haven.purpose-spec-bundle.v0) med mappene, eller alle med en klar port.
+                              Lim inn i fanen «Formålsspesifikasjoner»: `publish --bundle | pbcopy`. Skriver ikke i mappene.
+  decisions --from-file FIL [--dry-run]
+                              Skrivevei A: beslutninger kopiert fra «Beslutninger til Mac-en» føres i beslutninger.jsonl og
+                              STATUS.md. Porten settes bare når sha-en er lik fila nå; avvist lar porten vente.
   treediff TASKDIR EXPORT.json
                               Hva treet i Workbench (tree.json eller review.state) har endret i forhold til §1.
 
@@ -640,6 +650,11 @@ def gates(taskdir):
             ok = (os.path.isdir(ap) and any(f for f in os.listdir(ap) if f != "README.md")) if a["path"].endswith("/") else os.path.exists(ap)
             have.append(f"{'✓' if ok else '✗'} {a['path']}")
         print(f"  {g:7} {status.get(g, 'mangler'):18} artefakter: {', '.join(have) or '(ingen krevd)'}")
+    import purpose_spec
+    last = purpose_spec.last_decision(taskdir)
+    if last:
+        print(f"  siste beslutning i Workbench: {last.get('gate')} {last.get('decision')} {last.get('at')} "
+              f"({'ført inn' if last.get('applied') else 'ikke ført inn'}: {last.get('note')})")
     # Standalone composition logs need no PDD spec. PDD folders still get the
     # strict §1 check, including when their spec is missing.
     errs = validate_taskdir(taskdir, pk) if is_pdd_dir(taskdir) else validate_task_artifacts(taskdir, pk)
@@ -739,6 +754,13 @@ def main(argv):
     ju.add_argument("taskdir"); ju.add_argument("--run"); ju.add_argument("--batch-size", type=int, default=0, help="0 = alle; positivt tall for delrunder")
     tr = sub.add_parser("tree", help="FORMAALSSPEC §1 som tree.json for Developer Workbench")
     tr.add_argument("taskdir"); tr.add_argument("--out"); tr.add_argument("--gate", choices=GATES); tr.add_argument("--title"); tr.add_argument("--stdout", action="store_true")
+    sp = sub.add_parser("spec", help="hele PDD-en som haven.purpose-spec.v0")
+    sp.add_argument("taskdir", nargs="?"); sp.add_argument("--out"); sp.add_argument("--measure", action="store_true")
+    pb = sub.add_parser("publish", help="pakke med spesifikasjoner som limes inn i fanen (skrivevei A)")
+    pb.add_argument("taskdirs", nargs="*"); pb.add_argument("--bundle", action="store_true", required=True)
+    pb.add_argument("--out"); pb.add_argument("--root")
+    dc = sub.add_parser("decisions", help="før beslutninger kopiert fra fanen inn i PDD-mappene (skrivevei A)")
+    dc.add_argument("--from-file", dest="from_file", required=True); dc.add_argument("--root"); dc.add_argument("--dry-run", action="store_true")
     td = sub.add_parser("treediff", help="hva treet i Workbench har endret i forhold til §1")
     td.add_argument("taskdir"); td.add_argument("exported")
     a = ap.parse_args(argv)
@@ -758,6 +780,57 @@ def main(argv):
             if a.cmd == "tree":
                 return purpose_tree.write_tree(a.taskdir, a.out, a.gate, a.title, a.stdout)
             return purpose_tree.diff_command(a.taskdir, a.exported)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            print("FEIL:", exc); return 1
+    if a.cmd == "spec":
+        import purpose_spec
+        try:
+            if a.measure:
+                root = a.taskdir or DELIVERABLES
+                m = purpose_spec.measure(root)
+                print(f"{m['parsed']} av {m['total']} leses ({m['withNotes']} med merknader), {m['failed']} feiler")
+                for pdd, note in m["failures"]:
+                    print(f"  {pdd}: {note}")
+                return 0
+            if not a.taskdir:
+                print("FEIL: oppgi TASKDIR eller --measure"); return 1
+            text = json.dumps(purpose_spec.build(a.taskdir), ensure_ascii=False, indent=1)
+            if a.out:
+                with open(a.out, "w", encoding="utf-8") as fh:
+                    fh.write(text + "\n")
+            else:
+                print(text)
+            return 0
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            print("FEIL:", exc); return 1
+    if a.cmd == "publish":
+        import purpose_spec
+        try:
+            dirs = a.taskdirs or purpose_spec.publishable(a.root or DELIVERABLES)
+            b = purpose_spec.bundle(dirs)
+            text = json.dumps(b, ensure_ascii=False, separators=(",", ":"))
+            if a.out:
+                with open(a.out, "w", encoding="utf-8") as fh:
+                    fh.write(text + "\n")
+            else:
+                print(text)
+            names = ", ".join(s["id"] for s in b["specs"][:8]) + (" …" if len(b["specs"]) > 8 else "")
+            print(f"{len(b['specs'])} spesifikasjoner ({len(text) // 1024} KB): {names}", file=sys.stderr)
+            for name, why in b["skipped"]:
+                print(f"  hoppet over {name}: {why}", file=sys.stderr)
+            return 0
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            print("FEIL:", exc, file=sys.stderr); return 1
+    if a.cmd == "decisions":
+        import purpose_spec
+        try:
+            with open(a.from_file, encoding="utf-8") as fh:
+                export = json.load(fh)
+            report = purpose_spec.apply_decisions(export, a.root or DELIVERABLES, a.dry_run)
+            for pdd, line in report:
+                print(f"{pdd}: {line}")
+            print(f"{len(report)} beslutninger lest{' (prøvekjøring, ingenting skrevet)' if a.dry_run else ''}")
+            return 0
         except (ValueError, OSError, json.JSONDecodeError) as exc:
             print("FEIL:", exc); return 1
     if a.cmd == "judge":

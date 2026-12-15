@@ -1,0 +1,256 @@
+{
+ "formaalsspec": {
+  "spec": {
+   "state": {
+    "showList": false,
+    "showSpec": true,
+    "items": [],
+    "listText": "",
+    "tabs": [
+     {
+      "id": "formaal",
+      "title": "Formål"
+     },
+     {
+      "id": "leveranser",
+      "title": "Det du får se"
+     },
+     {
+      "id": "tester",
+      "title": "Tester"
+     },
+     {
+      "id": "avgrensning",
+      "title": "Avgrensning"
+     },
+     {
+      "id": "intensjon",
+      "title": "Intensjon"
+     },
+     {
+      "id": "spoersmaal",
+      "title": "Spørsmål"
+     },
+     {
+      "id": "endringer",
+      "title": "Endringer"
+     }
+    ],
+    "activeTab": "formaal",
+    "selected": {
+     "isStale": false,
+     "staleText": "",
+     "decisions": [],
+     "decisionText": "Ingen beslutning tatt her ennå.",
+     "title": "Formålsspesifikasjon — sprout lokale modeller og noekkellager",
+     "folder": "CellProtocolDocuments/Deliverables/PDD_sprout-lokale-modeller-og-noekkellager_2026-11-16/FORMAALSSPEC.md",
+     "version": "sha256 d6baded938a2 · endret 2026-11-16 11:17 · revisjon 1",
+     "gatesText": "G1: godkjent 2026-11-16   G1-GUI: ikke relevant   G2: venter   G3: venter",
+     "tree": [],
+     "selectedID": "",
+     "node": {},
+     "warnText": "Fant ingen tabell med kolonnen purposeRef i §1",
+     "hasWarn": true,
+     "intent": "> Når vi setter opp sprout og er i onboardings- eller oppsetts-dialog bør vi i tillegg til å vurdere hvilke scaffolds ssom skal lstes ned og settes opp også spørre om vi skal laste opp lokale modeller som borealis eller finetunet qwen. Da er det viktig at sprout har undersøkt tilgjengelig hardware f.eks om det er tilgang til gpu. Sprout bør forresten se etter secure enclave eller liknende - om det finnes sikre måter å lagre scaffoldadmins nøkkel til lokale vault må vi bruke det.",
+     "boundary": "- Terminaldialog og lokale oppsett, uavhengig av om studenten får en fungerende HAVEN-/Butler-rute. Det veiledede pilotopplegget endres ikke.\n- Modeller kjøres lokalt. Nedlasting fra utgiver må ha et eget valg; import av en eksisterende fil går ikke på nett. Ingen installasjon av drivere, oppgradering av vertsrettigheter, nye tjenester ute på nett eller opplasting av modellfiler.\n- Plattformen til kjøremotoren avgjør: macOS/Metal og Linux-backend må bevises hver for seg. En GPU på Windows-verten etablerer ikke at WSL2 eller en container ser og kan bruke den. Se [Microsofts WSL-dokumentasjon](https://learn.microsoft.com/windows/wsl/tutorials/gpu-compute).\n- Kritisk nøkkelavhengighet: ScaffoldOwnerIdentityStore, signeringskallene i SproutCLI.swift og VaporVaultAnchorSnapshot har i inspisert release bytebaserte kontrakter. Før et nytt lager godtas, må også den faktiske lokale scaffold-/vault-prosessen kunne bruke samme identitet etter omstart. Maskinvarebeskyttelse må ikke omgås med en ekstra ukryptert fil.\n- [Linux TPM2-bundet kryptering](https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html) og [Windows TPM/CNG](https://learn.microsoft.com/en-us/windows/win32/seccertenroll/cng-key-storage-providers) er mulige plattformspor, ikke bevis på tilgjengelighet, algoritmestøtte eller tilgang fra WSL2. Oppdagelse skal ikke åpne eksisterende vault eller be om passord/privilegier.\n- Ingen automatisk rotasjon eller migrering. Eksisterende nøkler håndteres i egen eksplisitt handling med verifisering, gjenoppretting og stoppsignal ved tap av hardware. Dette gir ingen ny tilgangsmyndighet på HAVEN-verten. Maske nøkkelverdier og utelat hardware-serienumre.",
+     "questions": "- Arbeidsantakelse: «laste opp lokale modeller» betyr hente vekter til maskinen eller importere eksisterende lokal fil/tjeneste. Dersom det betyr overføring til en annen maskin, er det en annen dataflyt som krever egen formålsavgrensning.\n- Velg aktuell finjustert Qwen fra katalog eller eksakt modell-ID når den er kjent; tilby Borealis som første verifiserbare kandidat. Ingen modell antas forhåndsgodkjent eller «kompetent» for studentens forskningsspørsmål.\n- Forslag til sikker standard: uten verifisert beskyttelse kan brukeren fortsette vanlig oppsett, men ikke opprette en ny ScaffoldAdmin via denne dialogen. Et eventuelt alternativ uten maskinvare må eksplisitt vurderes; ingen automatisk programvarefallback.",
+     "questionsTable": {
+      "columns": [],
+      "rows": []
+     },
+     "hasQuestionsTable": false,
+     "counts": "0 formål · 4 leveranser i §3 · 5 tester i §5",
+     "s0": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Forutsetning"
+       },
+       {
+        "key": "c1",
+        "label": "Audit"
+       },
+       {
+        "key": "c2",
+        "label": "Kilde og avgrensning"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "Sprout har et sted å tilbudssette modeller",
+        "c1": "retrieved",
+        "c2": "Sprout v0.4.1 (17b77701) har gjenopptakbar terminaldialog og separat, signert scaffold-katalog. Ingen lokal modellinstaller er påvist i de leste inngangene."
+       },
+       {
+        "id": "r1",
+        "c0": "Sprout kan i dag fortelle hvilken GPU modellen kan bruke",
+        "c1": "contradicted",
+        "c2": "sprout/Packages/SproutCore/Sources/SproutCore/SproutDoctor.swift på same release inneholder plattform, arkitektur, runtime og en flyktig Ed25519-test. Ingen GPU-, minne-, disk- eller nøkkellagerkontroll. Lokal lesende systemrapport på Macen viste Apple M5 / 10 GPU-kjerner; det er ikke en målt modellkjøring."
+       },
+       {
+        "id": "r2",
+        "c0": "Nåværende ScaffoldAdmin-nøkkel kan flyttes inn i Secure Enclave",
+        "c1": "contradicted",
+        "c2": "V0.4.1 ScaffoldOwnerIdentityStore.swift skriver en Ed25519-seed gjennom LocalKeyStore.swift (0600) og har signerende kall som leser seed-bytes. [Apple](https://developer.apple.com/documentation/Security/protecting-keys-with-the-secure-enclave?changes=latest_minor) dokumenterer NIST P-256 og at eksisterende nøkler ikke kan importeres."
+       },
+       {
+        "id": "r3",
+        "c0": "Borealis er en konkret kandidat",
+        "c1": "retrieved",
+        "c2": "[NbAiLabs Borealis 4B GGUF](https://huggingface.co/NbAiLab/borealis-4b-instruct-preview-gguf) er en preview med Q4_K_M som ett valg. HAVENs CellScaffold/Documentation/PromptPurposeLab/README.md viser tidligere bruk. Filstørrelse er ikke minnekrav eller test av denne maskinen."
+       },
+       {
+        "id": "r4",
+        "c0": "Den finjusterte Qwen-varianten er identifisert og tilgjengelig",
+        "c1": "unavailable",
+        "c2": "Lokale kilder nevner flere forskjellige Qwen-varianter. Ingen entydig modell-ID, versjon, tilgang eller adapter/basekombinasjon er etablert for denne bestillingen."
+       }
+      ]
+     },
+     "s2": {
+      "columns": [],
+      "rows": []
+     },
+     "s3": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Leveranse"
+       },
+       {
+        "key": "c1",
+        "label": "Hvor"
+       },
+       {
+        "key": "c2",
+        "label": "Ventet utfall"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "Kort maskinsjekk",
+        "c1": "sprout doctor og oppsettsdialogen",
+        "c2": "«GPU oppdaget, modellmotoren kan bruke den», «GPU finnes, men er ikke tilgjengelig her», «CPU» eller «ikke verifisert», med grunn. JSON-kontrakten må forbli brukbar for eksisterende klienter."
+       },
+       {
+        "id": "r1",
+        "c0": "Valgfri modelldialog ved scaffold-valget",
+        "c1": "Terminal",
+        "c2": "Eksempel: «Vil du bruke en lokal språkmodell? 1. Bruk en du har. 2. Last ned en som passer. 3. Senere.» Forhåndsvis modell og krav; stopp ved for lite disk/minne, ukjent kilde eller manglende støtte. Brukeren kan fullføre uten modell."
+       },
+       {
+        "id": "r2",
+        "c0": "Kvittering for lokal modell",
+        "c1": "Terminal",
+        "c2": "Vis hva som ble hentet eller gjenbrukt, valgt kjøremotor og om en faktisk syntetisk forespørsel fikk svar. Hent/installer ikke et vilkårlig lavnivåprogram fra modellmetadata."
+       },
+       {
+        "id": "r3",
+        "c0": "Status for nøkkellagring",
+        "c1": "Bare lokalt ScaffoldAdmin-oppsett",
+        "c2": "«Vault beskyttet av maskinvaren; Ed25519-identiteten er uendret», eller presis blokkering. «Signerer i maskinvare» brukes bare dersom Ed25519-signering faktisk er ikke-eksporterbar og skjer der."
+       }
+      ]
+     },
+     "s5": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "testRef"
+       },
+       {
+        "key": "c1",
+        "label": "Formål"
+       },
+       {
+        "key": "c2",
+        "label": "Hvordan"
+       },
+       {
+        "key": "c3",
+        "label": "Evidens"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "test.build",
+        "c1": "purpose://quality.build-and-regression",
+        "c2": "Prosjektets byggkommando (xcodebuild / swift build / pytest) — angis i PLAN.md.",
+        "c3": "TESTRESULT.md#build"
+       },
+       {
+        "id": "r1",
+        "c0": "test.regression",
+        "c1": "purpose://quality.build-and-regression",
+        "c2": "Prosjektets testkommando; sammenlign antall tester før/etter.",
+        "c3": "TESTRESULT.md#regression"
+       },
+       {
+        "id": "r2",
+        "c0": "test.docs-updated",
+        "c1": "purpose://quality.docs-in-same-change",
+        "c2": "Les diff; kryss av i ACCEPT.md.",
+        "c3": "ACCEPT.md#docs"
+       },
+       {
+        "id": "r3",
+        "c0": "test.status-current",
+        "c1": "purpose://quality.work-is-visible",
+        "c2": "Sammenlign STATUS.md med filene i mappen.",
+        "c3": "ACCEPT.md#status"
+       },
+       {
+        "id": "r4",
+        "c0": "test.handoff.dry-run",
+        "c1": "purpose://handoff.runnable-without-guessing",
+        "c2": "./<skript>.sh (uten --go)",
+        "c3": "TESTRESULT.md#dry-run"
+       }
+      ]
+     },
+     "s7": {
+      "columns": [
+       {
+        "key": "c0",
+        "label": "Iterasjon"
+       },
+       {
+        "key": "c1",
+        "label": "Dato"
+       },
+       {
+        "key": "c2",
+        "label": "Endring"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "c0": "1",
+        "c1": "2026-11-16",
+        "c2": "Kildekontroll av v0.4.1, avgrensning mot eksisterende PDD-er og fem testbare utfall. G1 venter."
+       }
+      ]
+     },
+     "hasNode": false,
+     "readyText": "G2 er klar for deg. Den gjelder PLAN.md.",
+     "gate": {
+      "options": [
+       {
+        "id": "G2",
+        "label": "G2 · PLAN.md"
+       }
+      ],
+      "selected": "G2",
+      "doc": "G2 er klar for deg. Den gjelder PLAN.md.",
+      "comment": "",
+      "canDecide": true
+     }
+    }
+   }
+  }
+ }
+}

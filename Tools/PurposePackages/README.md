@@ -216,3 +216,46 @@ reproduserbare målinger er beskrevet i
 `purpose_judgments.py`-validatoren støtter bare delmengden dette schemaet bruker,
 pluss kontroll av referanser, duplikater og rekkefølge for `repeatOf`.
 Ta med begge filene hvis `judge` skal kjøres fra en kopi av verktøymappen.
+
+## Hele spesifikasjonen til Developer Workbench (`spec`)
+
+`purpose_dev.py spec TASKDIR [--out PATH]` gjør en PDD om til `haven.purpose-spec.v0`. Det er dataene fanen
+«Formålsspesifikasjoner» i Developer Workbench viser (PDD `PDD_formaalsspec-i-workbench_2026-11-19`). Resultatet har:
+- treet fra `purpose_tree.py`, altså det samme som `tree` gir;
+- portene fra STATUS.md, og hvilken port som er klar. Det er den første som venter, og bare når dokumentet den gjelder finnes;
+- §0, §2, §3, §5, §6 og §7 som tabeller og tekst;
+- filas sha256;
+- interessene, både egne og arvede langs ankeret i `Book/haven_purpose_knowledge_base_v0.json`;
+- merknader om alt som ikke kunne leses.
+
+En fil som ikke kan leses, gir `tree: null` og en merknad. Utdata går til stdout, og verktøyet skriver aldri i PDD-mappa.
+
+`purpose_dev.py spec --measure [ROOT]` teller hvor mange FORMAALSSPEC som leses, og skriver hvorfor resten feiler.
+
+Når §1 mangler Forelder-kolonne, plasseres koder som `A1` og `A1a` under `A`, og `A` og `B` under roten (`_code_parent` i `purpose_tree.py`).
+Tester: `tests/test_purpose_spec.py`.
+
+### Skrivevei A: publisere og hente beslutninger (`publish`, `decisions`)
+
+Ingen verktøy på Mac-en kan i dag skrive til eierens `PurposeReview` på staging eller prod. Derfor går veien
+gjennom eieren (Kjetil 2026-12-13: «A så B»; B er delegert agenttilgang, en senere skive):
+
+```bash
+python3 Tools/PurposePackages/purpose_dev.py publish --bundle | pbcopy
+```
+
+Pakken (`haven.purpose-spec-bundle.v0`) har alle PDD-mapper med en port som er klar nå, eller mappene du nevner.
+Åpne Developer Workbench, velg fanen «formålsspesifikasjoner» (rett til venstre for «hjelper»), lim pakken inn i tekstfeltet under «Legg inn fra Mac-en» (under lista) og trykk «Legg inn». Ny sha gir ny revisjon.
+`sha256` dekker FORMAALSSPEC.md og dokumentet den klare porten gjelder.
+
+Beslutningene: trykk «Til lista», kopier teksten under «Beslutninger til Mac-en» til en fil:
+
+```bash
+python3 Tools/PurposePackages/purpose_dev.py decisions --from-file beslutninger.json --dry-run
+python3 Tools/PurposePackages/purpose_dev.py decisions --from-file beslutninger.json
+```
+
+Hver beslutning føres i `<PDD>/beslutninger.jsonl` (én gang per id). Godkjent setter porten i STATUS.md bare når den
+fortsatt venter og sha-en er lik fila nå. Avvist lar porten vente og fører kommentaren i loggen.
+`purpose_dev.py gates <mappe>` viser siste beslutning.
+
