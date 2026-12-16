@@ -1,0 +1,130 @@
+{
+  "schema": "haven.cell-contract.v1",
+  "cell": "ParticipantRegister",
+  "endpoint": "cell:///ParticipantRegister",
+  "status": "planned (G2), not implemented",
+  "owner": "kjetil2 (scaffold admin for prosjektet)",
+  "storage": "kjetil2 entity: relations.records.<relationID> (EntityRelationRecordV1)",
+  "keypaths": [
+    {
+      "keypath": "import.file",
+      "operation": "set",
+      "requester": "owner",
+      "description": "Last opp csv/xlsx; leses i minnet, lagres ikke",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.register.import",
+      "payload": {
+        "filename": "string",
+        "contentType": "string",
+        "bytes": "base64 ≤ 5 MB"
+      },
+      "returns": {
+        "columns": "[string]",
+        "rows": "int"
+      }
+    },
+    {
+      "keypath": "import.mapping",
+      "operation": "set",
+      "requester": "owner",
+      "description": "Tilordne kolonner til navn, e-post, rolle, gruppe; resten forkastes",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.register.import",
+      "payload": {
+        "name": "col",
+        "email": "col",
+        "role": "col?",
+        "group": "col?"
+      },
+      "returns": {}
+    },
+    {
+      "keypath": "import.preview",
+      "operation": "get",
+      "requester": "owner",
+      "description": "Antall nye/like/feil og første rader",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.register.import",
+      "payload": {},
+      "returns": {
+        "new": "int",
+        "duplicate": "int",
+        "error": "int",
+        "rows": "[row]",
+        "errors": "[{row,problem}]"
+      }
+    },
+    {
+      "keypath": "import.confirm",
+      "operation": "set",
+      "requester": "owner",
+      "description": "Skriv gyldige rader som relasjonsposter med felles batchID",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.register",
+      "payload": {},
+      "returns": {
+        "batchID": "string",
+        "written": "int"
+      }
+    },
+    {
+      "keypath": "register.people",
+      "operation": "get",
+      "requester": "owner",
+      "description": "Liste med status",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.invite",
+      "payload": {
+        "filter": "all|notInvited|invited|joined|never"
+      },
+      "returns": {}
+    },
+    {
+      "keypath": "register.invite",
+      "operation": "set",
+      "requester": "owner",
+      "description": "Lag personlige lenker for valgte",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.invite",
+      "payload": {
+        "relationIDs": "[string]",
+        "lifetimeDays": "1…30"
+      },
+      "returns": {
+        "links": "[{relationID,url,expiresAt}]"
+      }
+    },
+    {
+      "keypath": "register.deletePerson",
+      "operation": "set",
+      "requester": "owner or the person (never)",
+      "description": "Slett én post og dens logg",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.register.privacy",
+      "payload": {
+        "relationID": "string"
+      },
+      "returns": {}
+    },
+    {
+      "keypath": "register.deleteImport",
+      "operation": "set",
+      "requester": "owner",
+      "description": "Slett alle poster med batchID",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.register.privacy",
+      "payload": {
+        "batchID": "string"
+      },
+      "returns": {}
+    },
+    {
+      "keypath": "register.log",
+      "operation": "get",
+      "requester": "owner",
+      "description": "Logg for én deltaker (type, tid, sted)",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.log",
+      "payload": {
+        "relationID": "string"
+      },
+      "returns": {}
+    }
+  ],
+  "negative": [
+    "annen identitet enn eier får denied på alle nøkkelstier",
+    "ukjent formål purpose://prompt.unknown avvises",
+    "register.invite for en e-posthash i sperrelista avvises"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "haven.cell-contract.v1",
+  "cell": "ProjectRoom",
+  "endpoint": "cell:///ProjectRoom",
+  "status": "planned (G2), not implemented",
+  "instance": "én per prosjekt eller kull (bokprosjekt, masterkull 2027 …)",
+  "keypaths": [
+    {
+      "keypath": "members.add",
+      "operation": "set",
+      "requester": "invitasjonsflyten (akseptert invitasjon)",
+      "description": "Legg til medlem og koble relasjonspost til identitet",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.invite.join",
+      "payload": {
+        "invitationID": "string"
+      },
+      "returns": {}
+    },
+    {
+      "keypath": "room.tools",
+      "operation": "get",
+      "requester": "member",
+      "description": "De tre veiene inn med metadata",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.room",
+      "payload": {},
+      "returns": {}
+    },
+    {
+      "keypath": "room.open",
+      "operation": "set",
+      "requester": "member",
+      "description": "Åpne verktøy med rommets kontekst",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.room",
+      "payload": {
+        "tool": "analysis|writing|chat"
+      },
+      "returns": {
+        "cell": "cell:///…",
+        "context": {
+          "projectRoomID": "string"
+        }
+      }
+    },
+    {
+      "keypath": "chat.groups",
+      "operation": "get",
+      "requester": "member",
+      "description": "Grupper medlemmet er med i",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.room.chat",
+      "payload": {},
+      "returns": {}
+    },
+    {
+      "keypath": "chat.newGroup",
+      "operation": "set",
+      "requester": "member",
+      "description": "Lag gruppe med valgte medlemmer",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.room.chat",
+      "payload": {
+        "name": "string",
+        "memberIDs": "[string]"
+      },
+      "returns": {}
+    },
+    {
+      "keypath": "log.mine",
+      "operation": "get",
+      "requester": "member",
+      "description": "Egen logg",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.log",
+      "payload": {},
+      "returns": {}
+    },
+    {
+      "keypath": "quota.state",
+      "operation": "get",
+      "requester": "member",
+      "description": "Kjøringer igjen denne måneden",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.model-access",
+      "payload": {},
+      "returns": {
+        "used": "int",
+        "limit": 10
+      }
+    },
+    {
+      "keypath": "quota.consume",
+      "operation": "set",
+      "requester": "verktøy i rommet på vegne av medlem",
+      "description": "Trekk én kjøring før AIGateway-kall",
+      "purposeRef": "purpose://bokprosjekt-deltakercelle.model-access",
+      "payload": {},
+      "returns": {
+        "ok": "bool",
+        "remaining": "int"
+      }
+    }
+  ],
+  "flows": [
+    {
+      "topic": "projectroom.activity",
+      "fields": [
+        "memberID",
+        "type",
+        "at",
+        "ref"
+      ],
+      "content": "aldri meldings- eller dokumentinnhold"
+    }
+  ],
+  "negative": [
+    "ikke-medlem får denied på room.*, chat.*, log.mine",
+    "medlem får ikke andres logg",
+    "quota.consume nr. 11 i samme måned gir ok=false"
+  ]
+}
