@@ -1,0 +1,27 @@
+{
+  "cell": "cell:///ArendalsukaMatching",
+  "keypath": "state",
+  "dato": "2026-12-16",
+  "kode": {"CellScaffold": "40f2add5bcc0f12a2e9d84f6b43751bf92aa6f95", "CellProtocol": "5dbaef1ec4be00485900b8493615b59d3656ca2e"},
+  "status": "Skrevet på grener. Ikke på staging eller i prod.",
+  "tilgang": "Uendret. Bare programmet som den som spør har lov til å lese (participantProgramCatalog). Et treff gir ingen tilgang.",
+  "nye_felter": {
+    "sessionMatchStatus": {"type": "string", "verdier": ["matched", "noInterests", "noMatch", "incomplete", "programUnavailable"]},
+    "sessionMatchMessage": {"type": "string", "regel": "Tom bare når status er matched"},
+    "showsSessionMatchMessage": {"type": "bool", "regel": "false bare når status er matched"}
+  },
+  "recommendedSessions": {
+    "antall": "høyst 12, best først. Ved likhet avgjør møtets id",
+    "felter_beholdt": ["sessionId", "title", "reason", "reasons", "score", "isEventSeriesMatch"],
+    "endret": "score er nå summen per interesse (0 til 1 for hver). reasons sier hvilken lagret interesse som traff, og hvor. Før stod temaet alene."
+  },
+  "vekter": {"tema": 0.6, "tittel": 0.6, "stikkord": 0.4, "beskrivelse": 0.3},
+  "regel": "Per interesse: 1 - produktet av (1 - vekt) for feltene som traff. Summeres over interessene.",
+  "brukes_ikke": ["searchText", "purposeRefs", "interests uten forstavelsen tag=tag=", "tag=tag=norsk", "tag=tag=engelsk"],
+  "uendret": ["recommendedParticipants", "selectedParticipant", "myInterests", "myPurpose", "isMatchingConsentGranted", "isDirectoryVisible"],
+  "fixtures": [
+    {"interesser": ["KI"], "moete": {"tema": ["KI i offentlig sektor"], "tittel": "Framtidens kommune"}, "score": 0.6, "grunn": "Du har lagret «KI». Møtet har temaet «KI i offentlig sektor»."},
+    {"interesser": ["KI"], "moete": {"tittel": "KI i skolen"}, "score": 0.6, "grunn": "Du har lagret «KI». Ordet står i tittelen."},
+    {"interesser": ["seglstamper"], "status": "noMatch", "melding": "Ingen arrangementer passer interessene du har lagret. Prøv andre ord i Butler-samtalen, for eksempel et videre tema."}
+  ]
+}
