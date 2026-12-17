@@ -107,11 +107,11 @@ Hva dette IKKE er:
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| Ankomst: portalen fra huset og plattformen sett fra porten | bilde (Blender-render) | `images/` | `images/ankomst-v1.png` | nei |
-| Plattformen med ornamentet nær (rekkverk og gulvmønster) | bilde | `images/` | `images/ornament-v1.png` | nei |
-| Hologrammet med cellegrafen, klynger, tråder og lyspakker | bilde | `images/` | `images/hologram-v1.png` | nei |
-| Celleflaten åpen etter pek, to roller side om side | bilde | `images/` | `images/celleflate-v1.png` | nei |
-| Kontrollpanelet med Book 23 som formålstre | bilde | `images/` | `images/book23-v1.png` | nei |
+| Ankomst: portalen fra huset og plattformen sett fra porten | bilde (Blender-render) | `images/` | `images/ankomst-v1.png` | ja 2026-12-17 (G1-GUI) |
+| Plattformen med ornamentet nær (rekkverk og gulvmønster) | bilde | `images/` | `images/ornament-v1.png` | ja 2026-12-17 (G1-GUI) |
+| Hologrammet med cellegrafen, klynger, tråder og lyspakker | bilde | `images/` | `images/hologram-v1.png` | ja 2026-12-17 (G1-GUI) |
+| Celleflaten åpen etter pek, to roller side om side | bilde | `images/` | `images/celleflate-v1.png` | ja 2026-12-17 (G1-GUI) |
+| Kontrollpanelet med Book 23 som formålstre | bilde | `images/` | `images/book23-v1.png` | ja 2026-12-17 (G1-GUI) |
 | Rommet kjørende fra husets dør på en Mac | kjørende flate | bibliotekarens domene (etter G2) | — | nei |
 | Talemåling: tre kandidater på norsk | testutdata | `/Volumes/Backup/Model testing/hologramrom/` | — | nei |
 | HAVEN-skill for Blender i Claude og Codex | fil | `CellScaffold/.claude/skills/haven-3d-blender/` | — | nei |

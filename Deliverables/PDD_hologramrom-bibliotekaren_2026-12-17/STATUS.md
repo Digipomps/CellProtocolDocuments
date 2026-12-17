@@ -6,7 +6,7 @@
 ## Porter
 - G1: godkjent 2026-12-17 (Kjetil 18:30Z: «G1 og G1-GUI godkjent.»)
 - G1-GUI: godkjent 2026-12-17, bilder v1 (samme melding; ønsker til neste bildeversjon står i FORMAALSSPEC iterasjon 4)
-- G2: venter        (plan godkjent; arbeidspakker 1:1 mot bladformål)
+- G2: spurt 2026-12-17 (PLAN.md)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
