@@ -1,0 +1,15 @@
+{
+  "schema": "haven.agent.correspondence-feed-status.v1",
+  "states": {
+    "listening": {"since": "ISO-8601"},
+    "serverRestarting": {"since": "ISO-8601", "expectedUpBy": "ISO-8601"},
+    "disconnected": {"reason": "tekst", "since": "ISO-8601"}
+  },
+  "rules": [
+    "serverRestarting gir ingen utfallssak i /challenges før expectedUpBy er passert",
+    "ved expectedUpBy uten oppkomst: disconnected med grunn «tjeneren meldte omstart HH:MM, ikke oppe igjen», og utfallssaken som i dag",
+    "én engangsfrist til expectedUpBy; fjernes ved oppkomst",
+    "menyens statuslinje: «Post: tjeneren oppdateres (fra HH:MM, ventet oppe HH:MM)» / «Post: tjeneren meldte omstart HH:MM, ikke oppe igjen kl. HH:MM»"
+  ],
+  "reconnectDelaysSeconds": {"serverRestarting": [1, 2, 4, 8, 15], "serverRestartingCap": 15, "other": [10, 30, 60, 120, 300], "otherCap": 300}
+}

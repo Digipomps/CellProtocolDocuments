@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — korrespondanse oppe under deploy
 
-Oppgavemappe: `PDD_korrespondanse-oppe-under-deploy_2026-12-17` · Opprettet 2026-12-17 · Iterasjon 0 (ikke godkjent)
+Oppgavemappe: `PDD_korrespondanse-oppe-under-deploy_2026-12-17` · Opprettet 2026-12-17 · Iterasjon 1 (G1 og G1-GUI godkjent 2026-12-17)
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -48,10 +48,11 @@ Funn om koden (ikke premiss): i dag kan verken tjeneren si «jeg starter på nyt
 | purpose://korrespondanse-oppe-under-deploy.server-announces-restart | Tjeneren sier fra før den stopper | purpose://korrespondanse-oppe-under-deploy.root | service | correspondence | Før containeren stoppes lukker CellScaffold hver broforbindelse med lukkekode 1012 (Service Restart) og en grunn med forventet nedetid. Signal: klienten mottar 1012 + `serverRestarting` + `expectedSeconds`. | test.server.close-reason | candidate |
 | purpose://korrespondanse-oppe-under-deploy.client-forwards-reason | Klienten gir grunnen videre til agenten | purpose://korrespondanse-oppe-under-deploy.server-announces-restart | service | correspondence | Korrespondanseklienten sender `connectionState: disconnected` med `reason: serverRestarting` og `expectedSeconds` når broen lukkes slik. Signal: notifikasjonen i klientens utdata. | test.client.forwards-reason | candidate |
 | purpose://korrespondanse-oppe-under-deploy.agent-shows-restart | Agenten og menyen viser «tjeneren oppdateres», ikke en feil | purpose://korrespondanse-oppe-under-deploy.server-announces-restart | service | correspondence | Agenten setter status «tjeneren oppdateres (fra kl. …)» og lager ingen utfallssak før den varslede nedetiden er overskredet; da kommer «Får ikke lest correspondence» som før. Én engangsfrist til den tiden, ingen gjentakende tidtaker. Signal: menybildet i §3 og ingen sak i `/challenges` under en utsetting. | test.agent.restart-status, test.gui.parity | candidate |
-| purpose://korrespondanse-oppe-under-deploy.resubscribe-when-up | Agenten er oppe igjen når tjenesten er oppe | purpose://korrespondanse-oppe-under-deploy.root | service | correspondence | Mens forbindelsen er nede prøver klienten å koble til med økende ventetid og lavt tak (unntaket 19.11); når forbindelsen er oppe, abonnerer agenten med en gang. Ingen trapp til 1800 s. Signal: ≤ 10 s fra READY_OK til «listening again». | test.agent.resubscribe-latency | candidate |
+| purpose://korrespondanse-oppe-under-deploy.resubscribe-when-up | Agenten er oppe igjen når tjenesten er oppe | purpose://korrespondanse-oppe-under-deploy.root | service | correspondence | Mens forbindelsen er nede prøver klienten å koble til med økende ventetid: 1, 2, 4, 8, 15 s under varslet omstart, ellers økende til høyst 300 s (Kjetil 17.12; unntaket 19.11); når forbindelsen er oppe, abonnerer agenten med en gang. Ingen trapp til 1800 s. Signal: ≤ 10 s fra READY_OK til «listening again». | test.agent.resubscribe-latency | candidate |
 | purpose://korrespondanse-oppe-under-deploy.one-fetch-after-reconnect | Én innboks-henting etter oppkomst | purpose://korrespondanse-oppe-under-deploy.root | service | correspondence | Etter oppkomst hentes lista én gang per relasjon; samtidige lesere venter på den samme hentingen. Signal: 5 signerte `list_inbox` (én per relasjon) og 0 `signingRateLimited` rundt et fall. | test.agent.single-fetch | candidate |
 | purpose://korrespondanse-oppe-under-deploy.relay-cleanup | Relayer for avsluttede økter forsvinner ved en hendelse | purpose://korrespondanse-oppe-under-deploy.root | service | correspondence | En relay som tilhører en økt som er ferdig, lukkes eller avvises uten tidtaker. Signal: antall relayer = antall levende assistentøkter (± de som ikke har avsluttet). | test.relay.cleanup | candidate |
 | purpose://korrespondanse-oppe-under-deploy.relay-cleanup.event-found | Det finnes en pålitelig hendelse for «økta er ferdig» | purpose://korrespondanse-oppe-under-deploy.relay-cleanup | service | correspondence | Målt, ikke antatt: hvilken hendelse (stdin-EOF, foreldre-exit, øktslutt fra Codex/Claude, agentens egen tilkoblingsliste) som faktisk kommer når en Codex- eller Claude-økt avsluttes. Signal: måletabell med Codex app-server og Claude.app. | test.relay.event-measured | candidate |
+| purpose://korrespondanse-oppe-under-deploy.relay-cleanup.report-if-no-event | Uten pålitelig hendelse: grundig logg og notis i arbeidsbenken | purpose://korrespondanse-oppe-under-deploy.relay-cleanup | service | correspondence | Finnes ingen pålitelig hendelse for en vertstype, logger agenten hver relay den ikke kan rydde (pid, forelder, starttid, siste kall) og legger én notis til Kjetil i arbeidsbenken per vertstype, ikke én per relay. Signal: notisen i arbeidsbenken og loggeinnslagene. | test.relay.notice | candidate |
 | purpose://korrespondanse-oppe-under-deploy.no-wakeups-without-event | Ingen oppvåkninger uten hendelse | purpose://korrespondanse-oppe-under-deploy.root | service | correspondence | Koden som venter (på tjeneren, på fristen, på relayer) våkner bare av en hendelse eller én kjent frist. Signal: 0 oppvåkninger når ingenting skjer; diff-sjekken uten polling-treff. | test.no-polling.wakeups, test.no-polling.diff | candidate |
 
 Regler: velg fra Book 23 og pakkene først; nye noder får `purpose://<slug>.<navn>` med status candidate (statusen står i kolonnen, aldri i navnet; Book/haven_purpose_notation_v1.json) og navngis her, aldri av en modell.
@@ -285,6 +286,7 @@ Hva dette IKKE er:
 | test.agent.single-fetch | purpose://korrespondanse-oppe-under-deploy.one-fetch-after-reconnect | Agenttest: 10 samtidige `inbox()` rett etter oppkomst → 5 `list_inbox` (én per relasjon), 0 `signingRateLimited`. | TESTRESULT.md#agent | venter |
 | test.relay.event-measured | purpose://korrespondanse-oppe-under-deploy.relay-cleanup.event-found | Måling på Mac-en: start og avslutt en Codex-tråd og en Claude Code-økt; logg hvilke hendelser relayen og agenten ser (stdin-EOF, foreldre-exit, TCP-lukking). | evidence/relay-hendelser.md | venter |
 | test.relay.cleanup | purpose://korrespondanse-oppe-under-deploy.relay-cleanup | Etter målingen: test med valgt hendelse; antall relayer før/etter avsluttet økt. | TESTRESULT.md#relay | venter |
+| test.relay.notice | purpose://korrespondanse-oppe-under-deploy.relay-cleanup.report-if-no-event | Agenttest: relay med forelder uten kjent hendelse → ett loggeinnslag per relay med pid/forelder/starttid/siste kall, og nøyaktig én notis i arbeidsbenken per vertstype; ny relay av samme type gir ingen ny notis. | TESTRESULT.md#relay | venter |
 | test.no-polling.wakeups | purpose://korrespondanse-oppe-under-deploy.no-wakeups-without-event | Agenttest: kilde som lytter (eller venter på varslet frist) i 10 min uten hendelser teller oppvåkninger i ventekoden: forventet 0 (fristen teller som 1 når den passerer). | TESTRESULT.md#polling | venter |
 | test.no-polling.diff | purpose://korrespondanse-oppe-under-deploy.no-wakeups-without-event | `git diff | grep -nE 'sleep|Task\.sleep|Timer|asyncAfter|StartInterval|setInterval|repeats: *true'` på alle berørte repoer; hvert treff begrunnet som engangsfrist eller backoff mens nede. | TESTRESULT.md#polling | venter |
 | test.build | purpose://quality.build-and-regression | `swift build --build-tests` for HavenAgentD og CellScaffold på /Volumes/HavenBygg. | TESTRESULT.md#build | venter |
@@ -294,12 +296,14 @@ Hva dette IKKE er:
 | test.gui.reference-image-exists | purpose://gui.expectation-agreed-before-build | purpose_dev.py validate sjekker images/ mot §3. | images/ | venter |
 | test.gui.parity | purpose://gui.parity-with-approved-image | Skjermbilde av den installerte menyen under e2e-testen ved siden av godkjent bilde. | ACCEPT.md#parity | venter |
 
-## 6. Åpne spørsmål til Kjetil
+## 6. Åpne spørsmål til Kjetil — besvart 2026-12-17 10:40:22Z
 
-1. **Hvilken korrespondanseklient er kanon?** Den installerte (21.11, linjen rundt HavenAgentD `f94e0e3`) kan si `channelExpired`; klienten på `main` (`Sources/HavenCorrespondenceMCP`) har ikke `connectionState`. Anbefaling: bygg på den installerte linjen og land den på `main` i samme leveranse.
-2. **Tak på ventetiden mens tjeneren er nede.** Anbefaling: 1, 2, 4, 8, 15 s og deretter 15 s så lenge en varslet omstart pågår; uten varsel 10, 30, 60 s og tak 300 s (ikke 1800 s). Det er backoff mens forbindelsen er nede, og den stopper når den er oppe (unntaket 19.11).
-3. **Fornyelsen hvert 5. minutt** (60 signerte kall i timen for fem relasjoner) står utenfor denne PDD-en. Vil du ha den som egen sak?
-4. **Relay-rydding hvis ingen pålitelig hendelse finnes:** skal agenten da avvise nye kall fra en relay hvis forelder er en kjent «langlevende vert» (Codex app-server, Claude.app) og la den ligge, eller skal saken stoppe der og meldes til Codex/Anthropic? Avgjøres etter målingen i `relay-cleanup.event-found`.
+Kjetil: «G1 ja G1-GUI ja. 1. den siste - få alt inn i main. 2.   15s eller høyst 300s 3. ja 4. logge det grundig og gi meg en notis i arbeidsbenken.»
+
+1. **Klient:** den installerte linjen (rundt HavenAgentD `f94e0e3`) er kanon, og alt skal inn i `main` (klient, agent, relay). PLAN.md har landing på `main` som egen arbeidspakke.
+2. **Tak:** under varslet omstart 1, 2, 4, 8, 15 s og deretter 15 s; uten varsel økende til høyst 300 s. Gjelder bare mens forbindelsen er nede.
+3. **Fornyelsen hvert 5. minutt:** ja, egen sak (registrert i hd, se STATUS.md «Oppfølging»).
+4. **Relayer uten pålitelig hendelse:** logg det grundig og gi Kjetil en notis i arbeidsbenken. Lagt inn som eget blad `relay-cleanup.report-if-no-event` i §1 og test i §5.
 
 ## 7. Revisjonslogg
 
@@ -307,3 +311,4 @@ Hva dette IKKE er:
 |---|---|---|---|
 | 0 | 2026-12-17 | Opprettet | Losen |
 | 1 | 2026-12-17 | §0–§3, §5–§6 skrevet fra rotårsaksmålingen; tre G1-GUI-bilder | Claude (Mac) |
+| 2 | 2026-12-17 | G1 og G1-GUI godkjent; svar på §6 ført inn, nytt blad relay-cleanup.report-if-no-event, tak i resubscribe-when-up presisert | Claude (Mac) |
