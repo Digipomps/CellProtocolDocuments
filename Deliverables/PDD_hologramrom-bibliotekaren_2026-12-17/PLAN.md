@@ -1,6 +1,6 @@
 # PLAN — hologramrommet hos Bibliotekaren
 
-G1 og G1-GUI godkjent 2026-12-17 18:30Z. Denne planen ber om G2.
+G1 og G1-GUI godkjent 2026-12-17 18:30Z. G2 godkjent 19:52Z, med ja til utlegging og testparet hos Deploy for rotprøven.
 
 ## Dette skal du gjøre
 
@@ -30,7 +30,7 @@ Rommet er en statisk three.js-side (som Rådssalen og Council-filmen). Ingen Swi
 |---|---|---|---|---|---|
 | AP1 | verktoy | Egen skill `haven-3d-blender`: hodeløs Blender med skript vi har lest, skjermbilde av visning, scene-info, bake av teksturer til nett (glTF/KTX2), formålsmatching for valg av modell og materiale. Ideer fra blender-mcp, ikke koden. Lisensgjennomgang av /Volumes/Backup/3DPrint/Modeller | Claude (Codex leser skillen) | test.verktoy.skills-begge, test.verktoy.modell-lisens | skill i Claude og Codex, lisenstabell |
 | AP2 | data | Datafil v2 i form med CellAccessGraphContract pluss tjener/kontainer/tjeneste og absorb/attach, og en hendelsesrekke (koble til, koble fra, flow start/stopp, rate) for avspilling | Claude | test.data.skjema, test.data.avspilling | `data/syntetisk-graf.v2.json`, `data/hendelser.v1.json` |
-| AP3 | ankomst, ankomst.dor-i-huset, plattform | Rommet i three.js: portal fra huset, plattformen av svart marmor med ornamentet (bakt fra Blender), rekkverk; dørknapp i husets indeks som ikke endrer noe annet | Claude | test.ankomst.portal, test.gui.load-time, test.ankomst.hus-urort, test.plattform.ikke-julete | kjørende side lokalt |
+| AP3 | ankomst, ankomst.dor-i-huset, plattform | Rommet i three.js (`ashen_arena/Hologramrom/`): portal fra huset, plattformen av svart marmor med ornamentet (bakt fra Blender), rekkverk, plass og klikk/Enter for romslagets kikkert ved rekkverket mot nord, lasting av `romslag.mjs` (av med `?slag=0`); dørknapp i husets indeks som ikke endrer noe annet | Claude | test.ankomst.portal, test.gui.load-time, test.ankomst.hus-urort, test.plattform.ikke-julete | kjørende side lokalt |
 | AP4 | hologram, hologram.celler, hologram.nervetraader | Organiske celler med pulserende kjerne, dybde (tåke, parallakse, lysfall), klynger per tjener/kontainer/tjeneste, nervetråder med lyspakker, absorb/attach animert: tråden vokser raskt og buktende til abonnenten ved flow-start og trekkes tilbake ved frakobling | Claude | test.hologram.klynger, test.hologram.tilstand-skilles, test.hologram.glod-niva, test.hologram.koblingstyper, test.hologram.pakker-folger-data, test.hologram.vekst-animasjon | kjørende side, film av vekstanimasjon |
 | AP5 | hologram.skjult-entitet | Identitetskobling ender i anonymt merke; robotpersoner vises med navn bare med samtykkeflagg (syntetisk til Losen og de andre har sagt ja) | Claude | test.hologram.ingen-uuid, test.hologram.robot-samtykke | søkerapport |
 | AP6 | utforske | Snu og zoome, peke på celle eller formål, velge tema med klynge, merkelapper av/på (knapp og tast L, huskes) | Claude | test.utforske.snu, test.utforske.pek, test.utforske.tema, test.utforske.merkelapper | kjørende side |
@@ -38,7 +38,7 @@ Rommet er en statisk three.js-side (som Rådssalen og Council-filmen). Ingen Swi
 | AP8 | kontrollpanel, kontrollpanel.figurer | Bytte mellom cellegraf, Book 23 og andre deler av korpuset; figurer som Bibliotekaren forklarer, med kilde | Claude | test.kontrollpanel.bytt, test.kontrollpanel.figur-med-kilde | kjørende side |
 | AP9 | samtale | Skrevet samtale med Bibliotekaren om det som er pekt ut, gjennom eksisterende Kallimachos-vei; svar med kilde | Claude | test.samtale.svar-med-kilde | dialoglogg |
 | AP10 | butler | Én Butler-inngang fra rommet og tilbake uten å miste valgt celle (bruk husets egen inngang hvis den finnes) | Claude | test.gui.butler-access | kjørende side |
-| AP11 | root | Rotprøven: student eller testpar på egen Mac fra husets inngang forklarer grafen; holdt mot fasit | Kjetil velger hvem; Claude skriver fasit og samler opptak | test.rot.studentoppgave | ACCEPT.md |
+| AP11 | root | Rotprøven: testparet hos Deploy på egen Mac fra husets inngang forklarer grafen; holdt mot fasit | Testparet hos Deploy; Claude skriver fasit og samler opptak | test.rot.studentoppgave | ACCEPT.md |
 
 Rekkefølge: AP1 og AP2 først (parallelt), så AP3, så AP4–AP10, så utlegging (ditt ja), så AP11.
 
