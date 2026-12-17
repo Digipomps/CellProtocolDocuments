@@ -9,6 +9,8 @@ Denne oppgaven er omgivelsene til Hologramrommet. Rommet selv (plattform, portal
 
 ## 0. Intensjon (ordrett) og brief-audit
 
+Kjetil, 2026-12-17 18:43:40Z: «Husk Moebius Gimenez stil på romskip og eventuelle marines eller andre folk. Lag også en kikkert hvor man kan se på i større detalj.»
+
 Kjetil, 2026-12-17 18:30:14Z (siste avsnitt av meldingen i rom-tråden):
 
 > Kan du også sette i gang en tråd med å lage et stort slag mellom romskip i ulike størrelser med strålevåpen, kinetiske våpen og en og annen nuke eller antimaterie bombe. Det skal se ut som krigen er et stykke unna men kommer stadig nærmere og det ser ut som om de slåss om akkurat denne plassen som inneholder kunnskap om hvordan galaksen kan reddes. Dette skal ikke nevnes med ett ord, men er en beskrivelse av opplevelsen vi ønsker å formidle: Om vi ikke løser gåten kommer galaksen til å utslette seg selv. Dette er et bilde på dagens globale tilstand.
@@ -39,6 +41,9 @@ Rotformål: Studenten som står på plattformen kjenner at stedet er dyrebart og
 | purpose://hologramrom-bibliotekaren.romslag.skip | Skip i ulike størrelser | purpose://hologramrom-bibliotekaren.romslag | service | gui | To flåter med hver sin fargetone (varm oker/rust og stålblå) og minst tre størrelser: store skip (50–120 m), fregatter (8–15 m) og jagere (1–2 m). Fem personer skiller flåtene og de tre størrelsene uten forklaring | test.romslag.storrelser, test.romslag.flaater-skilles | candidate |
 | purpose://hologramrom-bibliotekaren.romslag.vaapen | Stråler, prosjektiler og en sjelden stor bombe | purpose://hologramrom-bibliotekaren.romslag | service | gui | Strålevåpen (sammenhengende lysstreker), kinetiske våpen (salver av glødende prosjektiler) og en sjelden atom- eller antimateriebombe (stort glimt med sjokkring). Forslag: høyst én stor bombe per 90 s, og skip går av og til i stykker. En simulert kjøring på 12 min logger alle tre våpentyper og antall store bomber innenfor grensen | test.romslag.vaapentyper | candidate |
 | purpose://hologramrom-bibliotekaren.romslag.om-stedet | De slåss om akkurat dette stedet | purpose://hologramrom-bibliotekaren.romslag | service | gui | Flåtene holder seg rundt plattformen og presser mot den, i stedet for å passere forbi: banene til jagere og store skip peker mot plattformen innenfor 30° mer enn halve tiden, og mot slutten brekker et stort skip rett utenfor rommet | test.romslag.baner-mot-stedet | candidate |
+| purpose://hologramrom-bibliotekaren.romslag.stil | Moebius- og Giménez-stil på skip og folk | purpose://hologramrom-bibliotekaren.romslag | service | gui | Skip og folk har Moebius/Giménez-preg: lagdelte, detaljrike skrog med patina, rør og tårn; folk som lange, slanke skikkelser i tung drakt med kappe, hjelmkam og lange våpen; blekklinjer og flate, varme farger. Kjetil sier ja på bildene, og Codex vurderer hvert nytt skip og hver ny figur mot de to stilreferansene før det tas inn | test.romslag.stil | candidate |
+| purpose://hologramrom-bibliotekaren.romslag.folk | Folk i kampen | purpose://hologramrom-bibliotekaren.romslag | service | gui | Det finnes folk som kan sees: marinesoldater på dekk ved opplyste hangaråpninger, noen ute i rommet med livliner og dyser, og silhuetter bak opplyste vinduer. Uten kikkert er de for små til å skilles. Med kikkerten ser studenten minst tre slike steder i et besøk | test.romslag.folk-synlige | candidate |
+| purpose://hologramrom-bibliotekaren.romslag.kikkert | Kikkert ved rekkverket | purpose://hologramrom-bibliotekaren.romslag | service | gui | En kikkert av messing på svart marmorfot står ved rekkverket. Klikk eller Enter på den gir utsikt gjennom kikkerten (8–10× forstørrelse, dobbel sirkel), og studenten styrer den med mus eller piltaster. Esc eller nytt klikk går tilbake til plattformen innen 0,5 s. Den har ingen tekst. Kikkerten står i rommet (rommets sone), så rommet setter den ut og slaget leverer utsikten | test.romslag.kikkert-inn-ut, test.romslag.kikkert-tastatur | candidate |
 | purpose://hologramrom-bibliotekaren.romslag.ingen-ord | Ikke ett ord om meningen | purpose://hologramrom-bibliotekaren.romslag | service | gui | Modulen legger ikke til en eneste tekstnode, etikett, tittel eller lyd med ord. DOM-en er lik før og etter at slaget lastes, og ingen streng i modulen vises for brukeren | test.romslag.ingen-tekst | candidate |
 | purpose://hologramrom-bibliotekaren.romslag.trygt-lys | Trygt for øynene | purpose://hologramrom-bibliotekaren.romslag | service | gui | Høyst tre glimt per sekund (WCAG 2.3.1), målt på et opptak av den mest intense minutten. Med prefers-reduced-motion: ingen store glimt og roligere bevegelse | test.romslag.glimt, test.romslag.redusert-bevegelse | candidate |
 | purpose://hologramrom-bibliotekaren.romslag.rommet-virker | Rommet virker like godt | purpose://hologramrom-bibliotekaren.romslag | service | gui | Slaget dekker ikke hologrammet eller kontrollpanelet sett fra plattformen, rommet holder minst 50 bilder per sekund med slaget på studentenes type Mac, og `?slag=0` gir rommet uten slag | test.romslag.fps, test.romslag.av-paa | candidate |
@@ -51,6 +56,8 @@ Rotformål: Studenten som står på plattformen kjenner at stedet er dyrebart og
 - **om stedet:** følelsen av at kampen gjelder *dette* stedet kommer fra retningen, ikke fra ord: flåtene står rundt plattformen og presser mot den.
 - **ingen ord:** gjelder også sidetittel, alt-tekst og konsollmeldinger som kan nå brukeren.
 - **trygt lys:** de store bombene er det mest intense i hele rommet. Grensen gjelder hele rommet, ikke bare slaget, så rommet og slaget deler måling.
+- **stil og folk:** Kjetil, 18:43Z: «Husk Moebius Gimenez stil på romskip og eventuelle marines eller andre folk. Lag også en kikkert hvor man kan se på i større detalj.» Folkene er laget for å bli sett i kikkerten.
+- **kikkert:** står på plattformen, altså i rommets sone (innenfor 60 m). Rommet plasserer modellen og tar imot klikket; slaget leverer modellen og utsikten (`kikkertVisning(kamera, retning)`), avtales med romtråden.
 - **Butler:** slaget legger ikke til en flate. Butler-inngangen eies av rommet (en inngang per flate, krav 2026-11-06).
 
 ## 2. Avgrensning og avhengigheter
@@ -76,6 +83,8 @@ Hva dette IKKE er:
 | Ved ankomst: slaget langt unna over horisonten, små skip, tynne stråler | bilde (Blender) | `images/` | `images/romslag-fjernt-v1.png` | nei |
 | Etter noen minutter: nærmere, flere skip, en antimateriebombe bak slaget | bilde | `images/` | `images/romslag-naermere-v1.png` | nei |
 | Nærmest: store skip like over rekkverket, et skip som brekker, en atombombe ved horisonten | bilde | `images/` | `images/romslag-naert-v1.png` | nei |
+| Kikkerten ved rekkverket, med slaget bak | bilde | `images/` | `images/romslag-kikkert-v1.png` | nei |
+| Gjennom kikkerten: et stort skip nær, folk på dekk ved den opplyste hangaren og tre i rommet med livliner | bilde | `images/` | `images/romslag-kikkert-utsikt-v1.png` | nei |
 | Slaget kjørende rundt rommet fra husets dør på en Mac | kjørende flate | bibliotekarens domene, sammen med rommet | — | nei |
 
 ## 4. Tilknyttede formålspakker og lærdommer (auto fra purpose_dev.py lookup)
@@ -175,6 +184,10 @@ Hva dette IKKE er:
 | test.romslag.av-paa | …romslag.rommet-virker | `?slag=0` gir 0 slagobjekter i scenen | TESTRESULT.md#av-paa | venter |
 | test.romslag.grensesnitt | …romslag.modul | Rommets kall mot `lagRomslag`/`oppdater`/`dispose` i en enhetstest | TESTRESULT.md#grensesnitt | venter |
 | test.romslag.ingen-polling | …romslag.modul | `grep -nE 'setInterval|setTimeout|requestAnimationFrame'` i modulen = 0 treff; 0 oppvåkninger med skjult fane | TESTRESULT.md#polling | venter |
+| test.romslag.stil | …romslag.stil | Kjetils ja på bildene; Codex' stilvurdering per ny modell lagret i panel/ | ACCEPT.md#stil | venter |
+| test.romslag.folk-synlige | …romslag.folk | Gjennom kikkerten i et opptak av et besøk: tell steder med folk, minst tre | ACCEPT.md#folk | venter |
+| test.romslag.kikkert-inn-ut | …romslag.kikkert | Playwright: klikk på kikkerten gir kikkertvisning, Esc gir plattformen tilbake innen 0,5 s | TESTRESULT.md#kikkert | venter |
+| test.romslag.kikkert-tastatur | …romslag.kikkert | Bare tastatur: Tab til kikkerten, Enter, piltaster, Esc | TESTRESULT.md#kikkert | venter |
 | test.romslag.gltf-kilde | …romslag.modeller | Hver glTF har Blender-kildefil og skript i repoet | ACCEPT.md#modeller | venter |
 
 ## 6. Åpne spørsmål til Kjetil
@@ -190,3 +203,4 @@ Hva dette IKKE er:
 |---|---|---|---|
 | 0 | 2026-12-17 | Opprettet | Claude |
 | 1 | 2026-12-17 | Formålstre, avgrensning, forventningskontrakt, tre Blender-bilder v1 | Claude |
+| 2 | 2026-12-17 | Kjetils 18:43Z: stil, folk og kikkert som tre nye bladformål; to bilder (kikkerten, utsikten) | Claude |

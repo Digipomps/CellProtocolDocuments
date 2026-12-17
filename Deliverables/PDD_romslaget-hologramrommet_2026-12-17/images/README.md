@@ -8,6 +8,8 @@ Samme kamera fra plattformen i alle tre, så det eneste som endrer seg er slaget
 | `romslag-fjernt-v1.png` | Ved ankomst: slaget langt unna over horisonten, små skip, tynne stråler | naermere, skip, vaapen |
 | `romslag-naermere-v1.png` | Etter noen minutter: nærmere, flere skip, en antimateriebombe bak slaget | naermere, vaapen |
 | `romslag-naert-v1.png` | Nærmest: store skip over rekkverket, et skip som brekker, en atombombe ved horisonten | naermere, om-stedet, vaapen |
+| `romslag-kikkert-v1.png` | Kikkerten av messing ved rekkverket, slaget bak | kikkert |
+| `romslag-kikkert-utsikt-v1.png` | Gjennom kikkerten (ca. 135 m, 95 mm-objektiv): helteskip med tårn, opplyst hangar, fem marinesoldater på dekk og tre ute med livliner | folk, stil, kikkert |
 
 ## Hvordan de er laget
 
@@ -28,6 +30,8 @@ Dette er en 3D-scene, ikke en skjelettflate. Bildene er et designforslag for ste
 - **Hologrammet står tomt** i bildene; grafen eies av rommet og vises i rommets egne bilder.
 - **Alt står stille.** I rommet beveger skipene seg, strålene blinker, prosjektilene flyr og bombene vokser og falmer.
 - **Himmelen og sola er litt dempet** i de to nærmeste bildene. Det er et forslag (spørsmål 4); rommet eier himmelen.
+- **Folkene er enkle figurer** (lange ben, kappe, hjelmkam, langt våpen). De endelige figurene lages i Blender med mer detalj; stilen vurderes mot Moebius og Giménez.
+- **Utsikten er litt bleik** av lyset fra strålene foran; i rommet styrer studenten kikkerten selv.
 - Ingen modeller fra `/Volumes/Backup/3DPrint/Modeller` er brukt.
 
 ## Opptaksvei ved G3

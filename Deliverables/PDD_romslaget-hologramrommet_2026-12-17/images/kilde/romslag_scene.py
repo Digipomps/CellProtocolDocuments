@@ -28,7 +28,7 @@ mat_glow_transparent = rom_globals["mat_glow_transparent"]
 sc = bpy.context.scene
 
 pass
-NAER = {"fjernt": 0.0, "naermere": 0.5, "naert": 1.0}[VIEW]
+NAER = {"fjernt": 0.0, "naermere": 0.5, "naert": 1.0, "kikkert": 0.5, "utsikt": 0.5}[VIEW]
 random.seed(17 + int(NAER * 10))
 
 try:
@@ -335,6 +335,200 @@ if NAER > 0:
     bpy.ops.mesh.primitive_uv_sphere_add(radius=(40 + 60 * NAER) * K, location=(C + Vector((0, 80, -20))) * K)
     add(bpy.context.object, mat_glow_transparent("Slagdis", (1.0, 0.6, 0.35, 1), 0.25 * NAER, 0.04), glow=True)
 
+# ---------- kikkerten ved rekkverket (Moebius-messing på svart marmor) ----------
+KX, KY = 2.6, 10.55          # ved rekkverket mot nord (plattform r=12, rekkverk r=11.65)
+mat_black_marble = rom_globals["mat_black_marble"]
+mat_white_marble = rom_globals["mat_white_marble"]
+brass = mat_simple("KikkertMessing", (0.86, 0.60, 0.28, 1), metallic=1.0, rough=0.28)
+brass_dark = mat_simple("KikkertMørk", (0.30, 0.20, 0.10, 1), metallic=0.8, rough=0.4)
+kik = []
+def kadd(o, m):
+    o.data.materials.append(m); kik.append(o); return o
+bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.34, depth=0.16, location=(KX, KY, 0.08))
+kadd(bpy.context.object, mat_black_marble("KikkertFot"))
+bpy.ops.mesh.primitive_torus_add(major_radius=0.34, minor_radius=0.035, location=(KX, KY, 0.16))
+kadd(bpy.context.object, mat_white_marble("KikkertRing"))
+bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.16, radius2=0.06, depth=1.05, location=(KX, KY, 0.68))
+kadd(bpy.context.object, brass)
+for zz in (0.35, 0.75, 1.1):
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.12 - zz * 0.04, minor_radius=0.018, location=(KX, KY, zz))
+    kadd(bpy.context.object, brass_dark)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(KX, KY, 1.22))
+kadd(bpy.context.object, brass)
+# gaffel og to rør, pekt mot nord og litt opp
+yaw = math.atan2(1.0, 0.18) - math.pi / 2
+tilt = math.radians(14)
+head = empty_at((KX, KY, 1.36), (tilt, 0, yaw))
+coll.objects.unlink(head); sc.collection.objects.link(head)
+parts = []
+for s_ in (-1, 1):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.085, depth=0.62, location=(s_ * 0.11, 0.05, 0),
+                                        rotation=(math.pi / 2, 0, 0))
+    parts.append(kadd(bpy.context.object, brass))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.105, depth=0.14, location=(s_ * 0.11, 0.40, 0),
+                                        rotation=(math.pi / 2, 0, 0))
+    parts.append(kadd(bpy.context.object, brass))   # objektiv
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.095, depth=0.01, location=(s_ * 0.11, 0.475, 0),
+                                        rotation=(math.pi / 2, 0, 0))
+    parts.append(kadd(bpy.context.object, mat_emit("Linse", (0.5, 0.8, 0.9, 1), 0.6)))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.045, depth=0.12, location=(s_ * 0.11, -0.31, 0),
+                                        rotation=(math.pi / 2, 0, 0))
+    parts.append(kadd(bpy.context.object, brass_dark))  # okular
+    for yy in (-0.12, 0.12):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.087, minor_radius=0.012, location=(s_ * 0.11, yy, 0),
+                                         rotation=(math.pi / 2, 0, 0))
+        parts.append(kadd(bpy.context.object, brass_dark))
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.02, -0.04))
+o = bpy.context.object; o.scale = (0.16, 0.22, 0.05); parts.append(kadd(o, brass_dark))
+# Giménez-ornament: en liten finne med flettemønster på toppen
+bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.08, radius2=0, depth=0.18, location=(0, 0.1, 0.1),
+                                rotation=(0, math.pi / 2, 0))
+o = bpy.context.object; o.scale = (0.3, 1, 1); parts.append(kadd(o, brass))
+for p_ in parts:
+    p_.parent = head
+EYE = Vector((KX, KY, 1.36)) + Vector((0, -0.36, 0))
+
+# ---------- helteskipet og folkene (vises i kikkerten) ----------
+HERO = Vector((24, 132, 31))   # ca. 135 m unna, innenfor 60–180
+def hero_ship():
+    L = 64.0; W = 7.0
+    hull = mat_simple("HeltSkrog", (0.46, 0.22, 0.13, 1), metallic=0.15, rough=0.6)
+    plate = mat_simple("HeltPlate", (0.70, 0.48, 0.22, 1), metallic=0.2, rough=0.55)
+    dark = mat_simple("HeltMørk", (0.10, 0.08, 0.08, 1), rough=0.7)
+    teal = mat_simple("HeltPatina", (0.20, 0.40, 0.38, 1), rough=0.6)
+    P = []
+    def a(o, m):
+        add(o, m); P.append(o); return o
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=W, depth=L, rotation=(0, math.pi / 2, 0))
+    o = bpy.context.object; o.scale = (0.7, 1, 1); a(o, hull)
+    bv = o.modifiers.new("fas", 'BEVEL'); bv.width = 0.25; bv.segments = 2
+    # panelrader (Giménez: mange lag, ribber og plater)
+    for i in range(22):
+        x = -L * 0.45 + i * L * 0.043
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, -W * 0.97, random.uniform(-1.5, 2.5)))
+        o = bpy.context.object; o.scale = (L * 0.035, 0.5, random.uniform(1.0, 2.6)); a(o, plate if i % 3 else teal)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x + L * 0.02, -W * 0.95, 0))
+        o = bpy.context.object; o.scale = (0.12, 0.5, W * 0.9); a(o, dark)   # ribbe
+    for i in range(40):
+        x = random.uniform(-L * 0.48, L * 0.48)
+        z = random.choice((W * 0.62, -W * 0.6)) + random.uniform(-0.4, 0.4)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, random.uniform(-W * 0.8, W * 0.2), z))
+        o = bpy.context.object; o.scale = (random.uniform(0.4, 2.5), random.uniform(0.4, 1.6), random.uniform(0.3, 1.2))
+        a(o, dark if random.random() < 0.4 else plate)
+    # rør langs skroget
+    for zz in (2.9, 3.4, -3.2):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.22, depth=L * 0.8, location=(0, -W * 0.9, zz),
+                                            rotation=(0, math.pi / 2, 0))
+        a(bpy.context.object, teal)
+    # kanontårn med løp som skyter
+    for tx in (-14, 9):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=2.0, depth=1.4, location=(tx, -2, W * 0.75))
+        a(bpy.context.object, plate)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1.6, location=(tx, -2, W * 0.75 + 0.8))
+        o = bpy.context.object; o.scale = (1.2, 1, 0.6); a(o, hull)
+        for dz in (-0.3, 0.3):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.18, depth=6, location=(tx + 3.5, -2.6, W * 0.75 + 1.0 + dz),
+                                                rotation=(0, math.pi / 2 - 0.25, 0))
+            a(bpy.context.object, dark)
+    # hangaråpning mot kikkerten, varmt lys innenfra
+    HX = 4.0
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(HX, -W * 1.0, -0.6))
+    o = bpy.context.object; o.scale = (11, 0.3, 4.2); a(o, mat_emit("HangarLys", (1.0, 0.70, 0.40, 1), 3.0))
+    for i in range(5):  # silhuetter av maskiner inne i hangaren
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(HX - 4 + i * 2, -W * 1.03, -1.6 + random.uniform(0, 1.2)))
+        o = bpy.context.object; o.scale = (random.uniform(0.6, 1.4), 0.1, random.uniform(0.8, 2.2)); a(o, dark)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(HX, -W * 1.02, -2.75))
+    o = bpy.context.object; o.scale = (12, 2.2, 0.25); a(o, dark)    # dekk-kant
+    for cx in (-5.6, 5.6):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(HX + cx, -W * 1.0, -0.6))
+        o = bpy.context.object; o.scale = (0.5, 0.9, 4.6); a(o, plate)
+    # brudd med gnister
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.6, location=(-20, -W * 0.95, 1.0))
+    o = bpy.context.object; o.scale = (1.4, 0.6, 1); a(o, mat_emit("Brudd", (1.0, 0.5, 0.2, 1), 9))
+    for i in range(26):
+        d_ = Vector((random.uniform(-1, 0.6), random.uniform(-1.6, -0.2), random.uniform(-0.8, 1))).normalized()
+        p0 = Vector((-20, -W * 1.05, 1.0)) + d_ * random.uniform(0.5, 4)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=5, radius=0.04, depth=0.6, location=p0)
+        o = bpy.context.object; o.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler()
+        a(o, mat_emit("Gnist", (1.0, 0.8, 0.4, 1), 14))
+    # motorer bak
+    for zz in (-2, 2):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1.5, depth=0.4, location=(-L * 0.5 - 0.3, -1, zz),
+                                            rotation=(0, math.pi / 2, 0))
+        a(bpy.context.object, mat_emit("HeltMotor", ENGINE_WARM, 10))
+    return P, (HX, W)
+
+armor = mat_simple("Rustning", (0.62, 0.56, 0.42, 1), metallic=0.3, rough=0.5)
+armor2 = mat_simple("Rustning2", (0.35, 0.16, 0.12, 1), metallic=0.2, rough=0.6)
+visor = mat_emit("Visir", (0.45, 0.95, 1.0, 1), 6)
+def marine(pos, rot, scale=1.0, eva=False):
+    """Marinesoldat i tung drakt, Moebius-silhuett: stor hjelm, ryggsekk, våpen."""
+    e = empty_at(pos, rot)
+    P = []
+    def a(o, m):
+        add(o, m); P.append(o); return o
+    s = scale
+    cloak = mat_simple("Kappe", (0.55, 0.12, 0.10, 1), rough=0.8)
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.24 * s, radius2=0.17 * s, depth=0.62 * s, location=(0, 0, 1.28 * s))
+    a(bpy.context.object, armor)                                     # brystplate, smal midje
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.15 * s, depth=0.2 * s, location=(0, 0, 0.92 * s))
+    a(bpy.context.object, armor2)                                    # belte
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16 * s, location=(0, 0, 1.78 * s))
+    o = bpy.context.object; o.scale = (1, 1.15, 1.1); a(o, armor)    # hjelm
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.02 * s, 1.95 * s))
+    o = bpy.context.object; o.scale = (0.03 * s, 0.26 * s, 0.1 * s); a(o, armor2)   # hjelmkam
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -0.15 * s, 1.78 * s))
+    o = bpy.context.object; o.scale = (0.2 * s, 0.04 * s, 0.05 * s); a(o, visor)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.2 * s, 1.35 * s))
+    o = bpy.context.object; o.scale = (0.3 * s, 0.12 * s, 0.4 * s); a(o, armor2)    # ryggsekk
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.28 * s, 0.95 * s), rotation=(math.radians(-12), 0, 0))
+    o = bpy.context.object; o.scale = (0.42 * s, 0.02 * s, 1.1 * s); a(o, cloak)    # kappe
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.075 * s, depth=0.95 * s, location=(sx * 0.11 * s, 0, 0.47 * s),
+                                            rotation=(0, sx * 0.05, 0))
+        a(bpy.context.object, armor2)                                # lange ben
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(sx * 0.11 * s, -0.05 * s, 0.05 * s))
+        o = bpy.context.object; o.scale = (0.1 * s, 0.22 * s, 0.1 * s); a(o, armor)   # støvler
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12 * s, location=(sx * 0.27 * s, 0, 1.55 * s))
+        o = bpy.context.object; o.scale = (1.3, 1, 0.8); a(o, armor)  # skulderplate
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.05 * s, depth=0.6 * s, location=(sx * 0.3 * s, -0.05 * s, 1.22 * s))
+        a(bpy.context.object, armor2)                                # armer
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.035 * s, depth=1.1 * s, location=(0.22 * s, -0.18 * s, 1.3 * s),
+                                        rotation=(math.radians(12), 0, 0))
+    a(bpy.context.object, mat_simple("Våpen", (0.1, 0.1, 0.1, 1)))   # langt våpen holdt opp
+    if eva:  # dyse-glød fra ryggsekken
+        bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.12 * s, radius2=0, depth=0.7 * s, location=(0, 0.45 * s, 0.75 * s),
+                                        rotation=(math.pi, 0, 0))
+        a(bpy.context.object, mat_emit("Dyse", ENGINE_COLD, 8))
+    for p_ in P:
+        p_.parent = e
+    return e
+
+if VIEW in ("kikkert", "utsikt"):
+    yaw_h = math.atan2(HERO.y - EYE.y, HERO.x - EYE.x) - math.pi / 2   # siden mot kikkerten
+    hp, (HX, W) = hero_ship()
+    hroot = empty_at(HERO, (0, math.radians(-4), yaw_h))
+    for p_ in hp:
+        p_.parent = hroot
+    # folk på dekk-kanten og ute i rommet, med livliner
+    for i, dx in enumerate((-3.5, -1.8, 0.2, 2.6, 4.4)):
+        m = marine((HX + dx, -W * 1.05, -2.6), (0, 0, random.uniform(-0.4, 0.4)), 1.0)
+        m.parent = hroot
+    for i, (dx, dy, dz) in enumerate(((-2.0, -4.5, 1.5), (3.0, -6.0, 3.2), (6.5, -3.8, -0.5))):
+        m = marine((HX + dx, -W + dy, dz), (random.uniform(-0.8, 0.8), random.uniform(-0.8, 0.8), random.uniform(0, 6)), 1.0, eva=True)
+        m.parent = hroot
+        p0 = Vector((HX + dx * 0.4, -W * 1.02, -1.5)); p1 = Vector((HX + dx, -W + dy, dz + 1.2))
+        cd = bpy.data.curves.new("line", 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = 0.03
+        sp = cd.splines.new('BEZIER'); sp.bezier_points.add(1)
+        for bp, pp in zip(sp.bezier_points, (p0, p1)):
+            bp.co = pp; bp.handle_left_type = bp.handle_right_type = 'AUTO'
+        lo = bpy.data.objects.new("Livline", cd); coll.objects.link(lo); lo.parent = hroot
+        cd.materials.append(mat_simple("Line", (0.85, 0.75, 0.5, 1)))
+    # fiendtlige sporprosjektiler og en stråle forbi helteskipet
+    tracers(HERO + Vector((40, 20, 8)), HERO + Vector((-6, -4, 2)), 30, 0.6)
+    beam(HERO + Vector((-60, 40, 16)), HERO + Vector((50, 30, 22)), 0.25, (0.55, 0.85, 1.0, 1), 16)
+
+
 # ---------- Moebius-linjer: Freestyle bare på slaget ----------
 sc.render.use_freestyle = True
 sc.render.line_thickness_mode = 'ABSOLUTE'
@@ -358,15 +552,22 @@ cams = {
     "fjernt": ((-4.0, -10.5, 1.7), (14, 120, 18), 24),
     "naermere": ((-4.0, -10.5, 1.7), (14, 120, 24), 24),
     "naert": ((-5.0, -9.5, 1.6), (6, 110, 22), 22),
+    "kikkert": ((-0.6, 7.2, 1.65), (4.5, 16.0, 2.4), 30),
+    "utsikt": (tuple(EYE + (HERO - EYE).normalized() * 0.9), tuple(HERO + Vector((2, 0, 1))), 95),
 }
 loc, tgt, lens = cams[VIEW]
 bpy.ops.object.camera_add(location=loc)
 cam = bpy.context.object
 cam.data.lens = lens
 cam.data.clip_end = 3000
+cam.data.clip_start = 0.01
 d = Vector(tgt) - Vector(loc)
 cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 sc.camera = cam
+if VIEW == "utsikt":
+    for k in kik:
+        k.hide_render = True
+    cam.data.dof.use_dof = False
 
 # ---------- glød ----------
 try:
@@ -383,7 +584,46 @@ try:
     tree.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
     go = tree.nodes.new('NodeGroupOutput')
     tree.links.new(rl.outputs['Image'], gl.inputs['Image'])
-    tree.links.new(gl.outputs['Image'], go.inputs[0])
+    if VIEW == "utsikt":
+        out_img = gl.outputs['Image']
+        masks = []
+        for cx in (0.34, 0.66):
+            em = tree.nodes.new('CompositorNodeEllipseMask')
+            for nm, val in (('Position', (cx, 0.5)), ('Size', (0.48, 0.48))):
+                if nm in em.inputs:
+                    try: em.inputs[nm].default_value = val
+                    except Exception as ex2: print('maske', nm, ex2)
+            try:
+                em.x = cx; em.y = 0.5; em.width = 0.48; em.height = 0.48
+            except Exception:
+                pass
+            masks.append(em)
+        mx = tree.nodes.new('CompositorNodeMath') if hasattr(bpy.types, 'CompositorNodeMath') else tree.nodes.new('ShaderNodeMath')
+        mx.operation = 'MAXIMUM'
+        tree.links.new(masks[0].outputs[0], mx.inputs[0]); tree.links.new(masks[1].outputs[0], mx.inputs[1])
+        bl = tree.nodes.new('CompositorNodeBlur') if hasattr(bpy.types, 'CompositorNodeBlur') else None
+        mul = tree.nodes.new('ShaderNodeMix') if not hasattr(bpy.types, 'CompositorNodeMixRGB') else tree.nodes.new('CompositorNodeMixRGB')
+        try:
+            mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
+        except Exception:
+            mul.blend_type = 'MULTIPLY'
+        ins = [x for x in mul.inputs if x.type == 'RGBA']
+        fac = [x for x in mul.inputs if x.name in ('Factor', 'Fac')][0]
+        fac.default_value = 1.0
+        tree.links.new(out_img, ins[0])
+        src = mx.outputs[0]
+        if bl is not None:
+            try:
+                for nm, val in (('Size', (14, 14)),):
+                    if nm in bl.inputs: bl.inputs[nm].default_value = val
+                tree.links.new(mx.outputs[0], bl.inputs[0]); src = bl.outputs[0]
+            except Exception as ex3:
+                print('blur', ex3)
+        tree.links.new(src, ins[1])
+        outs = [x for x in mul.outputs if x.type == 'RGBA']
+        tree.links.new(outs[0], go.inputs[0])
+    else:
+        tree.links.new(gl.outputs['Image'], go.inputs[0])
 except Exception as ex:
     print("BLOOM av:", ex)
 
