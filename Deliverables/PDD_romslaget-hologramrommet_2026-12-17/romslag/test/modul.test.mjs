@@ -60,3 +60,17 @@ test('kikkertmodellen er rundt 1,3 m høy og står på y=0', () => {
   const box = new THREE.Box3().setFromObject(k);
   assert.ok(box.min.y > -0.01 && box.max.y > 1.2 && box.max.y < 1.5, JSON.stringify(box));
 });
+
+test('lytt(): rommet får hendelser til lyd, med type, styrke, avstand og retning, og kan slutte å lytte', () => {
+  const { slag } = kjor();
+  const fikk = [];
+  const fjern = slag.lytt((h) => fikk.push(h));
+  for (let t = 0; t <= 90; t += 1 / 20) slag.oppdater(1 / 20, t);
+  const typer = new Set(fikk.map((h) => h.type));
+  for (const k of ['salve', 'skjoldtreff', 'eksplosjon', 'nedskutt']) assert.ok(typer.has(k), `mangler ${k}`);
+  assert.ok(typer.has('atombombe') || typer.has('antimateriebombe'));
+  assert.ok(fikk.every((h) => h.avstand > 50 && Math.abs(Math.hypot(...h.retning) - 1) < 1e-6));
+  const n = fikk.length; fjern();
+  for (let t = 90; t <= 100; t += 1 / 20) slag.oppdater(1 / 20, t);
+  assert.equal(fikk.length, n);
+});

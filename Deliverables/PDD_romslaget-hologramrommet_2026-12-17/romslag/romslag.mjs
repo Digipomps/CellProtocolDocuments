@@ -1,7 +1,8 @@
 // Romslaget rundt Hologramrommet (AP3 + AP4).
 // Grensesnitt avtalt med romtråden:
 //   lagRomslag(THREE, scene, { kamera, sentrum, plattformRadius })
-//     -> { oppdater(dt, tid) -> blink {styrke, farge} | null, naerhet() -> 0..1, settNaerhet(x|null), dispose() }
+//     -> { oppdater(dt, tid) -> blink {styrke, farge} | null, naerhet() -> 0..1, settNaerhet(x|null),
+//          lytt(fn) -> fjern()  (fn({ type, styrke, avstand, retning:[x,y,z], tid }) for lyd i rommet), dispose() }
 //   lagKikkertModell(THREE) -> THREE.Group (rommet plasserer den ved rekkverket)
 //   kikkertVisning(kamera, retning) -> { start({redusert, posisjon}), oppdater(dt), stopp() }
 // THREE kommer fra rommet; modulen importerer ingen egen kopi. Ingen tidtakere: alt drives av
@@ -398,6 +399,7 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
   let sistPust = 0;
   const vrakObj = new Map();
   const glimtTider = [];
+  const lyttere = new Set();
   let sistT = null, overstyrt = null, naa = 0;
   const posAv = (id) => skipObj.get(id).position;
   const ledig = (liste, felt = 'slutt', t) => liste.find((x) => !x.m?.visible && !x.p?.visible) || liste.reduce((a, b) => (a[felt] < b[felt] ? a : b));
@@ -493,6 +495,14 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
       const t0 = Math.max(sistT, t - 2);                           // etter et hopp i tid: bare de siste to sekundene
       const nye = hendelser(SEED, skip, t0, t);
       for (const h of nye) sett(h, t);
+      if (lyttere.size) for (const h of nye) {                     // hendelser for rommets lyd (romtråden eier lyden)
+        if (h.type === 'straale' && Math.random() > 0.15) continue; // få stråler, ellers blir det støy
+        const kilde = h.type === 'skjoldtreff' || h.type === 'straale' || h.type === 'salve' ? posAv(h.fra) : h.skip !== undefined ? posAv(h.skip) : null;
+        const p = kilde ? kilde.clone() : new THREE.Vector3(0, 20, -120);
+        const avstand = p.length();
+        const info = { type: h.type, styrke: h.styrke ?? (h.type === 'salve' ? 0.4 : 0.25), avstand, retning: p.normalize().toArray(), tid: h.t };
+        for (const fn of lyttere) { try { fn(info); } catch (e) { /* en feil i lyden skal ikke stoppe slaget */ } }
+      }
       blink = glimt(nye, t);
     }
     sistT = t;
@@ -552,6 +562,7 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
 
   const api = {
     oppdater,
+    lytt: (fn) => { lyttere.add(fn); return () => lyttere.delete(fn); },
     sikte: () => {
       let best = null, bestV = -Infinity;
       for (const s of skip) {
