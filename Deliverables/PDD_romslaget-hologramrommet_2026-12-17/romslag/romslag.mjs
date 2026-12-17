@@ -10,7 +10,7 @@
 // forblir én fil uten store nedlastinger.
 
 import {
-  lagFlaater, skipVed, hendelser, vrakListe, vrakVed, naerhet as simNaerhet,
+  lagFlaater, skipVed, hendelser, vrakListe, vrakVed, naerhet as simNaerhet, NEDSKUTT_VARIGHET,
 } from './romslag-sim.mjs';
 
 const SEED = 20261217;
@@ -353,16 +353,17 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
 
   // våpen: faste lagre som gjenbrukes, ingenting nytt per bilde
   const straaler = Array.from({ length: 24 }, () => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1, 6, 1, true), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1, 8, 1, true), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    m.add(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1, 6, 1, true), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })));
     m.visible = false; rot.add(m); return { m, slutt: 0, fra: 0, til: 0, varighet: 1 };
   });
   const salver = Array.from({ length: 16 }, () => {
     const n = 24, geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    const p = new THREE.Points(geo, new THREE.PointsMaterial({ color: FARGE.sporlys, size: 0.6, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const p = new THREE.Points(geo, new THREE.PointsMaterial({ color: FARGE.sporlys, size: 1.8, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     p.visible = false; p.frustumCulled = false; rot.add(p); return { p, start: 0, fra: 0, til: 0, n: 0, spred: new Float32Array(n * 4) };
   });
-  const kuler = Array.from({ length: 12 }, () => {
+  const kuler = Array.from({ length: 16 }, () => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     m.visible = false; rot.add(m); return { m, start: 0, varighet: 1, maks: 1, farge: 0 };
   });
@@ -370,6 +371,31 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
     const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 6, 64), new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     m.visible = false; rot.add(m); return { m, start: 0, varighet: 1, maks: 1 };
   });
+  const royk = Array.from({ length: 48 }, () => {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x2b2427, transparent: true, depthWrite: false, fog: true }));
+    m.visible = false; rot.add(m); return { m, start: 0, varighet: 7, maks: 6 };
+  });
+  let roykNr = 0;
+  const pust = (pos, t, maks = 5) => { const r = royk[roykNr++ % royk.length]; r.m.position.copy(pos); Object.assign(r, { start: t, varighet: 7, maks }); r.m.visible = true; };
+  const ild = Array.from({ length: 4 }, () => {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: FARGE.ild, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+    m.visible = false; rot.add(m); return m;
+  });
+  // skjoldet rundt stedet: usynlig til det blir truffet
+  const SKJOLD_R = 57;
+  const skjold = new THREE.Mesh(new THREE.SphereGeometry(SKJOLD_R, 48, 24), new THREE.MeshBasicMaterial({ color: 0x8fe6ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, wireframe: true }));
+  rot.add(skjold);
+  let skjoldPuls = -10;
+  const treff = Array.from({ length: 16 }, () => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.25, 1, 6), new THREE.MeshBasicMaterial({ color: 0x6fe2ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1, 6, 1, true), new THREE.MeshBasicMaterial({ color: FARGE.straaleB, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const g = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    m.add(g);
+    m.visible = s.visible = false; rot.add(m); rot.add(s); return { m, s, start: 0, fra: 0, punkt: new THREE.Vector3() };
+  });
+  let treffNr = 0;
+  const brann = new Map();          // skip-id -> tidspunkt det ble skutt ned
+  let sistPust = 0;
   const vrakObj = new Map();
   const glimtTider = [];
   let sistT = null, overstyrt = null, naa = 0;
@@ -377,6 +403,17 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
   const ledig = (liste, felt = 'slutt', t) => liste.find((x) => !x.m?.visible && !x.p?.visible) || liste.reduce((a, b) => (a[felt] < b[felt] ? a : b));
 
   function sett(h, t) {
+    if (h.type === 'skjoldtreff') {
+      const k = treff[treffNr++ % treff.length], a = posAv(h.fra);
+      k.punkt.copy(a).normalize();
+      k.punkt.x += h.avvik[0] * 0.25; k.punkt.y = Math.max(0.05, k.punkt.y + h.avvik[1] * 0.25);
+      k.punkt.normalize().multiplyScalar(SKJOLD_R);
+      Object.assign(k, { start: h.t, fra: h.fra });
+      k.m.position.copy(k.punkt); k.m.lookAt(0, 0, 0);
+      k.m.visible = k.s.visible = true;
+      if (h.t - skjoldPuls > 0.5) skjoldPuls = h.t;                 // høyst to pulser i sekundet
+      return;
+    }
     if (h.type === 'straale') {
       const s = ledig(straaler, 'slutt', t); Object.assign(s, { slutt: h.t + h.varighet, fra: h.fra, til: h.til, varighet: h.varighet });
       s.m.material.color.set(skip[h.fra].flaate === 'A' ? FARGE.straaleA : FARGE.straaleB); s.m.visible = true;
@@ -385,14 +422,16 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
       for (let i = 0; i < s.spred.length; i++) s.spred[i] = Math.random() - 0.5;
       s.p.geometry.setDrawRange(0, s.n); s.p.visible = true;
     } else {
-      const stor = h.type !== 'eksplosjon';
+      if (h.type === 'nedskutt') brann.set(h.skip, h.t);
+      const stor = h.type === 'atombombe' || h.type === 'antimateriebombe';
       const k = ledig(kuler, 'start', t);
       const sted = stor ? new THREE.Vector3().copy(posAv(skip.find((x) => x.klasse !== 'jager' && x.flaate === 'B')?.id ?? 0)).multiplyScalar(0.92) : posAv(h.skip).clone();
       if (stor) sted.y += 8;
       k.m.position.copy(sted);
-      Object.assign(k, { start: h.t, varighet: stor ? (redusert ? 6 : 3.5) : 0.9, maks: stor ? 22 : (h.styrke > 0.3 ? 3 : 1.2) });
+      Object.assign(k, { start: h.t, varighet: stor ? (redusert ? 6 : 3.5) : h.type === 'nedskutt' ? 2.2 : 1.3, maks: stor ? 26 : h.type === 'nedskutt' ? 9 : (h.styrke > 0.3 ? 6 : 3) });
       k.m.material.color.set(h.type === 'atombombe' ? FARGE.atom : h.type === 'antimateriebombe' ? FARGE.anti : FARGE.ild);
       k.m.visible = true;
+      if (!stor) pust(sted, t, h.type === 'nedskutt' ? 10 : 4);
       if (stor) { const r = ledig(ringer, 'start', t); r.m.position.copy(sted); r.m.rotation.set(Math.PI / 2 + 0.3, 0, 0.2); Object.assign(r, { start: h.t, varighet: 5, maks: 60 }); r.m.material.color.set(k.m.material.color); r.m.visible = true; }
     }
   }
@@ -401,7 +440,7 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
     while (glimtTider.length && t - glimtTider[0] >= 1) glimtTider.shift();
     for (const h of liste) {
       const stor = h.type === 'atombombe' || h.type === 'antimateriebombe';
-      if (!stor && h.type !== 'eksplosjon') continue;
+      if (!stor && h.type !== 'eksplosjon' && h.type !== 'nedskutt') continue;
       if (redusert && stor) continue;                              // ingen store glimt med redusert bevegelse
       if (glimtTider.length >= 3) break;                           // WCAG 2.3.1: høyst tre per sekund
       glimtTider.push(t);
@@ -420,9 +459,37 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
       const o = skipObj.get(s.id);
       o.position.set(pos[0], pos[1], pos[2]);
       o.rotation.set(0, Math.atan2(-dir[2], dir[0]), s.klasse === 'jager' ? Math.sin(t * 0.7 + s.fase) * 0.5 : 0);
+      const tb = brann.get(s.id);
+      if (tb !== undefined) {                                      // skutt ned: krenger, faller, brenner, forsvinner i tåka
+        const u = (t - tb) / NEDSKUTT_VARIGHET;
+        if (u < 0 || u > 1.25) { brann.delete(s.id); o.scale.setScalar(o.userData.skala ?? 1); continue; }
+        o.userData.skala ??= o.scale.x;
+        if (u <= 1) {
+          o.position.y -= u * u * 40; o.rotation.z += u * 1.4; o.rotation.x += u * 0.8;
+          o.scale.setScalar(o.userData.skala * Math.max(0.02, 1 - Math.max(0, u - 0.8) * 5));
+        } else o.scale.setScalar(o.userData.skala * Math.min(1, (u - 1) * 4));   // forsterkning dukker opp igjen
+      }
+    }
+    // brann og røyk fra nedskutte skip
+    let iNr = 0;
+    for (const [id, tb] of brann) {
+      const u = (t - tb) / NEDSKUTT_VARIGHET;
+      if (u > 1 || iNr >= ild.length) continue;
+      const o = skipObj.get(id), f = ild[iNr++];
+      f.visible = true; f.position.copy(o.position); f.position.y += 1;
+      f.scale.setScalar(2.2 + Math.sin(t * 9 + id) * 0.6);
+      if (t - sistPust > 0.3) pust(o.position, t, 4 + Math.random() * 4);
+    }
+    if (t - sistPust > 0.3) sistPust = t;
+    for (let i = iNr; i < ild.length; i++) ild[i].visible = false;
+    for (const r of royk) if (r.m.visible) {
+      const u = (t - r.start) / r.varighet;
+      if (u > 1 || u < 0) { r.m.visible = false; continue; }
+      r.m.scale.setScalar(1 + r.maks * Math.sqrt(u)); r.m.material.opacity = 0.55 * (1 - u); r.m.position.y += dt * 0.8;
     }
     let blink = null;
-    if (sistT !== null && t > sistT) {
+    if (sistT === null) sistT = t - 3;                           // første bilde: vis det som skjedde de siste sekundene
+    if (t > sistT) {
       const t0 = Math.max(sistT, t - 2);                           // etter et hopp i tid: bare de siste to sekundene
       const nye = hendelser(SEED, skip, t0, t);
       for (const h of nye) sett(h, t);
@@ -438,6 +505,17 @@ export function lagRomslag(THREE, scene, { kamera = null } = {}) {
       s.m.scale.set(1, L, 1);
       s.m.material.opacity = Math.max(0, (s.slutt - t) / s.varighet) * 0.9;
     }
+    for (const k of treff) if (k.m.visible) {
+      const u = (t - k.start) / 1.2;
+      if (u > 1 || u < 0) { k.m.visible = k.s.visible = false; continue; }
+      k.m.scale.setScalar(2.5 + u * 14); k.m.material.opacity = (1 - u); k.m.children[0].material.opacity = Math.max(0, 1 - u * 3);
+      if (u < 0.25) {                                              // skuddet fra angriperen til skjoldet
+        const a = posAv(k.fra); tmp.subVectors(k.punkt, a); const L = tmp.length();
+        k.s.position.copy(a).addScaledVector(tmp, 0.5); k.s.quaternion.setFromUnitVectors(opp, tmp.normalize()); k.s.scale.set(1, L, 1);
+        k.s.material.opacity = (0.25 - u) * 3.2;
+      } else k.s.visible = false;
+    }
+    skjold.visible = false;                                       // rutenettet leste som abstrakt mønster (simulert runde 3); bare treffene vises
     for (const s of salver) if (s.p.visible) {
       const u = (t - s.start) / 1.6;
       if (u > 1.15 || u < 0) { s.p.visible = false; continue; }

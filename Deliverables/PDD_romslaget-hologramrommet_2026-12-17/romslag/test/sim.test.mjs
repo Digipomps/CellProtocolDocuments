@@ -10,7 +10,7 @@ import {
 const SEED = 7;
 const T = VARIGHET_TIL_NAERMEST;   // 12 min
 
-test('test.romslag.avstand-faller: avstanden faller jevnt fra ca. 175 til ca. 90 m, aldri under 60', () => {
+test('test.romslag.avstand-faller: avstanden faller jevnt fra ca. 150 til ca. 90 m, aldri under 60', () => {
   let forrige = Infinity;
   for (let t = 0; t <= T + 120; t++) {
     const d = avstand(naerhet(t));
@@ -18,7 +18,7 @@ test('test.romslag.avstand-faller: avstanden faller jevnt fra ca. 175 til ca. 90
     assert.ok(d >= ROMSONE, `under 60 m ved t=${t}`);
     forrige = d;
   }
-  assert.ok(Math.abs(avstand(naerhet(0)) - 175) < 1);
+  assert.ok(Math.abs(avstand(naerhet(0)) - 150) < 1);
   assert.ok(Math.abs(avstand(naerhet(T)) - 90) < 1);
 });
 
@@ -104,4 +104,21 @@ test('test.romslag.ingen-polling: ingen tidtakere eller egne løkker i modulen',
   const src = readFileSync(new URL('../romslag-sim.mjs', import.meta.url), 'utf8')
     .split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
   assert.doesNotMatch(src, /setInterval|setTimeout|requestAnimationFrame/);
+});
+
+test('test.romslag.synlig-tidlig: i første minutt skjer det en stor bombe, et skip skytes ned og det er minst 3 stråler i sekundet', () => {
+  const skip = lagFlaater(SEED);
+  const h = hendelser(SEED, skip, 0, 60);
+  assert.ok(h.some((x) => x.type === 'nedskutt'), 'ingen nedskutt');
+  assert.ok(h.some((x) => x.type === 'atombombe' || x.type === 'antimateriebombe'), 'ingen stor bombe');
+  assert.ok(h.filter((x) => x.type === 'straale').length >= 180);
+});
+
+test('test.romslag.om-stedet: angriperne skyter mot stedet (skjoldtreff) fra første halvminutt, oftere når de er nær', () => {
+  const skip = lagFlaater(SEED);
+  const tidlig = hendelser(SEED, skip, 0, 60).filter((x) => x.type === 'skjoldtreff');
+  const sent = hendelser(SEED, skip, T - 60, T).filter((x) => x.type === 'skjoldtreff');
+  assert.ok(tidlig.length >= 20 && tidlig[0].t < 30, `tidlig ${tidlig.length}`);
+  assert.ok(sent.length > tidlig.length * 1.5);
+  assert.ok(tidlig.every((h) => skip[h.fra].flaate === 'B'));
 });

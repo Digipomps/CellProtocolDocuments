@@ -43,7 +43,7 @@ test('12 minutter med falsk klokke: synlige objekter mellom 60 og 180 m, glimt h
   for (const t of glimt) assert.ok(glimt.filter((s) => s <= t && t - s < 1).length <= 3, `for mange glimt ved ${t}`);
   assert.ok(glimt.length > 10, 'nesten ingen glimt');
   assert.ok(storeGlimt >= 2, 'ingen store bomber ga glimt');
-  assert.ok(maksBarn < 200, `for mange objekter: ${maksBarn}`);
+  assert.ok(maksBarn < 260, `for mange objekter: ${maksBarn}`);
   slag.dispose();
   assert.equal(scene.children.length, 0);
 });

@@ -6,7 +6,7 @@
 // Koordinater som i rommet (three): meter, plattformen i origo, y opp, nord = -z.
 
 export const VARIGHET_TIL_NAERMEST = 720;   // 12 minutter (Kjetil, valg 2)
-export const AVSTAND_FJERN = 175;
+export const AVSTAND_FJERN = 150;   // runde 2: synlig kamp fra første minutt (G3-simulering 17.12: 0 av 4)
 export const AVSTAND_NAER = 90;
 export const ROMSONE = 60;                  // ingenting fra slaget innenfor 60 m
 export const YTTERGRENSE = 180;             // og ingenting utenfor 180 m (himmelkuppelen har radius ca. 200)
@@ -55,9 +55,9 @@ export function lagFlaater(seed = 1) {
       skip.push({
         id: id++, flaate, klasse,
         lengde: lerp(k.lengde[0], k.lengde[1], r()),
-        sektor: (flaate === 'A' ? -1 : 1) * lerp(0.08, 1.0, r()),   // vinkel fra nord, A til venstre, B til høyre
+        sektor: flaate === 'A' ? lerp(-1.6, 1.6, r()) : (r() < 0.5 ? -1 : 1) * lerp(0.3, 2.8, r()),   // B kommer fra mange kanter, A forsvarer nordsiden
         hoyde: lerp(12, 60, r()),
-        radiusAvvik: lerp(-25, 25, r()),
+        radiusAvvik: flaate === 'A' ? lerp(-30, 0, r()) : lerp(0, 25, r()),   // A ligger mellom angriperne og stedet
         fase: r() * Math.PI * 2,
         fart: k.fart * lerp(0.7, 1.3, r()),
       });
@@ -109,7 +109,7 @@ export function vinkelMotStedet(s, t) {
 function storeBomber(seed, tMax) {
   const r = rng(hash(seed, 777));
   const ut = [];
-  let t = lerp(150, 220, r());                  // første store bombe først etter et par minutter
+  let t = lerp(40, 60, r());                    // første store bombe i første minutt
   while (t < tMax) {
     ut.push({ t, type: r() < 0.5 ? 'atombombe' : 'antimateriebombe' });
     t += STOR_BOMBE_MIN_AVSTAND + lerp(10, 80, r());
@@ -117,8 +117,21 @@ function storeBomber(seed, tMax) {
   return ut;
 }
 
+// Et skip skytes ned omtrent hvert 70. sekund, første gang etter ca. 25 s. Det brenner, faller og
+// erstattes av forsterkninger langt ute (grafikken flytter det ut igjen).
+export const NEDSKUTT_VARIGHET = 18;
+export function nedskutte(seed, skip, tMax) {
+  const r = rng(hash(seed, 31337));
+  const kandidater = skip.filter((s) => s.klasse === 'fregatt' || (s.klasse === 'slagskip' && s.flaate === 'B'));
+  const ut = [];
+  let t = lerp(22, 30, r());
+  while (t < tMax) { ut.push({ t, type: 'nedskutt', skip: kandidater[Math.floor(r() * kandidater.length)].id, styrke: 0.6 }); t += lerp(55, 85, r()); }
+  return ut;
+}
+
 export function hendelser(seed, skip, t0, t1) {
   const ut = [];
+  for (const h of nedskutte(seed, skip, t1 + 1)) if (h.t >= t0 && h.t < t1) ut.push(h);
   const store = storeBomber(seed, t1 + 1);
   for (const b of store) if (b.t >= t0 && b.t < t1) ut.push({ ...b, styrke: 1 });
   const s0 = Math.floor(t0), s1 = Math.ceil(t1);
@@ -127,7 +140,7 @@ export function hendelser(seed, skip, t0, t1) {
   for (let sek = s0; sek < s1; sek++) {
     const r = rng(hash(seed, sek));
     const n = naerhet(sek);
-    const antStraaler = Math.floor(lerp(1, 4, n) + r() * 2);
+    const antStraaler = Math.floor(lerp(3, 6, n) + r() * 2);
     for (let i = 0; i < antStraaler; i++) {
       const fraListe = r() < 0.5 ? A : B;
       const fra = fraListe[Math.floor(r() * fraListe.length)];
@@ -136,7 +149,7 @@ export function hendelser(seed, skip, t0, t1) {
       const t = sek + r();
       if (t >= t0 && t < t1) ut.push({ t, type: 'straale', fra: fra.id, til: til.id, varighet: lerp(0.3, 1.2, r()) });
     }
-    const antSalver = Math.floor(lerp(1, 3, n) + r() * 1.5);
+    const antSalver = Math.floor(lerp(2, 4, n) + r() * 1.5);
     for (let i = 0; i < antSalver; i++) {
       const fraListe = r() < 0.5 ? A : B;
       const fra = fraListe[Math.floor(r() * fraListe.length)];
@@ -145,7 +158,16 @@ export function hendelser(seed, skip, t0, t1) {
       const t = sek + r();
       if (t >= t0 && t < t1) ut.push({ t, type: 'salve', fra: fra.id, til: til.id, antall: 8 + Math.floor(r() * 16) });
     }
-    if (r() < lerp(0.04, 0.16, n)) {
+    // angriperne skyter mot stedet; treffene stopper i et skjold rundt plattformen
+    if (sek >= 12) {
+      const antSkjold = Math.floor(lerp(0.6, 2.2, n) + r());
+      for (let i = 0; i < antSkjold; i++) {
+        const fra = B[Math.floor(r() * B.length)];
+        const t = sek + r();
+        if (t >= t0 && t < t1) ut.push({ t, type: 'skjoldtreff', fra: fra.id, avvik: [r() - 0.5, r() - 0.5] });
+      }
+    }
+    if (r() < lerp(0.18, 0.32, n)) {
       const t = sek + r();
       const offer = skip[Math.floor(r() * skip.length)];
       if (t >= t0 && t < t1) ut.push({ t, type: 'eksplosjon', skip: offer.id, styrke: offer.klasse === 'jager' ? 0.2 : 0.5 });
@@ -200,7 +222,7 @@ export function begrensGlimt(liste, { maksPerSekund = 3, redusertBevegelse = fal
   const ut = [];
   for (const h of liste) {
     const stor = h.type === 'atombombe' || h.type === 'antimateriebombe';
-    if (!(stor || h.type === 'eksplosjon')) continue;
+    if (!(stor || h.type === 'eksplosjon' || h.type === 'nedskutt')) continue;
     if (redusertBevegelse && stor) continue;
     const ettSekund = ut.filter((g) => h.t - g.t < 1);
     if (ettSekund.length >= maksPerSekund) continue;
