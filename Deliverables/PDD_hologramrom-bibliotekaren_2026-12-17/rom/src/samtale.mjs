@@ -5,7 +5,7 @@
 const KONTO = 'https://haven.digipomps.org';
 // Opprinnelser som står i HAVEN_BUTLER_PANEL_ORIGINS på kontoverten. librarian.haven.nexus står ikke der ennå
 // (17.12: panelet kom ikke opp for Kjetil), så der brukes ny fane til Min Butler til Deploy har lagt den inn.
-const PANEL_GODKJENT = new Set([]);
+const PANEL_GODKJENT = new Set(['https://haven.digipomps.org', 'https://staging.haven.digipomps.org']); // samme nettsted som Butler: påloggingen følger med
 const panelTillatt = () => PANEL_GODKJENT.has(location.origin) || new URLSearchParams(location.search).get('butlerpanel') === '1';
 export class Samtale {
   constructor(el) {

@@ -63,6 +63,8 @@ function settMerker(v) {
   try { localStorage.setItem('hologramrom.merkelapper', v ? 'på' : 'av'); } catch {}
 }
 $('btn-merker').onclick = () => settMerker(!visMerker);
+// døren hjem: huset ligger på librarian.haven.nexus, også når rommet vises fra haven.digipomps.org
+$('hjem').href = location.hostname === 'librarian.haven.nexus' ? '/' : 'https://librarian.haven.nexus/';
 const lyd = new Lyd(); lyd.redusert = redusert; window.hologramromLyd = lyd;
 const visLyd = () => { for (const [id, v, n] of [['btn-musikk', lyd.musikk, 'Musikk'], ['btn-effekter', lyd.effekter, 'Drønn og skudd']]) { $(id).setAttribute('aria-pressed', String(v)); $(id).textContent = n + (v ? ': på' : ': av'); } };
 visLyd();
