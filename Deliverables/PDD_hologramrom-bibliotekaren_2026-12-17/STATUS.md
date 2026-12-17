@@ -23,3 +23,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-17 ~21:25Z: Butler-panelet feilet for Kjetil («Load failed»: opprinnelsen ikke godtatt). Knappen åpner nå Min Butler i ny fane til opprinnelsen er lagt inn; bygg ecb10a7e lagt ut, 17/17 mot nettsiden. Rollebytte venter nå på ferdig lasting (gammel rolle kunne ikke vinne).
 - 2026-12-17 ~21:45Z: iterasjon 5 (Kjetil 21:18Z i romslag-tråden) skrevet inn; G1 og G1-GUI for iterasjon 5 spurt med fem bilder. Spørsmål om HAVEN_BUTLER_PANEL_ORIGINS på prod stilt.
 - 2026-12-17 21:29Z: Kjetil: «G1 og G1-GUI godkjent» (iterasjon 5: forklaring, forhåndsvisning av flater, Butler i samme vindu).
+- 2026-12-17 21:3xZ: Kjetil «legg den ut med en gang du kan» (G2/utlegging for iterasjon 5). Bygg 99da233f lagt ut; 4/4 nye og 17/17 gamle tester grønne mot nettsiden. AP14 venter på prod-opprinnelse.
