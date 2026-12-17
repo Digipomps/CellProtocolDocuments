@@ -25,3 +25,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-17 21:29Z: Kjetil: «G1 og G1-GUI godkjent» (iterasjon 5: forklaring, forhåndsvisning av flater, Butler i samme vindu).
 - 2026-12-17 21:3xZ: Kjetil «legg den ut med en gang du kan» (G2/utlegging for iterasjon 5). Bygg 99da233f lagt ut; 4/4 nye og 17/17 gamle tester grønne mot nettsiden. AP14 venter på prod-opprinnelse.
 - 2026-12-17 ~21:5xZ: iterasjon 6 (lyd) laget etter Kjetils ønske 21:32Z og lagt ut (bygg 6071fd9c, romslag 0055c602). Tester: lyd 5/5 mot nettsiden, forklaring 4/4 og funksjon 17/17 lokalt på samme bygg. Lagt ut uten egen G1 fordi lyd kan slås av og forrige mappe ligger på verten; Kjetil kan be om tilbakerulling.
+- 2026-12-17 23:11Z: Kjetil «ja til at butler legger inn» → AP14 bestilt hos Deploy (KOORDINERING 23:15Z): librarian.haven.nexus i HAVEN_BUTLER_PANEL_ORIGINS på prod. Venter FRIGITT.
