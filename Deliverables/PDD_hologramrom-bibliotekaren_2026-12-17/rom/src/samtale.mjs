@@ -3,6 +3,10 @@
 // snakker med studentens egen Butler med studentens egen HAVEN-økt. Panelet virker bare når
 // denne siden står i HAVEN_BUTLER_PANEL_ORIGINS på kontoverten; ellers åpnes Min Butler i ny fane.
 const KONTO = 'https://haven.digipomps.org';
+// Opprinnelser som står i HAVEN_BUTLER_PANEL_ORIGINS på kontoverten. librarian.haven.nexus står ikke der ennå
+// (17.12: panelet kom ikke opp for Kjetil), så der brukes ny fane til Min Butler til Deploy har lagt den inn.
+const PANEL_GODKJENT = new Set([]);
+const panelTillatt = () => PANEL_GODKJENT.has(location.origin) || new URLSearchParams(location.search).get('butlerpanel') === '1';
 export class Samtale {
   constructor(el) {
     this.el = el; this.kontekst = null;
@@ -10,6 +14,7 @@ export class Samtale {
     this.lenke.href = KONTO + '/min-butler.html'; this.lenke.target = '_blank'; this.lenke.rel = 'noopener';
     this.forslag = el.querySelector('#forslag');
     this.el.querySelector('#btn-kopier').onclick = () => navigator.clipboard?.writeText(this.forslag.textContent).then(() => this.melding('Spørsmålet er kopiert. Lim det inn hos Kallimachos i Butler.'));
+    if (!panelTillatt()) { document.documentElement.dataset.butlerPanel = 'ny-fane'; this.settKontekst(null); return; }
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = KONTO + '/css/butler-widget.css?v=5'; document.head.append(css);
     const js = document.createElement('script'); js.src = KONTO + '/js/butler-widget.js?v=6';
     js.onload = () => {

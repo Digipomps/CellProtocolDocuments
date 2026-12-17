@@ -105,13 +105,16 @@ const avspiller = new Avspiller(holo);
 const flate = new Celleflate($('flate'));
 const samtale = new Samtale($('samtale'));
 let rolle = sp.get('rolle') || 'student';
+let lastNr = 0;
 async function lastRolle(r) {
-  rolle = r;
+  rolle = r; const nr = ++lastNr;
   const data = await (await fetch(`data/graf.${r}.json`)).json();
+  if (nr !== lastNr) return;   // en nyere rolle er valgt mens denne lastet
   holo.last(data); lagMerker(); flate.lukk(); flate.settData(data); samtale?.settKontekst(null);
   avspiller.nullstill();
   $('skjult').textContent = data.skjulte ? `${data.skjulte} celler kan være skjult for deg.` : '';
   byggTema(data);
+  document.body.dataset.rolle = r;   // ferdig lastet (brukes av testene)
 }
 const hendelser = await (await fetch('data/hendelser.json')).json();
 avspiller.sett(hendelser);

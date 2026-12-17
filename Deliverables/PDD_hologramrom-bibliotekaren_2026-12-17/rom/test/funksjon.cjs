@@ -110,7 +110,7 @@ const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
   let rolleOk = true; const rolleDetalj = {};
   for (const rolle of ['gjest', 'uvedkommende', 'tilbakekalt', 'student-uten-samtykke', 'student']) {
     svar.length = 0;
-    await p.selectOption('#rolle', rolle); await p.waitForTimeout(800);
+    await p.selectOption('#rolle', rolle); await p.waitForFunction(r => document.body.dataset.rolle === r, rolle); await p.waitForTimeout(300);
     const fa = fasit.roller[rolle];
     const nett = svar.filter(s => s.url.includes('/data/graf.')).map(s => s.tekst).join('\n');
     const skjerm = await p.evaluate(() => document.body.innerHTML);   // hele DOM, også skjulte elementer (mellomlager)
@@ -133,10 +133,6 @@ const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
   await p.click('#m-graf'); await p.waitForTimeout(500);
   ok('test.kontrollpanel.bytt', bok.modus === 'bok' && bok.holo === false && fig === 'figur', { bok, fig });
 
-  // Butler: én synlig inngang
-  const butler = await p.evaluate(() => [...document.querySelectorAll('a,button')].filter(e => /butler/i.test(e.textContent) && e.offsetParent !== null).map(e => e.textContent.trim()));
-  ok('test.gui.butler-access (antall innganger)', butler.length === 1, { innganger: butler, panel: await p.evaluate(() => document.documentElement.dataset.butlerPanel || 'ikke lastet') });
-
   // ingen UUID i noe rommet laster
   const uuidTreff = svar.filter(s => UUID.test(s.tekst)).map(s => s.url);
   ok('test.hologram.ingen-uuid (svar etter rollebytte)', uuidTreff.length === 0, uuidTreff);
@@ -146,6 +142,13 @@ const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
   await p.waitForTimeout(Number(pollSek) * 1000);
   p.off('request', tell);
   ok('test.data.ingen-polling', andre === 0, { sekunder: Number(pollSek), forespørsler: andre });
+
+  // Butler: én synlig inngang
+  const butler = await p.evaluate(() => [...document.querySelectorAll('a,button')].filter(e => /butler/i.test(e.textContent) && e.offsetParent !== null).map(e => e.textContent.trim()));
+  const [fane] = await Promise.all([ctx.waitForEvent('page', { timeout: 8000 }).catch(() => null), p.click('#btn-butler')]);
+  if (fane) await fane.waitForURL(/min-butler|haven\.digipomps/, { timeout: 15000 }).catch(() => {});
+  const faneUrl = fane ? fane.url() : null; if (fane) await fane.close();
+  ok('test.gui.butler-access (antall innganger + ny fane)', butler.length === 1 && /haven\.digipomps\.org/.test(faneUrl || ''), { faneUrl, innganger: butler, panel: await p.evaluate(() => document.documentElement.dataset.butlerPanel || 'ikke lastet') });
 
   fs.writeFileSync(`${ut}/resultat.json`, JSON.stringify(res, null, 1));
   await b.close();
