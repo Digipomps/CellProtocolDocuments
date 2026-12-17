@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — konferanse godtar identitetskobling
 
-Oppgavemappe: `PDD_konferanse-godtar-identitetskobling_2026-12-17` · Opprettet 2026-12-17 · Iterasjon 1 (G1 spurt 2026-12-17)
+Oppgavemappe: `PDD_konferanse-godtar-identitetskobling_2026-12-17` · Opprettet 2026-12-17 · Iterasjon 1 (G1 godkjent 2026-12-17)
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
 > Et dokument om leveransen teller aldri som leveransen.
@@ -73,7 +73,7 @@ Hva dette IKKE er:
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
 | Rød test som viser K1 på main, grønn etter rettingen | testutdata | TESTRESULT.md#k1 | CP-commit og kjørelogg | nei |
-| Arrangørtilgang avslått med bevispar fra fremmed utsteder og med kopiert identitet, godtatt for administratoren med ferskt nøkkelbevis, i konferansen på staging | kjørende flate | staging, syntetisk testpar; både CellScaffold og ConferenceScaffold peker på CP-versjonen med rettingen (versjoner står i ACCEPT.md) | ACCEPT.md#skive1 | nei |
+| Arrangørtilgang avslått med bevispar fra fremmed utsteder og med kopiert identitet, godtatt for administratoren med ferskt nøkkelbevis, i konferansen på staging | kjørende flate | staging, syntetisk testpar, CellScaffold med CP-rettingen (versjoner i ACCEPT.md). ConferenceScaffold får pinløft som PR, ingen utsetting i skive 1 | ACCEPT.md#skive1 | nei |
 | Kobling fra HAVEN-appen gjenkjent i konferansen uten adminrett, avslått før administratoren har godkjent | kjørende flate | staging (skive 3) | ACCEPT.md#skive3 | nei |
 
 ## 4. Tilknyttede formålspakker og lærdommer (auto fra purpose_dev.py lookup)
@@ -175,6 +175,8 @@ Hva dette IKKE er:
 
 Sier du bare «G1 godkjent», gjelder de tre forslagene, og konsekvensen i 3 (ingen tilgang for koblede deltakere når nettet er nede).
 
+**Avgjort 2026-12-17 11:27Z:** Kjetil skrev «G1 godkjent». De tre forslagene gjelder: (1) arrangørveien med løse bevispar stenges i skive 1; (2) administratoren setter en regel for hvilke koblinger konferansen godtar, og kan overstyre enkeltkoblinger; (3) andre verter avslår straks de får beskjed om tilbakekalling, og avslår koblede deltakere når forbindelsen er borte. Det erstatter timinuttersgrensen (B3) i PDD_entitetsutvidelse-som-virker for koblinger; den PDD-en må oppdateres tilsvarende.
+
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
@@ -182,3 +184,4 @@ Sier du bare «G1 godkjent», gjelder de tre forslagene, og konsekvensen i 3 (in
 | 0 | 2026-12-17 | Opprettet | Losen |
 | 1 | 2026-12-17 | Tre fra Kjetils tre svar og Astras funn K1, H1, H3–H7. Skive 1 = K1/H7. Avhengigheter funnet: entitetsutvidelse leveranse 1 og scaffold-admin-delegering ligger utenfor main. | Losen |
 | 1b | 2026-12-17 | Uavhengig motlesning (subagent, ikke modellen Astra) fant at en trukket arrangør beholdt tilgangen, at manglende administratornøkkel ikke var dekket, at aksepten lovet delegater som ikke finnes i skive 1, og at «godkjenn hver kobling» ikke var lagt fram som valg. Rettet: bevisparet stenges i skive 1, A2 navngir nøkkel og engangslager, nye tester, §6 skrevet om i vanlig språk. Rettingene er ikke lest av noen uavhengig. | Losen |
+| 1 | 2026-12-17 | G1 godkjent av Kjetil 11:27Z. Treet uendret. | Losen |
