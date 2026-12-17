@@ -49,3 +49,13 @@ Ingen polling: animasjonen går på nettleserens bildeoppdatering (`requestAnima
 1. **G2:** planen over.
 2. **Utlegging:** ja til at jeg legger én ny fil og én dørknapp på librarian.haven.nexus over SSH når testene for AP3–AP10 er grønne lokalt (samme metode som Council-filmen: ny fil, verifisert opplasting, atomisk publisering, ingen omstart). Bildene av den kjørende siden sendes deg før utlegging.
 3. **Hvem gjør rotprøven:** Sara eller Ronny, eller testparet hos Deploy.
+
+## Iterasjon 5 (G1 og G1-GUI godkjent 2026-12-17 21:29Z)
+
+| AP | Formål | Hva | Utfører | Test | Status |
+|---|---|---|---|---|---|
+| AP12 | forklaring | `rom/src/forklaring.mjs`: tittel, kort tekst, «Mer», kollaps etter fem visninger eller pek+snu+tema, kikkert nøytral | Claude | test.forklaring.tittel, .kollaps, .kikkert-noytral | grønn lokalt |
+| AP13 | celleflate.flater | `data/flater.json` + forhåndsbilder uten pålogging; knapp per flate, «Åpne i ny fane» | Claude | test.celleflate.flater | grønn lokalt |
+| AP14 | butler.samme-vindu | Når librarian.haven.nexus står i HAVEN_BUTLER_PANEL_ORIGINS på prod: legg opprinnelsen i `PANEL_GODKJENT` i `samtale.mjs`, mål pålogging i Safari og Chrome med testparet; blokkerer Safari, flytt rommet til en digipomps.org-adresse | Claude + Deploy | test.butler.samme-vindu | venter på Kjetils ja og Deploy |
+
+Utlegging: samme metode som skive 1 (ny mappe, byte-sjekk, atomisk bytte, gammel mappe beholdes på verten).
