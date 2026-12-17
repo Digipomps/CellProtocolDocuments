@@ -21,3 +21,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-17 20:30Z: utlagt https://librarian.haven.nexus/Hologramrom/ med romslaget (551e74d7) og én ny dør i huset; backup /root/hologramrom-20261217T203020Z; 17/17 tester grønne mot nettsiden (TESTRESULT.md).
 - 2026-12-17 ~21:05Z: ny romslag-versjon (d004e610) lagt ut; bygg aa12ecb5; forrige mappe på verten i /root/hologramrom-*-forrige; 17/17 mot nettsiden.
 - 2026-12-17 ~21:25Z: Butler-panelet feilet for Kjetil («Load failed»: opprinnelsen ikke godtatt). Knappen åpner nå Min Butler i ny fane til opprinnelsen er lagt inn; bygg ecb10a7e lagt ut, 17/17 mot nettsiden. Rollebytte venter nå på ferdig lasting (gammel rolle kunne ikke vinne).
+- 2026-12-17 ~21:45Z: iterasjon 5 (Kjetil 21:18Z i romslag-tråden) skrevet inn; G1 og G1-GUI for iterasjon 5 spurt med fem bilder. Spørsmål om HAVEN_BUTLER_PANEL_ORIGINS på prod stilt.
