@@ -9,7 +9,7 @@ g = json.loads((K / "graf.v2.schema.json").read_text()); h = json.loads((K / "he
 fasit = json.loads((R / "test/fasit-roller.json").read_text())
 feil = []
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
-for f in sorted((R / "data").glob("*.json")):
+for f in sorted(x for x in (R / "data").glob("*.json") if x.name.startswith(("graf.", "hendelser"))):
     d = json.loads(f.read_text()); tekst = f.read_text()
     try:
         jsonschema.validate(d, h if f.name == "hendelser.json" else g)

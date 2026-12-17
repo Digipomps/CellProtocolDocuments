@@ -12,9 +12,10 @@
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
 
 ## Planbytter (dato — hvorfor)
--
+- 2026-12-17 ~21:30Z, AP9: samtalen kan ikke gå direkte fra rommet til Kallimachos. Rommet er en statisk side på librarian.haven.nexus, og Kallimachos finnes bare som en Butler-underchat (endepunkt cell:///KallimachosAdvisor) uten åpent HTTP-API. I skive 1 får rommet derfor HAVENs egen Butler-komponent (samme som Palazzo, HD-0580) med et ferdig formulert spørsmål om det som er pekt ut, og en lenke til Min Butler når panelet ikke kan åpnes. test.samtale.svar-med-kilde flyttes til skive 2. Panelet åpnes inne i rommet først når https://librarian.haven.nexus står i HAVEN_BUTLER_PANEL_ORIGINS i CellScaffold-konfigurasjonen på prod (Deploy, krever Kjetils ja).
 
 ## Logg
 - 2026-12-17: opprettet. Iterasjon 1 av formålstreet, fem Blender-bilder v1, rådgivergjennomgang av Codex startet. G1 og G1-GUI spurt i prosjekttråden.
 - 2026-12-17 18:30Z: G1 og G1-GUI godkjent. Valg: nett; resolverdata fra administratoren med minst mulig innsyn; tale inn, tekst ut (stemme senere); egen Blender-skill. Nye ønsker: merkelapper av/på, mer romfølelse, mer organisk, animert absorb/attach og flow som vokser fram. Romslaget går i egen tråd.
 - 2026-12-17 19:52Z: G2 godkjent. Ja til utlegging på librarian.haven.nexus når AP3–AP10 er grønne lokalt (gjelder skive 1: én ny fil/mappe og én dørknapp). Rotprøven: testparet hos Deploy.
+- 2026-12-17 20:30Z: utlagt https://librarian.haven.nexus/Hologramrom/ med romslaget (551e74d7) og én ny dør i huset; backup /root/hologramrom-20261217T203020Z; 17/17 tester grønne mot nettsiden (TESTRESULT.md).

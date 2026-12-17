@@ -177,11 +177,12 @@ function startKikkert() {
   styring.enabled = false;
   kikkert.visning = romslag.kikkertVisning(kamera, new THREE.Vector3(0, 0, -1));
   kikkert.visning.start({ redusert });
+  document.body.classList.add('kikkert');      // paneler skjules mens kikkerten er oppe
 }
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select')) return;
   if (e.key === 'l' || e.key === 'L') settMerker(!visMerker);
-  if (e.key === 'Escape') { if (kikkert?.visning) { kikkert.visning.stopp(); kikkert.visning = null; styring.enabled = true; } else flate.lukk(); }
+  if (e.key === 'Escape') { if (kikkert?.visning) { kikkert.visning.stopp(); kikkert.visning = null; styring.enabled = true; document.body.classList.remove('kikkert'); } else flate.lukk(); }
   if (e.key === 'Enter' && document.activeElement === document.body && kikkert && !kikkert.visning) startKikkert();
 });
 
