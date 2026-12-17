@@ -21,7 +21,7 @@ Avhengighet: rommet finnes ikke ennå (romtrådens G2). AP1 og AP2 kan gjøres f
 
 ## Skjelett eller bygg
 
-Ingen skjelettflate og ingen Swift. Slaget er én ES-modul (`romslag.mjs`) og glTF-filer ved siden av rommet i ParticleGenerator (`prototypes/ashen_arena/Hologramrom/`), på en egen gren `claude/romslaget-20261217`. Ingen kø, ingen image, ingen GitHub Actions.
+Ingen skjelettflate og ingen Swift. Slaget er én ES-modul (`romslag.mjs`, som eksporterer `lagRomslag`, `kikkertVisning` og `lagKikkertModell`) og glb-filer. Kildene versjoneres i denne mappen (`romslag/`), som rommets kilder i `PDD_hologramrom-bibliotekaren_2026-12-17/rom/`. Kopien rommet bygger fra ligger i `ParticleGenerator/prototypes/ashen_arena/Hologramrom/romslag/`; rommets byggeskript pakker den inn når den finnes og bygger rommet uten slag når den mangler (romtråden 17.12 19:54Z). three 0.180.0 kommer fra rommet som argument. Ingen kø, ingen image, ingen GitHub Actions.
 
 ## Arbeidspakker (skive 1)
 
