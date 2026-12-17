@@ -287,3 +287,16 @@ Hva dette IKKE er:
 | 3 | 2026-12-17 | Kjetils svar 18:04Z: døren i huset, nytt blad for øyeblikksbilde uten personopplysninger (knyttet til forskningsspørsmål 2), målt norsk tale på Mac-en, blender-mcp integreres som ideer i egen skill |
 | 4 | 2026-12-17 | G1 og G1-GUI godkjent 18:30Z. Valgene besvart; nye mål for merkelapper av/på, romfølelse, organisk form og vekstanimasjon for flow; to nye tester |
 | 5 | 2026-12-17 | Kjetil 21:18Z (i romslag-tråden): Butler i samme vindu med pålogging; forklaring med tittel, kort tekst som kan utdypes og kollapses etter fem ganger; forhåndsvisning av flater med åpne i ny fane. Tre nye blader, fem nye tester. Avhengighet: opprinnelsen i HAVEN_BUTLER_PANEL_ORIGINS og pålogging på tvers av nettsteder (Safari ikke målt) |
+
+
+## Iterasjon 6: lyd (Kjetil 2026-12-17 21:32Z)
+
+> «scenen trenger litt diskre lav scifi musikk som stemningsskaper - kanskje litt fjerne drønn og skudd innimellom men det må kunne slåes av - begge deler.»
+
+| Formål | Mål | Test |
+|---|---|---|
+| purpose://hologramrom-bibliotekaren.lyd.musikk | Lav, langsom musikk laget i nettleseren (ingen lydfiler), starter først etter en handling fra brukeren | test.lyd.start-etter-handling |
+| purpose://hologramrom-bibliotekaren.lyd.slag | Fjerne drønn og skudd utløst av hendelsene i romslaget (`slag.lytt`, 0055c602), forsinket og dempet etter avstand, panorert etter retning; bare en del av småskuddene høres; stille ved redusert bevegelse | test.lyd.drønn-fra-slaget |
+| purpose://hologramrom-bibliotekaren.lyd.av | To brytere (Musikk, Drønn og skudd; tast M og N), valget huskes; av gir stillhet | test.lyd.kan-slaas-av, test.lyd.taster |
+
+Ingen tidtakere: musikken er faste oscillatorer, effektene planlegges på lydklokka når slaget melder en hendelse.

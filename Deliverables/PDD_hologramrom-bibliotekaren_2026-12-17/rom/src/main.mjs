@@ -1,3 +1,4 @@
+import { Lyd } from './lyd.mjs';
 // Hologramrommet hos Bibliotekaren. Alt animeres fra én requestAnimationFrame-løkke.
 // Data lastes én gang (per valgt rolle). Ingen tidtakere, ingen gjentatte nettkall.
 import * as THREE from 'three';
@@ -62,6 +63,13 @@ function settMerker(v) {
   try { localStorage.setItem('hologramrom.merkelapper', v ? 'på' : 'av'); } catch {}
 }
 $('btn-merker').onclick = () => settMerker(!visMerker);
+const lyd = new Lyd(); lyd.redusert = redusert; window.hologramromLyd = lyd;
+const visLyd = () => { for (const [id, v, n] of [['btn-musikk', lyd.musikk, 'Musikk'], ['btn-effekter', lyd.effekter, 'Drønn og skudd']]) { $(id).setAttribute('aria-pressed', String(v)); $(id).textContent = n + (v ? ': på' : ': av'); } };
+visLyd();
+$('btn-musikk').onclick = () => { lyd.start(); lyd.settMusikk(!lyd.musikk); visLyd(); };
+$('btn-effekter').onclick = () => { lyd.start(); lyd.settEffekter(!lyd.effekter); visLyd(); };
+// lyd kan bare starte etter en handling fra brukeren
+addEventListener('pointerdown', () => lyd.start(), { once: true }); addEventListener('keydown', () => lyd.start(), { once: true });
 
 function merkelapp(tekst, klasse, forelder, y = 0.32) {
   const d = document.createElement('div'); d.className = 'merke ' + klasse; d.textContent = tekst;
@@ -175,6 +183,7 @@ for (const id of ['graf', 'bok', 'figur']) $('m-' + id).onclick = () => settModu
 let slag = null, kikkert = null;
 if (romslag.lagRomslag && !['0', 'av'].includes(sp.get('slag'))) {
   slag = romslag.lagRomslag(THREE, scene, { kamera, sentrum: new THREE.Vector3(0, 0, 0), plattformRadius: 12 });
+  if (typeof slag.lytt === 'function') slag.lytt(h => lyd.hendelse(h));
   if (romslag.lagKikkertModell) {
     const modell = romslag.lagKikkertModell(THREE); modell.position.set(2.6, 0, -10.55); scene.add(modell);
     kikkert = { modell, visning: null };
@@ -190,6 +199,8 @@ function startKikkert() {
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select')) return;
   if (e.key === 'l' || e.key === 'L') settMerker(!visMerker);
+  if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey) $('btn-musikk').click();
+  if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) $('btn-effekter').click();
   if (e.key === 'Escape') { if (kikkert?.visning) { kikkert.visning.stopp(); kikkert.visning = null; styring.enabled = true; document.body.classList.remove('kikkert'); forklaring.vis(modus); } else flate.lukk(); }
   if (e.key === 'Enter' && document.activeElement === document.body && kikkert && !kikkert.visning) startKikkert();
 });
