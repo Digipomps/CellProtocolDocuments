@@ -27,3 +27,5 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-17 10:40Z: G1 og G1-GUI godkjent; svar på §6 ført inn i FORMAALSSPEC §6 og §1
 - 2026-12-17: PLAN.md, dataflow.md og contract/ skrevet; G2 spurt
 - 2026-12-17 13:23Z: G2 godkjent (svar 1–4); implementering starter
+- 2026-12-17 13:58Z: AP1 CellProtocol `claude/bro-lukkegrunn-20261217` 1e2bba7a (BridgePeerClose, lukkekode/grunn til leseren); AP2 CellScaffold `claude/bro-omstartvarsel-20261217` 5d300d64 (lukker med 1012 + grunn ved nedstenging). Begge i køen (`inbox-korroppe`), ikke bygget ennå.
+- 2026-12-17 14:35Z: AP7 måling 1 i evidence/relay-hendelser.md: relayene lever like lenge som vertsprosessen; ingen hendelse ved lukket tråd i en levende vert.
