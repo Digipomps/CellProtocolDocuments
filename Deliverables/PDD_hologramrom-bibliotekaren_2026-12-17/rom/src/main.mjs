@@ -13,6 +13,7 @@ import { Avspiller } from './avspilling.mjs';
 import { Celleflate } from './celleflate.mjs';
 import { Boken } from './boken.mjs';
 import { Samtale } from './samtale.mjs';
+import { Forklaring } from './forklaring.mjs';
 import * as romslag from 'romslag';
 import TEKS from './teksturer.mjs';
 
@@ -104,6 +105,9 @@ function ryddMerker() {
 const avspiller = new Avspiller(holo);
 const flate = new Celleflate($('flate'));
 const samtale = new Samtale($('samtale'));
+const forklaring = new Forklaring($('forklaring'), $('forhand'), await (await fetch('data/flater.json')).json());
+flate.vedFlate = navn => forklaring.visFlate(navn);
+styring.addEventListener('start', () => forklaring.gjort('snu'));
 let rolle = sp.get('rolle') || 'student';
 let lastNr = 0;
 async function lastRolle(r) {
@@ -128,10 +132,10 @@ function byggTema(data) {
   const alle = document.createElement('button'); alle.textContent = 'Alle'; alle.setAttribute('aria-pressed', 'true');
   t.appendChild(alle);
   const knapper = [alle];
-  alle.onclick = () => { holo.settTema(null); knapper.forEach(k => k.setAttribute('aria-pressed', String(k === alle))); };
+  alle.onclick = () => { holo.settTema(null); forklaring.vis('graf'); knapper.forEach(k => k.setAttribute('aria-pressed', String(k === alle))); };
   for (const g of tema) {
     const b = document.createElement('button'); b.textContent = g.navn; b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => { holo.settTema(g.navn); knapper.forEach(k => k.setAttribute('aria-pressed', String(k === b))); };
+    b.onclick = () => { holo.settTema(g.navn); forklaring.gjort('tema'); forklaring.vis('tema', g.navn); knapper.forEach(k => k.setAttribute('aria-pressed', String(k === b))); };
     t.appendChild(b); knapper.push(b);
   }
 }
@@ -145,7 +149,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   stråle.setFromCamera(mus, kamera);
   if (modus === 'bok') { const f = boken.plukk(stråle); if (f) flate.visFormaal(f); return; }
   const treff = stråle.intersectObjects(holo.plukkbare, false)[0];
-  if (treff && treff.object.userData.id) { holo.velg(treff.object.userData.id); flate.vis(treff.object.userData.id); samtale.settKontekst(flate.kontekst()); }
+  if (treff && treff.object.userData.id) { holo.velg(treff.object.userData.id); flate.vis(treff.object.userData.id); forklaring.gjort('pek'); forklaring.vis('celle', flate.kontekst()?.type || 'Identitet'); samtale.settKontekst(flate.kontekst()); }
   else if (kikkert?.modell && stråle.intersectObject(kikkert.modell, true).length) startKikkert();
 });
 flate.vedLukk = () => holo.velg(null);
@@ -160,6 +164,7 @@ async function settModus(m) {
   if (m === 'bok') await boken.visBok('data/book23.json');
   else if (m === 'figur') await boken.visFigurer('data/figurer.json', f => flate.visFigur(f));
   else boken.skjul();
+  forklaring.vis(m);
 }
 for (const id of ['graf', 'bok', 'figur']) $('m-' + id).onclick = () => settModus(id);
 
@@ -180,12 +185,12 @@ function startKikkert() {
   styring.enabled = false;
   kikkert.visning = romslag.kikkertVisning(kamera, new THREE.Vector3(0, 0, -1));
   kikkert.visning.start({ redusert });
-  document.body.classList.add('kikkert');      // paneler skjules mens kikkerten er oppe
+  document.body.classList.add('kikkert'); forklaring.vis('kikkert');      // paneler skjules mens kikkerten er oppe
 }
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select')) return;
   if (e.key === 'l' || e.key === 'L') settMerker(!visMerker);
-  if (e.key === 'Escape') { if (kikkert?.visning) { kikkert.visning.stopp(); kikkert.visning = null; styring.enabled = true; document.body.classList.remove('kikkert'); } else flate.lukk(); }
+  if (e.key === 'Escape') { if (kikkert?.visning) { kikkert.visning.stopp(); kikkert.visning = null; styring.enabled = true; document.body.classList.remove('kikkert'); forklaring.vis(modus); } else flate.lukk(); }
   if (e.key === 'Enter' && document.activeElement === document.body && kikkert && !kikkert.visning) startKikkert();
 });
 
@@ -233,4 +238,5 @@ function ramme() {
   requestAnimationFrame(ramme);
 }
 requestAnimationFrame(ramme);
+forklaring.vis('graf');
 document.body.classList.add('klar');

@@ -4,18 +4,20 @@ const NAVN = { type: 'Type', tilstand: 'Tilstand', gruppe: 'Tjeneste', formaal: 
   kontraktmal: 'Kontraktmal', flater: 'Brukes i flatene', rate: 'Statistikk', tema: 'Tema' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export class Celleflate {
-  constructor(el) { this.el = el; this.vedLukk = null; }
+  constructor(el) { this.el = el; this.vedLukk = null; this.vedFlate = null; }
   settData(d) { this.d = d; this.n = new Map(d.noder.map(n => [n.id, n])); this.g = new Map(d.grupper.map(g => [g.id, g])); }
   lukk() { this.el.hidden = true; this.el.innerHTML = ''; this.aktuell = null; this.vedLukk?.(); }
   kontekst() { return this.aktuell; }
   ramme(tittel, kropp) {
     this.el.innerHTML = `<header><h2>${esc(tittel)}</h2><button class="lukk" aria-label="Lukk">×</button></header>${kropp}`;
     this.el.querySelector('.lukk').onclick = () => this.lukk();
+    for (const b of this.el.querySelectorAll('.flateknapp')) b.onclick = () => this.vedFlate?.(b.dataset.flate);
     this.el.hidden = false;
   }
   verdi(k, v) {
     if (k === 'gruppe') { const s = this.g.get(v); const kont = s && this.g.get(s.forelder); return esc(s ? `${s.navn} · ${kont?.navn ?? ''}` : v); }
     if (k === 'rate') return `<table><tr><td>Flowmeldinger inn</td><td>${v.flytInn}/s</td></tr><tr><td>Flowmeldinger ut</td><td>${v.flytUt}/s</td></tr><tr><td>get</td><td>${v.get}/min</td></tr><tr><td>set</td><td>${v.set}/min</td></tr></table>`;
+    if (k === 'flater' && Array.isArray(v)) return v.length ? `<ul>${v.map(x => `<li><button class="flateknapp" data-flate="${esc(x)}">${esc(x)}</button></li>`).join('')}</ul>` : '<span class="tom">ingen</span>';
     if (Array.isArray(v)) return v.length ? `<ul>${v.map(x => `<li><code>${esc(x)}</code></li>`).join('')}</ul>` : '<span class="tom">ingen</span>';
     return esc(v);
   }

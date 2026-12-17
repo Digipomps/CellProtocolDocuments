@@ -31,8 +31,9 @@ mkdirSync(ut, { recursive: true });
 rmSync(join(ut, 'data'), { recursive: true, force: true });
 writeFileSync(join(ut, 'index.html'), html);
 mkdirSync(join(ut, 'data/figurer'), { recursive: true });
-for (const f of ['graf.student.json', 'graf.gjest.json', 'graf.uvedkommende.json', 'graf.tilbakekalt.json', 'graf.student-uten-samtykke.json', 'hendelser.json', 'book23.json', 'figurer.json'])
+for (const f of ['graf.student.json', 'graf.gjest.json', 'graf.uvedkommende.json', 'graf.tilbakekalt.json', 'graf.student-uten-samtykke.json', 'hendelser.json', 'book23.json', 'figurer.json', 'flater.json'])
   cpSync(join(her, 'data', f), join(ut, 'data', f));
 cpSync(join(her, 'data/figurer'), join(ut, 'data/figurer'), { recursive: true });
+cpSync(join(her, 'data/flater'), join(ut, 'data/flater'), { recursive: true });
 const sha = createHash('sha256').update(html).digest('hex');
 console.log(`index.html ${(html.length / 1024).toFixed(0)} KiB sha256 ${sha.slice(0, 16)} romslag=${harSlag ? 'med' : 'uten'}`);

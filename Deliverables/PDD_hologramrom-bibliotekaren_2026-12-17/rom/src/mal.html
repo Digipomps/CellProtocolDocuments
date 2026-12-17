@@ -40,12 +40,28 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body:not(.klar)::after{content:"Åpner portalen …";position:fixed;inset:0;display:grid;place-items:center;color:var(--fersken);font-size:18px}
 @media (max-width:640px){#samtale{display:none}nav.panel{bottom:6px;padding:6px}}
-body.kikkert .panel, body.kikkert #samtale, body.kikkert #flate, body.kikkert #hjem, body.kikkert #merker, body.kikkert .haven-butler-host { display: none !important; }
+body.kikkert #forhand, body.kikkert .panel, body.kikkert #samtale, body.kikkert #flate, body.kikkert #hjem, body.kikkert #merker, body.kikkert .haven-butler-host { display: none !important; }
+#forklaring{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(560px,70vw);z-index:4;padding:10px 16px;background:rgba(14,22,30,.78);border:1px solid rgba(127,243,255,.35);border-radius:10px;color:#e6f6f8;backdrop-filter:blur(6px)}
+body.kikkert #forklaring{z-index:2147483600}
+#forklaring header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#forklaring h2{margin:0;font-size:17px;font-weight:600;letter-spacing:.02em}
+#forklaring .vis{background:none;border:1px solid rgba(127,243,255,.4);color:#c9fbff;border-radius:6px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
+#forklaring .kort{margin:8px 0 4px;font-size:14px;line-height:1.45}
+#forklaring details{font-size:13px;line-height:1.45;color:#bcd3d8}#forklaring summary{cursor:pointer;color:#7ff3ff}
+#forhand{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);z-index:6;padding:14px 18px 18px;background:rgba(14,22,30,.94);border:1px solid rgba(127,243,255,.45);border-radius:12px;color:#e6f6f8;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#forhand header{display:flex;justify-content:space-between;align-items:center}#forhand h2{margin:0;font-size:18px}
+#forhand img{display:block;width:100%;border-radius:8px;margin:10px 0;border:1px solid rgba(255,255,255,.15)}
+#forhand .ingen-bilde{margin:10px 0;padding:40px;text-align:center;border:1px dashed rgba(127,243,255,.4);border-radius:8px;color:#9fb7bd}
+#forhand .knapp{display:inline-block;margin-top:6px;padding:7px 14px;border:1px solid #7ff3ff;border-radius:7px;color:#c9fbff;text-decoration:none}
+#forhand .lukk{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:6px;width:30px;height:30px;font-size:18px;cursor:pointer}
+.flateknapp{background:none;border:1px solid rgba(127,243,255,.35);color:#c9fbff;border-radius:5px;padding:2px 8px;font:inherit;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
 <canvas id="lerret" aria-label="Hologrammet: cellene Bibliotekaren vet om, på en plattform av svart marmor"></canvas>
 <header class="topp"><a id="hjem" href="./">← Bibliotekarens hus</a><span id="skjult" role="status"></span></header>
+<section id="forklaring" hidden aria-live="polite"></section>
+<section id="forhand" hidden role="dialog" aria-label="Forhåndsvisning av flate"></section>
 <section id="flate" hidden aria-live="polite"></section>
 <section id="samtale" aria-label="Spør Bibliotekaren">
   <p><a class="knapp" id="btn-butler" href="#">Min Butler · spør Kallimachos</a></p>
