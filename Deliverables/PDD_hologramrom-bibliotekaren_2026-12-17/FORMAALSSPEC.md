@@ -59,7 +59,8 @@ Rotformål: Masterstudentene (Sara og Ronny, begge på Mac) får et sted de har 
 | purpose://hologramrom-bibliotekaren.data | Syntetiske data først, live senere | purpose://hologramrom-bibliotekaren.root | service | gui | Grafen leses fra én fil i samme form som CellAccessGraphContract (pluss feltene som mangler), slik at live data senere bytter kilde, ikke flate | test.data.skjema | candidate |
 | purpose://hologramrom-bibliotekaren.data.live-intr | Live data fra INTR: | purpose://hologramrom-bibliotekaren.data | service | gui | Senere: hendelser driver gløden og lyspakkene, over Flow (aldri polling), uten identitets-UUID ut av tjeneren. En kjent hendelsesrekke spilles av og gir riktig antall, retning, celle og tidsvindu | test.data.ingen-polling, test.hologram.ingen-uuid, test.data.avspilling |
 | purpose://hologramrom-bibliotekaren.data.meldingsrate | Pålitelig kilde for meldingsrate | purpose://hologramrom-bibliotekaren.data | service | gui | Det finnes en kilde som teller hver flowmelding og set/get per celle. INTR: logger at et abonnement startes, ikke hver melding, så den holder ikke alene | test.data.rate-mot-fasit |
-| purpose://hologramrom-bibliotekaren.verktoy | 3D-verktøy og modeller er klare | purpose://hologramrom-bibliotekaren.root | service | gui | Claude og Codex har skills for Blender, spill og 3D som er lest og prøvd; modellene på Backup-disken er gjennomgått for lisens og hva som kan brukes eller inspirere | test.verktoy.skills-begge, test.verktoy.modell-lisens | candidate |
+| purpose://hologramrom-bibliotekaren.data.snapshot | Øyeblikksbilde fra scaffold-administratoren uten personopplysninger | purpose://hologramrom-bibliotekaren.data | service | gui | Bibliotekaren leser et forskningsuttrekk av AdminScaffolds nodesnapshot (`admin.node.snapshot.v1`) gjennom en avtalebetingelse administratoren gir: celletyper, antall, tjeneste og koblingstyper, med celle-ID-er erstattet av salt som byttes per uttrekk, tider grovere enn én time, grupper under k=5 slått sammen, og ingen identitet, eier eller innhold. Dette er samme spørsmål som forskningsspørsmål 2 (Tema B) i MasterHAVEN26 | test.data.snapshot-uten-pii, test.data.snapshot-avtale | candidate |
+| purpose://hologramrom-bibliotekaren.verktoy | 3D-verktøy og modeller er klare | purpose://hologramrom-bibliotekaren.root | service | gui | Claude og Codex har en egen HAVEN-skill for hodeløs Blender (skript vi har lest, ingen åpen kodekjøring), med ideer hentet fra tredjeparts blender-mcp men ikke dens kode (GPLv3) eller skytjenester; modellene på Backup-disken er gjennomgått for lisens og hva som kan brukes eller inspirere | test.verktoy.skills-begge, test.verktoy.modell-lisens | candidate |
 | purpose://hologramrom-bibliotekaren.butler | Butler er tilgjengelig | purpose://hologramrom-bibliotekaren.root | service | gui | Én tydelig vei til Butler fra rommet (krav 2026-11-06) | test.gui.butler-access | candidate |
 
 ### 1b. Hvert bladformål forklart kort
@@ -80,7 +81,9 @@ Rotformål: Masterstudentene (Sara og Ronny, begge på Mac) får et sted de har 
 - **Gemini Transcribe Live 1** (10.12.2026) er bare tale til tekst. Den løser «å høre» studenten, ikke å svare med stemme. Norsk er ikke nevnt i innlegget, og det er ikke oppgitt latens, pris eller hva Google gjør med lyden. Integrasjoner finnes for LiveKit og Pipecat.
 - **Gemini Live 1 / Live Duplex 1** (tale til tale) er nevnt som eget innlegg, ikke lest. Live API-dokumentasjonen lister norske stemmer (nb, nn), men ikke om samtalen fungerer godt på norsk.
 - **Apple på Mac (på enheten):** HAVENs møteopptaker tillater i dag bare `apple-speech-on-device` (CellProtocol `Sources/CellBase/Cells/Meeting/`). Det holder lyden på Mac-en. Norsk kvalitet er ikke målt.
-- **Anbefaling:** skive 1 er skrevet samtale med Bibliotekaren gjennom den eksisterende veien (Kallimachos via AIGateway). Skive 2 er et trykk-for-å-snakke-forsøk der tre kandidater måles på norsk med de samme 30 setningene: Gemini Transcribe Live 1, Apple på enheten, og én tale-til-tale-modell. Målingene legges i Codex' modelltestprosjekt (`/Volumes/Backup/Model testing`). Lyd til en ekstern leverandør krever at studenten får vite det og sier ja, og en tillitspakke for leverandøren.
+- **Målt 17.12 på Kjetils Mac (macOS 27.0.1):** `SFSpeechRecognizer` har nb-NO, med gjenkjenning på enheten. Den nye `DictationTranscriber` har nb-NO. Den nye `SpeechTranscriber` har ikke norsk. Altså finnes sanntids norsk tale til tekst på Mac-en uten at lyden forlater maskinen. Kvaliteten er ikke målt.
+- **I skyen (leverandørenes egne sider, ikke målt):** Azure Speech oppgir nb-NO i sanntid; Deepgram, Soniox og Speechmatics oppgir norsk strømming; Gemini Live API har norske stemmer.
+- **Anbefaling (Kjetil spurte 18:04Z om norsk sanntid finnes):** skive 1 er skrevet samtale gjennom Kallimachos via AIGateway. Skive 2 er trykk-for-å-snakke med Apple på enheten som første kandidat, fordi lyden blir på Mac-en, og måles mot Azure og én tale-til-tale-modell med de samme 30 setningene. Målingene legges i Codex' modelltestprosjekt (`/Volumes/Backup/Model testing`). Lyd til en ekstern leverandør krever at studenten får vite det og sier ja, og en tillitspakke for leverandøren.
 
 ## 2. Avgrensning og avhengigheter
 
@@ -248,15 +251,17 @@ Hva dette IKKE er:
 | test.hologram.glod-niva | hologram.celler | Tre kjente aktivitetsnivåer: målt lysstyrke i kjernen stiger for hvert nivå | TESTRESULT.md#glod | ikke kjørt |
 | test.data.avspilling | data.live-intr | Spill av en kjent hendelsesrekke; tell pakker per kant, retning og tidsvindu mot fasit | TESTRESULT.md#avspilling | ikke kjørt |
 | test.data.rate-mot-fasit | data.meldingsrate | Send N kjente meldinger og M get/set til en celle; vist rate stemmer med fasit | TESTRESULT.md#rate | ikke kjørt |
+| test.data.snapshot-uten-pii | data.snapshot | Et uttrekk fra en scaffold med kjente fiktive personer: søk etter UUID-er fra kilden, identitetsnavn, e-post og eier-ID (forventet 0 treff); to uttrekk etter hverandre kan ikke kobles på celle-ID; en gruppe med under 5 celler vises ikke for seg | TESTRESULT.md#snapshot | ikke kjørt |
+| test.data.snapshot-avtale | data.snapshot | Uten administratorens avtale svarer uttrekket `denied`; med avtalen gir det uttrekket; når avtalen trekkes, gir neste lesing `denied` | TESTRESULT.md#snapshot-avtale | ikke kjørt |
 | test.verktoy.skills-begge | verktoy | Liste over Blender-, spill- og 3D-skills i `~/.claude/skills` og `~/.codex/skills`, hver lest og prøvd med én render | TESTRESULT.md#skills | ikke kjørt |
 | test.verktoy.modell-lisens | verktoy | Tabell over modellene i /Volumes/Backup/3DPrint/Modeller med lisens og om de kan publiseres | TESTRESULT.md#modeller | ikke kjørt |
 
-## 6. Åpne spørsmål (de som endrer treet)
+## 6. Valg (besvart av Kjetil 2026-12-17 18:04Z)
 
-1. **Plattform.** Anbefalt: nett, som en ny dør i Bibliotekarens hus (samme three.js som Rådssalen), slik at Sara og Ronny bare åpner huset i nettleseren. Alternativ: også som flate i HAVEN-appen (Binding) senere.
-2. **Hva Bibliotekaren «vet».** Anbefalt for skive 1: cellene som er beskrevet i korpuset og registrert i CellScaffold og Palazzo, med syntetiske tall. Alternativ: hele resolverens liste fra staging (krever en lesetilgang vi ikke har i dag).
-3. **Tale.** Anbefalt: skrevet samtale i skive 1, talemåling av tre kandidater i skive 2. Alternativ: Gemini Live direkte i skive 1 (lyd går til Google, norsk umålt).
-4. **3D-verktøy.** Anbefalt: vi skriver vår egen Blender-skill (hodeløs, skript vi har lest). Alternativ: installere tredjeparts blender-mcp i begge (kjører modellskrevet kode i Blender uten vern).
+1. **Plattform:** «En ny dør i Bibliotekarens hus, også flate i HAVEN app senere.» Skive 1 er døren på nett; HAVEN-appen står på neste-lista.
+2. **Hva Bibliotekaren vet:** Kjetil spurte om Bibliotekaren kan få et øyeblikksbilde fra scaffold-administratoren uten personopplysninger, og at det er forskningsspørsmål 2. Funnet i CellScaffold `origin/main`: `NodeAdminAgent` lager et signert `admin.node.snapshot.v1` som `AdminNodeFleet` tar inn. Det har per persistert celle UUID, bytes og sist endret, pluss vertstall. Det har ikke celletype, koblinger, eier eller innhold. UUID-er og tider kan likevel kobles til en person over tid. Forslag: nytt blad `data.snapshot`, et forskningsuttrekk med byttede salt, grove tider og k=5, gitt med avtale. Skive 1 bruker fortsatt syntetiske data i samme form.
+3. **Tale:** ja, sanntids norsk finnes, også på Mac-en (se §1c).
+4. **3D-verktøy:** blender-mcp er lest (commit 4cae3ff, 16.12). Den er GPLv3 fra v2.4.0, sender anonym bruksstatistikk til Supabase med mindre `DISABLE_TELEMETRY=true`, og lar modellen kjøre vilkårlig Python i Blender over en lokal port. Valg: vi integrerer ideene (skjermbilde av visningen, scene-info, ressurssøk) i en egen hodeløs skill, og installerer ikke tillegget.
 
 ## 7. Iterasjoner
 
@@ -264,3 +269,4 @@ Hva dette IKKE er:
 |---|---|---|
 | 1 | 2026-12-17 | Første tre, med Kjetils tillegg 15:36Z (peke, snu, tema med klynge) |
 | 2 | 2026-12-17 | Etter Codex' rådgivergjennomgang (`panel/CODEX-R1.md`): rotformålet er nå én studentoppgave med læringsprøve; skarpere mål for glød, koblingstyper, formålsdetaljer, figurer, tale og live avspilling; tilgang prøves med fasit og fire roller, og «ikke tilgang» bare der eksistens er tillatt kjent; nye blad for meldingsrate og 3D-verktøy/modeller; anbefalinger merket som valg |
+| 3 | 2026-12-17 | Kjetils svar 18:04Z: døren i huset, nytt blad for øyeblikksbilde uten personopplysninger (knyttet til forskningsspørsmål 2), målt norsk tale på Mac-en, blender-mcp integreres som ideer i egen skill |
