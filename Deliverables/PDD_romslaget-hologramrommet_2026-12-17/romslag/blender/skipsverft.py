@@ -5,8 +5,8 @@ ingenting er kopiert fra referansebildene.
 
 Bruk:
   Blender --background --factory-startup --python skipsverft.py -- <utmappe> <ark> [samples]
-ark: flaate-a | flaate-b | folk | vrak
-Skriver <utmappe>/modellark-<ark>.png
+ark: flaate-a | flaate-b | folk | vrak | eksport
+Skriver <utmappe>/modellark-<ark>.png, eller for eksport én .glb per modell og telling.json
 """
 import bpy, bmesh, math, random, sys
 from mathutils import Vector, Matrix, Euler
@@ -89,8 +89,8 @@ def mat_hull(name, base, alt, line, window=(1.0, 0.55, 0.2, 1), scale=1.0, wdens
     mp2.inputs['Rotation'].default_value = (0, math.radians(90), math.radians(90))
     nt.links.new(tc.outputs['Object'], mp2.inputs['Vector'])
     b2 = nt.nodes.new('ShaderNodeTexBrick')
-    b2.inputs['Color1'].default_value = (1, 1, 1, 1); b2.inputs['Color2'].default_value = (0.86, 0.86, 0.88, 1)
-    b2.inputs['Mortar'].default_value = (0.35, 0.35, 0.38, 1)
+    b2.inputs['Color1'].default_value = (1, 1, 1, 1); b2.inputs['Color2'].default_value = (0.94, 0.94, 0.96, 1)
+    b2.inputs['Mortar'].default_value = (0.62, 0.63, 0.68, 1)
     b2.inputs['Mortar Size'].default_value = 0.02
     nt.links.new(mp2.outputs['Vector'], b2.inputs['Vector'])
     mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
@@ -99,7 +99,7 @@ def mat_hull(name, base, alt, line, window=(1.0, 0.55, 0.2, 1), scale=1.0, wdens
     col_out = mul.outputs[2]
     if stripes:  # mørke striper på angriperne
         wv = nt.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 0.18
-        wv.inputs['Distortion'].default_value = 0.0
+        wv.inputs['Distortion'].default_value = 3.5; wv.inputs['Detail'].default_value = 1.5; wv.inputs['Scale'].default_value = 0.09
         nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
         ramp = nt.nodes.new('ShaderNodeValToRGB')
         ramp.color_ramp.elements[0].position = 0.62; ramp.color_ramp.elements[0].color = (1, 1, 1, 1)
@@ -122,7 +122,7 @@ def mat_hull(name, base, alt, line, window=(1.0, 0.55, 0.2, 1), scale=1.0, wdens
     col_out = mw.outputs[2]
     bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
     bs.inputs['Metallic'].default_value = metal
-    bs.inputs['Roughness'].default_value = 0.42
+    bs.inputs['Roughness'].default_value = 0.72
     nt.links.new(col_out, bs.inputs['Base Color'])
     # vinduer: voronoi-prikker, glisne
     mp3 = nt.nodes.new('ShaderNodeMapping'); mp3.inputs['Scale'].default_value = (scale * 9, scale * 9, scale * 9)
@@ -145,8 +145,8 @@ def mat_hull(name, base, alt, line, window=(1.0, 0.55, 0.2, 1), scale=1.0, wdens
     return m
 
 # Flåte A: sølv og elfenben, oransje lys
-A_HULL = mat_hull("A-skrog", (0.78, 0.80, 0.82, 1), (0.66, 0.70, 0.74, 1), (0.10, 0.11, 0.14, 1), scale=0.55)
-A_HULL2 = mat_hull("A-skrog2", (0.86, 0.84, 0.78, 1), (0.74, 0.72, 0.66, 1), (0.12, 0.10, 0.10, 1), scale=0.9)
+A_HULL = mat_hull("A-skrog", (0.86, 0.88, 0.90, 1), (0.78, 0.81, 0.85, 1), (0.14, 0.15, 0.20, 1), scale=0.55, metal=0.12)
+A_HULL2 = mat_hull("A-skrog2", (0.90, 0.88, 0.82, 1), (0.80, 0.79, 0.74, 1), (0.14, 0.13, 0.14, 1), scale=0.9, metal=0.1)
 A_DARK = mat_plain("A-mørk", (0.10, 0.11, 0.13, 1), metal=0.6, rough=0.5)
 A_TRIM = mat_plain("A-ribbe", (0.42, 0.46, 0.52, 1), metal=0.8, rough=0.35)
 A_GLASS = mat_glass("A-kuppel", (1.0, 0.55, 0.2, 1), 3.0)
@@ -154,7 +154,7 @@ A_ENGINE = mat_emit("A-motor", (0.75, 0.90, 1.0, 1), 18)
 A_PORT = mat_emit("A-koøye", (1.0, 0.62, 0.25, 1), 6)
 # Flåte B: rødt og rust med striper, gule lys
 B_HULL = mat_hull("B-skrog", (0.70, 0.16, 0.10, 1), (0.58, 0.12, 0.08, 1), (0.12, 0.05, 0.04, 1),
-                  window=(1.0, 0.85, 0.3, 1), scale=0.8, wdens=0.9, metal=0.3, stripes=True)
+                  window=(1.0, 0.85, 0.3, 1), scale=0.8, wdens=0.9, metal=0.08, stripes=True)
 B_DARK = mat_plain("B-mørk", (0.12, 0.07, 0.06, 1), metal=0.4)
 B_ENGINE = mat_emit("B-motor", (1.0, 0.55, 0.2, 1), 16)
 
@@ -456,21 +456,27 @@ def fin(S, root, span, chord, sweep, thick, m=B_HULL, side=1, up=False):
 
 def fregatt():
     S = Ship("Fregatt")
-    wedge(S, (0, 0, 0), 30, 7, 4, taper=0.3)
-    wedge(S, (-3, 0, 2.0), 20, 4, 2.5, taper=0.4)
-    wedge(S, (6, 0, -1.6), 16, 3, 1.6)
-    for s in (-1, 1):
-        fin(S, (-2, s * 3.0, -0.5), 9, 7, 6, 0.5, side=s)
-        fin(S, (-9, s * 2.0, 0.6), 5, 4, 3, 0.35, side=s, m=B_DARK)
-        wedge(S, (-6, s * 5.5, -0.8), 12, 1.6, 1.4)             # sidekapsler
-    fin(S, (-6, 0, 2.6), 6, 6, 5, 0.4, up=True)
-    for s in (-1, 1):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=1.0, depth=0.3, location=(-15.2, s * 1.6, 0), rotation=(0, math.pi / 2, 0))
+    wedge(S, (0, 0, 0), 28, 12, 2.6, taper=0.45)                 # bred, flat kropp
+    wedge(S, (-2, 0, 1.6), 18, 6, 2.0, taper=0.5)                # overbygg
+    wedge(S, (-1, 0, -1.4), 22, 8, 1.2, taper=0.4, m=B_DARK)     # mørkt bukpanser
+    for k, (x, w) in enumerate(((4, 9), (-3, 10.5), (-9, 11.5))):   # overlappende panserplater
+        wedge(S, (x, 0, 1.05 + k * 0.05), 5.5, w, 0.35, taper=0.2)
+    for s_ in (-1, 1):
+        fin(S, (-7, s_ * 5.2, 0), 3.5, 5, 3.5, 0.45, side=s_)        # korte finner
+        wedge(S, (-8, s_ * 6.4, -0.3), 10, 1.8, 1.6)                 # motorkapsler
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.6, depth=0.3, location=(-13.1, s_ * 6.4, -0.3), rotation=(0, math.pi / 2, 0))
         S.add(bpy.context.object, B_ENGINE, glow=True)
-    for i in range(10):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=0.09, depth=3, location=(random.uniform(-4, 10), random.uniform(-2, 2), 2.0 + random.uniform(0, 1)),
-                                            rotation=(0, math.pi / 2, 0))
-        S.add(bpy.context.object, B_DARK, sm=False)
+    for s_ in (-1.3, 1.3):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.8, depth=0.3, location=(-14.1, s_, 0), rotation=(0, math.pi / 2, 0))
+        S.add(bpy.context.object, B_ENGINE, glow=True)
+    for (x, y) in ((5, -1.6), (5, 1.6), (0, 0)):                 # tårn: sokkel og to løp
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.9, depth=0.6, location=(x, y, 2.75))
+        S.add(bpy.context.object, B_DARK)
+        softbox(S, (x + 0.2, y, 3.2), (1.6, 1.2, 0.6), m=B_HULL, round_=0.3)
+        for dy in (-0.25, 0.25):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.1, depth=2.6, location=(x + 2.1, y + dy, 3.25), rotation=(0, math.pi / 2, 0))
+            S.add(bpy.context.object, B_DARK, sm=False)
+    fin(S, (-6, 0, 2.6), 3.5, 4, 3, 0.35, up=True)
     return S
 
 def jager():
@@ -486,8 +492,8 @@ def jager():
     return S
 
 # ---------------- folk ----------------
-SUIT = mat_plain("Drakt", (0.62, 0.60, 0.52, 1), metal=0.55, rough=0.45)
-SUIT2 = mat_plain("Drakt2", (0.32, 0.28, 0.22, 1), metal=0.3, rough=0.6)
+SUIT = mat_plain("Drakt", (0.70, 0.68, 0.60, 1), metal=0.1, rough=0.7)
+SUIT2 = mat_plain("Drakt2", (0.36, 0.31, 0.24, 1), metal=0.05, rough=0.75)
 CLOTH = mat_plain("Klut", (0.72, 0.66, 0.54, 1), rough=0.9)
 CAPE = mat_plain("Kappe", (0.55, 0.12, 0.10, 1), rough=0.85)
 VISOR = mat_glass("Visir", (0.35, 0.8, 1.0, 1), 1.5)
@@ -522,18 +528,21 @@ def body_skin(S, pose):
     P = {
         'bekken': (0, 0, 0.95), 'mage': (0, 0, 1.15), 'bryst': (0, 0, 1.38), 'nakke': (0, 0, 1.6),
         'skL': (-0.22, 0, 1.5), 'skR': (0.22, 0, 1.5),
-        'albL': (-0.33, -0.06, 1.22), 'albR': (0.32, -0.12, 1.25),
+        'albL': (-0.31, -0.06, 1.18), 'albR': (0.30, -0.12, 1.2),
         'hL': (-0.2, -0.3, 1.12), 'hR': arm_r,
         'hofL': (-0.11, 0, 0.9), 'hofR': (0.11, 0, 0.9),
-        'kneL': (-0.13, -0.05, 0.5), 'kneR': (0.13, 0.02 if pose != "rom" else -0.2, 0.5 if pose != "rom" else 0.6),
+        'kneL': (-0.13, -0.05, 0.52), 'kneR': (0.13, 0.02 if pose != "rom" else -0.2, 0.5 if pose != "rom" else 0.6),
         'ankL': (-0.13, 0.02, 0.1), 'ankR': (0.13, 0.05 if pose != "rom" else 0.1, 0.1 if pose != "rom" else 0.25),
     }
+    if pose == "vakt":   # tyngden på venstre bein, høyre fot frem, skuldrene skjeve
+        P.update({'bekken': (0.03, 0, 0.94), 'hofR': (0.14, 0, 0.88), 'kneR': (0.17, -0.16, 0.52), 'ankR': (0.19, -0.24, 0.1),
+                  'skL': (-0.22, 0, 1.47), 'skR': (0.22, 0, 1.52), 'nakke': (0.02, 0, 1.6)})
     E = [('bekken', 'mage'), ('mage', 'bryst'), ('bryst', 'nakke'), ('bryst', 'skL'), ('bryst', 'skR'),
          ('skL', 'albL'), ('albL', 'hL'), ('skR', 'albR'), ('albR', 'hR'),
          ('bekken', 'hofL'), ('bekken', 'hofR'), ('hofL', 'kneL'), ('kneL', 'ankL'), ('hofR', 'kneR'), ('kneR', 'ankR')]
-    Rr = {'bekken': 0.15, 'mage': 0.13, 'bryst': 0.19, 'nakke': 0.07, 'skL': 0.09, 'skR': 0.09,
+    Rr = {'bekken': 0.13, 'mage': 0.11, 'bryst': 0.17, 'nakke': 0.07, 'skL': 0.09, 'skR': 0.09,
           'albL': 0.06, 'albR': 0.06, 'hL': 0.05, 'hR': 0.05, 'hofL': 0.1, 'hofR': 0.1,
-          'kneL': 0.075, 'kneR': 0.075, 'ankL': 0.06, 'ankR': 0.06}
+          'kneL': 0.06, 'kneR': 0.06, 'ankL': 0.045, 'ankR': 0.045}
     names = list(P)
     me = bpy.data.meshes.new("kropp")
     me.from_pydata([P[n] for n in names], [(names.index(a), names.index(b)) for a, b in E], [])
@@ -557,10 +566,10 @@ def marine(name, pose="står"):
         bpy.ops.mesh.primitive_torus_add(major_radius=0.16 - k * 0.02, minor_radius=0.012, location=(0, -0.14, 1.32 + k * 0.08), rotation=(math.pi / 2, 0, 0))
         S.add(bpy.context.object, SUIT, sm=False)
     for side in ('skL', 'skR'):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=V(side) + Vector((0, 0, 0.04)), segments=24, ring_count=12)
-        o = bpy.context.object; o.scale = (1.3, 1.1, 0.7); S.add(o, SUIT2)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.095, location=V(side) + Vector((0, 0, 0.04)), segments=24, ring_count=12)
+        o = bpy.context.object; o.scale = (1.4, 1.1, 0.6); S.add(o, SUIT2)
     for side in ('kneL', 'kneR'):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.075, location=V(side) + Vector((0, -0.05, 0)), segments=16, ring_count=8)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=V(side) + Vector((0, -0.05, 0)), segments=16, ring_count=8)
         S.add(bpy.context.object, SUIT2)
     bpy.ops.mesh.primitive_torus_add(major_radius=0.15, minor_radius=0.035, location=(0, 0, 0.98))
     S.add(bpy.context.object, SUIT2)
@@ -578,22 +587,22 @@ def marine(name, pose="står"):
             o.rotation_euler = (d.to_track_quat('Z', 'Y') @ Euler((random.uniform(-0.25, 0.25), random.uniform(-0.25, 0.25), 0)).to_quaternion()).to_euler()
             S.add(o, CLOTH, sm=False)
     for side in ('ankL', 'ankR'):   # støvler
-        softbox(S, V(side) + Vector((0, -0.06, -0.05)), (0.13, 0.26, 0.11), m=SUIT2, round_=0.35)
+        softbox(S, V(side) + Vector((0, -0.05, -0.05)), (0.095, 0.22, 0.09), m=SUIT2, round_=0.5)
     # ryggsekk med rør
     softbox(S, (0, 0.2, 1.33), (0.34, 0.18, 0.46), m=SUIT2, round_=0.25)
     for sx in (-0.09, 0.09):
         bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.045, depth=0.4, location=(sx, 0.31, 1.36))
         S.add(bpy.context.object, SUIT)
     # rund hjelm med visir, kam og bolter
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.17, location=(0, 0, 1.78), segments=32, ring_count=16)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.145, location=(0, 0, 1.76), segments=32, ring_count=16)
     S.add(bpy.context.object, SUIT)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(0, -0.1, 1.77), segments=32, ring_count=16)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, location=(0, -0.085, 1.75), segments=32, ring_count=16)
     o = bpy.context.object; o.scale = (1.1, 0.75, 0.75); S.add(o, VISOR)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.165, minor_radius=0.03, location=(0, 0, 1.64))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.025, location=(0, 0, 1.63))
     S.add(bpy.context.object, SUIT2)
-    softbox(S, (0, 0.02, 1.96), (0.035, 0.26, 0.08), m=CAPE, round_=0.4)
+    softbox(S, (0, 0.02, 1.92), (0.03, 0.22, 0.07), m=CAPE, round_=0.4)
     for sx in (-1, 1):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.025, depth=0.07, location=(sx * 0.17, 0, 1.82), rotation=(0, math.pi / 2, 0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.022, depth=0.06, location=(sx * 0.145, 0, 1.79), rotation=(0, math.pi / 2, 0))
         S.add(bpy.context.object, SUIT2, sm=False)
     # ribbede slanger fra hjelm til ryggsekk og til beltet
     for sx in (-1, 1):
@@ -606,6 +615,15 @@ def marine(name, pose="står"):
     sub = o.modifiers.new("del", 'SUBSURF'); sub.levels = 3; sub.subdivision_type = 'SIMPLE'
     tx = bpy.data.textures.new("fold", 'CLOUDS'); tx.noise_scale = 0.18
     dm = o.modifiers.new("fold", 'DISPLACE'); dm.texture = tx; dm.strength = 0.09
+    bpy.context.view_layer.objects.active = o
+    bm = bmesh.new(); bm.from_mesh(o.data)                     # trekantede, ujevne avslutninger nederst
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=6, use_grid_fill=True)
+    bm.verts.ensure_lookup_table()
+    cut = [v for v in bm.verts if v.co.y < -0.5 + 0.18 * abs(math.sin(v.co.x * 23 + random.random()))]
+    bmesh.ops.delete(bm, geom=cut, context='VERTS')
+    for v in bm.verts: v.co.z += 0.06 * math.sin(v.co.x * 14) * (0.5 - v.co.y)   # folder som bølger nedover
+    bm.to_mesh(o.data); bm.free()
+    bd = o.modifiers.new("bøy", 'SIMPLE_DEFORM'); bd.deform_method = 'BEND'; bd.angle = math.radians(35 if pose != "rom" else 70); bd.deform_axis = 'X'
     S.add(o, CAPE, sm=False)
     for i in range(8):
         strip(S, (random.uniform(-0.28, 0.28), random.uniform(-0.02, 0.12), random.uniform(1.35, 1.55)), random.uniform(0.15, 0.38), 0.035, random.uniform(-0.3, 0.3))
@@ -639,7 +657,7 @@ def vrak_plate(name, R, arc, L, m):
     rm = [v for v in bm.verts if math.atan2(v.co.y, v.co.x) > arc - math.pi]
     bmesh.ops.delete(bm, geom=rm, context='VERTS')
     for v in bm.verts:   # revet kant
-        if random.random() < 0.3: v.co *= random.uniform(0.96, 1.02)
+        if random.random() < 0.45: v.co.x *= random.uniform(0.8, 1.0)   # tagget, revet kant
     bm.to_mesh(o.data); bm.free()
     sd = o.modifiers.new("tykk", 'SOLIDIFY'); sd.thickness = R * 0.04
     S.add(o, m)
@@ -650,8 +668,17 @@ def vrak_plate(name, R, arc, L, m):
         bmesh.ops.delete(bmt, geom=[v for v in bmt.verts if math.atan2(v.co.y, v.co.x) > arc - math.pi], context='VERTS')
         bmt.to_mesh(t.data); bmt.free()
         S.add(t, A_DARK)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=R * 0.15, location=(0, R * math.cos(arc / 2 - math.pi / 2) * 0, -R * 0.98))
-    S.add(bpy.context.object, mat_emit("Glo", (1.0, 0.4, 0.1, 1), 4), glow=True)
+    # koøyer i rader, så det synes hva platen var
+    for row in range(2):
+        a_ = -math.pi + arc * (0.35 + row * 0.25)
+        for k in range(7):
+            x = -L / 2 + L * (k + 0.5) / 7
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=R * 0.035, location=(x, R * 1.01 * math.sin(a_), R * 1.01 * math.cos(a_) * 0 + R * 1.01 * math.cos(a_)), segments=10, ring_count=6)
+            S.add(bpy.context.object, A_PORT if random.random() < 0.6 else A_DARK, glow=False, sm=False)
+    # glødende bruddkant langs den revne siden
+    a_ = -math.pi + 0.02
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=R * 0.02, depth=L * 0.95, location=(0, R * math.sin(a_), R * math.cos(a_)), rotation=(0, math.pi / 2, 0))
+    S.add(bpy.context.object, mat_emit("Glo", (1.0, 0.42, 0.12, 1), 6), glow=True)
     return S
 
 def vrak_ring(name, R):
@@ -710,14 +737,14 @@ el[0].position = 0.45; el[0].color = (0.95, 0.62, 0.42, 1)
 el[1].position = 0.9; el[1].color = (0.05, 0.08, 0.20, 1)
 mid = el.new(0.6); mid.color = (0.42, 0.55, 0.68, 1)
 wn.links.new(mr.outputs['Result'], ramp.inputs['Fac']); wn.links.new(ramp.outputs['Color'], bg.inputs['Color'])
-bg.inputs['Strength'].default_value = 0.8
+bg.inputs['Strength'].default_value = 0.45
 wn.links.new(bg.outputs['Background'], wout.inputs['Surface'])
 
 bpy.ops.object.light_add(type='SUN', location=(0, 0, 50))
-sun = bpy.context.object; sun.data.energy = 3.2; sun.data.color = (1.0, 0.9, 0.78)
+sun = bpy.context.object; sun.data.energy = 4.2; sun.data.color = (1.0, 0.95, 0.88); sun.data.angle = math.radians(1.5)
 sun.rotation_euler = (math.radians(50), math.radians(10), math.radians(-35))
 bpy.ops.object.light_add(type='SUN', location=(0, 0, 50))
-fill = bpy.context.object; fill.data.energy = 0.8; fill.data.color = (0.6, 0.75, 1.0)
+fill = bpy.context.object; fill.data.energy = 1.5; fill.data.color = (0.45, 0.62, 1.0)
 fill.rotation_euler = (math.radians(120), 0, math.radians(150))
 
 def camera(loc, tgt, lens):
@@ -726,6 +753,56 @@ def camera(loc, tgt, lens):
     cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     sc.camera = cam
     return cam
+
+MAAL_TREKANTER = {"moderskip": 60000, "slagskip": 24000, "baerer": 24000, "fregatt": 4000, "jager": 600,
+                  "marine-staar": 9000, "marine-rom": 9000}
+
+def eksporter(navn, S):
+    """Én modell alene: modifikatorer brukt, slått sammen til ett objekt (få tegnekall), forenklet til
+    trekantbudsjettet, materialnavn beholdt (three.js setter egne materialer etter navn)."""
+    for o in bpy.context.scene.objects: o.select_set(False)
+    meshes = []
+    for o in S.parts:
+        if o.type not in ('MESH', 'CURVE'): continue
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+        bpy.ops.object.convert(target='MESH')          # bruker modifikatorene
+        o.select_set(False); meshes.append(bpy.context.view_layer.objects.active)
+    for o in meshes: o.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
+    bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = navn
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    tri = lambda: sum(len(p.vertices) - 2 for p in ob.data.polygons)
+    foer = tri()
+    maal = MAAL_TREKANTER.get(navn, 3000)
+    if foer > maal:
+        dm = ob.modifiers.new("forenkle", 'DECIMATE'); dm.ratio = maal / foer
+        bpy.ops.object.modifier_apply(modifier="forenkle")
+    path = f"{OUT}/{navn}.glb"
+    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB',
+                              export_materials='EXPORT', export_yup=True)
+    etter = tri()
+    for o in list(bpy.context.scene.objects):
+        if o != bpy.context.scene.camera and o.type != 'LIGHT':
+            bpy.data.objects.remove(o, do_unlink=True)
+    return {"fil": path, "trekanter_foer": foer, "trekanter": etter,
+            }
+
+if ARK == "eksport":
+    import json, os
+    tell = {}
+    for navn, fn in (("moderskip", moderskip), ("slagskip", slagskip), ("baerer", baerer), ("fregatt", fregatt), ("jager", jager),
+                     ("marine-staar", lambda: marine("m", "står")), ("marine-rom", lambda: marine("m", "rom")),
+                     ("vrak-plate", lambda: vrak_plate("v", 4, 1.4, 6, A_HULL)), ("vrak-ring", lambda: vrak_ring("v", 3)),
+                     ("vrak-antenne", lambda: vrak_antenne("v", 10)), ("vrak-finne", lambda: vrak_finne("v", 1.0)),
+                     ("vrak-ribbe", lambda: vrak_ribbe("v", 3))):
+        tell[navn] = eksporter(navn, fn())
+        tell[navn]["kb"] = round(os.path.getsize(tell[navn]["fil"]) / 1024)
+    json.dump(tell, open(f"{OUT}/telling.json", "w"), indent=1)
+    print("FERDIG eksport", json.dumps({k: (v["trekanter"], v["kb"]) for k, v in tell.items()}))
+    raise SystemExit(0)
 
 if ARK == "flaate-a":
     moderskip().place((0, 0, 8), (0, 0, math.radians(-25)))
@@ -740,7 +817,7 @@ elif ARK == "flaate-b":
     jager().place((22, -22, 2), (math.radians(20), 0, math.radians(-35)), 1.8)
     camera((40, -70, 18), (8, 0, 2), 42)
 elif ARK == "folk":
-    for i, (x, pose, rz) in enumerate(((-1.1, "står", 0.35), (0.0, "står", -0.25), (1.2, "rom", 0.6))):
+    for i, (x, pose, rz) in enumerate(((-1.1, "står", 0.35), (0.0, "vakt", -0.25), (1.2, "rom", 0.6))):
         S = marine(f"Marine{i}", pose)
         S.place((x, 0, 0.6 if pose == "rom" else 0), (0.3 if pose == "rom" else 0, 0.2 if pose == "rom" else 0, rz))
     camera((1.4, -6.2, 1.6), (0, 0, 1.05), 55)
@@ -755,14 +832,15 @@ elif ARK == "vrak":
 
 # blekklinjer bare på samlingen «Blekk»
 sc.render.use_freestyle = True
-sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = 1.0
+sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = 1.7
+vl0 = bpy.context.view_layer; vl0.freestyle_settings.crease_angle = math.radians(120)
 vl = bpy.context.view_layer; vl.use_freestyle = True
 fs = vl.freestyle_settings
 for ls in list(fs.linesets): fs.linesets.remove(ls)
 ls = fs.linesets.new("Blekk")
 ls.select_by_collection = True; ls.collection = LINES
 ls.select_silhouette = True; ls.select_border = True; ls.select_crease = True
-ls.linestyle.color = (0.06, 0.05, 0.07); ls.linestyle.thickness = 1.0
+ls.linestyle.color = (0.05, 0.04, 0.07); ls.linestyle.thickness = 1.6
 
 try:
     tree = bpy.data.node_groups.new("Glød", 'CompositorNodeTree'); sc.compositing_node_group = tree
