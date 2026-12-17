@@ -19,3 +19,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - 2026-12-17 18:30Z: G1 og G1-GUI godkjent. Valg: nett; resolverdata fra administratoren med minst mulig innsyn; tale inn, tekst ut (stemme senere); egen Blender-skill. Nye ønsker: merkelapper av/på, mer romfølelse, mer organisk, animert absorb/attach og flow som vokser fram. Romslaget går i egen tråd.
 - 2026-12-17 19:52Z: G2 godkjent. Ja til utlegging på librarian.haven.nexus når AP3–AP10 er grønne lokalt (gjelder skive 1: én ny fil/mappe og én dørknapp). Rotprøven: testparet hos Deploy.
 - 2026-12-17 20:30Z: utlagt https://librarian.haven.nexus/Hologramrom/ med romslaget (551e74d7) og én ny dør i huset; backup /root/hologramrom-20261217T203020Z; 17/17 tester grønne mot nettsiden (TESTRESULT.md).
+- 2026-12-17 ~21:05Z: ny romslag-versjon (d004e610) lagt ut; bygg aa12ecb5; forrige mappe på verten i /root/hologramrom-*-forrige; 17/17 mot nettsiden.
