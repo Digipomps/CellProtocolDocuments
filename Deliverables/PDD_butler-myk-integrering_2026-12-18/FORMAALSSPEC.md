@@ -42,7 +42,7 @@ Alternativer som er vurdert:
 - iframe fra haven.digipomps.org: trenger `SameSite=None`-kapsel og at Safari spør personen hver gang (Storage Access). I dag sperret av `X-Frame-Options: DENY`. Ikke anbefalt.
 - Vise siden fra en digipomps.org-adresse: virker for våre egne sider (bestilt for hologramrommet), men ikke for andres nettsider.
 
-**Iterasjon 2 (forslag etter Codex-undersøkelsen, ikke godkjent):** `UNDERSOKELSE_butler-i-div_codex-astra.md` (gpt-6.3-astra, 2026-12-18) viser at tilgangen ikke kan holdes trygt i vertssidens JavaScript (closure, objekt eller Worker): vertsskript kan endre `fetch`, `postMessage` og prototyper, eller fange tilgangen før komponenten laster. Forslaget er at div-en på nettstedet inneholder en iframe fra en HAVEN-opprinnelse. Butler-klienten, samtalen og tilgangen ligger i rammen. Vertssiden får et lite JavaScript-objekt (åpne, lukke, tema, tilby valgt tekst) over en MessageChannel. Innloggingsvinduet sender en engangskode (PKCE) direkte til rammen, ikke til vertssiden, og tilgangen bindes til en ikke-eksporterbar nøkkel (DPoP). Vertssiden kan da ikke lese samtale, utkast eller tilgang, men kan fortsatt skjule, flytte eller etterligne panelet; handlinger med følger for andre krever bekreftelse i et HAVEN-vindu. Dette endrer formålene innlogging og avgrenset-tilgang, og er Kjetils valg.
+**Iterasjon 2 (godkjent 2026-12-18 12:24Z):** `UNDERSOKELSE_butler-i-div_codex-astra.md` (gpt-6.3-astra, 2026-12-18) viser at tilgangen ikke kan holdes trygt i vertssidens JavaScript (closure, objekt eller Worker): vertsskript kan endre `fetch`, `postMessage` og prototyper, eller fange tilgangen før komponenten laster. Forslaget er at div-en på nettstedet inneholder en iframe fra en HAVEN-opprinnelse. Butler-klienten, samtalen og tilgangen ligger i rammen. Vertssiden får et lite JavaScript-objekt (åpne, lukke, tema, tilby valgt tekst) over en MessageChannel. Innloggingsvinduet sender en engangskode (PKCE) direkte til rammen, ikke til vertssiden, og tilgangen bindes til en ikke-eksporterbar nøkkel (DPoP). Vertssiden kan da ikke lese samtale, utkast eller tilgang, men kan fortsatt skjule, flytte eller etterligne panelet; handlinger med følger for andre krever bekreftelse i et HAVEN-vindu. Dette endrer formålene innlogging og avgrenset-tilgang, og er Kjetils valg.
 
 Det personen må vite (iterasjon 1): skript på det godkjente nettstedet kan bruke tilgangen mens siden er åpen. Derfor bare godkjente nettsteder, kort levetid og tilbaketrekking.
 
@@ -207,5 +207,5 @@ Hva dette IKKE er:
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-18 | Opprettet fra Kjetils ønske 11:48Z, med funn i koden og forslag til mekanisme | Claude (hologramrom-tråden) |
-| 2 | 2026-12-18 | Forslag: iframe i div-en, tilgang bare i rammen (Codex-undersøkelsen); spurt | Claude |
+| 2 | 2026-12-18 | Iframe i div-en, tilgang bare i rammen (Codex-undersøkelsen); godkjent av Kjetil 12:24Z med krav om sikkerhetsvurdering | Claude |
 | 1 | 2026-12-18 | G1 godkjent 12:06Z med anbefalingene i §6; fem bilder til G1-GUI | Claude |

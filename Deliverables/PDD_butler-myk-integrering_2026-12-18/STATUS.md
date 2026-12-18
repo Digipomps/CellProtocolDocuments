@@ -17,3 +17,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 ## Logg
 - 2026-12-18: opprettet
 - 2026-12-18 12:06Z: G1 godkjent. G1-GUI spurt med fem bilder i images/.
+- 2026-12-18 12:24Z: Kjetil «Ja - vurder konsekvenser - spesielt med sikkerhet.» til iterasjon 2 (ramme fra HAVEN i div-en, tilgang bare i rammen) og butler.digipomps.org via Deploy.
