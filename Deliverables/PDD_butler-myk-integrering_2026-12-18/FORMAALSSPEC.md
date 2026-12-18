@@ -66,7 +66,7 @@ Hva dette IKKE er:
 |---|---|---|---|---|
 | Panelet på et annet nettsted, utlogget, med «Logg inn med HAVEN» | bilde | images/ | panel-utlogget-v1.png | nei |
 | Innloggingsvinduet med samtykke (nettstedets navn, hva det får, varighet) | bilde | images/ | samtykke-v1.png | nei |
-| Panelet innlogget i hologramrommet på librarian.haven.nexus | bilde, så kjørende flate | images/, https://librarian.haven.nexus/Hologramrom/ | panel-innlogget-v1.png | nei |
+| Panelet innlogget i hologramrommet på librarian.haven.nexus | bilde, så kjørende flate | images/, https://librarian.haven.nexus/Hologramrom/ | panel-innlogget-v1.png, panel-innlogget-mobil-v1.png | nei |
 | Oversikt over tilkoblede nettsteder i Min Butler, med «Trekk tilbake» | bilde | images/ | oversikt-v1.png | nei |
 | Innloggingsprøve med testparet i Safari og Chrome, tredjepartskapsler blokkert | testutdata | TESTRESULT.md#innlogging | | nei |
 | Én dokumentasjonsside: slik legger et nettsted inn Butler | fil | CellScaffold docs | | nei |
@@ -205,3 +205,4 @@ Hva dette IKKE er:
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-18 | Opprettet fra Kjetils ønske 11:48Z, med funn i koden og forslag til mekanisme | Claude (hologramrom-tråden) |
+| 1 | 2026-12-18 | G1 godkjent 12:06Z med anbefalingene i §6; fem bilder til G1-GUI | Claude |

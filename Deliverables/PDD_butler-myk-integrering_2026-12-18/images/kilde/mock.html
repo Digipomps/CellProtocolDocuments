@@ -1,0 +1,34 @@
+<!doctype html><html lang="nb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="butler-widget.css">
+<style>
+html,body{margin:0;height:100%}body{background:#0b1218 url(rom.png) center/cover no-repeat;font-family:system-ui,sans-serif}
+.vindu{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:460px;background:#f7f3ea;border-radius:12px;box-shadow:0 20px 70px #0009;overflow:hidden;color:#182b35;font:14px/1.5 system-ui,sans-serif}
+.vindu .bar{background:#e4ded2;padding:8px 12px;font-size:12px;color:#526674;display:flex;gap:8px;align-items:center}.vindu .bar b{color:#182b35}
+.vindu .inn{padding:22px 26px 24px}.vindu h1{font-size:21px;margin:4px 0 10px}.vindu .site{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d8d0c0;border-radius:9px;padding:10px 12px;margin:12px 0}
+.vindu ul{margin:8px 0 14px;padding-left:20px}.vindu .knapper{display:flex;gap:10px;margin-top:16px}.vindu button{font:inherit;min-height:42px;border-radius:8px;padding:8px 16px;border:1px solid #b5c6cc;background:#fff;color:#182b35}.vindu button.ja{background:#0e1820;color:#fff;border-color:#0e1820;flex:1}
+.merk{font-size:12px;color:#526674}
+.side{position:fixed;inset:0;background:#f4f6f7;font:14px/1.5 system-ui,sans-serif;color:#182b35;padding:28px 40px}.side h1{font-size:22px}.kort{background:#fff;border:1px solid #d5dee2;border-radius:12px;padding:16px 18px;max-width:620px;margin-top:14px}
+.rad{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e3e9eb;padding:12px 0}.rad:first-of-type{border-top:0}.rad button{font:inherit;min-height:38px;border-radius:7px;border:1px solid #c98a8a;background:#fff;color:#8a2a2a;padding:6px 12px}
+@media(max-width:650px){body{background-image:url(rom-mobil.png)}}</style><body>
+<div id="scene"></div>
+<script>
+const s = new URLSearchParams(location.search).get('s');
+const sc = document.getElementById('scene');
+const widget = inner => `<div class="haven-butler-host"><button class="haven-butler-launch"><span class="haven-butler-mark">B</span> Butler</button><section class="haven-butler-widget" data-size="normal"><header><h2>Min Butler</h2><button>− Minimer</button></header>${inner}</section></div>`;
+if (s === 'utlogget') sc.innerHTML = widget(`<p class="haven-butler-context">På librarian.haven.nexus</p>
+  <p>Logg inn med HAVEN for å bruke din personlige Butler her, uten å forlate siden.</p>
+  <div class="haven-butler-recovery"><button style="background:#0e1820;color:#fff;border-color:#0e1820">Logg inn med HAVEN</button></div>
+  <p class="haven-butler-status">Et lite vindu åpner seg på haven.digipomps.org. Siden ser ikke passordet eller passkeyen din.</p>`);
+if (s === 'samtykke') sc.innerHTML = `<div class="vindu"><div class="bar">🔒 <b>haven.digipomps.org</b>/butler/koble</div><div class="inn">
+  <div class="merk">HAVEN · logget inn som deg</div><h1>Vil du bruke Butler på denne siden?</h1>
+  <div class="site"><span style="font-size:22px">🌐</span><div><b>librarian.haven.nexus</b><div class="merk">Bibliotekarens hus · godkjent nettsted</div></div></div>
+  Siden får:<ul><li>bruke din Butler mens fanen er åpen, høyst én time</li><li>bare Butler, ikke resten av HAVEN</li></ul>
+  <div class="merk">Skript på siden kan bruke tilgangen mens den varer. Du kan trekke den tilbake i Min Butler.</div>
+  <div class="knapper"><button>Avslå</button><button class="ja">Godta</button></div></div></div>`;
+if (s === 'innlogget') sc.innerHTML = widget(`<p class="haven-butler-context">På librarian.haven.nexus · koblet til i 58 min til · <a href="#" style="color:#075b82">koble fra</a></p>
+  <div class="haven-butler-log"><div class="haven-butler-message"><p class="haven-butler-question">Hva er en celle i HAVEN?</p><p>En celle er en liten tjeneste med egne data og regler. Andre celler kan abonnere på det den sender, eller koble seg til den. Kilde: Book 23.</p></div></div>
+  <form><label>Hva vil du få til?</label><textarea placeholder="Skriv til Butler"></textarea><button type="button">Send til Butler</button></form>`);
+if (s === 'oversikt') sc.innerHTML = `<div class="side"><div class="merk">haven.digipomps.org · Min Butler</div><h1>Nettsteder som kan bruke din Butler</h1>
+  <div class="kort"><div class="rad"><div><b>librarian.haven.nexus</b><div class="merk">Koblet til i dag 12:41 · utløper 13:41</div></div><button>Trekk tilbake</button></div>
+  <div class="rad"><div><b>palazzo.digipomps.org</b><div class="merk">Samme nettsted som HAVEN, bruker vanlig innlogging</div></div><span class="merk">—</span></div></div>
+  <p class="merk" style="max-width:620px">Når du trekker tilbake, mister nettstedet tilgangen med en gang, og panelet der ber deg logge inn på nytt.</p></div>`;
+</script></body></html>
