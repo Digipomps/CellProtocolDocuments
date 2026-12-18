@@ -52,10 +52,12 @@ export class Boken {
     const d = await this.hent(url); this.tøm(); this.rot.visible = true; this.figurModus = true; this.vedValg = vedValg;
     const last = new THREE.TextureLoader();
     d.figurer.forEach((f, i) => {
-      const a = (i - (d.figurer.length - 1) / 2) * 0.72;
+      const kol = Math.min(5, d.figurer.length), rader = Math.ceil(d.figurer.length / kol);
+      const c = i % kol, r = Math.floor(i / kol), iRad = Math.min(kol, d.figurer.length - r * kol);
+      const a = (c - (iRad - 1) / 2) * 0.5;
       const tx = last.load(f.fil); tx.colorSpace = THREE.SRGBColorSpace;
       const plan = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), new THREE.MeshBasicMaterial({ map: tx, color: 0xb8b8b8, side: THREE.DoubleSide }) /* under glødterskelen, ellers blir hvite figurer utvasket */);
-      plan.position.set((i - (d.figurer.length - 1) / 2) * 1.72, 0, Math.abs(a) * -0.6); plan.lookAt(0, 0, 9);
+      plan.position.set((c - (iRad - 1) / 2) * 1.72, ((rader - 1) / 2 - r) * 1.18, Math.abs(a) * -0.6); plan.lookAt(0, 0, 9);
       const ramme = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.56, 1.06)), new THREE.LineBasicMaterial({ color: 0x7ff3ff }));
       const bak = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 1.06), new THREE.MeshBasicMaterial({ color: 0x9a948c, side: THREE.DoubleSide }));
       bak.position.z = -0.01; plan.add(bak);

@@ -10,7 +10,7 @@ export const TEKST = {
     mer: 'Grensesnittet er nøkkelstiene cellen svarer på. Kontraktmalen viser hvilke av dem andre kan lese (r) og skrive (w). «Brukes i flatene» er sidene der cellen vises; trykk en for å se den.' },
   tema: { tittel: t => `Tema: ${t}`, kort: 'Cellene i temaet er samlet i midten. De andre er dempet.', mer: 'Trykk «Alle» for å se hele grafen igjen.' },
   bok: { tittel: 'Book 23: formålstreet', kort: 'Hvert punkt er et formål i HAVEN. Trykk et punkt for tittel, mål og forelder.', mer: 'Treet er Book 23 (haven_purpose_knowledge_base_v0.json). Du ser roten og to nivåer under.' },
-  figur: { tittel: 'Figurer', kort: 'Figurer fra HAVENs nettsted. Trykk en figur for forklaringen.', mer: 'Du kan be Bibliotekaren forklare figuren med Butler-knappen.' },
+  figur: { tittel: 'Figurer', kort: 'Kjernebegrepene i HAVEN og CellProtocol, i den rekkefølgen de er lettest å lære. Trykk en figur for forklaringen.', mer: 'Rad for rad: hva HAVEN er, cellen, identitet, avtale og kontrakt, resolveren, hendelser, broen, skjelettet, formål og egne data. Til slutt tillit, verdistrøm og samarbeid. Hver figur sier hvilket Book-kapittel den bygger på. Du kan be Bibliotekaren forklare figuren med Butler-knappen.' },
   kikkert: { tittel: 'Kikkert', kort: 'Piltastene flytter, + og − zoomer. Esc går tilbake.', mer: '' }
 };
 export class Forklaring {
