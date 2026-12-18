@@ -122,6 +122,13 @@ documented (write `ukjent` rather than guess); `prevention` is phrased so it can
 be lifted into a `derivedTest`. Lessons are matched on `tags ∩ (task tags ∪
 surfaces)` or `purposeRefs ∩ attached purposes`.
 
+Optional since 2026-12-18 (HAVEN mode WP-A, Kjetil): `occurrences[]` (`{date,
+source}` per observation) and `enforcedBy[]` (`preflight:|runner:|ci:|cell:|script:<what>`
+or `judgment:<why>`). A lesson with two or more occurrences and no `enforcedBy`
+fails `validate`: a rule broken twice becomes a check, not more text. Once a
+lesson is enforced, the matching text in CLAUDE.md/AGENTS.md is removed.
+`purpose_dev.py enforcement` prints how many lessons are enforced.
+
 ### 2.5 Task folder
 
 `Deliverables/PDD_<slug>_<date>/` with `FORMAALSSPEC.md` (§0–§7, see

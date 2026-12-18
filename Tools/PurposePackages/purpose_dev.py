@@ -149,6 +149,46 @@ def observable_errors(kb, pk):
     return errors
 
 
+ENFORCED_BY_KINDS = ("preflight", "runner", "ci", "cell", "script", "judgment")
+
+
+def enforcement_errors(lesson):
+    """HAVEN mode WP-A (Kjetil 2026-12-18): a lesson seen twice must name what enforces it.
+
+    `occurrences` lists each observation; `enforcedBy` lists checks as '<kind>:<what>' or
+    'judgment:<why judgment is needed>'. Text is not enforcement."""
+    lref = lesson.get("lessonRef", "?")
+    errs = []
+    occ = lesson.get("occurrences")
+    if occ is not None:
+        if not isinstance(occ, list) or any(not isinstance(o, dict) or not o.get("date") or not o.get("source") for o in occ):
+            errs.append(f"{lref}: occurrences må være en liste med {{date, source}}")
+            occ = []
+    enf = lesson.get("enforcedBy")
+    if enf is not None:
+        if isinstance(enf, str):
+            enf = [enf]
+        if not isinstance(enf, list) or not enf:
+            errs.append(f"{lref}: enforcedBy må være en ikke-tom liste")
+            enf = []
+        for e in enf:
+            kind, _, what = str(e).partition(":")
+            if kind not in ENFORCED_BY_KINDS or not what.strip():
+                errs.append(f"{lref}: enforcedBy '{e}' må være <{'|'.join(ENFORCED_BY_KINDS)}>:<hva>")
+    if len(occ or []) >= 2 and not enf:
+        errs.append(f"{lref}: sett {len(occ)} ganger uten enforcedBy — lag en sjekk (preflight/runner/ci/cell/script) eller skriv judgment:<hvorfor>")
+    return errs
+
+
+def enforcement_status(ls):
+    lessons = ls["lessons"]
+    seen = [l for l in lessons if len(l.get("occurrences") or []) >= 2]
+    enforced = [l for l in lessons if l.get("enforcedBy")]
+    judgment = [l for l in enforced if all(str(e).startswith("judgment:") for e in (l["enforcedBy"] if isinstance(l["enforcedBy"], list) else [l["enforcedBy"]]))]
+    return {"lessons": len(lessons), "seenTwiceOrMore": len(seen), "enforced": len(enforced) - len(judgment),
+            "judgmentOnly": len(judgment), "withoutEnforcedBy": len(lessons) - len(enforced)}
+
+
 def validate(taskdir=None):
     kb, pk, ls = load_all()
     errors, warnings = [], []
@@ -206,6 +246,7 @@ def validate(taskdir=None):
                     warnings.append(f"{lref}: purposeRef '{pr}' er gammel form; skriv '{canon}'")
         if l.get("cause", "").strip().lower() in ("", "?"):
             warnings.append(f"{lref}: cause er tom — skriv 'ukjent' eksplisitt")
+        errors.extend(enforcement_errors(l))
 
     if taskdir:
         # Same rule as `gates`: PDD folders get the strict §1 check; a standalone
@@ -742,6 +783,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate"); v.add_argument("taskdir", nargs="?")
+    sub.add_parser("enforcement", help="hvor mange lærdommer som er håndhevet av en sjekk (HAVEN mode WP-A)")
     lk = sub.add_parser("lookup"); lk.add_argument("--tags", nargs="*", default=[]); lk.add_argument("--surfaces", nargs="*", default=[]); lk.add_argument("--md", action="store_true")
     nw = sub.add_parser("new"); nw.add_argument("slug"); nw.add_argument("--intent", required=True); nw.add_argument("--tags", nargs="*", default=[]); nw.add_argument("--surfaces", nargs="*", default=[])
     notation = purpose_notation.Notation()
@@ -766,6 +808,11 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.cmd == "validate":
         return validate(a.taskdir)
+    if a.cmd == "enforcement":
+        _, _, ls = load_all()
+        st = enforcement_status(ls)
+        print(json.dumps(st, ensure_ascii=False))
+        return 0
     if a.cmd == "lookup":
         print(lookup(a.tags, a.surfaces, a.md)); return 0
     if a.cmd == "new":
