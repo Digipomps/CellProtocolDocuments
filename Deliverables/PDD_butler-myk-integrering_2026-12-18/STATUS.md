@@ -5,7 +5,7 @@
 
 ## Porter
 - G1: godkjent 2026-12-18 (Kjetil 12:06Z «G1 godkjent.», med de tre anbefalingene i §6: innloggingsvindu, til fanen lukkes og høyst én time, bare Kjetil godkjenner nettsteder)
-- G1-GUI: venter        (rendret bilde godkjent — bare for GUI-oppgaver)
+- G1-GUI: godkjent 2026-12-18 (Kjetil 12:09Z «G1-G1-GUI godkjent.»)
 - G2: venter        (plan godkjent; arbeidspakker 1:1 mot bladformål)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
