@@ -1,0 +1,972 @@
+{
+ "schema": "haven.hologramrom.graf.v2",
+ "generert": "2026-12-17T19:00:00Z",
+ "kilde": "syntetisk",
+ "rolle": "student",
+ "skjulte": 0,
+ "grupper": [
+  {
+   "id": "tj-vert",
+   "niva": "tjener",
+   "navn": "Vert (staging)",
+   "forelder": null
+  },
+  {
+   "id": "k-cellscaffold-web",
+   "niva": "kontainer",
+   "navn": "cellscaffold-web",
+   "forelder": "tj-vert"
+  },
+  {
+   "id": "s-cellscaffold",
+   "niva": "tjeneste",
+   "navn": "CellScaffold",
+   "forelder": "k-cellscaffold-web"
+  },
+  {
+   "id": "k-palazzo-app",
+   "niva": "kontainer",
+   "navn": "palazzo-app",
+   "forelder": "tj-vert"
+  },
+  {
+   "id": "s-palazzoscaffold",
+   "niva": "tjeneste",
+   "navn": "PalazzoScaffold",
+   "forelder": "k-palazzo-app"
+  },
+  {
+   "id": "k-librarian",
+   "niva": "kontainer",
+   "navn": "librarian",
+   "forelder": "tj-vert"
+  },
+  {
+   "id": "s-kallimachos",
+   "niva": "tjeneste",
+   "navn": "Kallimachos",
+   "forelder": "k-librarian"
+  },
+  {
+   "id": "tj-mac",
+   "niva": "tjener",
+   "navn": "Mac (agent)",
+   "forelder": null
+  },
+  {
+   "id": "k-haven-agentd",
+   "niva": "kontainer",
+   "navn": "haven-agentd",
+   "forelder": "tj-mac"
+  },
+  {
+   "id": "s-havenagentd",
+   "niva": "tjeneste",
+   "navn": "HAVENAgentD",
+   "forelder": "k-haven-agentd"
+  },
+  {
+   "id": "tema-korrespondanse",
+   "niva": "tema",
+   "navn": "Korrespondanse",
+   "forelder": null
+  },
+  {
+   "id": "tema-formålogperspektiv",
+   "niva": "tema",
+   "navn": "Formål og perspektiv",
+   "forelder": null
+  },
+  {
+   "id": "tema-modeller",
+   "niva": "tema",
+   "navn": "Modeller",
+   "forelder": null
+  }
+ ],
+ "noder": [
+  {
+   "id": "chat",
+   "art": "cell",
+   "type": "ChatCell",
+   "tilstand": "persistert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://communicate"
+   ],
+   "grensesnitt": [
+    "state",
+    "chat.list",
+    "chat.get",
+    "chat.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- chat.set"
+   ],
+   "flater": [
+    "Samtaler"
+   ],
+   "rate": {
+    "flytInn": 0.0,
+    "flytUt": 0.0,
+    "get": 0,
+    "set": 0
+   },
+   "tema": [
+    "Korrespondanse"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "conversation",
+   "art": "cell",
+   "type": "ConversationCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://communicate"
+   ],
+   "grensesnitt": [
+    "state",
+    "preview",
+    "messages.since",
+    "messages.send",
+    "read.mark"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- messages.send",
+    "-w-- read.mark"
+   ],
+   "flater": [
+    "Samtaler",
+    "Butler"
+   ],
+   "rate": {
+    "flytInn": 11.7,
+    "flytUt": 11.6,
+    "get": 90,
+    "set": 17
+   },
+   "tema": [
+    "Korrespondanse"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "perspective",
+   "art": "cell",
+   "type": "PerspectiveCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "perspective.list",
+    "perspective.get",
+    "perspective.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- perspective.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 4.6,
+    "flytUt": 1.5,
+    "get": 49,
+    "set": 26
+   },
+   "tema": [
+    "Formål og perspektiv"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "a-i-gateway",
+   "art": "cell",
+   "type": "AIGatewayCell",
+   "tilstand": "persistert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "a-i-gateway.list",
+    "a-i-gateway.get",
+    "a-i-gateway.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- a-i-gateway.set"
+   ],
+   "flater": [
+    "Butler",
+    "Bibliotekarens hus"
+   ],
+   "rate": {
+    "flytInn": 0.0,
+    "flytUt": 0.0,
+    "get": 0,
+    "set": 0
+   },
+   "tema": [
+    "Modeller"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "entity-anchor",
+   "art": "cell",
+   "type": "EntityAnchorCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "entity-anchor.list",
+    "entity-anchor.get",
+    "entity-anchor.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- entity-anchor.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 25.7,
+    "flytUt": 23.5,
+    "get": 92,
+    "set": 12
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "configuration-catalog",
+   "art": "cell",
+   "type": "ConfigurationCatalogCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "configuration-catalog.list",
+    "configuration-catalog.get",
+    "configuration-catalog.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- configuration-catalog.set"
+   ],
+   "flater": [
+    "Studio"
+   ],
+   "rate": {
+    "flytInn": 39.9,
+    "flytUt": 14.2,
+    "get": 104,
+    "set": 25
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "entity-graph",
+   "art": "cell",
+   "type": "EntityCellGraphCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "entity-graph.list",
+    "entity-graph.get",
+    "entity-graph.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- entity-graph.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 6.2,
+    "flytUt": 5.8,
+    "get": 71,
+    "set": 25
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "contact-inbox",
+   "art": "cell",
+   "type": "ContactInboxCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://communicate"
+   ],
+   "grensesnitt": [
+    "state",
+    "contact-inbox.list",
+    "contact-inbox.get",
+    "contact-inbox.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- contact-inbox.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 13.4,
+    "flytUt": 5.5,
+    "get": 91,
+    "set": 20
+   },
+   "tema": [
+    "Korrespondanse"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "payment-gate",
+   "art": "cell",
+   "type": "PaymentGateCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "payment-gate.list",
+    "payment-gate.get",
+    "payment-gate.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- payment-gate.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 12.5,
+    "flytUt": 4.7,
+    "get": 120,
+    "set": 27
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "document",
+   "art": "cell",
+   "type": "DocumentCell",
+   "tilstand": "persistert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "document.list",
+    "document.get",
+    "document.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- document.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 0.0,
+    "flytUt": 0.0,
+    "get": 0,
+    "set": 0
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "lists",
+   "art": "cell",
+   "type": "ListsCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "lists.list",
+    "lists.get",
+    "lists.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- lists.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 27.4,
+    "flytUt": 18.3,
+    "get": 64,
+    "set": 29
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "meeting",
+   "art": "cell",
+   "type": "MeetingCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "meeting.list",
+    "meeting.get",
+    "meeting.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- meeting.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 0.9,
+    "flytUt": 0.6,
+    "get": 6,
+    "set": 28
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "palazzo-house",
+   "art": "cell",
+   "type": "PalazzoHouseCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "palazzo-house.list",
+    "palazzo-house.get",
+    "palazzo-house.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- palazzo-house.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 2.2,
+    "flytUt": 1.6,
+    "get": 74,
+    "set": 24
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "concierge",
+   "art": "cell",
+   "type": "ConciergeCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://communicate"
+   ],
+   "grensesnitt": [
+    "state",
+    "concierge.list",
+    "concierge.get",
+    "concierge.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- concierge.set"
+   ],
+   "flater": [
+    "Palazzo /visitt"
+   ],
+   "rate": {
+    "flytInn": 34.7,
+    "flytUt": 17.9,
+    "get": 71,
+    "set": 6
+   },
+   "tema": [
+    "Formål og perspektiv"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "menu",
+   "art": "cell",
+   "type": "MenuCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "menu.list",
+    "menu.get",
+    "menu.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- menu.set"
+   ],
+   "flater": [
+    "Palazzo /visitt"
+   ],
+   "rate": {
+    "flytInn": 21.2,
+    "flytUt": 13.2,
+    "get": 34,
+    "set": 2
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "invitation",
+   "art": "cell",
+   "type": "InvitationCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "invitation.list",
+    "invitation.get",
+    "invitation.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- invitation.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 7.9,
+    "flytUt": 6.7,
+    "get": 71,
+    "set": 17
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "commons-librarian",
+   "art": "cell",
+   "type": "CommonsLibrarianCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-kallimachos",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "commons-librarian.list",
+    "commons-librarian.get",
+    "commons-librarian.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- commons-librarian.set"
+   ],
+   "flater": [
+    "Bibliotekarens hus"
+   ],
+   "rate": {
+    "flytInn": 10.2,
+    "flytUt": 5.9,
+    "get": 44,
+    "set": 10
+   },
+   "tema": [
+    "Formål og perspektiv"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "book-catalog",
+   "art": "cell",
+   "type": "BookCatalogCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-kallimachos",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "book-catalog.list",
+    "book-catalog.get",
+    "book-catalog.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- book-catalog.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 13.4,
+    "flytUt": 15.0,
+    "get": 74,
+    "set": 25
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "r-a-g-prompt-transformer",
+   "art": "cell",
+   "type": "RAGPromptTransformerCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-kallimachos",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "r-a-g-prompt-transformer.list",
+    "r-a-g-prompt-transformer.get",
+    "r-a-g-prompt-transformer.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- r-a-g-prompt-transformer.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 13.5,
+    "flytUt": 4.7,
+    "get": 44,
+    "set": 0
+   },
+   "tema": [
+    "Modeller"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "correspondence",
+   "art": "cell",
+   "type": "CorrespondenceCell",
+   "tilstand": "persistert",
+   "gruppe": "s-havenagentd",
+   "formaal": [
+    "purpose://communicate"
+   ],
+   "grensesnitt": [
+    "state",
+    "correspondence.list",
+    "correspondence.get",
+    "correspondence.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- correspondence.set"
+   ],
+   "flater": [
+    "Agentmeny"
+   ],
+   "rate": {
+    "flytInn": 0.0,
+    "flytUt": 0.0,
+    "get": 0,
+    "set": 0
+   },
+   "tema": [
+    "Korrespondanse"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "job-queue",
+   "art": "cell",
+   "type": "JobQueueCell",
+   "tilstand": "persistert",
+   "gruppe": "s-havenagentd",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "job-queue.list",
+    "job-queue.get",
+    "job-queue.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- job-queue.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 0.0,
+    "flytUt": 0.0,
+    "get": 0,
+    "set": 0
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "scheduled-event",
+   "art": "cell",
+   "type": "ScheduledEventCell",
+   "tilstand": "instansiert",
+   "gruppe": "s-havenagentd",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "scheduled-event.list",
+    "scheduled-event.get",
+    "scheduled-event.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- scheduled-event.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 12.5,
+    "flytUt": 4.6,
+    "get": 91,
+    "set": 29
+   },
+   "tema": [],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "secret-credential",
+   "art": "cell",
+   "type": "SecretCredentialCell",
+   "tilstand": "persistert",
+   "gruppe": "s-havenagentd",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "secret-credential.list",
+    "secret-credential.get",
+    "secret-credential.set"
+   ],
+   "kontraktmal": [
+    "r--- state",
+    "-w-- secret-credential.set"
+   ],
+   "flater": [],
+   "rate": {
+    "flytInn": 0.0,
+    "flytUt": 0.0,
+    "get": 0,
+    "set": 0
+   },
+   "tema": [
+    "Modeller"
+   ],
+   "ikkeTilgang": []
+  },
+  {
+   "id": "id-a",
+   "art": "identity",
+   "persona": null,
+   "samtykke": false
+  },
+  {
+   "id": "id-b",
+   "art": "identity",
+   "persona": null,
+   "samtykke": false
+  },
+  {
+   "id": "id-losen",
+   "art": "identity",
+   "persona": "Losen",
+   "samtykke": true
+  },
+  {
+   "id": "id-c",
+   "art": "identity",
+   "persona": null,
+   "samtykke": false
+  }
+ ],
+ "kanter": [
+  {
+   "fra": "chat",
+   "til": "conversation",
+   "art": "absorb",
+   "rate": 3.6
+  },
+  {
+   "fra": "conversation",
+   "til": "perspective",
+   "art": "absorb",
+   "rate": 4.3
+  },
+  {
+   "fra": "perspective",
+   "til": "a-i-gateway",
+   "art": "absorb",
+   "rate": 2.7
+  },
+  {
+   "fra": "commons-librarian",
+   "til": "r-a-g-prompt-transformer",
+   "art": "absorb",
+   "rate": 4.5
+  },
+  {
+   "fra": "r-a-g-prompt-transformer",
+   "til": "a-i-gateway",
+   "art": "absorb",
+   "rate": 5.8
+  },
+  {
+   "fra": "concierge",
+   "til": "menu",
+   "art": "absorb",
+   "rate": 3.7
+  },
+  {
+   "fra": "palazzo-house",
+   "til": "concierge",
+   "art": "absorb",
+   "rate": 2.7
+  },
+  {
+   "fra": "correspondence",
+   "til": "contact-inbox",
+   "art": "absorb",
+   "rate": 1.6
+  },
+  {
+   "fra": "job-queue",
+   "til": "scheduled-event",
+   "art": "absorb",
+   "rate": 1.9
+  },
+  {
+   "fra": "book-catalog",
+   "til": "commons-librarian",
+   "art": "absorb",
+   "rate": 1.3
+  },
+  {
+   "fra": "document",
+   "til": "lists",
+   "art": "absorb",
+   "rate": 1.1
+  },
+  {
+   "fra": "concierge",
+   "til": "perspective",
+   "art": "absorb",
+   "rate": 1.7
+  },
+  {
+   "fra": "entity-graph",
+   "til": "entity-anchor",
+   "art": "attach",
+   "rate": 5.1
+  },
+  {
+   "fra": "configuration-catalog",
+   "til": "entity-graph",
+   "art": "attach",
+   "rate": 3.5
+  },
+  {
+   "fra": "payment-gate",
+   "til": "a-i-gateway",
+   "art": "attach",
+   "rate": 4.9
+  },
+  {
+   "fra": "meeting",
+   "til": "conversation",
+   "art": "attach",
+   "rate": 5.6
+  },
+  {
+   "fra": "invitation",
+   "til": "palazzo-house",
+   "art": "attach",
+   "rate": 5.0
+  },
+  {
+   "fra": "secret-credential",
+   "til": "correspondence",
+   "art": "attach",
+   "rate": 0.8
+  },
+  {
+   "fra": "correspondence",
+   "til": "conversation",
+   "art": "attach",
+   "rate": 5.6
+  },
+  {
+   "fra": "id-a",
+   "til": "chat",
+   "art": "ownsCell",
+   "rate": 0
+  },
+  {
+   "fra": "id-a",
+   "til": "document",
+   "art": "ownsCell",
+   "rate": 0
+  },
+  {
+   "fra": "id-b",
+   "til": "palazzo-house",
+   "art": "ownsCell",
+   "rate": 0
+  },
+  {
+   "fra": "id-losen",
+   "til": "correspondence",
+   "art": "ownsCell",
+   "rate": 0
+  },
+  {
+   "fra": "id-losen",
+   "til": "job-queue",
+   "art": "ownsCell",
+   "rate": 0
+  },
+  {
+   "fra": "id-c",
+   "til": "commons-librarian",
+   "art": "ownsCell",
+   "rate": 0
+  }
+ ]
+}

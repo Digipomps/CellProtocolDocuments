@@ -62,6 +62,9 @@ Rotformål: Masterstudentene (Sara og Ronny, begge på Mac) får et sted de har 
 | purpose://hologramrom-bibliotekaren.data.snapshot | Øyeblikksbilde fra scaffold-administratoren uten personopplysninger | purpose://hologramrom-bibliotekaren.data | service | gui | Bibliotekaren leser et forskningsuttrekk av AdminScaffolds nodesnapshot (`admin.node.snapshot.v1`) gjennom en avtalebetingelse administratoren gir: celletyper, antall, tjeneste og koblingstyper, med celle-ID-er erstattet av salt som byttes per uttrekk, tider grovere enn én time, grupper under k=5 slått sammen, og ingen identitet, eier eller innhold. Dette er samme spørsmål som forskningsspørsmål 2 (Tema B) i MasterHAVEN26 | test.data.snapshot-uten-pii, test.data.snapshot-avtale | candidate |
 | purpose://hologramrom-bibliotekaren.verktoy | 3D-verktøy og modeller er klare | purpose://hologramrom-bibliotekaren.root | service | gui | Claude og Codex har en egen HAVEN-skill for hodeløs Blender (skript vi har lest, ingen åpen kodekjøring), med ideer hentet fra tredjeparts blender-mcp men ikke dens kode (GPLv3) eller skytjenester; modellene på Backup-disken er gjennomgått for lisens og hva som kan brukes eller inspirere | test.verktoy.skills-begge, test.verktoy.modell-lisens | candidate |
 | purpose://hologramrom-bibliotekaren.butler | Butler er tilgjengelig | purpose://hologramrom-bibliotekaren.root | service | gui | Én tydelig vei til Butler fra rommet (krav 2026-11-06) | test.gui.butler-access | candidate |
+| purpose://hologramrom-bibliotekaren.butler.samme-vindu | Butler i samme vindu, innlogget | purpose://hologramrom-bibliotekaren.butler | service | gui | Butler-komponenten åpner som panel i rommet (ikke ny fane), studenten logger inn uten å forlate rommet, ser sin egen Butler og kan spørre Kallimachos; valgt celle og kamera er uendret etterpå | test.butler.samme-vindu | candidate |
+| purpose://hologramrom-bibliotekaren.forklaring | Forklaring av det du ser | purpose://hologramrom-bibliotekaren.root | service | gui | Øverst står en tittel på det studenten ser på (cellegrafen, en celle, et tema, Book 23, en figur, kikkerten) og en kort forklaring på én til to setninger som kan utdypes. Etter fem visninger, eller når studenten har pekt, snudd og valgt tema, er den korte forklaringen kollapset til tittelen, men kan alltid åpnes igjen. Kikkerten har bare nøytral tittel og betjening, ingen tekst om hva slaget betyr | test.forklaring.tittel, test.forklaring.kollaps, test.forklaring.kikkert-noytral | candidate |
+| purpose://hologramrom-bibliotekaren.celleflate.flater | Forhåndsvisning av flater cellen brukes i | purpose://hologramrom-bibliotekaren.celleflate | service | gui | Når en celle refererer flater, kan studenten åpne en forhåndsvisning av flaten i rommet, og derfra åpne flaten i en ny fane. Uten tilgang eller uten kjent adresse står det hvorfor | test.celleflate.flater | candidate |
 
 ### 1b. Hvert bladformål forklart kort
 
@@ -102,6 +105,9 @@ Hva dette IKKE er:
 | Kallimachos / Bibliotekaren svarer med kilde | `Kallimachos/README.md`, skill `kallimachos-dialogue-testing` | Ikke målt fra rommet | ja for F7 |
 | Blender 5.1.1 hodeløs | `/Applications/Blender.app` | Bygg av glTF og bilder lagres på `/Volumes/HavenBygg`, ikke interndisken | ja for bilder |
 | Butler-inngang | krav 2026-11-06 | Rommet er utenfor CellScaffold-mellomvaren; egen inngang må lages | ja |
+| Butler-panelet godtar rommets opprinnelse | CellScaffold-miljøet `HAVEN_BUTLER_PANEL_ORIGINS` (prod), `Public/js/butler-widget.js` (`credentials: 'include'`) | Målt 17.12: panelet tegnes, men kallet avvises («Load failed» i Safari, 401 uten pålogging). Endring på prod går gjennom Deploy og krever Kjetils ja | ja for butler.samme-vindu |
+| Pålogging på tvers av nettsteder | informasjonskapselen til haven.digipomps.org sendt fra librarian.haven.nexus | Ikke målt. Safari blokkerer ofte tredjeparts informasjonskapsler; da må rommet serveres fra en digipomps.org-adresse | ja for butler.samme-vindu |
+| Adresser til flatene en celle brukes i | ikke funnet i syntetiske data (bare navn) | Hver flate trenger adresse og et forhåndsbilde; mangler den, sier rommet det | ja for celleflate.flater |
 
 ## 3. Forventningskontrakt — «Det du kommer til å se»
 
@@ -257,6 +263,11 @@ Hva dette IKKE er:
 | test.data.snapshot-avtale | data.snapshot | Uten administratorens avtale svarer uttrekket `denied`; med avtalen gir det uttrekket; når avtalen trekkes, gir neste lesing `denied` | TESTRESULT.md#snapshot-avtale | ikke kjørt |
 | test.verktoy.skills-begge | verktoy | Liste over Blender-, spill- og 3D-skills i `~/.claude/skills` og `~/.codex/skills`, hver lest og prøvd med én render | TESTRESULT.md#skills | ikke kjørt |
 | test.verktoy.modell-lisens | verktoy | Tabell over modellene i /Volumes/Backup/3DPrint/Modeller med lisens og om de kan publiseres | TESTRESULT.md#modeller | ikke kjørt |
+| test.butler.samme-vindu | butler.samme-vindu | Testparet hos Deploy i Safari og Chrome på Mac: åpne rommet, trykk Butler, logg inn i panelet, spør Kallimachos om valgt celle, lukk; panelet var i rommet hele tiden og valgt celle står fortsatt | ACCEPT.md#butler | ikke kjørt |
+| test.forklaring.tittel | forklaring | Playwright: for hver visning (graf, celle, tema, bok, figur, kikkert) står riktig tittel og en kort forklaring på høyst 2 setninger; «Mer» utdyper | TESTRESULT.md#forklaring | ikke kjørt |
+| test.forklaring.kollaps | forklaring | Playwright: forklaringen er åpen de fem første visningene, kollapset ved den sjette og etter pek+snu+tema; knappen åpner den igjen; telleren ligger bare i nettleseren | TESTRESULT.md#forklaring | ikke kjørt |
+| test.forklaring.kikkert-noytral | forklaring | Tekstsjekk: kikkertens tekst har ingen av ordene i fasitlisten fra romslag-tråden (kunnskap, galakse, redde, tilstand osv.) | TESTRESULT.md#forklaring | ikke kjørt |
+| test.celleflate.flater | celleflate.flater | Playwright: trykk en flate i celleflaten, forhåndsvisningen vises i rommet, «Åpne i ny fane» åpner flatens adresse; flate uten adresse viser grunnen | TESTRESULT.md#flater | ikke kjørt |
 
 ## 6. Valg (besvart av Kjetil 2026-12-17 18:04Z og 18:30Z)
 
@@ -275,3 +286,17 @@ Hva dette IKKE er:
 | 2 | 2026-12-17 | Etter Codex' rådgivergjennomgang (`panel/CODEX-R1.md`): rotformålet er nå én studentoppgave med læringsprøve; skarpere mål for glød, koblingstyper, formålsdetaljer, figurer, tale og live avspilling; tilgang prøves med fasit og fire roller, og «ikke tilgang» bare der eksistens er tillatt kjent; nye blad for meldingsrate og 3D-verktøy/modeller; anbefalinger merket som valg |
 | 3 | 2026-12-17 | Kjetils svar 18:04Z: døren i huset, nytt blad for øyeblikksbilde uten personopplysninger (knyttet til forskningsspørsmål 2), målt norsk tale på Mac-en, blender-mcp integreres som ideer i egen skill |
 | 4 | 2026-12-17 | G1 og G1-GUI godkjent 18:30Z. Valgene besvart; nye mål for merkelapper av/på, romfølelse, organisk form og vekstanimasjon for flow; to nye tester |
+| 5 | 2026-12-17 | Kjetil 21:18Z (i romslag-tråden): Butler i samme vindu med pålogging; forklaring med tittel, kort tekst som kan utdypes og kollapses etter fem ganger; forhåndsvisning av flater med åpne i ny fane. Tre nye blader, fem nye tester. Avhengighet: opprinnelsen i HAVEN_BUTLER_PANEL_ORIGINS og pålogging på tvers av nettsteder (Safari ikke målt) |
+
+
+## Iterasjon 6: lyd (Kjetil 2026-12-17 21:32Z)
+
+> «scenen trenger litt diskre lav scifi musikk som stemningsskaper - kanskje litt fjerne drønn og skudd innimellom men det må kunne slåes av - begge deler.»
+
+| Formål | Mål | Test |
+|---|---|---|
+| purpose://hologramrom-bibliotekaren.lyd.musikk | Lav, langsom musikk laget i nettleseren (ingen lydfiler), starter først etter en handling fra brukeren | test.lyd.start-etter-handling |
+| purpose://hologramrom-bibliotekaren.lyd.slag | Fjerne drønn og skudd utløst av hendelsene i romslaget (`slag.lytt`, 0055c602), forsinket og dempet etter avstand, panorert etter retning; bare en del av småskuddene høres; stille ved redusert bevegelse | test.lyd.drønn-fra-slaget |
+| purpose://hologramrom-bibliotekaren.lyd.av | To brytere (Musikk, Drønn og skudd; tast M og N), valget huskes; av gir stillhet | test.lyd.kan-slaas-av, test.lyd.taster |
+
+Ingen tidtakere: musikken er faste oscillatorer, effektene planlegges på lydklokka når slaget melder en hendelse.
