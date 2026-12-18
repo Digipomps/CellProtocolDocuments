@@ -6,7 +6,7 @@
 ## Porter
 - G1: godkjent 2026-12-17        (Kjetil i tråden 11:27Z: «G1 godkjent»; de tre forslagene i §6 gjelder)
 - G1-GUI: ikke relevant        (rendret bilde godkjent — bare for GUI-oppgaver)
-- G2: venter        (plan godkjent; arbeidspakker 1:1 mot bladformål)
+- G2: godkjent 2026-12-18 (Kjetil 22:10Z: «Utfør fiks og få den inn i deployløpet.»; prod krever fortsatt hans egen setning)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -15,6 +15,7 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 -
 
 ## Logg
+- 2026-12-18 22:3xZ: WP0a/WP1a/WP1b/WP2 kodet på CP claude/konferanse-arrangor-k1 (fra main 8cc006d): rød test 62190a81, retting c1aa7a2e (bevisparet avslår alltid med organizerProofPairClosed; eier og fast arrangør signerer fersk utfordring som i GeneralCell, koder keyProofUnavailable/keyProofInvalid; ingen hurtigbuffer, ingen tidtaker). Endret eksisterende test 153 GrantsCredentialBackedRequester til RejectsProofPairFromOwnerIssuer, som PLAN sa. WP0c: alle fem CS-kallsteder går gjennom ConferenceOrganizerAccessSupport.evaluate; CS main skriver ingen bevispar (forhåndsvisningsbootstrap er allerede ren), så WP3 er bare pinneløft. Rød/grønn-prøve i køen: arrangor-k1-fokus-r1.
 - 2026-12-17 13:3xZ: Rettet PLAN.md. Påstanden om nytt ledningsformat var feil: forespørrere over broen har BridgeIdentityVault, så opphavssjekken sender utfordringen til klienten. Del 1/del 2-delingen fjernet; én G2.
 - 2026-12-17: PLAN.md, contract/ og dataflow.md skrevet. Uavhengig kontroll av planen fant at ferskt nøkkelbevis fra klienten trolig krever nytt ledningsformat; planen delt i del 1 (WP0a–WP1b, G2 nå) og del 2 (WP2–WP4, G2b etter WP0c). G2 spurt for del 1.
 - 2026-12-17: G1 godkjent av Kjetil 11:27Z («G1 godkjent»). Forslagene i §6 gjelder: (1) bevisparet stenges i skive 1, (2) administratoren setter en regel for koblinger og kan overstyre enkeltkoblinger, (3) andre verter avslår straks de får beskjed og når forbindelsen er borte; erstatter ti minutter. Neste: PLAN.md for skive 1, G2.
