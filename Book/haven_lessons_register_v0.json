@@ -21,7 +21,14 @@
       "blocker",
       "major",
       "minor"
-    ]
+    ],
+    "optional": [
+      "severity",
+      "occurrences",
+      "enforcedBy"
+    ],
+    "occurrencesRule": "Liste over hver gang feilen er observert: {\"date\": \"YYYY-MM-DD\", \"source\": \"...\"}. Første forekomst er lærdommen selv.",
+    "enforcedByRule": "Hva som håndhever forebyggingen: 'preflight:<regel-id>', 'runner:<sjekk>', 'ci:<jobb>', 'cell:<invariant>', 'script:<sti>' eller 'judgment:<hvorfor dette krever skjønn>'. Kjetil 2026-12-18 (HAVEN mode WP-A): en lærdom med to eller flere forekomster uten enforcedBy får validate til å feile. Når forebyggingen er håndhevet, fjernes tilsvarende tekst i CLAUDE.md/AGENTS.md/REGLER."
   },
   "lessons": [
     {
@@ -2906,6 +2913,70 @@
       ],
       "severity": "minor",
       "source": "Deliverables/PDD_formaal-som-gui-test_2026-11-08"
+    },
+    {
+      "lessonRef": "lesson.rule-in-text-did-not-stop-build-on-backup-volume",
+      "date": "2026-12-18",
+      "severity": "blocker",
+      "symptom": "Swift-byggestier rett på /Volumes/Backup ga 100–167 macOS-tilgangsdialoger hos Kjetil minst tre ganger (02.12, 08.12, 15.12), også etter at regelen stod i CLAUDE.md, AGENTS.md, minne og prosjektinstruksjoner.",
+      "cause": "Regelen fantes bare som tekst. Den stoppet først da runner.sh fikk en avvisning som leser skriptet før start (04.12) og skjerpet den mot omveier (15.12, HD-0684).",
+      "prevention": "En regel som brytes for andre gang, blir en sjekk som stopper feilen før den skjer, ikke mer tekst. Test: runner.sh avviser et skript som setter TMPDIR, scratch, cache eller DerivedData under /Volumes/Backup, eller nevner /Volumes/Backup/build, med meldingen «byggesti rett på /Volumes/Backup».",
+      "purposeRefs": [
+        "purpose://scaffold.operations",
+        "purpose://quality.work-is-visible"
+      ],
+      "tags": [
+        "queue",
+        "runner",
+        "build",
+        "tcc",
+        "haven-mode",
+        "enforcement"
+      ],
+      "source": "Deliverables/PDD_haven-mode-arbeidsflyt_2026-12-18/ANALYSE-POTETO-24-PRINSIPPER.md",
+      "occurrences": [
+        {
+          "date": "2026-12-02",
+          "source": "prosjektminne: 167 macOS-dialoger, Swift TMPDIR/cache på /Volumes/Backup"
+        },
+        {
+          "date": "2026-12-08",
+          "source": "køjobb zz-delt-devbenk-bygg-r3 bygde på /Volumes/Backup"
+        },
+        {
+          "date": "2026-12-15",
+          "source": "køjobb modellhjelp-cs-fokus-r1g (HD-0684) falt tilbake til /Volumes/Backup/build"
+        }
+      ],
+      "enforcedBy": [
+        "runner:byggesti-backup (_losen-queue/runner.sh, «byggesti rett på /Volumes/Backup»)"
+      ]
+    },
+    {
+      "lessonRef": "lesson.release-built-from-branch-never-merged-to-main",
+      "date": "2026-12-18",
+      "severity": "blocker",
+      "symptom": "13.12 manglet CellScaffold main 203 commits som kjørte i prod og staging; releaser var bygget fra grener som aldri ble merget.",
+      "cause": "Ingen sjekk i release- eller prod-skriptet krevde at release-SHA-en lå i main. Kjetils regel «Main er source of truth» kom 14.12 etter funnet (HD-0682).",
+      "prevention": "Prod-skriptet stopper når release-SHA-en verken er forfar til origin/main eller ligger i en åpen PR mot main. Test: release_state.py sjekk-prod med SHA-en fra 13.12 gir nei (HAVEN mode WP-B, invariant I1).",
+      "purposeRefs": [
+        "purpose://scaffold.operations"
+      ],
+      "tags": [
+        "release",
+        "deploy",
+        "main",
+        "prod",
+        "haven-mode",
+        "enforcement"
+      ],
+      "source": "Deliverables/PDD_haven-mode-arbeidsflyt_2026-12-18/ANALYSE-POTETO-24-PRINSIPPER.md",
+      "occurrences": [
+        {
+          "date": "2026-12-13",
+          "source": "HD-0682, Deploy-rapport 13.12"
+        }
+      ]
     }
   ]
 }
