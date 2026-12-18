@@ -65,6 +65,11 @@ function settMerker(v) {
 $('btn-merker').onclick = () => settMerker(!visMerker);
 // døren hjem: huset ligger på librarian.haven.nexus, også når rommet vises fra haven.digipomps.org
 $('hjem').href = location.hostname === 'librarian.haven.nexus' ? '/' : 'https://librarian.haven.nexus/';
+// Kontrollpanelet kan minimeres (Kjetil 18.12: tar for mye plass på liten skjerm). Liten skjerm starter minimert; valget huskes.
+const panel = document.querySelector('nav.panel');
+const settPanel = åpen => { panel.classList.toggle('liten', !åpen); $('btn-panel').setAttribute('aria-expanded', String(åpen)); $('btn-panel').textContent = åpen ? '▾ Skjul' : '▴ Kontroller'; try { localStorage.setItem('hologramrom.panel', åpen ? 'åpen' : 'liten'); } catch {} };
+{ const lagret = (() => { try { return localStorage.getItem('hologramrom.panel'); } catch { return null; } })(); settPanel(lagret ? lagret === 'åpen' : !matchMedia('(max-width: 700px)').matches); }
+$('btn-panel').onclick = () => settPanel(panel.classList.contains('liten'));
 const lyd = new Lyd(); lyd.redusert = redusert; window.hologramromLyd = lyd;
 const visLyd = () => { for (const [id, v, n] of [['btn-musikk', lyd.musikk, 'Musikk'], ['btn-effekter', lyd.effekter, 'Drønn og skudd']]) { $(id).setAttribute('aria-pressed', String(v)); $(id).textContent = n + (v ? ': på' : ': av'); } };
 visLyd();
@@ -203,6 +208,7 @@ addEventListener('keydown', e => {
   if (e.key === 'l' || e.key === 'L') settMerker(!visMerker);
   if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey) $('btn-musikk').click();
   if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) $('btn-effekter').click();
+  if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey) $('btn-panel').click();
   if (e.key === 'Escape') { if (kikkert?.visning) { kikkert.visning.stopp(); kikkert.visning = null; styring.enabled = true; document.body.classList.remove('kikkert'); forklaring.vis(modus); } else flate.lukk(); }
   if (e.key === 'Enter' && document.activeElement === document.body && kikkert && !kikkert.visning) startKikkert();
 });

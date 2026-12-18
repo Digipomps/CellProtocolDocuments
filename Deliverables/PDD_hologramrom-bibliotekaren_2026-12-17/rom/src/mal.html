@@ -39,10 +39,15 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 :root[data-butler-panel=ready] .haven-butler-host > .haven-butler-launch{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body:not(.klar)::after{content:"Åpner portalen …";position:fixed;inset:0;display:grid;place-items:center;color:var(--fersken);font-size:18px}
-@media (max-width:640px){#samtale{display:none}nav.panel{bottom:6px;padding:6px}}
+@media (max-width:640px){#samtale{display:none}nav.panel{bottom:6px;padding:6px}nav.panel .skille{display:none}}
+#panelinnhold{display:contents}
+nav.panel.liten #panelinnhold{display:none}
+nav.panel.liten{padding:4px}
+#btn-panel{order:-1}
 body.kikkert #forhand, body.kikkert .panel, body.kikkert #samtale, body.kikkert #flate, body.kikkert #hjem, body.kikkert #merker, body.kikkert .haven-butler-host { display: none !important; }
 #forklaring{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(560px,70vw);z-index:4;padding:10px 16px;background:rgba(14,22,30,.78);border:1px solid rgba(127,243,255,.35);border-radius:10px;color:#e6f6f8;backdrop-filter:blur(6px)}
 body.kikkert #forklaring{z-index:2147483600}
+@media (max-width:640px){#forklaring{top:62px;left:8px;right:8px;width:auto;transform:none}}
 #forklaring header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #forklaring h2{margin:0;font-size:17px;font-weight:600;letter-spacing:.02em}
 #forklaring .vis{background:none;border:1px solid rgba(127,243,255,.4);color:#c9fbff;border-radius:6px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
@@ -70,6 +75,8 @@ body.kikkert #forklaring{z-index:2147483600}
   <p id="samtale-melding" role="status"></p>
 </section>
 <nav class="panel" aria-label="Kontrollpanelet på fremviseren">
+  <button id="btn-panel" aria-expanded="true" aria-controls="panelinnhold" title="Tast P">▾ Skjul</button>
+  <div id="panelinnhold">
   <div class="gruppe" role="group" aria-label="Visning">
     <button id="m-graf" aria-pressed="true">Cellegrafen</button><button id="m-bok" aria-pressed="false">Book 23</button><button id="m-figur" aria-pressed="false">Figurer</button>
   </div>
@@ -82,6 +89,7 @@ body.kikkert #forklaring{z-index:2147483600}
     <button id="btn-effekter" aria-pressed="true" title="Tast N">Drønn og skudd: på</button>
     <label class="sr" for="rolle">Se som</label>
     <select id="rolle" title="Simulert rolle (skive 1)"><option value="student">Se som student</option><option value="gjest">Se som gjest</option><option value="uvedkommende">Se som uvedkommende</option><option value="tilbakekalt">Avtalen er trukket</option><option value="student-uten-samtykke">Student, en robotpersona har trukket samtykket</option></select>
+  </div>
   </div>
 </nav>
 <script type="module">/*KODE*/</script>
