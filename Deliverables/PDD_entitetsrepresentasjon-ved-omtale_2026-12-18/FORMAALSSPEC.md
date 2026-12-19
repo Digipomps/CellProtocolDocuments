@@ -217,4 +217,5 @@ Book 23 og formålstreet lest fra CellProtocolDocuments `origin/main` `34de7879`
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 0 | 2026-12-18 | Opprettet | Losen |
+| 1 | 2026-12-19 | G1 godkjent av Kjetil uten endringer. Forslagene i §6 spørsmål 1–4 gjelder; spørsmål 5 er åpent. | Kjetil |
 | 1 | 2026-12-18 | Brief-audit mot CellScaffold 7b0b0915a, formålstre med seks blader, avgrensning, forventningskontrakt, fem spørsmål | Claude (studentpakke-tråden) |
