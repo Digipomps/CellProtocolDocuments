@@ -58,19 +58,19 @@ Kapabiliteter og avhengigheter oppgaven bygger på:
 | Eierens entitetsdata kan skrives med eierbevis | CellScaffold `Sources/App/Cells/EntityStudio/EntityStudioCell.swift` (`EntityBatchPersistMutation` til `relations.entities.<id>`) | Skriver i dag bare faste demoposter. Ikke målt at en ny post fra en annen celle kan skrives og leses tilbake for en studentkonto | ja, måles før G2 |
 | Gruppesamtale med flere deltakere og levende meldinger | staging `7b0b0915a`, nettleserprøve steg 2–3 grønn 18.12 | Samtalen har ikke omtalefelt (@) i dag | ja |
 | Dokument med inviterte deltakere | staging `7b0b0915a`, steg 4–9 grønn 18.12 | Editoren har ikke omtale i dag | nei, dokument kan komme i neste skive |
-| Entity Studio viser `relations.entities` | `EntityStudioCell.swift` | Ikke målt at en studentkonto kan åpne Entity Studio og se, rette og slette en post | ja, måles før G2 |
+| Entity Studio viser `relations.entities` | `EntityStudioCell.swift` | Målt 2026-12-20 på staging 6fd91a86: en teststudent kan IKKE åpne Entity Studio («kildecellene entityStudio er ikke tilgjengelige i dette miljøet for identiteten din»). Flaten er en demoflate. Spørsmål til Kjetil i images/README.md | ja |
 | Deltakerens identitetsreferanse er kjent i samtalen | ikke lest | Ukjent om samtalen gir en stabil referanse som kan stå i `identityRefs` | ja, leses før G2 |
 
 ## 3. Forventningskontrakt — «Det du kommer til å se»
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| Omtalefelt i gruppesamtalen: skriv @, velg en deltaker eller skriv navnet på en gruppe | bilde, så kjørende flate | staging, gruppesamtale | images/samtale-omtale-v1.png (lages etter svar på spørsmål 1–3) | nei |
-| Spørsmål til den som ser en omtale: «Lagre <navn> hos deg?» | bilde, så kjørende flate | staging, gruppesamtale | images/samtale-lagre-v1.png (bare hvis svaret på spørsmål 2 er «etter ja») | nei |
-| Posten i Entity Studio med navn, type, hvor og når nevnt, og knappene rett og slett | bilde, så kjørende flate | staging, Entity Studio | images/entitet-post-v1.png | nei |
+| Omtalefelt i gruppesamtalen: skriv @, velg en deltaker eller skriv navnet på en gruppe | bilde, så kjørende flate | staging, gruppesamtale | images/omtale-velg-web-v1.png, images/omtale-ny-web-v1.png, images/omtale-sendt-web-v1.png (og `-app-`) | nei |
+| Spørsmål til den som ser en omtale: «Lagre <navn> hos deg?» | bilde, så kjørende flate | staging, gruppesamtale | images/lagre-web-v1.png (og `-app-`) | nei |
+| Posten i Entity Studio med navn, type, hvor og når nevnt, og knappene rett og slett | bilde, så kjørende flate | staging, Entity Studio | images/entitet-post-web-v1.png, images/entitet-tom-web-v1.png (og `-app-`). Vist som egen flate «Personer og grupper», se images/README.md | nei |
 | Steg 14 i nettleserprøven grønt for tre simulerte studenter | testutdata | `HAVEN-Deploy/_handoff/STUDENTPAKKE-20261217/natt/aksept/STUDENTPROEVE-<sha>.md` | – | nei |
 
-Håndgrep for brukeren: nevne = to (skriv @, velg). Lagre hos en annen deltaker = ett (ja) eller null, etter svaret på spørsmål 2. Rette eller slette = to (åpne posten, trykk).
+Håndgrep for brukeren: nevne en deltaker = to (skriv @, velg); nevne en som ikke er deltaker = tre (skriv @navn, velg type, send). Lagre hos en annen deltaker = ett (ja) eller null, etter svaret på spørsmål 2. Rette eller slette = to (åpne posten, trykk).
 
 ## 4. Tilknyttede formålspakker og lærdommer (auto fra purpose_dev.py lookup)
 
@@ -218,4 +218,5 @@ Book 23 og formålstreet lest fra CellProtocolDocuments `origin/main` `34de7879`
 |---|---|---|---|
 | 0 | 2026-12-18 | Opprettet | Losen |
 | 1 | 2026-12-19 | G1 godkjent av Kjetil uten endringer. Forslagene i §6 spørsmål 1–4 gjelder; spørsmål 5 er åpent. | Kjetil |
+| 2 | 2026-12-20 | G1-GUI-bilder v1 (seks tilstander, web og mobil). Funn: studenter kan ikke åpne Entity Studio; posten er vist som egen flate og valget er lagt til Kjetil. Å nevne en som ikke er deltaker tar tre håndgrep, ikke to. | Claude (studentpakke-tråden) |
 | 1 | 2026-12-18 | Brief-audit mot CellScaffold 7b0b0915a, formålstre med seks blader, avgrensning, forventningskontrakt, fem spørsmål | Claude (studentpakke-tråden) |
