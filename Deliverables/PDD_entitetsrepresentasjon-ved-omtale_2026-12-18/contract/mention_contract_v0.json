@@ -1,0 +1,48 @@
+{
+  "schema": "haven.entity-mention.contract.v0",
+  "status": "candidate",
+  "note": "Kandidat til G2. Formen prøves mot fixtures av contract/validate_contract.py. Feltene i record legges i EntityRelationRecord der typen har plass, ellers under en navngitt nøkkel; det avgjøres i AP2 og føres her.",
+  "message": {
+    "mentions": {
+      "type": "list",
+      "item": {
+        "required": ["mentionId", "name", "kind"],
+        "properties": {
+          "mentionId": "string, unik per omtale",
+          "name": "string, 1–120 tegn",
+          "kind": ["person", "group"],
+          "subkind": ["organization", "company"],
+          "identityRef": "string, konto-UUID når den nevnte er deltaker"
+        },
+        "rules": ["subkind bare når kind er group", "identityRef bare for deltakere"]
+      }
+    }
+  },
+  "record": {
+    "keypath": "relations.records.<id>",
+    "required": ["id", "name", "kind", "sources"],
+    "properties": {
+      "id": "string, stabil; fra identityRef når den finnes, ellers fra navn og type",
+      "name": "string",
+      "kind": ["person", "group"],
+      "subkind": ["organization", "company"],
+      "identityRef": "string",
+      "sources": "list av {mentionId, threadId, threadTitle, mentionedBy, at}"
+    }
+  },
+  "tombstone": {
+    "meaning": "Slettet av eieren. Omtaler med mentionId i lista lager ikke posten på nytt.",
+    "required": ["id", "mentionIds", "deletedAt"]
+  },
+  "actions": {
+    "chatHub.conversation.mention.choose": {"payload": ["name", "ref"]},
+    "chatHub.conversation.mention.setKind": {"payload": ["kind"], "optional": ["subkind"]},
+    "chatHub.conversation.mention.save": {"payload": ["entity"]},
+    "chatHub.conversation.mention.dismiss": {"payload": ["entity"]},
+    "chatHub.conversation.mention.open": {"payload": ["entity"]},
+    "entities.open": {"payload": ["entity"]},
+    "entities.draft.kind": {"payload": ["kind"], "optional": ["subkind"]},
+    "entities.save": {"payload": ["entity"]},
+    "entities.delete": {"payload": ["entity"]}
+  }
+}
