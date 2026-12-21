@@ -1,0 +1,241 @@
+{
+ "schema": "haven.hologramrom.graf.v2",
+ "generert": "2026-12-17T19:00:00Z",
+ "kilde": "syntetisk",
+ "rolle": "tilbakekalt",
+ "skjulte": 16,
+ "grupper": [
+  {
+   "id": "tj-vert",
+   "niva": "tjener",
+   "navn": "Vert (staging)",
+   "forelder": null
+  },
+  {
+   "id": "k-cellscaffold-web",
+   "niva": "kontainer",
+   "navn": "cellscaffold-web",
+   "forelder": "tj-vert"
+  },
+  {
+   "id": "s-cellscaffold",
+   "niva": "tjeneste",
+   "navn": "CellScaffold",
+   "forelder": "k-cellscaffold-web"
+  },
+  {
+   "id": "k-palazzo-app",
+   "niva": "kontainer",
+   "navn": "palazzo-app",
+   "forelder": "tj-vert"
+  },
+  {
+   "id": "s-palazzoscaffold",
+   "niva": "tjeneste",
+   "navn": "PalazzoScaffold",
+   "forelder": "k-palazzo-app"
+  },
+  {
+   "id": "k-librarian",
+   "niva": "kontainer",
+   "navn": "librarian",
+   "forelder": "tj-vert"
+  },
+  {
+   "id": "s-kallimachos",
+   "niva": "tjeneste",
+   "navn": "Kallimachos",
+   "forelder": "k-librarian"
+  },
+  {
+   "id": "tj-mac",
+   "niva": "tjener",
+   "navn": "Mac (agent)",
+   "forelder": null
+  },
+  {
+   "id": "k-haven-agentd",
+   "niva": "kontainer",
+   "navn": "haven-agentd",
+   "forelder": "tj-mac"
+  }
+ ],
+ "noder": [
+  {
+   "id": "configuration-catalog",
+   "art": "cell",
+   "type": "ConfigurationCatalogCell",
+   "gruppe": "s-cellscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "configuration-catalog.list",
+    "configuration-catalog.get",
+    "configuration-catalog.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  },
+  {
+   "id": "palazzo-house",
+   "art": "cell",
+   "type": "PalazzoHouseCell",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "palazzo-house.list",
+    "palazzo-house.get",
+    "palazzo-house.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  },
+  {
+   "id": "concierge",
+   "art": "cell",
+   "type": "ConciergeCell",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://communicate"
+   ],
+   "grensesnitt": [
+    "state",
+    "concierge.list",
+    "concierge.get",
+    "concierge.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  },
+  {
+   "id": "menu",
+   "art": "cell",
+   "type": "MenuCell",
+   "gruppe": "s-palazzoscaffold",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "menu.list",
+    "menu.get",
+    "menu.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  },
+  {
+   "id": "commons-librarian",
+   "art": "cell",
+   "type": "CommonsLibrarianCell",
+   "gruppe": "s-kallimachos",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "commons-librarian.list",
+    "commons-librarian.get",
+    "commons-librarian.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  },
+  {
+   "id": "book-catalog",
+   "art": "cell",
+   "type": "BookCatalogCell",
+   "gruppe": "s-kallimachos",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "book-catalog.list",
+    "book-catalog.get",
+    "book-catalog.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  },
+  {
+   "id": "r-a-g-prompt-transformer",
+   "art": "cell",
+   "type": "RAGPromptTransformerCell",
+   "gruppe": "s-kallimachos",
+   "formaal": [
+    "purpose://learn"
+   ],
+   "grensesnitt": [
+    "state",
+    "r-a-g-prompt-transformer.list",
+    "r-a-g-prompt-transformer.get",
+    "r-a-g-prompt-transformer.set"
+   ],
+   "ikkeTilgang": [
+    "tilstand",
+    "kontraktmal",
+    "flater",
+    "rate",
+    "tema"
+   ]
+  }
+ ],
+ "kanter": [
+  {
+   "fra": "commons-librarian",
+   "til": "r-a-g-prompt-transformer",
+   "art": "absorb"
+  },
+  {
+   "fra": "concierge",
+   "til": "menu",
+   "art": "absorb"
+  },
+  {
+   "fra": "palazzo-house",
+   "til": "concierge",
+   "art": "absorb"
+  },
+  {
+   "fra": "book-catalog",
+   "til": "commons-librarian",
+   "art": "absorb"
+  }
+ ]
+}
