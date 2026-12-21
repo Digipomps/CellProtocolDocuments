@@ -14,7 +14,7 @@ const FORBUDT = ['kunnskap', 'galakse', 'redde', 'redder', 'tilstand', 'forsvar'
   const t = {};
   await klar(); t.graf = await les();
   await p.click('#tema button:nth-child(2)'); await p.waitForTimeout(300); t.tema = await les(); await p.click('#tema button:nth-child(1)');
-  await p.click('#m-bok'); await p.waitForTimeout(800); t.bok = await les();
+  await p.click('#m-bok'); await p.waitForFunction(() => /Book 23/.test(document.querySelector('#forklaring h2')?.textContent), null, { timeout: 15000 }).catch(() => {}); t.bok = await les();
   await p.click('#m-figur'); await p.waitForTimeout(800); t.figur = await les(); await p.click('#m-graf');
   await p.evaluate(() => localStorage.clear());
   await klar('ankomst=0&kamera=2.2,4.9,6.4,0,4.4,0'); await pek('conversation'); t.celle = await les();
@@ -41,13 +41,14 @@ const FORBUDT = ['kunnskap', 'galakse', 'redde', 'redder', 'tilstand', 'forsvar'
   await p.keyboard.press('Escape');
   // flater
   await klar('ankomst=0&kamera=2.2,4.9,6.4,0,4.4,0'); await pek('conversation');
-  await p.click('.flateknapp[data-flate="Butler"]'); await p.waitForTimeout(500);
+  await p.click('.flateknapp[data-flate="Butler"]'); await p.waitForFunction(() => document.querySelector('#forhand img')?.naturalWidth > 0, null, { timeout: 15000 }).catch(() => {});
   const fh = await p.evaluate(() => { const f = document.getElementById('forhand'); return { åpen: !f.hidden, tittel: f.querySelector('h2')?.textContent, bilde: !!f.querySelector('img')?.naturalWidth, lenke: f.querySelector('a.knapp')?.href }; });
   const [fane] = await Promise.all([ctx.waitForEvent('page', { timeout: 8000 }).catch(() => null), p.click('#forhand a.knapp')]);
   if (fane) await fane.waitForURL(/haven\.digipomps\.org/, { timeout: 15000 }).catch(() => {}); const faneUrl = fane?.url(); if (fane) await fane.close();
   await p.click('#forhand .lukk'); await p.click('.flateknapp[data-flate="Samtaler"]'); await p.waitForTimeout(300);
-  const uten = await p.evaluate(() => { const f = document.getElementById('forhand'); return { tittel: f.querySelector('h2')?.textContent, ingenBilde: !!f.querySelector('.ingen-bilde'), lenke: !!f.querySelector('a.knapp'), grunn: f.querySelector('.merknad')?.textContent }; });
-  ok('test.celleflate.flater', fh.åpen && fh.tittel === 'Butler' && fh.bilde && /min-butler/.test(fh.lenke || '') && /haven\.digipomps\.org/.test(faneUrl || '') && uten.ingenBilde && !uten.lenke && !!uten.grunn, { fh, faneUrl, uten });
+  const samt = await p.evaluate(() => { const f = document.getElementById('forhand'); return { tittel: f.querySelector('h2')?.textContent, ingenBilde: !!f.querySelector('.ingen-bilde'), lenke: f.querySelector('a.knapp')?.href }; });
+  // Hver enkelt flate prøves i flater.cjs.
+  ok('test.celleflate.flater', fh.åpen && fh.tittel === 'Butler' && fh.bilde && /min-butler/.test(fh.lenke || '') && /haven\.digipomps\.org/.test(faneUrl || '') && samt.tittel === 'Samtaler' && !samt.ingenBilde && /PersonalChatHub/.test(samt.lenke || ''), { fh, faneUrl, samt });
   ok('ingen sidefeil', feil.length === 0, feil.slice(0, 3));
   fs.writeFileSync(`${ut}/resultat-forklaring.json`, JSON.stringify(res, null, 1));
   await b.close(); process.exit(Object.values(res).every(r => r.bestått) ? 0 : 1);

@@ -40,7 +40,7 @@ export class Forklaring {
     const f = this.flater.flater[navn] || { beskrivelse: '', adresse: null, bilde: null, tilgang: 'Ukjent flate.' };
     this.fl.innerHTML = `<header><h2>${esc(navn)}</h2><button class="lukk" aria-label="Lukk forhåndsvisningen">×</button></header>`
       + (f.bilde ? `<img src="${esc(f.bilde)}" alt="Forhåndsbilde av ${esc(navn)}">` : `<div class="ingen-bilde">Ingen forhåndsvisning ennå</div>`)
-      + `<p>${esc(f.beskrivelse)}</p><p class="merknad">${esc(f.tilgang)}${f.bilde ? ' ' + esc(this.flater.merknad || '') : ''}</p>`
+      + `<p>${esc(f.beskrivelse)}</p><p class="merknad">${esc(f.tilgang)}${f.bilde && f.bildetekst ? ' ' + esc(f.bildetekst) : ''}</p>`
       + (f.adresse ? `<a class="knapp" href="${esc(f.adresse)}" target="_blank" rel="noopener">Åpne i ny fane ↗</a>` : '');
     this.fl.querySelector('.lukk').onclick = () => { this.fl.hidden = true; };
     this.fl.hidden = false;

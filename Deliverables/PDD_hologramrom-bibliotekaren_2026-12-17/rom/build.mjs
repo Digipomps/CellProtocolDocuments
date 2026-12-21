@@ -35,5 +35,10 @@ for (const f of ['graf.student.json', 'graf.gjest.json', 'graf.uvedkommende.json
   cpSync(join(her, 'data', f), join(ut, 'data', f));
 cpSync(join(her, 'data/figurer'), join(ut, 'data/figurer'), { recursive: true });
 cpSync(join(her, 'data/flater'), join(ut, 'data/flater'), { recursive: true });
+// Hver flate en celle viser til, skal ha en forhåndsvisning (Kjetil 21.12.2026). Mangler ett bilde, stopper bygget.
+const flateliste = JSON.parse(readFileSync(join(her, 'data/flater.json'), 'utf8')).flater;
+const brukt = new Set(JSON.parse(readFileSync(join(her, 'data/graf.student.json'), 'utf8')).noder.flatMap(c => c.flater || []));
+const mangler = [...brukt].filter(n => !flateliste[n]?.bilde || !existsSync(join(her, flateliste[n].bilde)));
+if (mangler.length) throw Error('Flater uten forhåndsvisning: ' + mangler.join(', '));
 const sha = createHash('sha256').update(html).digest('hex');
 console.log(`index.html ${(html.length / 1024).toFixed(0)} KiB sha256 ${sha.slice(0, 16)} romslag=${harSlag ? 'med' : 'uten'}`);
