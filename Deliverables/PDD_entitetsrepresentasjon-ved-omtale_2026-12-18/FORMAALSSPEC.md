@@ -50,7 +50,7 @@ Hva dette IKKE er:
 - Ikke sammenslåing av to poster som kan være samme entitet (ikke avgjort i Book 37 §7).
 - Ikke følsomme merkelapper på posten (ikke avgjort i Book 37 §7).
 - Ikke omdømme. Posten er stedet en vurdering «påstanden om å oppfylle formålet stemte / stemte ikke» senere kan henge på, men lagring og vekting av slike vurderinger er egen skive. Se spørsmål 5.
-- Ikke overgang til v2-formen (`relations.records` / graf). Skiven skriver der koden skriver i dag, `relations.entities.<entityID>`.
+- Ikke flytting til registeret `entities.<uuid>` (besluttet 2026-11-18, uflettet). Rettet 2026-12-21: skiven skriver `relations.records.<id>` med `EntityRelationRecord`, slik konferansekoden alt gjør til eierens EntityAnchor; `relations.entities.<id>` var bare hvor Entity Studios demo skriver.
 
 Kapabiliteter og avhengigheter oppgaven bygger på:
 | Kapabilitet | Kilde (fil) | Avgrensning | Må virke før test? |
@@ -65,9 +65,9 @@ Kapabiliteter og avhengigheter oppgaven bygger på:
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
-| Omtalefelt i gruppesamtalen: skriv @, velg en deltaker eller skriv navnet på en gruppe | bilde, så kjørende flate | staging, gruppesamtale | images/omtale-velg-web-v1.png, images/omtale-ny-web-v1.png, images/omtale-sendt-web-v1.png (og `-app-`) | nei |
-| Spørsmål til den som ser en omtale: «Lagre <navn> hos deg?» | bilde, så kjørende flate | staging, gruppesamtale | images/lagre-web-v1.png (og `-app-`) | nei |
-| Posten i Entity Studio med navn, type, hvor og når nevnt, og knappene rett og slett | bilde, så kjørende flate | staging, Entity Studio | images/entitet-post-web-v1.png, images/entitet-tom-web-v1.png (og `-app-`). Vist som egen flate «Personer og grupper», se images/README.md | nei |
+| Omtalefelt i gruppesamtalen: skriv @, velg en deltaker eller skriv navnet på en gruppe | bilde, så kjørende flate | staging, gruppesamtale | images/omtale-velg-web-v1.png, images/omtale-ny-web-v1.png, images/omtale-sendt-web-v1.png (og `-app-`) | ja, 2026-12-21 |
+| Spørsmål til den som ser en omtale: «Lagre <navn> hos deg?» | bilde, så kjørende flate | staging, gruppesamtale | images/lagre-web-v1.png (og `-app-`) | ja, 2026-12-21 |
+| Posten i «Personer og grupper» med navn, type, hvor og når nevnt, og knappene rett og slett | bilde, så kjørende flate | staging, «Personer og grupper» | images/entitet-post-web-v1.png, images/entitet-tom-web-v1.png (og `-app-`). Vist som egen flate «Personer og grupper», se images/README.md | ja, 2026-12-21 |
 | Steg 14 i nettleserprøven grønt for tre simulerte studenter | testutdata | `HAVEN-Deploy/_handoff/STUDENTPAKKE-20261217/natt/aksept/STUDENTPROEVE-<sha>.md` | – | nei |
 
 Håndgrep for brukeren: nevne en deltaker = to (skriv @, velg); nevne en som ikke er deltaker = tre (skriv @navn, velg type, send). Lagre hos en annen deltaker = ett (ja) eller null, etter svaret på spørsmål 2. Rette eller slette = to (åpne posten, trykk).
@@ -218,5 +218,6 @@ Book 23 og formålstreet lest fra CellProtocolDocuments `origin/main` `34de7879`
 |---|---|---|---|
 | 0 | 2026-12-18 | Opprettet | Losen |
 | 1 | 2026-12-19 | G1 godkjent av Kjetil uten endringer. Forslagene i §6 spørsmål 1–4 gjelder; spørsmål 5 er åpent. | Kjetil |
+| 3 | 2026-12-21 | G1-GUI godkjent av Kjetil. PLAN.md, dataflow.md og contract/ skrevet. §2 rettet: posten skrives til `relations.records.<id>`, og flaten er «Personer og grupper». | Claude (studentpakke-tråden) |
 | 2 | 2026-12-20 | G1-GUI-bilder v1 (seks tilstander, web og mobil). Funn: studenter kan ikke åpne Entity Studio; posten er vist som egen flate og valget er lagt til Kjetil. Å nevne en som ikke er deltaker tar tre håndgrep, ikke to. | Claude (studentpakke-tråden) |
 | 1 | 2026-12-18 | Brief-audit mot CellScaffold 7b0b0915a, formålstre med seks blader, avgrensning, forventningskontrakt, fem spørsmål | Claude (studentpakke-tråden) |
