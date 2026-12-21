@@ -1,0 +1,42 @@
+{
+  "contract": "haven.conference.organizer-access-decision.v1",
+  "slice": 1,
+  "purposeRefs": [
+    "purpose://konferanse-godtar-identitetskobling.organizer-trusted-issuer",
+    "purpose://konferanse-godtar-identitetskobling.organizer-fresh-key-proof",
+    "purpose://konferanse-godtar-identitetskobling.organizer-proof-purpose"
+  ],
+  "function": "CellBase ConferenceOrganizerAccessVerifier.evaluateFromIdentityProofs",
+  "baseline": "CellProtocol main 026c8e75bb8d86fd48f0e6dcfdb087552bee3f66",
+  "inputs": {
+    "requester": "Identity whose key control is proven for this request (see keyProof)",
+    "ownerUUID": "string",
+    "ownerIdentity": "stored public key descriptor of the scaffold administrator (direct owner); required",
+    "stableOrganizerUUID": "optional",
+    "stableOrganizerIdentity": "required when stableOrganizerUUID is set",
+    "conferenceID": "string",
+    "requiredRole": "admin",
+    "keyProof": "signature by requester over a single-use challenge bound to conferenceID, action and audience; verified against the stored descriptor (ownerIdentity or stableOrganizerIdentity); mechanism fixed in WP0c before code"
+  },
+  "decisions": [
+    {"case": "owner-with-key-proof", "expect": "granted", "evidenceSource": "directOwner"},
+    {"case": "stable-organizer-with-key-proof", "expect": "granted", "evidenceSource": "stableOrganizerIdentity"},
+    {"case": "owner-without-stored-key", "expect": "denied", "code": "ownerIdentityProofRequired"},
+    {"case": "owner-uuid-other-key", "expect": "denied", "code": "requesterBindingMismatch"},
+    {"case": "no-key-proof", "expect": "denied", "code": "keyProofRequired"},
+    {"case": "key-proof-other-key", "expect": "denied", "code": "keyProofInvalid"},
+    {"case": "key-proof-wrong-action", "expect": "denied", "code": "keyProofWrongAction"},
+    {"case": "key-proof-wrong-audience", "expect": "denied", "code": "keyProofWrongAudience"},
+    {"case": "key-proof-wrong-conference", "expect": "denied", "code": "keyProofWrongConference"},
+    {"case": "key-proof-replayed", "expect": "denied", "code": "keyProofReplayed"},
+    {"case": "proof-pair-foreign-issuer", "expect": "denied", "code": "organizerProofPairClosed"},
+    {"case": "proof-pair-owner-issuer", "expect": "denied", "code": "organizerProofPairClosed"}
+  ],
+  "rules": [
+    "The proof-pair branch (sameEntity + roleGrant credentials) never grants in slice 1. It is replaced by role Agreements in slice 2.",
+    "Identity is compared on public key, never on UUID alone.",
+    "Every denial has its own code; invalidRoleGrantCredential is not used as a catch-all.",
+    "Used challenge nonces are kept by the host until the challenge expires and pruned on access; no timer, no polling."
+  ],
+  "fixtures": "Each decisions[].case is one XCTest in Tests/CellBaseTests/ConferenceOrganizerAccessModelsTests.swift; proof-pair-foreign-issuer is run red on the baseline first."
+}
