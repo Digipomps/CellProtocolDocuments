@@ -1,0 +1,394 @@
+[
+ {
+  "kind": "contract",
+  "id": "contract.eier-fylt",
+  "expected": "Eierflaten «Informasjonssystemer», fylt (to eiere, tre roller utstedt); bilde gruppe-eier-fylt-{laptop,iphone}",
+  "status": "partly",
+  "evidence": "Godkjente bilder finnes: images/gruppe-eier-fylt-laptop-v2.png og -iphone-v2.png (3.12), G1-GUI v2 godkjent STATUS.md:8. Forskjeller mot det CP-cellen rendrer: journal og utstedte roller, TESTRESULT.md:406-407. App-målet i CS er ikke bygget, TESTRESULT.md:323.",
+  "missing": "Faktisk flate rendret fra kjørende CS/Binding og lagt side om side med v2-bildet; journal én linje per vedtak og «trukket 19.11»/navn på innehaver ({TR}:406-407)."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.forslag",
+  "expected": "Eierflaten med ventende forslag («Petter som eier, trenger din godkjenning»); bilde gruppe-forslag-{laptop,iphone}",
+  "status": "partly",
+  "evidence": "Kravlinja er nå lik v2: «Krever alle eiere, det er bare deg nå. Ingen har godkjent ennå.» (TESTRESULT.md:397), testet av testTheProposalRuleLineIsTheApprovedV2Text (TESTRESULT.md:391), CP 81c6223 599/1/0 i /home/user/cpwt/ge-gate/test61-full-rule.log:1409. Tittel og sammendrag avviker (TESTRESULT.md:404-405); skeleton/sjekk.v2.json krever «Policy v1 blir v2. Ref. 7f3a·c2.» som ikke oppfylles (TESTRESULT.md:405).",
+  "missing": "Tittelkode per type policyendring med {who}; sammendraget i v2-form (signert innhold, også PY/GO-fixturer); kjørende flate og side om side."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.gi-rolle",
+  "expected": "Gi rolle til en student; bilde gi-rolle-{laptop,iphone}",
+  "status": "partly",
+  "evidence": "ACCEPT.md §3 gi-rolle: Ref-fingeravtrykk, forhåndsvisning og navn er rettet. CellScaffold-verten svarer nå på invitationAccepted (CS b40958ed, rettet i 63fdc731: svaret gjelder mottakeren resolve fant), rigg 92/0 (/home/user/orgrig/revfix-t61.log:350). CellScaffold har ingen kilde for gruppeinvitasjoner (accept-updates/cs-invitation.md), så linja vises uten «, har akseptert invitasjonen».",
+  "missing": "Ingen kilde for gruppeinvitasjoner; linja forblir skjult. Feltet lover ikke lenger invitasjonskode (CP 138e851, CS 2a91a759). Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»). Kjørende flate og side om side fra kjørende web mangler."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.min-rolle",
+  "expected": "Studentens visning av egen rolle, gyldig og tilbaketrukket; bilde min-rolle-{gyldig,trukket}-{laptop,iphone}",
+  "status": "partly",
+  "evidence": "Tilstanden finnes: credentials.mine i gruppecellen svarer med state (tittel, status, utsteder, gyldighet, merknad om trukket rolle) fra kodene my-role.* (TESTRESULT.md:449); bildene images/accept/min-rolle-{gyldig,trukket}-*-side-om-side.png er laget fra den, og sjekk.v2 er ok for begge (ACCEPT.md §3, Mine roller).",
+  "missing": "myRole er bundet i medlemskapscellen (nøkkel state, CP 138e851) og bildene er laget fra den (CP 89295cb); «Brukes av» vises bare med data, ingen kilde. Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»). CellScaffold har ingen vert for flaten; ingen kjørende flate."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.staging",
+  "expected": "Gruppa finnes på staging med policy v1 (Kjetil) og v2 (Kjetil + Petter); kjørende flate + testutdata, TESTRESULT.md#e2e",
+  "status": "not met",
+  "evidence": "Ingen seksjon med anker e2e i TESTRESULT.md (grep id=\"e2e\": 0 treff). Ingenting er på staging (oppgitt av orkestratoren, uten bevis i fil). Porten I6-8 (ingen ekte genesis) er ikke kjørt, PLAN-TILLEGG_ITERASJON6.md:169-181.",
+  "missing": "Deploy til staging (Kjetils beslutning), genesis v1, Petter-identitet, amendment til v2, e2e-logg."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.condition-interop",
+  "expected": "Samme vilkår, samme svar i Swift, Python og Go (3 × 5); TESTRESULT.md#condition-interop",
+  "status": "partly",
+  "evidence": "Scenarioet stranger (fremmed) er lagt til i fixtures/interop/v1/org.access-matrix.json (CP 29f2267, beskrivelsen «party mallory» i 7090ad4), 8 scenarioer. 3 × 5 er grønn: Swift /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2223-2232 (6.4: /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:2231), Python /home/user/cpwt/py-cp-tests.log:612-619 (PY b599dca) og 574 bestått ved PY 47d167f (/home/user/orgrig/revfix-py-test.log:9), Go /home/user/orgrig/revfix-go-test.log:299-307 (GO a4025fb). diff -r av fixturene CP mot PY og GO: ingen forskjell, 225 filer (/home/user/orgrig/revfix-diff.log, tom). Tabellen står i ACCEPT.md §4 (condition-interop).",
+  "missing": "Seksjonen TESTRESULT.md#condition-interop som kontrakten peker på, finnes ikke ennå (tabellen ligger i ACCEPT.md og accept-updates/cp-tests.md)."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.labels-iter6",
+  "expected": "(Iterasjon 6) Eierflaten og studentflaten viser merkelapper per språk (nb-NO og en-US) for roller, krav og maler, aldri rå id; bilder *-v2.png",
+  "status": "partly",
+  "evidence": "v2-bildene er rendret og godkjent (images/*-v2.png 3.12; STATUS.md:8; kontraktraden sier fortsatt «ikke rendret»). CP GroupLocalizedLabelsTests 15 tester, 0 feil (/home/user/cpwt/ge-gate/test61-whole-rule.log:1410), inkl. testNoSurfaceShowsARawIDAsAName (TESTRESULT.md:194). CS testThePromptShowsTheSignedSummaryInTheApproversLanguage grønn (/home/user/orgrig/rule-t61.log, 85 tester 0 feil linje 769).",
+  "missing": "Kjørende flater (CS App ikke bygget, TESTRESULT.md:323; Binding ikke kjørt) og sjekk mot skeleton/sjekk.v2.json; kontraktraden i FORMAALSSPEC §3 er utdatert."
+ },
+ {
+  "kind": "contract",
+  "id": "contract.prs",
+  "expected": "PR-er: CellProtocol, CellScaffold, Binding, PyCellProtocol og GoCellProtocol",
+  "status": "not met",
+  "evidence": "gh api pulls (4.12): bare lukkede eldre PR-er finnes (CP #91, #119, #120; PY #3, #6; GO #37, #39); ingen PR for claude/cellbase-group-entity, claude/group-entity-parity-a eller claude/gruppeentitet-vertskobling. CP 81c6223 har 0 check-runs. Binding-repoet er ikke tilgjengelig i økta (HTTP 403).",
+  "missing": "PR-er for iterasjon 5/6 (åpnes ikke av agenten), CI-kjøring, Binding-endring."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.e2e",
+  "expected": "På staging: Kjetil oppretter gruppa, gir en testkonto rollen student, testkontoen kommer inn; en fremmed konto nektes. Web og Binding",
+  "status": "not met",
+  "evidence": "Ingen #e2e-seksjon i TESTRESULT.md; ingenting på staging (uten bevis i fil, oppgitt av orkestratoren).",
+  "missing": "Staging-deploy, ekte genesis etter I6-8, web og Binding mot staging."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.genesis",
+  "expected": "XCTest + pytest + go test fra samme fixture: seglet verifiseres; manipulert policyhash avvises",
+  "status": "met",
+  "evidence": "OrganizationGenesisTests 16 tester, 0 feil (/home/user/cpwt/ge-gate/test61-whole-rule.log:2008, Swift 6.1; 6.4 i /home/user/cpwt/ge-gate/test64-whole-rule.log 989/1/0). PY test_interop_organization.py + test_interop_group.py 303 bestått (kjørt nå); GO TestOrganizationFixturesBytesAndSignatures i 121 PASS (bevis/go-g3.log). Tabell TESTRESULT.md:48.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.no-same-entity",
+  "expected": "XCTest: IdentityLinkRegistry.sameEntityLink fra person til organisasjonsanker feiler lukket",
+  "status": "met",
+  "evidence": "/home/user/cpwt/group-entity/Tests/CellBaseTests/OrganizationGenesisTests.swift:88 testPersonCannotBeSameEntityAsOrganization; suiten grønn /home/user/cpwt/ge-gate/test61-whole-rule.log:2008. TESTRESULT.md:49.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.owners-rules",
+  "expected": "XCTest + Py + Go: én eier gir rolle; én eier legger til eier avvist; begge godtatt; samme person to ganger avvist",
+  "status": "met",
+  "evidence": "TESTRESULT.md:51 (✓ i alle tre); /home/user/cpwt/group-entity/Tests/CellBaseTests/OrganizationGenesisTests.swift:126 testSameOwnerApprovingTwiceCountsOnce; GovernancePolicyEvaluatorTests 17/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:791); PY 568 og GO 121 PASS kjørt nå.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.ownership-templates",
+  "expected": "XCTest + Py + Go: malene på samme forslag gir forventet godtatt/avvist; malbytte uten gyldig amendment avvises; navn i testen er merkelapper",
+  "status": "met",
+  "evidence": "TESTRESULT.md:155 og 158 (faste mal-id-er uten mening); GroupQuorumPerAccessTests 7/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1679); org.*-tilfeller 48/48 i PY og GO (TESTRESULT.md:256,277).",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.policy-chain",
+  "expected": "v1 til v2 med previousPolicyHash; rolle fra v1 verifiseres etter v2; v2 uten gyldig amendment avvises",
+  "status": "met",
+  "evidence": "TESTRESULT.md:155 (OrganizationGenesisTests, GroupCellStackTests grønne); GroupCellStackTests 1/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:830); PY: kjeden og seglet validerer policyen (TESTRESULT.md:282). Tidligere «delvis» i Py/Go for chain-negative (TESTRESULT.md:52).",
+  "missing": "Py/Go-dekning av alle chain-negative-tilfeller er ikke vist på nytt etter TESTRESULT.md:52; Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.vault-negative",
+  "expected": "Signering uten bundle, gjenbrukt nonce, utløpt forslag, fremmed godkjenner, endret payload: alle avvist",
+  "status": "met",
+  "evidence": "Alle fem tilfellene har test: uten bundle, gjenbrukt nonce, fremmed godkjenner og endret payload (OrganizationVaultTests.swift:51, OrganizationVaultCellSigningTests.swift:290); utløpt forslag mot hvelvcellens sign: testAnApprovedProposalIsRefusedAtTheVaultOnceItHasExpired (CP 70c6724), bestått /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2139 og /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:2138. OrganizationVaultCellSigningTests 8/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2154).",
+  "missing": "Mac-kjøring."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.journal",
+  "expected": "Journalen etter tre handlinger har tre poster med forslag, godkjennere og regel; hashkjeden verifiseres",
+  "status": "met",
+  "evidence": "/home/user/cpwt/group-entity/Tests/CellBaseTests/OrganizationVaultTests.swift:94, /home/user/cpwt/group-entity/Tests/CellBaseTests/GroupEntity/OrganizationVaultCellSigningTests.swift:136, OrganizationVaultRestoreTests 13/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:2188). TESTRESULT.md:54.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.approve-binding",
+  "expected": "BindingTests: godkjenning signert via Identity.sign(data:) gir bundle som evaluatoren godtar",
+  "status": "blocked",
+  "evidence": "Planlagt i Mac-vinduet, PLAN-TILLEGG_ITERASJON6.md:38. Binding finnes ikke i riggen; ingen logg.",
+  "missing": "Kjetils Mac-vindu (I6-9)."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.approve-web",
+  "expected": "Web: passkey-godkjenning gir samme bundle-format (fixture-likhet)",
+  "status": "partly",
+  "evidence": "CS-riggen 92/0 på Swift 6.1 og 6.4 (CS 63fdc731, CP-pin 4b8d851; /home/user/orgrig/revfix-t61.log:350, /home/user/orgrig/revfix-t64.log:219 og :240). App-ruten er lest mot GroupApprovalCeremony, ikke bygget (accept-updates/cs-invitation.md).",
+  "missing": "App-ruten ikke bygget; klienten leser ikke summary/fingerprint før passkey (porthole-webo.js:8949-8990); Binding og staging."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.role-vc-fixture",
+  "expected": "Én rolle-VC i fixtures/interop/v1 verifiseres byte-likt i Swift, Py, Go",
+  "status": "met",
+  "evidence": "TESTRESULT.md:55; diff -r FX mot PY og GO: ingen forskjell, 221 filer (TESTRESULT.md:389); PY 568 og GO 121 PASS kjørt nå.",
+  "missing": ""
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.revoke-next-access",
+  "expected": "Celle har gitt kontrakt; rolle trekkes; neste get avvises i alle tre språk",
+  "status": "met",
+  "evidence": "TESTRESULT.md:56; /home/user/cpwt/group-entity/Tests/CellBaseTests/GroupEntity/GroupRoleCredentialCheckTests.swift:224 og :569; suiten 11/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1757); access-matrix-scenario revoked i PY/GO.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.status-offline",
+  "expected": "Speil ferskt godtatt; eldre enn grensen avvist med role_status_unknown; nettverkskall til gruppa = 0 per vilkårssjekk",
+  "status": "met",
+  "evidence": "GroupStatusMirrorTests 13/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1820). testARoleCheckMakesNoCallToTheGroup (CP 128d408, rettet i caa1faf): gruppa og hvelvet tas av resolveren etter første henting, 50 sjekker valid og 50 unknown, hentetelleren står på 1; bestått /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1803 og /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:1802. PY og GO har ingen henting (lokalt speil), accept-updates/cp-tests.md (c). Kodenavnet: koden beholder unknown / revocation_status_unknown; FORMAALSSPEC §5 og PLAN.md:26 rettet med role_status_unknown som kvotetjenestens oversettelse (PDD 424236d). Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»).",
+  "missing": "Mac-kjøring."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.condition-interop",
+  "expected": "Matrise 3 språk × {positiv, fremmed, feil rolle, tilbaketrukket, utløpt}: 15 rader, likt utfall",
+  "status": "met",
+  "evidence": "3 språk × {positiv, fremmed, feil rolle, tilbaketrukket, utløpt}, likt utfall: Swift /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2223-2232, Python /home/user/cpwt/py-cp-tests.log:612-619 og 574 bestått ved PY 47d167f (/home/user/orgrig/revfix-py-test.log:9), Go /home/user/orgrig/revfix-go-test.log:299-307. Alle tre sjekker at de fem finnes (py-cp-tests.log:611).",
+  "missing": "Mac-kjøring; seksjonen TESTRESULT.md#condition-interop."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.issuer-not-trusted",
+  "expected": "Gyldig rolle-VC fra gruppa uten TrustedIssuer-oppføring: avvist i alle tre",
+  "status": "met",
+  "evidence": "/home/user/cpwt/group-entity/Tests/CellBaseTests/OrganizationVaultTests.swift:163; scenario issuer-not-trusted i org.access-matrix.json; TESTRESULT.md:58.",
+  "missing": ""
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.owns-cells",
+  "expected": "XCTest: gruppecellen har gruppas eieridentitet på scaffold med annen eier; scaffold-eierens role.issue avvises; stopp og gjenopptak lykkes; gjenopprettet cellefil fra før stoppen er fortsatt stoppet",
+  "status": "met",
+  "evidence": "/home/user/cpwt/group-entity/Tests/CellBaseTests/GroupEntity/GroupEntityCellTests.swift:23 og :51 (39/0, /home/user/cpwt/ge-gate/test61-whole-rule.log:1172); GroupOperatorControlTests.swift:26 og :122 (6/0, /home/user/cpwt/ge-gate/test61-whole-rule.log:1612).",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.many-groups",
+  "expected": "GroupCoexistenceTests, GroupBindingTests og herdingssuiten: to grupper, én nektet og én klar; duplikater nektes; feil binding gir group_binding_mismatch",
+  "status": "met",
+  "evidence": "GroupCoexistenceTests 6/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:845; :28 og :67), GroupBindingTests 3/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:825; groupBindingMismatch i GroupBindingTests.swift:56).",
+  "missing": "Navnet GroupEntityCellHardeningTests i filteret matcher ingen XCTest-klasse i loggen (filnavn finnes); Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.cellbase-build",
+  "expected": "Linux-CI med Swift 6.1 og 6.4, macOS-workflowen, ingen Vapor-import i CellBase, CellScaffold Sources/App kompilerer",
+  "status": "partly",
+  "evidence": "Lokal port grønn på CP 7090ad4: 1002/2/0 på 6.1 og 6.4 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2585, /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:2584); git diff --stat 4b8d851 7090ad4 -- Sources er tom.",
+  "missing": "Ingen CI (ingen PR), macOS ikke kjørt, CS App ikke bygget."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.generic-consumer",
+  "expected": "GroupTrustListingTests, GroupStatusMirrorTests: feiler til gruppa er ført opp, så godtatt; to kontekster; status over to resolvere",
+  "status": "met",
+  "evidence": "GroupTrustListingTests 10/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1887; :80 og :159), GroupStatusMirrorTests 12/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1805; :187).",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.role-node",
+  "expected": "XCTest + pytest + go test: rolle-id-er uten mening, merkelapper nb-NO/en-US, tilfeldige id-er gir samme verdikter, ikke-ASCII avvises, amendment-regel gir ikke nye roller, test.mod.scope-negative",
+  "status": "met",
+  "evidence": "GroupRoleNodeTests 9/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1778; :181 testOwnersAreTheHoldersOfTheOwnerRoleWhateverTheAmendmentRule); PY TESTRESULT.md:289; GO TestRandomRoleIDsGiveTheSameVerdicts i 121 PASS; scope-negative: testAModeratorCanOnlyAdmitWithTheMemberRole (TESTRESULT.md:229).",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.access-in-agreement",
+  "expected": "XCTest: eier inn, fremmed nektes, tilgangsliste = grants i Agreementene, ingen tilgang uten vilkår; moderator i medlemskapscellen, ikke gruppecellen; Py + Go samme verdikter",
+  "status": "met",
+  "evidence": "TESTRESULT.md:224-231; GroupMembershipCellTests 14/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1450), GroupEntityAuthNegativeTests 10/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1035); PY/GO group.membership-contract (TESTRESULT.md:255,292).",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.quorum-per-access",
+  "expected": "XCTest + Py + Go: id-er byttet gir samme verdikter, kravtekst uendret, moderator-klausul, duplikat regel-id avvises, to regler for policy.amend",
+  "status": "met",
+  "evidence": "TESTRESULT.md:154; GroupQuorumPerAccessTests 7/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1679); PY TESTRESULT.md:290; GO TestAmendmentIsDecidedUnderTheAmendmentRule i 121 PASS.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.localized-labels",
+  "expected": "XCTest + Py + Go: nb-NO og en-US, reserverekkefølge, plassholder, ingen hash endres, duplikat avvises, ingen rå id på flaten, ingen norsk setning i CellBase",
+  "status": "met",
+  "evidence": "GroupLocalizedLabelsTests 15/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1410; TESTRESULT.md:185-195,358); PY TESTRESULT.md:291; GO TestGroupLabelsAreTheFixtureFileByteForByte, TestGroupLabelsAreUniqueAsShown i 121 PASS.",
+  "missing": "Skann av svar fra kjørende flate (App) ikke gjort; Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.context-lookup",
+  "expected": "XCTest: oppslag (gruppe, rolle, formål) gir samme grants som advertise; «hvem gir»; nede kilde gir ingen tilgang",
+  "status": "not met",
+  "evidence": "I6-10 kommer etter første ekte genesis (PLAN-TILLEGG_ITERASJON6.md:45). grep etter ContextLookup i CP Sources/Tests: 0 treff.",
+  "missing": "Hele I6-10."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.ids-before-genesis",
+  "expected": "Fixtures byte-likt i pytest og go test; 0 shim-treff; group-host-malen dekodes; trust.list med merkelapp feiler; katalog og ledger på staging og andre noder lest før fletting",
+  "status": "partly",
+  "evidence": "Fixturene er byte-like i CP, PY og GO, 225 filer (/home/user/orgrig/revfix-diff.log, tom); malen dekodes (TESTRESULT.md:365). I6-8-sjekkliste.md finnes, med tabell for hva som stopper gaten.",
+  "missing": "Katalog og ledger på staging og andre noder ikke lest (I6-8 ikke kjørt; steg 2 bare lest i koden)."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.profile-honest",
+  "expected": "Inspeksjon av profil-JSON og flatebilder; ACCEPT.md#profil",
+  "status": "partly",
+  "evidence": "Inspeksjon (accept-updates/inspections.md): legalIdentifier finnes ikke i definisjonsformatet (CP GroupDefinition.swift:519-537), om-teksten sier at gruppa ikke er UiO, 0 bildeelementer/logo i 9 skjelettfiler.",
+  "missing": "Evidenslenke til gruppas side finnes ikke (GroupDefinition.swift:740, evidence: []). «(Ifi, UiO)» står ikke lenger i utstedernavnet, bare i om-teksten (CP 594c229, CS 2a91a759, PDD 424236d); Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»)."
+ },
+ {
+  "kind": "test",
+  "id": "test.ge.consumers-linked",
+  "expected": "Inspeksjon: CPD #44, #45 og Mistral-spesifikasjonen har en rad som peker hit; ACCEPT.md#consumers",
+  "status": "partly",
+  "evidence": "Inspeksjon (accept-updates/inspections.md): CPD #45 (forskningsdata-verktoy.researcher-role, linje 78) og Mistral (pdd-mistral-kvote/FORMAALSSPEC.md:66) peker hit. Forbrukernotatet har fått seksjonen om forbrukerne; grep -c -E \"#44|#45|Mistral\" gir 6.",
+  "missing": "CPD #44 har ingen rad og ingen begrunnelse; #45 og Mistral skriver rolleord, ikke rolle-id (andre tråder)."
+ },
+ {
+  "kind": "test",
+  "id": "test.build",
+  "expected": "swift build (CellProtocol, CellScaffold), xcodebuild (Binding), pytest, go test",
+  "status": "partly",
+  "evidence": "CP 1002/2/0 på 6.1 og 6.4 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:2585, /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:2584), CS-rigg 92/0, PY 574 bestått, GO 121 PASS og go vet rent (/home/user/orgrig/revfix-go-test.log).",
+  "missing": "CS App, Binding og CellApple ikke bygget; Mac-kjøring."
+ },
+ {
+  "kind": "test",
+  "id": "test.regression",
+  "expected": "Full testmengde før/etter; «ingen nye feil» og «grønn» hver for seg",
+  "status": "partly",
+  "evidence": "CP 1002/2/0 mot grunnlinje 933/1/0, PY 574 mot 492, GO 121 PASS mot 112 (TESTRESULT.md:85-89). Første helkjøring krasjet (signal 11) i FeedAuthorizationRegistryTests.testBurstKeepsOrderAndPropagatesNormalCompletion, utenfor gruppefilteret, på begge versjoner (/home/user/cpwt/ge-gate/test61-whole-fix.log:681, test64-whole-fix.log:680); andre kjøring uten endring var grønn.",
+  "missing": "Mac-kjøringen; ustabil test FeedAuthorizationRegistryTests følges opp."
+ },
+ {
+  "kind": "test",
+  "id": "test.docs-updated",
+  "expected": "Docs/Organization_Entities_and_Group_Signing_NO.md oppdatert; Book 07 sier at Informasjonssystemer er en organisasjonsentitet",
+  "status": "met",
+  "evidence": "CP Docs/Organization_Entities_and_Group_Signing_NO.md:336 «Iterasjon 6: rolle som node (bygd 2026-12-04)» (CP b49f32f, 0cf44ea) og Docs/GroupEntity_Consumer_Role_Check.md (b49f32f, caa1faf). Book/07_Scaffold_Runtime.md:397 §10 sier at gruppeentiteten er en organisasjonsentitet, ikke scaffold-administrator (accept-updates/docs.md).",
+  "missing": "Book 07 §10 og STATUS er ikke committet i PDD-repoet ennå."
+ },
+ {
+  "kind": "test",
+  "id": "test.status-current",
+  "expected": "STATUS.md mot mappen",
+  "status": "met",
+  "evidence": "STATUS.md har grenseksjon med hodene etter rettingene (CP 7090ad4, PY 47d167f, GO a4025fb, CS 63fdc731; accept-updates/review-fix-1204.md, funn 5), logglinje 2026-12-04, og G3-linja følger tallene i ACCEPT.md.",
+  "missing": ""
+ },
+ {
+  "kind": "test",
+  "id": "test.gui.reference-image-exists",
+  "expected": "purpose_dev.py validate",
+  "status": "partly",
+  "evidence": "purpose_dev.py validate gir 0 feil for mappa (5 feil igjen, alle i lærdomsregisteret); gates viser G2 «✓ PLAN.md, ✓ contract/, ✓ dataflow.md». images/*-v1.png og *-v2.png: 20 filer.",
+  "missing": "Testen ber om bilde for tom, fylt og feil tilstand; images/ har bare fylt-tilstander (gruppe-eier-fylt, gruppe-forslag, gi-rolle, min-rolle-gyldig, min-rolle-trukket)."
+ },
+ {
+  "kind": "test",
+  "id": "test.gui.parity",
+  "expected": "Side om side, Binding og web, mot godkjent bilde",
+  "status": "not met",
+  "evidence": "«test.gui.parity mot v2 er derfor ikke oppfylt» (TESTRESULT.md:366); kravlinja er senere rettet (TESTRESULT.md:397), men seks forskjeller står (TESTRESULT.md:403-409).",
+  "missing": "Kjørende web (App ikke bygget) og Binding (Mac), bilder side om side, forskjell 1-6 rettet."
+ },
+ {
+  "kind": "test",
+  "id": "test.gui.load-time",
+  "expected": "Tre målinger ≤ 5 s",
+  "status": "not met",
+  "evidence": "Ingen måling funnet (uten bevis).",
+  "missing": "Tre målinger på kjørende flate."
+ },
+ {
+  "kind": "test",
+  "id": "test.skeleton.no-unreachable-elements",
+  "expected": "CellConfigurationVerifierXCTest/testNoLocalSurfaceHidesItsOwnWaysIn",
+  "status": "partly",
+  "evidence": "testNoLocalSurfaceHidesItsOwnWaysIn finnes ikke i noe repo; tilsvarende GroupSurfaceReachabilityTests (CP 8ed5e3b, b3c1b3d) med SkeletonReachabilityAudit, 6/0 (/home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1876, /home/user/cpwt/ge-gate/test64-whole-fix-rerun.log:1875). CP 138e851: eierflaten har ingen rotvilkår igjen, revisjonen gir [] uten rotdata (/home/user/cpwt/ge-gate/test61-rec1205-whole.log, /home/user/cpwt/ge-gate/test64-rec1205-whole.log). CP 3b87710 (gjennomgangen 05.12): Mine roller har ingen rotvilkår; merknaden om trukket rolle er raden i myRole.state.revokedNotes (testMineRollerReadsOnlyTheHoldersStateAndShowsUsedByOnlyWithData, /home/user/cpwt/ge-gate/test64-review1205-whole.log).",
+  "missing": "Seksjonen TESTRESULT.md#reachability finnes ikke. Mac-kjøring."
+ },
+ {
+  "kind": "test",
+  "id": "test.skeleton.purpose-actions-reachable",
+  "expected": "Gi rolle, trekk rolle, godkjenn, avvis finnes i reachableActionKeypaths; ACCEPT.md#ways-in",
+  "status": "met",
+  "evidence": "testEveryActionThePurposeNamesIsOnAGroupSurface: gi rolle, trekk rolle, godkjenn og avvis finnes i reachableActionKeypaths med rotdata (GroupSurfaceReachabilityTests 6/0, /home/user/cpwt/ge-gate/test61-whole-fix-rerun.log:1876). CP 138e851: godkjenn og avvis nås uten rotdata (liste over group.state.proposals), plukkerne skriver til group.agreement.template.set, group.newRole.role.set, group.newRole.cohort.set (/home/user/cpwt/ge-gate/test61-rec1205-whole.log, /home/user/cpwt/ge-gate/test64-rec1205-whole.log). Avgjort av Kjetil 05.12 01:48Z («Gjør alle anbefalingene. G3 godkjent»).",
+  "missing": "Mac-kjøring."
+ },
+ {
+  "kind": "test",
+  "id": "test.cell.contract-fixtures",
+  "expected": "Kontrakt for OrganizationVaultCell og gruppecellen med positive/negative fixtures",
+  "status": "met",
+  "evidence": "GroupEntityContractFixtureTests 4/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1183), OrganizationVaultCellContractFixtureTests 3/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:2056), GroupMembershipCellContractFixtureTests 3/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1419); TESTRESULT.md:231.",
+  "missing": "contract/ i PDD-mappen mangler ifølge purpose_dev.py validate."
+ },
+ {
+  "kind": "test",
+  "id": "test.cell.auth-negative",
+  "expected": "Feil requester, feil keypath, purpose://prompt.unknown avvist",
+  "status": "met",
+  "evidence": "GroupEntityAuthNegativeTests 10/0 (/home/user/cpwt/ge-gate/test61-whole-rule.log:1035); negative fixturer med purpose://prompt.unknown: /home/user/cpwt/group-entity/Tests/CellBaseTests/GroupEntity/Fixtures/contract/negative/group.wrong-purpose.proposal-create.json:12 og membership.wrong-purpose.admit-propose.json:9.",
+  "missing": "Mac-kjøring av iterasjon 5/6 er ikke gjort."
+ },
+ {
+  "kind": "test",
+  "id": "test.cell.stub-scan",
+  "expected": "Ingen no-op-handlere; ACCEPT.md#stubs",
+  "status": "met",
+  "evidence": "Inspeksjon (accept-updates/inspections.md): 56 registreringssteder i GroupEntityCell, OrganizationVaultCell, GroupDirectoryCell og GroupMembershipCell; ingen no-op-handler. 0 stubbetreff i CP Sources/CellBase/Organization og CS-gruppefilene; PY og GO ingen stubber. Gap_Analysis.md har ingen grupperad, så ingenting å avstemme.",
+  "missing": "Merknader uten status: GroupDirectoryCell har ingen kontraktfil; skrive-innpakningene svarer .null når cellen er borte."
+ },
+ {
+  "kind": "test",
+  "id": "test.cells.dataflow-matches-contracts",
+  "expected": "dataflow.md: eier, forslag, hvelv, rolle-VC, student, celle med vilkår",
+  "status": "partly",
+  "evidence": "dataflow.md finnes: 24 kanter (K1 til K23 og K7m), hver med kodefil; nøklene er de i contract/ (accept-updates/docs.md).",
+  "missing": "Kanten K15 (beviset fra credentials.mine inn i innehaverens identitet) er et hull i koden. Evidenskolonnen i FORMAALSSPEC §5 peker fortsatt på PLAN.md#dataflow."
+ },
+ {
+  "kind": "test",
+  "id": "test.cells.capability-audit",
+  "expected": "Alle kapabilitetspåstander i §0 og §2 har audit-status retrieved",
+  "status": "partly",
+  "evidence": "FORMAALSSPEC.md:67-85 «Tillegg 2026-12-04: audit mot koden» dekker alle ni påstander og én ny (accept-updates/docs.md).",
+  "missing": "To påstander har ikke status retrieved: Petters identitet (unavailable) og juridisk enhet (recalled)."
+ }
+]
