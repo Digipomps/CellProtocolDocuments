@@ -50,6 +50,12 @@ Agent workflow is now defined in:
 
 ## 4) Conceptual Documentation Gaps (Remaining)
 
+**Operator visibility.** [Book 23 §5.1](Book/23_Purpose_Knowledge_Base.md#51-operator-visibility)
+defines a design goal and a comparison using synthetic participants. Evidence
+is still needed for each deployment, including what can be inferred by joining
+records across components and what remains visible after withdrawal. A passing
+access check alone leaves those questions open.
+
 The core concepts are covered, but still missing:
 
 - A stable “developer API map” listing the key types and modules.
