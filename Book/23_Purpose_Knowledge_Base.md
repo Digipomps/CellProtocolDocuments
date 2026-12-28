@@ -47,6 +47,10 @@ The root Goal is `goal.root.equal-human-worth`:
 - New purposes can be traced to a child of `purpose://root`.
 - No accepted purpose should require hidden profiling, irreversible lock-in, or unexplained ranking of people.
 - User-facing capabilities should expose clear purpose, owner control, and reviewable consequences.
+- People should be able to participate without depending on the infrastructure
+  operator's goodwill. Minimize what operators can learn or link about people
+  even when they combine the records available to them. Apply [§5.1](#51-operator-visibility)
+  to every design that changes those records.
 
 ## 2. Structural Model
 
@@ -85,6 +89,9 @@ flowchart TD
     Root["purpose://root<br/>Alle mennesker er like mye verdt"]
 
     Root --> HumanAgency["purpose://human-agency<br/>Human agency and understanding"]
+    Root --> DataControl["purpose://self-determination.data<br/>Data self-determination"]
+    DataControl --> Manner["purpose://self-determination.data.manner<br/>Processing and derivation"]
+    Manner --> OperatorVisibility["purpose://self-determination.data.manner.operator-visibility<br/>Minimize operator visibility (draft)"]
     Root --> DigitalWork["purpose://digital-work<br/>Digital work"]
     Root --> Quality["purpose://quality<br/>Quality"]
     Root --> Governance["purpose://governance<br/>Governance"]
@@ -225,6 +232,8 @@ The purpose knowledge base should help HAVEN make development choices:
 4. Report missing capabilities instead of inventing them.
 5. Queue uncertain, consent-sensitive, or high-impact placements for review.
 6. Preserve the root principle when tradeoffs appear.
+7. Compare what infrastructure operators can infer before and after the change.
+   Require a reason for each additional observation and a way to check the claim.
 
 For example, a prompt about project and task management should route to:
 
@@ -236,6 +245,61 @@ For example, a prompt about project and task management should route to:
 - `purpose://gui.quality.functional-accessible`
 - `purpose://access.audit.privacy`
 - `purpose://test.acceptance.project-work`
+
+### 5.1 Operator visibility
+
+> Brukerens frihet skal i minst mulig grad være avhengig av infrastruktureierens velvilje.
+
+The principle follows from equal human worth and human agency. The dedicated
+Goal is `goal.self-determination.data.manner.operator-visibility`. Its purpose
+is a documented draft in this book. It grants no access and makes no claim
+about protection in a running installation.
+
+**Research question for the HAVEN master's project**
+
+> Hvordan kan mennesker samhandle i HAVEN samtidig som selv den som drifter
+> infrastrukturen, får vite minst mulig om hvem de er, hvem de har kontakt
+> med og hva de gjør?
+
+For unique representation, can a group detect a second enrolment without
+giving the operator an identifier that follows the person into another group?
+For simulation, can the researcher estimate the agreed group statistic
+without exposing individual histories or a map of relationships across snapshots?
+
+**Design review.** Start with a specific task the owner must be able to complete.
+Declare the minimum information each party needs, for what purpose, at which
+site, with which permitted processing, for whom and for how long. Include
+derived records. A recipient's need to see a message does not establish the
+host's need to know when it was read.
+
+| Question | Evidence to collect with synthetic participants |
+| --- | --- |
+| Who can read content or authorize access? | Identify who holds keys, can recover them, can issue grants or can change the software. Separate an operator inspecting records from one controlling the running host or a client update. |
+| What remains visible? | Inspect the node, transport intermediary, notification provider, logs, backups and research export separately. Include identifiers, addresses, timing, sizes, retention and who can join the views. |
+| What can be inferred? | Test whether two events refer to one person, reveal a relationship or distinguish a private read from no read. Repeat with the combined records available to the same operator. |
+| Does the owner retain control? | Verify create, read, edit and read back. Deny a different owner and an ungranted agent. Withdraw an agent grant during a pending read, check the open feed and a retry after restart, then repeat the owner's own edit and read. |
+
+**A falsifiable comparison.** Use the same synthetic workload and required
+service outcome for both designs. Keep the answer key separate. Before the run,
+name the observer, permitted disclosures, observation window, utility threshold
+and maximum acceptable inference rate. For example, give an evaluator balanced
+pairs of sessions from the same or different people in two groups. Count correct
+links, false links, missed links and correct separations on held-out pairs.
+Report the denominator and uncertainty. Random guessing has 50% expected
+accuracy on this balanced task. A near-chance result for one evaluator leaves
+other observers and other inference methods untested.
+
+An unnecessary stable identifier, a private read event visible to an unintended
+party, continued disclosure after revocation, or loss of owner access fails the
+review. Prefer the design that exposes less while meeting the agreed service
+goal. Record remaining inferences and untested surfaces explicitly. Let owners
+inspect evidence concerning them without building a central activity history.
+Publish aggregate results with the revision and test conditions. Keep real
+identities, keys and contact graphs out of the evidence.
+
+Related terminology and design considerations are in
+[RFC 6973 §5.2.1](https://www.rfc-editor.org/rfc/rfc6973.html#section-5.2.1)
+and [§6.1](https://www.rfc-editor.org/rfc/rfc6973.html#section-6.1).
 
 ## 6. Matching Faster Than Sparse Cosine
 

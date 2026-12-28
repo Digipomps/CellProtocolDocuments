@@ -8,6 +8,11 @@ The goal is one canonical markdown landing page that works across vault, web, Sw
 
 ## Start Here
 
+**What can the operator learn?** HAVEN aims to let people work together while
+revealing as little as possible about their identities, relationships and
+activity to those running the infrastructure. Use [Book 23 §5.1](23_Purpose_Knowledge_Base.md#51-operator-visibility)
+to test that goal, including what separate records reveal when combined.
+
 - [Chapter 17 — Documentation Workbench Landing and Development Plan](17_Documentation_Workbench_Landing_and_Development_Plan.md)
 - [Chapter 16 — Book Reference Workspace](16_Book_Reference_Workspace.md)
 - [Chapter 15 — Documentation Discovery and RAG](15_Documentation_Discovery_and_RAG.md)

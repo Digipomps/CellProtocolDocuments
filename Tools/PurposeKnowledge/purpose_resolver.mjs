@@ -52,15 +52,19 @@ export class PurposeKnowledgeResolver {
     const normalizedPrompt = normalize(prompt);
     const rawTokens = tokenParts(prompt);
     const tokens = this.filteredTokens(rawTokens, normalizedPrompt);
+    const words = new Set(tokens);
+    const phrase = ` ${normalizedPrompt.replace(/[.:/]+/g, " ").replace(/ +/g, " ")} `;
+    const explicitRefs = new Set(normalizedPrompt.split(" ").map(word => word.replace(/\.+$/, "")));
     const scores = new Map();
     const reasons = new Map();
 
     for (const [alias, refs] of this.aliasEntries) {
-      if (alias.length < 4) continue;
+      if (alias.length < 3) continue;
       const aliasTokens = tokenParts(alias);
-      const aliasMatches = aliasTokens.length === 1
-        ? tokens.includes(alias)
-        : normalizedPrompt === alias || normalizedPrompt.includes(alias);
+      let aliasMatches;
+      if (alias.includes("://")) aliasMatches = explicitRefs.has(alias);
+      else if (aliasTokens.length === 1) aliasMatches = words.has(alias);
+      else aliasMatches = phrase.includes(` ${alias.replace(/[.:/]+/g, " ").replace(/ +/g, " ")} `);
       if (aliasMatches) {
         const weight = alias.includes("://") ? 20 : Math.min(24, 8 + tokenParts(alias).length * 3);
         for (const ref of refs) {
@@ -80,6 +84,7 @@ export class PurposeKnowledgeResolver {
     for (const capability of options.visibleCapabilities ?? []) {
       for (const key of capabilityKeys(capability)) {
         const normalized = normalize(key);
+        if (!normalized) continue;
         for (const [capabilityKey, refs] of Object.entries(this.index.capabilityPostings ?? {})) {
           if (normalized.includes(capabilityKey) || capabilityKey.includes(normalized)) {
             for (const ref of refs) {
@@ -92,7 +97,18 @@ export class PurposeKnowledgeResolver {
 
     this.applyNegationGuards(normalizedPrompt, scores, reasons);
 
+    // Template descriptions also carry vocabulary shared by several subtasks.
+    const templateEvidence = (ref) => DEFAULT_TEMPLATES.has(ref) &&
+      [...reasons.get(ref)].filter(r => r.startsWith("token:")).length >= 3;
     const ranked = [...scores.entries()]
+      // A word in an outcome or a summary is supporting evidence only.
+      // Require a declared search term, a whole alias or a capability.
+      .filter(([ref]) => {
+        const hints = this.nodeByRef.get(ref)?.matchingHints?.tokens ?? [];
+        return templateEvidence(ref) ||
+          [...reasons.get(ref)].some((r) => !r.startsWith("token:")) ||
+          hints.some((hint) => words.has(normalize(hint)));
+      })
       .map(([purposeRef, score]) => {
         const indexNode = this.indexNodeByRef.get(purposeRef);
         return {
@@ -109,10 +125,16 @@ export class PurposeKnowledgeResolver {
 
     const topScore = ranked[0]?.score ?? 0;
     const relativeCutoff = options.relativeCutoff ?? 0.25;
-    const selectedRanked = this.pruneGenericAncestors(
-      ranked.filter((item) => item.score >= Math.max(options.minRawScore ?? 2.8, topScore * relativeCutoff))
-    );
-    const topPurposeRefs = selectedRanked.slice(0, options.limit ?? 12).map((item) => item.purposeRef);
+    const template = ranked.length && this.chain(ranked[0].purposeRef).find(ref => DEFAULT_TEMPLATES.has(ref));
+    const selectedRanked = this.pruneGenericAncestors(ranked.filter(item => {
+      if (item.score >= topScore * relativeCutoff) return true;
+      // A high score for one task should not erase another explicit step
+      // in the same workflow, such as invitation and submission.
+      if (!template || !this.chain(item.purposeRef).includes(template)) return false;
+      return templateEvidence(item.purposeRef) || item.reasons.some(r => r.startsWith("alias:"));
+    }));
+    const topPurposeRefs = this.pruneOverlappingMatches(selectedRanked)
+      .slice(0, options.limit ?? 12).map(item => item.purposeRef);
     const expandedPurposeRefs = this.expandCoverage(topPurposeRefs);
     const goalRefs = expandedPurposeRefs.map((ref) => this.nodeByRef.get(ref)?.goal?.goalRef).filter(Boolean);
     const nearestSharedPurposeRef = this.lowestCommonAncestor(this.primaryRefs(topPurposeRefs));
@@ -209,6 +231,21 @@ export class PurposeKnowledgeResolver {
   isCrossCutting(ref) {
     const chain = this.chain(ref);
     return chain.some((candidate) => this.crossCuttingRoots.has(candidate));
+  }
+
+  pruneOverlappingMatches(items) {
+    // If the same phrase identifies two tasks, prefer the one with independent
+    // evidence. Keep ties and distinct intentions, including compound prompts.
+    const stronger = [];
+    return items.filter(item => {
+      const phrases = item.reasons.filter(r => r.startsWith("alias:"));
+      const evidence = new Set(phrases.flatMap(r => this.filteredTokens(tokenParts(r.slice(6)))));
+      if (this.isCrossCutting(item.purposeRef) || item.reasons.some(r => r.startsWith("capability:"))) return true;
+      const redundant = evidence.size > 0 && stronger.some(previous =>
+        previous.score > item.score && [...evidence].every(token => previous.evidence.has(token)));
+      if (phrases.length > 1 && !redundant) stronger.push({ score: item.score, evidence });
+      return !redundant;
+    });
   }
 
   pruneGenericAncestors(items) {
@@ -308,7 +345,7 @@ export class PurposeKnowledgeResolver {
   filteredTokens(rawTokens) {
     const stop = new Set([
       "jeg", "meg", "du", "det", "den", "der", "som", "for", "med", "til", "og", "eller", "men", "kan", "skal", "vil", "må", "ma", "nå", "no", "en", "et", "the", "and", "or", "to", "with", "for", "can", "you", "please", "just"
-      , "hva", "hvor", "ka", "er", "pa", "på", "ha", "fa", "få", "kunne", "bare", "dette", "denne", "eg", "han", "hun", "henne", "etterpa", "etterpå", "na", "ikke", "ikkje", "lager"
+      , "hva", "hvor", "ka", "er", "pa", "på", "ha", "fa", "få", "kunne", "bare", "dette", "denne", "eg", "han", "hun", "henne", "etterpa", "etterpå", "na", "ikke", "ikkje", "lager", "lag", "trenger", "bygg", "full", "alle", "ut", "om", "at", "fra", "noen"
     ]);
     return stableUnique(rawTokens.filter((token) => token.length >= 2 && !stop.has(token)));
   }

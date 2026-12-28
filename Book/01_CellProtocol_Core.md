@@ -49,6 +49,10 @@ CellProtocol addresses this by:
 6. Replay first: behavior that claims replay support must record enough ordered
    information to reproduce and audit the declared result.
 7. Transparency: no hidden APIs or implicit side effects.
+8. Minimize what infrastructure operators can learn about people, their
+   relationships and their activity. A private read should leave no avoidable
+   trace of who read what. Evaluate what an operator can infer across services
+   even when content is encrypted. See [Book 23, §5.1](23_Purpose_Knowledge_Base.md#51-operator-visibility).
 
 ## Required invariants and evidence boundary
 
