@@ -1,6 +1,6 @@
 # Formålsspesifikasjon — native dokumenteditor i Binding
 
-Oppgavemappe: `PDD_native-dokumenteditor_2026-11-20` · Opprettet 2026-11-20 · Iterasjon 1 · G1 og G1-GUI godkjent 2026-11-22
+Oppgavemappe: `PDD_native-dokumenteditor_2026-11-20` · Opprettet 2026-11-20 · Iterasjon 2 (forslag 2026-12-29, venter på G1) · Iterasjon 1: G1 og G1-GUI godkjent 2026-11-22
 Tråd: «Bygg native dokumenteditor i Binding», startet fra «La studenter dele dokumenter med hverandre» (G1 der 20.11, spm. 4: egen tråd).
 
 > Regel: ingen plan før G1 er godkjent av Kjetil. For GUI: ingen implementering før G1-GUI (rendret bilde) er godkjent.
@@ -28,6 +28,31 @@ Oppdraget fra koordinatoren: native støtte i Binding (CellApple) for visualiser
 | Plattformgulv | **retrieved** | CellProtocol `Package.swift:11–12`: macOS 13, iOS 16. SwiftUI `TextEditor` med `AttributedString` krever nyere OS, så redigereren må bygges på `UITextView`/`NSTextView` |
 | Swift kan bygges i skycontaineren | **delvis** | Ren Swift (CellBase) bygges og testes i Docker `swift:6.1-noble` (minne `haven-cloud-swift-docker`). CellApple/SwiftUI og Binding krever Kjetils Mac (Remote Control) |
 
+### 0b. Iterasjon 2: uten polling (2026-12-29)
+
+Oppdraget kom fra økten som arbeider med HD-0821 (skriveverksted), ikke direkte fra Kjetil: «Fjern fast polling fra den native dokumenteditoren i CellProtocol.» Regelen er Kjetils («INGEN POLLING», skjerpet 16.12.2026). Iterasjon 1 ble godkjent 22.11 og planla henting hvert 2. sekund og hjerteslag hvert 30. sekund. De punktene må derfor godkjennes på nytt.
+
+Kvittering (Book 23 på CellProtocolDocuments `45a9bf68`):
+- Formål: `purpose://human-agency`, `purpose://self-determination.data.manner.operator-visibility`, `purpose://self-determination.data.exercisability`.
+- Hvem skal kunne hva: En student med dokumentet åpent ser andres tekst uten å gjøre noe, og kan stole på statuslinja. Den som bare leser, skal ikke etterlate et livstegn på serveren hvert 30. sekund.
+- Beslutningen dette endrer: `presence` sendes bare når markøren flyttes og når flaten forlates. Pollingen byttes ikke ut før Flow er vist å overleve brudd.
+- Prøve som kan vise at vi tar feil: `test.native.flow-etter-brudd`. Kommer ikke teksten fram etter 11 minutter eller et nettbrudd, er løsningen dårligere enn den vi har.
+- Eierdata: ingen lagret tekst, tilgang eller eier endres. Utkast på enheten beholdes.
+
+Lest i kode på CellProtocol `a84475407`. Ingenting er kjørt eller målt i denne iterasjonen.
+
+| Funn | Audit | Kilde |
+|---|---|---|
+| Editoren leser hele dokumentet hvert 2. s og sender `presence` hvert 30. s | retrieved | `Sources/CellApple/RichDocument/RichDocumentEditorModel.swift`, `start(flow:pollInterval:)` |
+| Usendt tekst prøves på nytt med fast 2,5 s | retrieved | `Sources/CellBase/RichText/RichDocumentClient.swift`, `scheduleRetry()` |
+| WP0 ble ikke levert: ingen TESTRESULT.md i mappen, og CellProtocol PR 108 fører målingen mot staging som gjenstående | retrieved | denne mappen, PR 108 |
+| Flow har en sammenhengende vei fra dokumentcellen over broen til editoren mens kanalen lever | retrieved i kode, ikke målt | `GeneralCell.absorbFlow`, `PortholeViewModel.swift`, `SkeletonView.swift` (`RichDocumentHostView`) |
+| Kanalen lukkes etter 300 s, og Flow avsluttes da. Ingen kode som abonnerer på nytt ble funnet | retrieved i kode, ikke målt | `BridgeChannelAuthentication.swift:13`, `BridgeChannelTransport.scheduleExpiry`, `BridgeBase` |
+| Lesing gjennom Porthole feiler trolig også etter at kanalen er lukket, så dagens polling hjelper neppe da | slutning, ikke målt | `CellResolver`, `OrchestratorCell` |
+| Kanalfornyelsen som ligger klar (`4c885fbd`, `d4c68389`, `3d9fa130a`, ikke pushet) gjelder bare loopback, ikke app mot staging eller prod | retrieved | `CellResolver.permitsLocalBridgeRenewal` |
+| Lukkes flaten og vises igjen med samme modell, starter den uten Flow og har bare polling | retrieved | `RichDocumentTextView.swift:153, 240`, `RichDocumentEditorView.swift:432` |
+| Skrivehjelpen bruker markeringen bare i 90 s etter siste `presence` | retrieved | CellScaffold `abe093df`, `RichDocumentAssist.swift`, `selection(in:author:now:)` |
+
 ## 1. Formålstre
 
 Rot: en student kan skrive i et dokument i Binding (Mac og iPhone), og det de skriver er det samme dokumentet som andre ser på web og i Binding, med samme formatering og uten tapte tegn.
@@ -38,9 +63,11 @@ Rot: en student kan skrive i et dokument i Binding (Mac og iPhone), og det de sk
 | purpose://candidate.native-dokumenteditor.delta-parity | Samme delta-regler i Swift som i Quill | root | En ren Swift-modul (compose, transform, transformPosition, UTF-16, U+FFFC) gir samme resultat som `quill-delta` for et felles fixture-korpus. Ligger i CellBase så den testes på Linux og kan brukes av CellScaffold senere | test.native.delta-fixtures-swift, test.native.delta-fixtures-quill | candidate |
 | purpose://candidate.native-dokumenteditor.write | Skrive og formatere | root | Tekst, fet, kursiv, understreket, gjennomstreket, overskrift 1–3, punkt- og nummerliste, sitat og lenke kan skrives i Binding og kommer ut som de samme Quill-attributtene cellen godtar. Det cellen avviser (f.eks. andre lenkeskjema) kan ikke lages i UI | test.native.format-rundtur, test.native.ui-format-iphone-mac | candidate |
 | purpose://candidate.native-dokumenteditor.sync | Ingen tapte tegn | root | Lokale endringer går i kø, én forespørsel i lufta med samme `operationId` ved nytt forsøk. Ved `conflict` rebases køen på det nye `current`. Ved `duplicate` regnes den som levert. Andres endringer flettes inn uten at markøren hopper | test.native.konflikt-rebase, test.native.retry-samme-operasjon | candidate |
-| purpose://candidate.native-dokumenteditor.live | Andres endringer kommer av seg selv | root | Mens dokumentet er åpent kommer andres endringer innen 3 s, via Flow `document.change` når den når fram, ellers ved henting hvert 2. sekund mens flaten er synlig | test.native.live-oppdatering | candidate |
+| purpose://candidate.native-dokumenteditor.live | Andres endringer kommer av seg selv | root | Mens dokumentet er åpent kommer andres endringer innen 3 s via Flow `document.change`. Dokumentet leses ved åpning, ved Flow-hendelse, når forbindelsen er tilbake, og når appen eller Mac-en våkner. Aldri med fast takt. *(Endret i iterasjon 2. Før: henting hvert 2. sekund som reserve.)* | test.native.live-oppdatering | candidate |
+| purpose://candidate.native-dokumenteditor.stille | 0 oppvåkninger uten hendelse | purpose://candidate.native-dokumenteditor.live | Med dokumentet åpent og ingen som gjør noe: 0 lesinger, 0 sendinger og 0 oppvåkninger i én time på styrt klokke. Er forbindelsen nede, prøves usendt tekst med økende ventetid og tak på 60 s, og det stopper når den er oppe | test.native.stille-null, test.native.backoff | candidate |
+| purpose://candidate.native-dokumenteditor.flow-varer | Flow fortsetter etter brudd | purpose://candidate.native-dokumenteditor.live | Etter at kanalen er fornyet eller utløpt (over 300 s), etter nettbrudd og etter lukk og åpne av flaten kommer andres tekst fortsatt innen 3 s, uten at brukeren gjør noe. Brodelen er krav B2 hos strømmen `cellbridge-aldri-nede` | test.native.flow-etter-brudd, test.native.lukk-aapne | candidate |
 | purpose://candidate.native-dokumenteditor.draft-safe | Utkastet overlever frakobling og omstart | root | Ikke-bekreftede endringer lagres per dokument-id på enheten. Etter frakobling, eller at appen avsluttes, sendes de når dokumentet åpnes igjen. Status sier «Lagrer …», «Alle endringer er lagret», eller hva som er galt | test.native.utkast-overlever-omstart | candidate |
-| purpose://candidate.native-dokumenteditor.comments-presence | Kommentarer og andres markør | root | Marker tekst → «Kommenter». Kommentarer vises i et sidepanel (Mac) eller ark (iPhone) med «Vis i teksten» og «Løs». Andre skriveres markør vises med navn. Samme kommandoer som web (`comment.add`, `comment.resolve`, `presence`) | test.native.kommentar-rundtur | candidate |
+| purpose://candidate.native-dokumenteditor.comments-presence | Kommentarer og andres markør | root | Marker tekst → «Kommenter». Kommentarer vises i et sidepanel (Mac) eller ark (iPhone) med «Vis i teksten» og «Løs». Andre skriveres markør vises med navn. Samme kommandoer som web (`comment.add`, `comment.resolve`, `presence`). *(Iterasjon 2:)* `presence` sendes bare når markøren flyttes og, uten markering, når flaten forlates. Markert tekst til skrivehjelpen gjelder fortsatt etter 90 s | test.native.kommentar-rundtur, test.native.presence-hendelser, test.native.markering-etter-90 | candidate |
 | purpose://candidate.native-dokumenteditor.embeds | Bilder og diagrammer | root | Bilder og diagrammer i dokumentet vises i Binding (diagrammer med CellApples eksisterende `VisualizationChartView`). Et bilde kan settes inn fra Bilder/Filer (PNG/JPEG, ≤ 2 MB som web) | test.native.embed-rundtur | candidate |
 | purpose://candidate.native-dokumenteditor.export | Eksport | root | «Del / eksporter» gir Markdown og PDF på Mac og iPhone. Word (.docx) se §6 spm. 2 | test.native.eksport | candidate |
 | purpose://candidate.native-dokumenteditor.legacy-kinds | Gamle oppsett virker også | root | Et lagret oppsett med `documentHelp` eller `documentChat` viser chat og spørsmål/svar natively (liste + tekstfelt + send), i stedet for «støttes ikke ennå» | test.native.legacy-kinds | candidate |
@@ -72,6 +99,17 @@ Avhengigheter. Hver skal være målt før G1 der det går, ellers står det «ik
 | `quill-delta` i node for fixture-paritet | `CellScaffold/node_modules` / `Public/vendor/quill` | Samme versjon som web bruker | Ikke målt | ja for test.native.delta-fixtures-quill |
 | Mac med Xcode via Remote Control | minne `haven-long-runs-placement` | CellApple/Binding-bygg og skjermbilder | Virket 18.11 | ja |
 
+Iterasjon 2 er ikke:
+- En endring i CellScaffold. `RichDocumentCell.swift` og `haven-rich-document.js` eies av HD-0821 (AP4 og AP5).
+- En egen brofiks. Krav B2 («Abonnementene fortsetter uten at brukeren gjør noe») ble godkjent av Kjetil 22.12.2026 i `HAVEN-Deploy/_handoff/CELLBRIDGE-TASKFORCE-20261219/G1-ALDRI-NEDE-iter3.md` og eies der. Vi leverer målingen og en rød prøve.
+- Fjerning av `startKeepAliveLoop` i `LightweightBridgeTransport` eller 5 s-ryddingen i Binding `ContentView.swift`. De er meldt videre, og broens keepalive ligger i HD-0794.
+
+| Avhengighet i iterasjon 2 | Eier | Målt? | Må være på plass før |
+|---|---|---|---|
+| Flow over broen lever lenger enn 300 s og etter nettbrudd | `cellbridge-aldri-nede` (B2) | Ikke målt. WP15 måler | fletting av editor-PR-en |
+| Serveren lar markeringen gjelde til markøren flyttes eller flaten forlates | HD-0821 AP5 | Finnes ikke ennå. Planen er godkjent 2026-12-29 ifølge `_losen-queue/KOORDINERING.md` 14:00:47Z, og AP0 måles | installasjon hos brukere |
+| Web og native bruker samme melding for «forlatt»: `presence` uten `range` | HD-0821 og denne | Serveren tillater feltet tomt (lest i kode) | WP17 |
+
 ## 3. Forventningskontrakt — «Det du kommer til å se»
 
 | # | Leveranse | Type | Hvor | Referanse | Godkjent |
@@ -82,6 +120,11 @@ Avhengigheter. Hver skal være målt før G1 der det går, ellers står det «ik
 | 4 | Opptak: Mac, iPhone og web skriver samtidig i samme dokument, teksten blir lik | video + TESTRESULT | staging | test.native.e2e-tre-klienter | nei |
 | 5 | Grønne tester: delta-fixtures i Swift (CellBase, Linux og macOS) og i node mot `quill-delta`, CellApple-tester for kø/rebase/utkast | testutdata | CI på PR-ene + Mac | TESTRESULT.md#build, #regression, #delta | nei |
 | 6 | En CellProtocol-PR (CellBase-delta + CellApple-editor) og en Binding-pinløft, begge bygget på Mac før noe går i kø | PR + byggelogg | GitHub | TESTRESULT.md#build | nei |
+| 7 | Måling av Flow fra dokumentcellen til editoren: straks, etter 11 min, etter nettbrudd | testutdata | `TESTRESULT.md#flow` | test.native.flow-etter-brudd | nei |
+| 8 | Grønn prøve som teller 0 lesinger, 0 sendinger og 0 oppvåkninger i én time uten hendelser | testutdata | `TESTRESULT.md#stille` | test.native.stille-null | nei |
+| 9 | CellProtocol-PR for iterasjon 2, grønn på eksakt SHA | PR | GitHub | PLAN.md WP15–WP18 | nei |
+
+Iterasjon 2 endrer ikke utseendet. De godkjente bildene gjelder, og nytt G1-GUI trengs ikke.
 
 Bildene er HTML-mockups i iPhone- og Mac-størrelse, ikke Binding-skjermbilder, fordi SwiftUI ikke kan rendres i skycontaineren. Det som ikke kan vises i mockupen, men gjelder: systemets tastatur og tekstmarkering, systemets delingsark, og systemfonter som avviker litt fra mockupens. `images/README.md` sier det samme.
 
@@ -361,6 +404,13 @@ Lærdommene som styrer denne oppgaven mest, og hvor de er tatt inn:
 | test.native.legacy-kinds | purpose://candidate.native-dokumenteditor.legacy-kinds | Snapshot-render av et oppsett med `documentHelp`/`documentChat`; ingen «støttes ikke ennå» | TESTRESULT.md#legacy | venter |
 | test.native.lesetilgang | purpose://candidate.native-dokumenteditor.access-from-agreement | Identitet med bare `r---`: teksten vises, redigering er av, ingen `change` sendes | TESTRESULT.md#auth | venter |
 | test.native.e2e-tre-klienter | purpose://candidate.native-dokumenteditor.root | Staging, tre klienter, 2 min skriving, sammenlign tekst hos alle tre med `document.current` | TESTRESULT.md#e2e + video | venter |
+| test.native.stille-null | purpose://candidate.native-dokumenteditor.stille | Styrt klokke går én time med åpent dokument og ingen hendelser. Falsk celle teller lesinger og sendinger, klokken teller oppvåkninger. Alle skal være 0 etter åpningslesingen. Motprøve: samme test er rød på `a84475407` | TESTRESULT.md#stille | venter |
+| test.native.backoff | purpose://candidate.native-dokumenteditor.stille | Cellen nede: forsøk ved 1, 2, 4 … høyst 60 s med samme `operationId`, og 0 forsøk etter at køen er tom | TESTRESULT.md#stille | venter |
+| test.native.annen-klient | purpose://candidate.native-dokumenteditor.live | En annen klient endrer den falske cellen, som sender én Flow-hendelse. Teksten vises etter nøyaktig én lesing, uten at klokken går. Ti hendelser mens en lesing er i gang gir høyst én lesing til | TESTRESULT.md#live | venter |
+| test.native.flow-etter-brudd | purpose://candidate.native-dokumenteditor.flow-varer | Kontrakttest med ekte bro, Porthole og visningsmodell: straks, etter kanalutløp og etter brudd. Deretter på staging fra Binding: 11 min åpent og nett av og på | TESTRESULT.md#flow | venter |
+| test.native.lukk-aapne | purpose://candidate.native-dokumenteditor.flow-varer | Flaten lukkes og vises igjen med samme modell. En Flow-hendelse gir fortsatt lesing | TESTRESULT.md#flow | venter |
+| test.native.presence-hendelser | purpose://candidate.native-dokumenteditor.comments-presence | Flytting gir én sending etter 600 ms, også når tekst var på vei da markøren flyttet seg. Forlatt flate gir én sending uten markering. Ro gir 0 | TESTRESULT.md#presence | venter |
+| test.native.markering-etter-90 | purpose://candidate.native-dokumenteditor.comments-presence | Marker tekst i Binding, vent 120 s, spør skrivehjelpen. Den bruker markeringen. Flytt markøren og spør igjen: den gamle brukes ikke | TESTRESULT.md#presence | venter |
 
 ## 6. Åpne spørsmål til Kjetil
 
@@ -373,6 +423,12 @@ Lærdommene som styrer denne oppgaven mest, og hvor de er tatt inn:
 2. Markdown og PDF på Mac og iPhone nå, Word på Mac nå, Word på iPhone senere.
 3. Alt leveres samlet: én CellProtocol-PR med delta-modul, editor, sync, utkast, live-oppdatering, kommentarer, markører, bilder/diagrammer, eksport og gamle oppsett, pluss Binding-pinløft. Ingen delleveranse til studentene før alt virker.
 
+### Iterasjon 2 (til G1, 2026-12-29)
+
+1. **Rekkefølge.** Forslag: vi skriver og tester nå, men fletter ikke editoren før Flow er vist å overleve 11 minutter og et nettbrudd. Den installeres ikke før HD-0821 har endret 90-sekundersregelen på serveren. Fjernes pollingen tidligere, kan andres tekst slutte å komme uten at noen ser det.
+2. **Når cellen svarer, men ennå ikke har lagret trygt (`persistencePending`).** Forbindelsen er da oppe, så unntaket for gjentak dekker ikke dette. Forslag: ikke prøv på nytt med klokke. Send igjen ved neste endring, Flow-hendelse, gjenopprettet forbindelse eller åpning. Teksten ligger på enheten, og statuslinja sier at den venter på trygg lagring. Ulempen er at den kan bli stående til noe skjer.
+3. **Stille medskriver.** En som sitter stille lenger enn 90 s forsvinner fra lista over aktive skriveflater til markøren flyttes. Det samme står i planen for HD-0821.
+
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
@@ -381,3 +437,4 @@ Lærdommene som styrer denne oppgaven mest, og hvor de er tatt inn:
 | 1 | 2026-11-20 | §0 audit mot CellProtocol main 669850b og CellScaffold main 272580b; funnet at bare `richDocument` gjenstår på main; §1 tre med 11 formål + pakker; §2; §3; §5 14 nye tester; §6 tre spørsmål; 7 mockup-bilder | Claude (tråden «Bygg native dokumenteditor i Binding») |
 | 1b | 2026-11-21 | §6 besvart av Kjetil (spm. 1 og 2 ja, spm. 3: alt i én levering). G1 og G1-GUI ikke uttrykkelig gitt ennå | Claude |
 | 1c | 2026-11-22 | G1 og G1-GUI godkjent av Kjetil. PLAN.md skrevet | Claude |
+| 2 (forslag) | 2026-12-29 | Polling ut: §0b funn, `live` og `comments-presence` endret, nye `stille` og `flow-varer`, §2 avhengigheter, §3 rad 7–9, §5 sju tester, §6 tre valg. Venter på G1 | Claude, etter oppdrag fra HD-0821-økten |

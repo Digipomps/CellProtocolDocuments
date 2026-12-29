@@ -1,5 +1,7 @@
 # PLAN — native dokumenteditor i Binding
 
+> **Iterasjon 2 (G1 og G2 godkjent 2026-12-29):** se «Iterasjon 2: uten polling» nederst. Den erstatter hentingen hvert 2. s i WP5, hjerteslaget i WP7 og risikopunktet om 2 s henting.
+
 Oppgavemappe: `PDD_native-dokumenteditor_2026-11-20` · G1 og G1-GUI godkjent 2026-11-22 · G2 godkjent 2026-11-22.
 
 Leveres samlet (Kjetil 21.11: «alt i en levering»): **én CellProtocol-PR** (CellBase + CellApple) og **én Binding-gren** med pinløft. CellScaffold endres ikke: dokumentcellen og kontrakten er som på main 272580b, så staging trenger ingen ny utrulling for at Binding skal kunne skrive. Ingenting går i HAVEN-Deploy-køen fra denne oppgaven.
@@ -49,3 +51,46 @@ Hvor ting kjøres:
 - `UITextView`/`NSTextView` gir tekstendringer som områder, ikke som delta. WP2/WP3 må lage delta fra (område, ny tekst, attributter) presist i UTF-16; fixture-korpuset fra WP1 er vernet.
 - Om Flow ikke når Binding, blir live-oppdatering 2 s henting. Målet på 3 s holder fortsatt.
 - Store dokumenter (cellen tillater 100 000 tegn): mål innlasting og skriving i et dokument på 50 000 tegn i WP11.
+
+## Iterasjon 2: uten polling (godkjent 2026-12-29)
+
+### Dette skal du gjøre
+
+| Når | Hva | Hvorfor |
+|---|---|---|
+| Når PR-en er grønn og Flow er vist å overleve brudd | Si ja eller nei til fletting | Main er kilden til bygg |
+| Når HD-0821 AP5 er i drift | Si ja eller nei til å installere ny HAVEN.app | Ellers mister skrivehjelpen markeringen etter 90 s |
+
+### Arbeidspakker
+
+| WP | purposeRef | Hva | Test | Utfører |
+|---|---|---|---|---|
+| WP15 | flow-varer | Mål først. Kontrakttest dokumentcelle → bro → Porthole → `PortholeViewModel.flowElements`: straks, etter kanalutløp og etter brudd. Ingen endring i `Sources/`. Rødt funn overleveres til eieren av `cellbridge-aldri-nede` som prøve for B2, med opplysningen om at fornyelsen i dag bare gjelder loopback | test.native.flow-etter-brudd | Claude |
+| WP16 | live, stille, flow-varer | `RichDocumentEditorModel`: fjern `refreshTask`, `heartbeatTask` og `pollInterval`. Modellen husker Flow-kilden mellom lukk og åpne. Les ved åpning, Flow, gjenopprettet forbindelse og oppvåkning. Lesinger slås sammen: én i gang og høyst én til. `RichDocumentHostView` gir modellen signalet for forbindelse og for at appen blir aktiv, og hopper over gammel verdi ved abonnering | test.native.stille-null, test.native.annen-klient, test.native.lukk-aapne | Claude |
+| WP17 | comments-presence | `presence` 600 ms etter flytting (engangstidtaker). Er tekst på vei, sendes siste markering når køen er tom. `presence` uten `range` når flaten forlates. En annens markør skjules lokalt med én engangstidtaker til neste utløp | test.native.presence-hendelser, test.native.markering-etter-90 | Claude. Serverdelen: HD-0821 |
+| WP18 | stille, draft-safe | `RichDocumentSession.scheduleRetry`: 1, 2, 4 … høyst 60 s bare når cellen ikke nås. `persistencePending` venter på hendelse. Klokken blir en parameter, så testene styrer den | test.native.backoff, test.native.utkast-overlever-omstart | Claude |
+| WP19 | build-and-regression, docs | Full CellProtocol-suite på eksakt SHA, søk i diffen etter polling, oppdatert bokkapittel, åpen PR | test.build, test.regression, test.docs-updated | Claude, byggekøen |
+
+Rekkefølge: WP15 → WP18 → WP16 → WP17 → WP19. Brorettingen går hos sin eier samtidig.
+
+### Berørte filer
+
+- `Sources/CellApple/RichDocument/RichDocumentEditorModel.swift`, `RichDocumentTextView.swift`, `RichDocumentEditorView.swift`
+- `Sources/CellBase/RichText/RichDocumentClient.swift`
+- `RichDocumentHostView` i `SkeletonView.swift`
+- Tester ved siden av `RichDocumentSessionTests` og `RichDocumentTextCodecTests`
+
+CellScaffold og filene for bro røres ikke.
+
+### Vilkår
+
+- **Fletting:** alle tester over grønne på eksakt SHA, bortsett fra `markering-etter-90` og stagingdelen av `flow-etter-brudd`, som krever HD-0821 og et testbygg. Kontraktdelen av `flow-etter-brudd` må være grønn, og da må B2-rettingen for app mot server ligge i main.
+- **Installasjon:** HD-0821 AP5 er i drift, og de to gjenstående prøvene er grønne i Binding mot staging.
+- **Stopp:** krever Flow en endring i bro eller tilgang, stopper vi og melder til eieren. Vi lager ingen reserve med klokke.
+- **Bygg:** bare på `/Volumes/HavenBygg*` med `--scratch-path` og `--cache-path`, gjennom køen, etter at gjeldende reservasjon er frigitt.
+
+### Risiko
+
+- Uten WP15 vet vi ikke om Flow når fram i praksis. Konklusjonen er lest ut av koden.
+- Signalet `.connected` kommer trolig ikke av seg selv etter at kanalporten er lukket. Da trengs brorettingen for at editoren skal vite at forbindelsen er tilbake.
+- Flow-hendelser som går tapt under et brudd, dekkes av én lesing når forbindelsen er tilbake.
