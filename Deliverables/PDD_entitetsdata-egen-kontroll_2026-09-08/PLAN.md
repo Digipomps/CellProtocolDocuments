@@ -371,7 +371,7 @@ så neste oppgave ikke arver samme hull. Sier du nei, lar jeg det ligge.
    alt annet enn det du vil ha som skript uansett. Det er det enkleste grepet som gjør de seks
    rundene raskere.
 
-## 7. Tillegg 2026-12-31: skive 1 av §2B, bare lesing (venter på G2)
+## 7. Tillegg 2026-12-31: skive 1 av §2B, bare lesing (G2 godkjent 2026-12-31 01:30 Oslo; dataveien rettet etter S1.0, se 7.1)
 
 Grunnlag: G1-tillegg §2B, G1-GUI v2 og 6.7–6.9 godkjent av Kjetil 2026-12-31 01:25 Oslo. Lest på main
 31.12: CellScaffold d665ed158, CellProtocol a844754.
@@ -402,3 +402,29 @@ fra main.
 **Skive 2 (editoren)** planlegges når WP7 i denne PDD-en og plassering-WP3 (`basedOnHeadHash`, `conflict`) er på main.
 
 **Jeg trenger fra deg:** G2 på denne seksjonen.
+
+### 7.1 Rettelse etter S1.0 (2026-12-31, samme natt som G2)
+
+S1.0 er gjort som kodelesing på main (CellScaffold d665ed158, CellProtocol a844754), ikke som kjøring. Funnet endrer
+*hvordan* S1.1 leser, ikke hva skive 1 leverer:
+
+- `entityData.query` er feil datavei for viseren. Den er laget for at et *annet* scaffold med en verifisert personlenke
+  skal lese et lite utvalg: høyst 16 keypaths per spørring, bare familiene `entityRepresentation`, `relations.people`,
+  `relations.entities` og `relations.chatInvites` (CellScaffold `Sources/App/Cells/EntityScaffoldEnrollment/EntityScaffoldEnrollmentCell.swift`
+  `requiredCapability`, :1088), og `person`, `proofs`, `identityLinks`, `chronicle`, `dataInventory`, `entityAuthority` er
+  forbudt (`isForbiddenEntityDataKeypath`, :1134). Eierens egne data kan ikke vises «hvor som helst» gjennom den.
+- Riktig vei er eierens egen lesing av sin EntityAnchor, som allerede finnes: Explore-kontrakten til ankeret
+  (CellProtocol `Sources/CellVapor/Cells/EntityAnchorCell.swift` `registerContracts`, :530–579, og tilsvarende i
+  `Sources/CellApple/Cells/EntityAnchorCell.swift`) lister toppnøklene, også malrøttene fra `EntityTemplateRoots`.
+  Verdier hentes med vanlig `get` per keypath som eier. **Det trengs ingen ny protokolloperasjon og ingen nøkkelliste.**
+- Ærlig fravær: `KeypathStorageErrors.denied` gir «nektet», annen feil gir «utilgjengelig», manglende nøkkel gir
+  «finnes ikke» først når plassering-WP5a skiller det fra transportfeil.
+- Hodet fra bildet kan vises allerede i skive 1: `entityAuthority` gir epoke, revisjon og head hash til eieren.
+- Montering på annet scaffold: `scaffoldPresence.*` (CellScaffold `Sources/App/Support/EntityAnchorDataV1Contract.swift`
+  :503–504) beskriver hvor keypath-prefikser er materialisert. S1.4 leser den og følger med GeneralCell get.
+- Ingen polling: ankeret sender Flow med `topic = "entity"` og keypath ved hver skriving (`registerTemplateRootIntercepts`).
+  S1.5 abonnerer på den.
+- Siden flaten skal virke både på nett og i Binding (6.7), legges `EntityDataExplorerCell` i CellProtocol (CellBase),
+  ikke i CellScaffold. Den resolver eierens `cell:///EntityAnchor` som eier og holder ingen kopi.
+
+S1.1–S1.6 står ellers som over.

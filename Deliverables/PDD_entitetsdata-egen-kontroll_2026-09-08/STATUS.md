@@ -6,7 +6,7 @@
 ## Porter
 - G1: godkjent 2026-09-15, delta godkjent 2026-09-19, tillegg §2B godkjent 2026-12-31    (formålsspesifikasjon iterasjon 8)
 - G1-GUI: godkjent 2026-09-15 (seks tilstander), v2 godkjent 2026-12-31 (fire bilder i §3)
-- G2: godkjent 2026-09-22 (tillegg §2B, skive 1: venter)    (Kjetil: «Ok - du implementerer som i PLAN §0.1.»)
+- G2: godkjent 2026-09-22; PLAN §7 (skive 1 av §2B) godkjent 2026-12-31    (Kjetil: «Ok - du implementerer som i PLAN §0.1.»)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -84,3 +84,4 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - Kjent fra før, ikke rettet her: `purpose_dev.py validate` på main gir 3 feil for denne mappen (§1 i gammelt format, «én entydig rot; fant 24»), også før tillegget.
 
 - 2026-12-31 01:25 Oslo: Kjetil godkjente G1-tillegg §2B, G1-GUI for fire v2-bilder og 6.7–6.9 som foreslått (én flate nett+Binding, skive 1 bare lesing, Entity Studio bygges ikke videre). Neste: PLAN for skive 1, G2.
+- 2026-12-31 01:30 Oslo: Kjetil godkjente G2 for PLAN §7 (skive 1). S1.0 gjort som kodelesing samme natt, se TESTRESULT.md#editor-s1-0: dataveien endret fra entityData.query til eierens egen lesing av EntityAnchor (Explore + get).

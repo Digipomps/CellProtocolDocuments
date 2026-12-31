@@ -220,3 +220,18 @@ skrev. FORMAALSSPEC sier «i chronicle» — det står nå som avvik i STATUS ti
 2. `echo "$X" | grep -q` under `pipefail` ga rød på grønt tre (SIGPIPE). Rettet til POSIX `case`.
 3. To kompileringsrunder på kjente ting: `await` inne i XCTAssert-autoclosure (lesson fra runde 1,
    ikke fulgt), og `CellApple`/`CellVapor` er både modul- og typenavn — løst med to typealias-filer.
+
+## editor-s1-0
+
+**S1.0 (2026-12-31), kodelesing, ikke kjøring.** Main: CellScaffold d665ed158, CellProtocol a844754.
+
+| Spørsmål | Svar | Bevis |
+|---|---|---|
+| Kan `entityData.query` lese rot og toppnøkler for eierens egen entitet? | Nei. Høyst 16 keypaths, fire tillatte familier, `person`/`proofs`/`identityLinks`/`chronicle`/`dataInventory`/`entityAuthority` forbudt. Laget for lesing fra et annet scaffold. | CellScaffold `Sources/App/Cells/EntityScaffoldEnrollment/EntityScaffoldEnrollmentCell.swift` :775–830, :1088, :1134 |
+| Hva skjer over budsjettet? | Fragmentet blir `unavailable` med `query-result-limit`, uten delverdi. | samme fil :796–813, `EntityDataQueryContract.swift` :140 |
+| Finnes en liste over toppnøkler uten ny operasjon? | Ja, ankerets Explore-kontrakt (røtter inkl. `EntityTemplateRoots`). | CellProtocol `Sources/CellVapor/Cells/EntityAnchorCell.swift` :530–579 |
+| Kan hodet vises? | Ja, `entityAuthority` gir revisjon og head hash til eieren. | samme fil :553 |
+| Hvordan oppdage endring uten polling? | Flow `topic = "entity"` med keypath ved hver skriving. | samme fil :107–130 |
+
+Konklusjon: dataveien i PLAN §7 S1.1 rettes til eierens Explore + get (PLAN §7.1). Ingen ny protokolloperasjon trengs.
+Testene i S1.1–S1.5 må bekrefte dette ved kjøring.
