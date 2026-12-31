@@ -240,7 +240,7 @@ Begrunnelsen for gateway i appen er skrevet om i `dataflow.md` §7. De to som ho
 lokale modeller — `localLoopback` og Apple Intelligence finnes bare på enheten — og tilgjengelighet
 uten scaffold. Begge er testbare; den forrige var ikke.
 
-## 2B. Tillegg 2026-12-31: generell viser og editor for nøstede, distribuerte data (iterasjon 8, venter på G1-tillegg)
+## 2B. Tillegg 2026-12-31: generell viser og editor for nøstede, distribuerte data (iterasjon 8, G1-tillegg godkjent 2026-12-31)
 
 **Kjetils ord, 31.12.2026 00:53 Oslo:** «Har vi en flate for å se generelle json eller ValueType data så vi kan se hvorsomhelst i entityDataene - trenger også editor.» Svar på forslaget om å gjøre WP7 og WP8 til neste PDD-steg med G1-GUI på bildet som finnes, 00:58: «Forsalget er godkjent».
 
@@ -279,10 +279,10 @@ uten scaffold. Begge er testbare; den forrige var ikke.
 | Vei inn A1: filimport, tom tilstand med slipp-sone | bilde | `images/` | `import-tom-v1.png` | G1-GUI |
 | Vei inn A2: filimport, forhåndsbilde før signatur | bilde | `images/` | `import-forhandsbilde-v1.png` | G1-GUI |
 | Vei inn B: generell entitetsdata-editor | bilde | `images/` | `entitetsdata-editor-v1.png` | G1-GUI |
-| Vei inn B v2: navigere i nøstede verdier med kilde per verdi | bilde | `images/` | `entitetsdata-navigere-v2.png` | venter G1-GUI |
-| Vei inn B v2: endre en nøstet verdi som JSON, skrives hos kilden | bilde | `images/` | `entitetsdata-endre-v2.png` | venter G1-GUI |
-| Vei inn B v2: kilden på et annet scaffold er utilgjengelig | bilde | `images/` | `entitetsdata-utilgjengelig-v2.png` | venter G1-GUI |
-| Vei inn B v2: konflikt, kilden har gått videre | bilde | `images/` | `entitetsdata-konflikt-v2.png` | venter G1-GUI |
+| Vei inn B v2: navigere i nøstede verdier med kilde per verdi | bilde | `images/` | `entitetsdata-navigere-v2.png` | G1-GUI 2026-12-31 |
+| Vei inn B v2: endre en nøstet verdi som JSON, skrives hos kilden | bilde | `images/` | `entitetsdata-endre-v2.png` | G1-GUI 2026-12-31 |
+| Vei inn B v2: kilden på et annet scaffold er utilgjengelig | bilde | `images/` | `entitetsdata-utilgjengelig-v2.png` | G1-GUI 2026-12-31 |
+| Vei inn B v2: konflikt, kilden har gått videre | bilde | `images/` | `entitetsdata-konflikt-v2.png` | G1-GUI 2026-12-31 |
 | Vei inn C1: modellforslag som venter på eiersignatur | bilde | `images/` | `forslag-venter-signatur-v1.png` | G1-GUI |
 | Vei inn C2: keypath-chat som slår opp og foreslår | bilde | `images/` | `keypath-chat-v1.png` | G1-GUI |
 | Hva skjelettet *ikke* kan rendre av bildene | fil | `images/README.md` | — | G1-GUI |
@@ -486,11 +486,11 @@ scaffoldet *kan* — ellers må de ta det på tro. En lesbar, begrenset admin-er
 mer arbeid, men det er den eneste måten påstanden blir etterprøvbar. Egen oppgave, eller hører den
 hjemme her?
 
-**6.7 (31.12) Hvor flaten skal finnes.** Forslag: én CellConfiguration med én celle bak, som tegnes både i Porthole på nett og i Binding, fordi skjelettet rendres begge steder. Alternativ: bare Binding, som i september.
+**6.7 (31.12) Hvor flaten skal finnes.** Forslag: én CellConfiguration med én celle bak, som tegnes både i Porthole på nett og i Binding, fordi skjelettet rendres begge steder. Alternativ: bare Binding, som i september. **Besluttet 31.12 01:25 Oslo (Kjetil): forslaget.** Én flate for nett og Binding.
 
-**6.8 (31.12) Første skive.** Forslag: skive 1 er bare lesing (nøstede verdier, kilde per verdi, ærlig fravær) over eierens egne familier. Skive 2 er editoren, når WP7 og plassering-PDD-ens WP3 er på main. Alternativ: begge i én skive, som venter på WP3.
+**6.8 (31.12) Første skive.** Forslag: skive 1 er bare lesing (nøstede verdier, kilde per verdi, ærlig fravær) over eierens egne familier. Skive 2 er editoren, når WP7 og plassering-PDD-ens WP3 er på main. Alternativ: begge i én skive, som venter på WP3. **Besluttet 31.12 01:25 Oslo (Kjetil): forslaget.** Skive 1 er bare lesing.
 
-**6.9 (31.12) Entity Studio.** Forslag: Entity Studio bygges ikke videre, fordi kopien i cellen der er sannheten. Utforsker- og editoroppsettet gjenbrukes i den nye flaten, og Entity Studio fjernes fra katalogen når skive 1 er ute. Alternativ: behold den som demo, merket som demo.
+**6.9 (31.12) Entity Studio.** Forslag: Entity Studio bygges ikke videre, fordi kopien i cellen der er sannheten. Utforsker- og editoroppsettet gjenbrukes i den nye flaten, og Entity Studio fjernes fra katalogen når skive 1 er ute. Alternativ: behold den som demo, merket som demo. **Besluttet 31.12 01:25 Oslo (Kjetil): forslaget.** Entity Studio bygges ikke videre.
 
 ## 7. Revisjonslogg
 
@@ -498,6 +498,7 @@ hjemme her?
 |---|---|---|---|
 | 5 | 2026-09-18 | Kjetil rettet scaffold-eierskapsmodellen: et scaffold er et sted flere entiteter kan ha celler, admin er en rolle over scaffoldet og ikke over innholdet, og grensen går ved cellen. `IdentityLink` pekt ut som beviset som lukker `authorization-resolves-entity`. To nye blader om egne nøkler og erklærte modellveier, inkludert Apple Intelligence — de venter på G1-delta. Fem nye negative tester. | Kjetil / Claude |
 | 8 | 2026-12-31 | Tillegg §2B: seks nye blader under general-editor (nøstede verdier, kilde per verdi, keypaths over scaffolds, ærlig fravær, skriving hos kilden, ingen oppvåkning uten hendelse), fire nye bilder v2, spørsmål 6.7–6.9. Bygger på lagringskontrakten 18.12. Venter på G1-tillegg og G1-GUI. | Claude |
+| 8b | 2026-12-31 | Kjetil godkjente 01:25 Oslo (beslutningskort i Losen-tråden «Lage viser og editor for entitetsdata»): G1-tillegg for §2B, G1-GUI for de fire v2-bildene, og forslagene i 6.7–6.9. | Kjetil |
 | 7 | 2026-09-22 | Kjetil rettet en feil i dataflow.md: entiteten er en eierskapsgrense, ikke en maskingrense — en celle i skyen som jeg eier er innenfor min entitet. Regelen er uniform, og Agreement er eneste dør, for data **og** funksjonalitet. Testen skjerpet til å dekke handlinger; ny test for at en Agreement gir nøyaktig sitt omfang. Begrunnelsen for gateway i appen skrevet om. | Kjetil / Claude |
 | 6 | 2026-09-21 | §5 supplert med de åtte testene §1 navngav men tabellen manglet. Treet uendret. PLAN.md skrevet, venter G2. | Claude |
 | 5b | 2026-09-19 | G1-delta godkjent av Kjetil: de to nye bladene fra iterasjon 5 er med i G1. | Kjetil |

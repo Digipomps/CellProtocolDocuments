@@ -370,3 +370,35 @@ så neste oppgave ikke arver samme hull. Sier du nei, lar jeg det ligge.
    forsvinner hele overleveringen: da bygger og tester jeg selv, og `handoff/` blir overflødig for
    alt annet enn det du vil ha som skript uansett. Det er det enkleste grepet som gjør de seks
    rundene raskere.
+
+## 7. Tillegg 2026-12-31: skive 1 av §2B, bare lesing (venter på G2)
+
+Grunnlag: G1-tillegg §2B, G1-GUI v2 og 6.7–6.9 godkjent av Kjetil 2026-12-31 01:25 Oslo. Lest på main
+31.12: CellScaffold d665ed158, CellProtocol a844754.
+
+**Hva skive 1 leverer:** flaten i `images/entitetsdata-navigere-v2.png` og `images/entitetsdata-utilgjengelig-v2.png`,
+uten «Endre». Én CellConfiguration med én celle bak, tegnet i Porthole på nett og i Binding (6.7).
+Ingen nye skjelettelementer: `Tree` (finnes i begge renderere: CellScaffold `Public/js/skeleton-runtime.js`,
+CellProtocol `Sources/CellApple/Cells/Porthole/Utility Views/CellTreeView.swift`) og `TextArea` skrivebeskyttet for JSON.
+
+| WP | Hva | Utfører | Avhenger av | Tester |
+|---|---|---|---|---|
+| S1.0 | Mål før kode: kan `entityData.query` (CellScaffold `Sources/App/Cells/EntityScaffoldEnrollment/EntityDataGatewayCell.swift`) lese rot og toppnøkler for eierens egen entitet, og hva skjer over budsjettet (64 KiB / 4096 noder / dybde 32 per fragment)? Svaret avgjør om S1.1 trenger en nøkkelliste. | Claude (måling som køjobb) | ingenting | protokoll i `TESTRESULT.md#editor-s1-0` |
+| S1.1 | Cellen `EntityDataExplorerCell`: leser ett nivå om gangen via `entityData.query`, flater ValueType til Tree-rader (id = keypath, forelder, nivå, type, antall, status, sourceOrigin), henter barn først ved `expansionAction`. Holder ingen kopi som sannhet; radene er avledet og kastes når flaten lukkes. Rot-oppsett gjenbrukt fra Entity Studio (`EntityStudioCell.swift:794–870`), ikke dataveien. | Claude skriver, Codex bygger og retter | S1.0 | `editor-reaches-any-depth` |
+| S1.2 | Ærlig fravær: `available`/`denied`/`unavailable` fra spørrekontrakten blir tre ulike rader; utilgjengelig vises aldri som tom. «Finnes ikke» som egen tilstand kommer når plassering-WP5a er på main; til da er testen delvis og sier det. «Konflikt» hører til skive 2. | Codex | S1.1 | `editor-honest-absence` (delvis i skive 1) |
+| S1.3 | Kilde per verdi: sted fra `sourceOrigin`/`sourceReference`. Rolle (kilde/reservekopi/kopi) og alder vises først når plassering-WP2 leverer dem i lesesvaret; til da står «rolle ikke oppgitt», ikke en gjetning. | Codex | S1.1 | `editor-shows-source-role` (delvis) |
+| S1.4 | Keypath montert på annet scaffold følges ved utvidelse via GeneralCell get (rekursiv, lat). Eneste montering som finnes i dag er bokprosjekt (`BookProjectEntityPresenceSupport.swift`); testen bruker den. | Codex | S1.1 | `editor-follows-mounted-keypath` |
+| S1.5 | Ingen polling: flaten oppdateres av Flow og egne handlinger. | Codex | S1.1 | `editor-zero-idle-wakeups` |
+| S1.6 | Entity Studio tas ut av katalogen når S1.1–S1.5 er grønne og flaten er ute (6.9). | Codex | S1.5 | katalogsjekk |
+
+**Hull som er kjent nå:** `/entity-anchor-data/v1/keypaths` gir bare den faste kontrakten, og ankeret har ingen egen
+nøkkelliste (S1.0 måler om vi trenger en; trengs en ny operasjon i protokollen, kommer den til deg før den bygges).
+Personruten er ikke registrert i prod (HD-0797), så nettflaten i prod leser ikke personfamilien før den er.
+`revision` i spørrekontrakten er `null`, så «hode»-linjen fra bildet vises ikke i skive 1.
+
+**Bygg og kjøring:** byggeserveren eller køjobb på HavenBygg, aldri GitHub Actions. PR-er mot main, med staging bare
+fra main.
+
+**Skive 2 (editoren)** planlegges når WP7 i denne PDD-en og plassering-WP3 (`basedOnHeadHash`, `conflict`) er på main.
+
+**Jeg trenger fra deg:** G2 på denne seksjonen.
