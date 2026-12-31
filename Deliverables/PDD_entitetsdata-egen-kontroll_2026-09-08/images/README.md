@@ -56,3 +56,24 @@ og tekst som ikke gjelder er tom fra cellen. Det er cellen som bestemmer hva som
 betingelse rendereren ikke kan slå opp. Dette er `lesson.unresolvable-condition-is-invisible`, og
 det er grunnen til at Relasjoner-flaten sto tom i to uker. `test.skeleton.no-unreachable-elements`
 må være grønn for hver av disse flatene.
+
+## v2 (2026-12-31): generell viser og editor for nøstede, distribuerte data — venter G1-GUI
+
+HTML-mockup, ikke Porthole-preview. Kilde og render-skript: `images/kilde-v2/entitetsdata-v2.html` og `images/kilde-v2/render.js` (Playwright med installert Chrome, bredde 1240, skala 2, skjermbilde av kortet). Alle verdier er oppdiktede eksempler; ingen ekte persondata.
+
+| Fil | Tilstand |
+|---|---|
+| `entitetsdata-navigere-v2.png` | Tre med nøstede verdier, kilde per familie, et objekt åpnet som felt |
+| `entitetsdata-endre-v2.png` | Samme objekt endret som rå JSON; viser hvor det skrives og hvilken revisjon det bygger på |
+| `entitetsdata-utilgjengelig-v2.png` | Familie montert på et annet scaffold som ikke svarer; reservekopi vises, endring sperret |
+| `entitetsdata-konflikt-v2.png` | Signert endring avvist fordi kilden har gått videre; ingenting overskrevet |
+
+### RENDERINGSERKLÆRING v2 (hva skjelettet ikke kan tegne slik bildene viser)
+
+1. **Treet** blir `Tree` (SkeletonDescription.swift:2593) med rader som cellen lager ett nivå om gangen. Kolonnene keypath/verdi/kilde blir `HStack` med faste bredder; justeringen blir omtrentlig (samme som punkt 1 over).
+2. **Monospace** på keypaths og verdier finnes ikke (punkt 2 over). De blir vanlig tekst i egen farge.
+3. **JSON-fanen** blir `TextArea` med vanlig tekst. Mørk bakgrunn kan settes, men syntaksfarger og markering av den endrede linjen kan ikke vises.
+4. **Merkelappene** (kilde, kopi, reservekopi, utilgjengelig, ingen tilgang) er `Text` med `background` og `cornerRadius`; det finnes.
+5. **To-kolonne-sammenligningen** i konflikt-bildet er `HStack` med to `VStack`; den bryter til under hverandre på smal skjerm.
+6. **Kilde-kolonnen forutsetter lesesvar med rolle og alder** fra lagringskontrakten (plassering WP2) og `unavailable` fra GeneralCell.get (WP5a). Uten dem kan cellen bare vise «kilde ukjent», ikke det bildene viser.
+7. Butler-inngangen er én knapp i toppen (`purpose://gui.butler-access-on-every-surface`).
