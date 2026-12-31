@@ -240,6 +240,37 @@ Begrunnelsen for gateway i appen er skrevet om i `dataflow.md` §7. De to som ho
 lokale modeller — `localLoopback` og Apple Intelligence finnes bare på enheten — og tilgjengelighet
 uten scaffold. Begge er testbare; den forrige var ikke.
 
+## 2B. Tillegg 2026-12-31: generell viser og editor for nøstede, distribuerte data (iterasjon 8, G1-tillegg godkjent 2026-12-31)
+
+**Kjetils ord, 31.12.2026 00:53 Oslo:** «Har vi en flate for å se generelle json eller ValueType data så vi kan se hvorsomhelst i entityDataene - trenger også editor.» Svar på forslaget om å gjøre WP7 og WP8 til neste PDD-steg med G1-GUI på bildet som finnes, 00:58: «Forsalget er godkjent».
+
+**Hva som er lest (Claude, 31.12, main: CellScaffold d665ed158, CellProtocol a844754, Binding 85ac04ac1, CellProtocolDocuments 45a9bf68):**
+- `retrieved`: Ingen flate leser de ekte entitetsdataene generelt. Entity Studio (CellScaffold `Sources/App/Cells/EntityStudio/EntityStudioCell.swift`) har utforsker og editor, men arbeider på en egen demokopi (`rootEntity`, :1449) og skriver bare dit (:993), uten eiersignatur.
+- `retrieved`: `JsonViewerView`/`ValueTypeViewFinder` (CellProtocol `Sources/CellApple/JsonViewer/`) viser ValueType rekursivt i SwiftUI, bare lesing, uten keypath og kilde.
+- `retrieved`: Skjelettet har ikke noe generelt ValueType-element. `Tree` (SkeletonDescription.swift:2593) viser nøstede rader som en celle har flatet ut; `TextArea` kan bære rå JSON.
+- `retrieved`: Lesing av ekte verdier per keypath finnes som kontrakt: CellScaffold `Sources/App/Cells/EntityScaffoldEnrollment/EntityDataQueryContract.swift` (status tilgjengelig/nektet/utilgjengelig, opphav, «independent-reads», aldri helhetsbilde).
+- `retrieved`: Lagringskontrakten (CellProtocol `Docs/EntityData-Review-2026-09-11/BESLUTNING-LAGRINGSKONTRAKT-2026-12-18.md`, main 223b9b3, G1 og G2 18.12) bestemmer én sannhetskilde per keypath-familie, roller `authority`/`replica`/`cache` med alder, `unavailable` som noe annet enn «finnes ikke», skriving med `basedOnHeadHash` og typed `conflict`, og at keypaths løses rekursivt og lat gjennom GeneralCell get/set. Den er ikke implementert i Swift ennå (PDD_entitetsdata-plassering_2026-12-18, WP2/WP3/WP5).
+- `retrieved`: WP7 og WP8 i denne PDD-en er ikke bygget (STATUS.md stopper etter runde 2, 26.09).
+
+**Hvorfor et tillegg:** WP8 slik den ble godkjent i september viser en flat liste med keypath, verdi og opprinnelse (hvem og når). Kjetils spørsmål ber om å kunne gå ned i hvilken som helst nøstet verdi, og om en editor. Etter lagringskontrakten 18.12 må flaten også vise *hvor* hver verdi bor, og følge keypaths som peker til andre scaffolds uten å kopiere dem. Det er nye blader under `general-editor`, ikke en endring av treet over.
+
+| purposeRef (kandidat) | Forelder | Mål (outcome) | Verifier | Status |
+|---|---|---|---|---|
+| `purpose://candidate.entitetsdata.general-editor.nested-value` | `general-editor` | Eieren kan åpne hvilken som helst verdi i egne entitetsdata ett nivå om gangen (objekt, liste, tekst, tall, ja/nei, tom, tid, data) og se den som felt eller som rå JSON, uansett dybde. | `test.entitet.editor-reaches-any-depth` | candidate |
+| `purpose://candidate.entitetsdata.general-editor.source-per-value` | `general-editor` | Hver verdi vises med sin kilde etter lagringskontrakten: familie, sannhetskilde (celle og sted), rolle for svaret (kilde, reservekopi, kopi) og alder. Viseren holder ingen egen kopi som sannhet. | `test.entitet.editor-shows-source-role` | candidate |
+| `purpose://candidate.entitetsdata.general-editor.follows-keypath-across-scaffolds` | `general-editor` | En keypath som er montert på et annet scaffold, følges med GeneralCells rekursive oppslag og det scaffoldets egen tilgangssjekk, lat og bare når eieren åpner den. | `test.entitet.editor-follows-mounted-keypath` | candidate |
+| `purpose://candidate.entitetsdata.general-editor.honest-absence` | `general-editor` | Utilgjengelig, ingen tilgang, finnes ikke og konflikt vises som fire ulike tilstander. Ingenting skjules, slettes eller vises som tomt fordi en kilde ikke svarer. | `test.entitet.editor-honest-absence` | candidate |
+| `purpose://candidate.entitetsdata.general-editor.writes-at-the-source` | `general-editor` | En endring skrives bare hos sannhetskilden, med eierens signatur (WP7) og `basedOnHeadHash`. Har kilden gått videre, kommer typed `conflict` og ingenting overskrives. Etter skriving leses verdien tilbake fra kilden. Reservekopi og kopi skrives aldri. | `test.entitet.editor-writes-at-source`, `test.entitet.editor-conflict-overwrites-nothing` | candidate |
+| `purpose://candidate.entitetsdata.general-editor.no-wakeup-without-event` | `general-editor` | Flaten oppdateres av Flow-hendelser fra kildene og av eierens egne handlinger. 0 oppvåkninger uten hendelse. | `test.entitet.editor-zero-idle-wakeups` + diff-sjekken for polling | candidate |
+
+**Avgrensning i tillegget:** Andres entitetsdata vises ikke. Flaten flytter ikke data mellom plasseringer (det er plassering-PDD-ens WP7). Modeller skriver ikke gjennom flaten; de foreslår via WP13/14. Butler-inngang er én, i flatens topp (`purpose://gui.butler-access-on-every-surface`).
+
+**Avhengigheter, hver med verifier:**
+- Lagringskontraktens lesesvar med rolle og alder (plassering WP2) og `unavailable` fra GeneralCell.get (plassering WP5a, Codex-kode 918116d, ikke på main): uten dem kan kilde-kolonnen og «utilgjengelig» ikke vises ærlig. Verifier: plassering T2 og WP5a-testene grønne på main.
+- `basedOnHeadHash` og `conflict` (plassering WP3). Verifier: T3b/T3c grønne på main.
+- WP7 i denne PDD-en (direkte endring med eiersignatur). Verifier: `test.entitet.direct-edit`.
+- Personruten i prod (HD-0797) for lesing av personfamilien på nettflaten. Verifier: ruten svarer i prod.
+
 ## 3. Forventningskontrakt — «Det du kommer til å se»
 
 | Leveranse | Type | Hvor | Referanse | Godkjent |
@@ -248,6 +279,10 @@ uten scaffold. Begge er testbare; den forrige var ikke.
 | Vei inn A1: filimport, tom tilstand med slipp-sone | bilde | `images/` | `import-tom-v1.png` | G1-GUI |
 | Vei inn A2: filimport, forhåndsbilde før signatur | bilde | `images/` | `import-forhandsbilde-v1.png` | G1-GUI |
 | Vei inn B: generell entitetsdata-editor | bilde | `images/` | `entitetsdata-editor-v1.png` | G1-GUI |
+| Vei inn B v2: navigere i nøstede verdier med kilde per verdi | bilde | `images/` | `entitetsdata-navigere-v2.png` | G1-GUI 2026-12-31 |
+| Vei inn B v2: endre en nøstet verdi som JSON, skrives hos kilden | bilde | `images/` | `entitetsdata-endre-v2.png` | G1-GUI 2026-12-31 |
+| Vei inn B v2: kilden på et annet scaffold er utilgjengelig | bilde | `images/` | `entitetsdata-utilgjengelig-v2.png` | G1-GUI 2026-12-31 |
+| Vei inn B v2: konflikt, kilden har gått videre | bilde | `images/` | `entitetsdata-konflikt-v2.png` | G1-GUI 2026-12-31 |
 | Vei inn C1: modellforslag som venter på eiersignatur | bilde | `images/` | `forslag-venter-signatur-v1.png` | G1-GUI |
 | Vei inn C2: keypath-chat som slår opp og foreslår | bilde | `images/` | `keypath-chat-v1.png` | G1-GUI |
 | Hva skjelettet *ikke* kan rendre av bildene | fil | `images/README.md` | — | G1-GUI |
@@ -416,6 +451,13 @@ Fortsatt åpent:
 | test.cell.stub-scan | purpose://cell.no-empty-stubs | Søk i berørte filer; skriv listen i ACCEPT.md. | ACCEPT.md#stubs | venter |
 | test.cells.dataflow-matches-contracts | purpose://cells.dataflow-declared | Tabell kant→kontrakt i PLAN.md. | PLAN.md#dataflow | venter |
 | test.cells.capability-audit | purpose://cells.capabilities-declared-with-boundary | Tabell i FORMAALSSPEC.md §0. | FORMAALSSPEC.md#audit | venter |
+| test.entitet.editor-reaches-any-depth | general-editor.nested-value | XCTest/Playwright: åpne hver nøkkel ankeret serverer og gå ned til bladnivå i en fixture med dybde 6; alle ValueType-typer vises; rå JSON tilbake gir samme verdi (sammenlign som sortert JSON). | TESTRESULT.md#editor-depth | venter |
+| test.entitet.editor-shows-source-role | general-editor.source-per-value | Fixture med én familie i hver rolle (kilde, reservekopi, kopi): flaten viser rolle, sted og alder fra lesesvaret, ikke fra en egen tabell. | TESTRESULT.md#editor-source | venter |
+| test.entitet.editor-follows-mounted-keypath | general-editor.follows-keypath-across-scaffolds | To scaffolds i test: en familie montert på det andre; oppslag går gjennom GeneralCell get og det andres tilgangssjekk; ingen kopi lagres i viseren (inspiser cellens persisterte tilstand). | TESTRESULT.md#editor-mounted | venter |
+| test.entitet.editor-honest-absence | general-editor.honest-absence | Fire tilfeller (utilgjengelig, nektet, finnes ikke, konflikt) gir fire ulike tilstander; ingen data slettes eller skjules i kilden (les kilden før og etter). | TESTRESULT.md#editor-absence | venter |
+| test.entitet.editor-writes-at-source | general-editor.writes-at-the-source | Endring signert av eier skrives hos kilden og leses tilbake; samme endring fra en annen identitet avvises; endring rettet mot reservekopi eller kopi avvises. | TESTRESULT.md#editor-write | venter |
+| test.entitet.editor-conflict-overwrites-nothing | general-editor.writes-at-the-source | Skriving med utdatert `basedOnHeadHash` gir `conflict`; kildens verdi er uendret etterpå. | TESTRESULT.md#editor-conflict | venter |
+| test.entitet.editor-zero-idle-wakeups | general-editor.no-wakeup-without-event | Tell oppvåkninger i flatens celle i 10 min uten hendelser (forventet 0), og diff-sjekken for polling på endringen. | TESTRESULT.md#editor-wakeups | venter |
 
 ## 6. Åpne spørsmål til Kjetil
 
@@ -444,11 +486,19 @@ scaffoldet *kan* — ellers må de ta det på tro. En lesbar, begrenset admin-er
 mer arbeid, men det er den eneste måten påstanden blir etterprøvbar. Egen oppgave, eller hører den
 hjemme her?
 
+**6.7 (31.12) Hvor flaten skal finnes.** Forslag: én CellConfiguration med én celle bak, som tegnes både i Porthole på nett og i Binding, fordi skjelettet rendres begge steder. Alternativ: bare Binding, som i september. **Besluttet 31.12 01:25 Oslo (Kjetil): forslaget.** Én flate for nett og Binding.
+
+**6.8 (31.12) Første skive.** Forslag: skive 1 er bare lesing (nøstede verdier, kilde per verdi, ærlig fravær) over eierens egne familier. Skive 2 er editoren, når WP7 og plassering-PDD-ens WP3 er på main. Alternativ: begge i én skive, som venter på WP3. **Besluttet 31.12 01:25 Oslo (Kjetil): forslaget.** Skive 1 er bare lesing.
+
+**6.9 (31.12) Entity Studio.** Forslag: Entity Studio bygges ikke videre, fordi kopien i cellen der er sannheten. Utforsker- og editoroppsettet gjenbrukes i den nye flaten, og Entity Studio fjernes fra katalogen når skive 1 er ute. Alternativ: behold den som demo, merket som demo. **Besluttet 31.12 01:25 Oslo (Kjetil): forslaget.** Entity Studio bygges ikke videre.
+
 ## 7. Revisjonslogg
 
 | Iterasjon | Dato | Hva endret seg | Hvem |
 |---|---|---|---|
 | 5 | 2026-09-18 | Kjetil rettet scaffold-eierskapsmodellen: et scaffold er et sted flere entiteter kan ha celler, admin er en rolle over scaffoldet og ikke over innholdet, og grensen går ved cellen. `IdentityLink` pekt ut som beviset som lukker `authorization-resolves-entity`. To nye blader om egne nøkler og erklærte modellveier, inkludert Apple Intelligence — de venter på G1-delta. Fem nye negative tester. | Kjetil / Claude |
+| 8 | 2026-12-31 | Tillegg §2B: seks nye blader under general-editor (nøstede verdier, kilde per verdi, keypaths over scaffolds, ærlig fravær, skriving hos kilden, ingen oppvåkning uten hendelse), fire nye bilder v2, spørsmål 6.7–6.9. Bygger på lagringskontrakten 18.12. Venter på G1-tillegg og G1-GUI. | Claude |
+| 8b | 2026-12-31 | Kjetil godkjente 01:25 Oslo (beslutningskort i Losen-tråden «Lage viser og editor for entitetsdata»): G1-tillegg for §2B, G1-GUI for de fire v2-bildene, og forslagene i 6.7–6.9. | Kjetil |
 | 7 | 2026-09-22 | Kjetil rettet en feil i dataflow.md: entiteten er en eierskapsgrense, ikke en maskingrense — en celle i skyen som jeg eier er innenfor min entitet. Regelen er uniform, og Agreement er eneste dør, for data **og** funksjonalitet. Testen skjerpet til å dekke handlinger; ny test for at en Agreement gir nøyaktig sitt omfang. Begrunnelsen for gateway i appen skrevet om. | Kjetil / Claude |
 | 6 | 2026-09-21 | §5 supplert med de åtte testene §1 navngav men tabellen manglet. Treet uendret. PLAN.md skrevet, venter G2. | Claude |
 | 5b | 2026-09-19 | G1-delta godkjent av Kjetil: de to nye bladene fra iterasjon 5 er med i G1. | Kjetil |

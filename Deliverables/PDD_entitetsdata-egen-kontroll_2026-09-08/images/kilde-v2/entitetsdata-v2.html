@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Entitetsdata v2 – mockup</title>
+<style>
+  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --soft:#f5f6f8; --blue:#1d4ed8; --amber:#92400e; --amberbg:#fef3c7; --red:#991b1b; --redbg:#fee2e2; --green:#065f46; --greenbg:#d1fae5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eef0f3; font:15px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--ink); }
+  .card { width:1180px; margin:28px auto; background:#fff; border-radius:24px; padding:28px 32px 30px; box-shadow:0 8px 28px rgba(0,0,0,.08); }
+  .top { display:flex; align-items:baseline; justify-content:space-between; }
+  h1 { font-size:26px; margin:0; }
+  .sub { color:var(--muted); margin-top:4px; }
+  .butler { border:1px solid var(--line); border-radius:12px; padding:8px 14px; background:#fff; font-weight:600; }
+  .search { margin:18px 0 6px; border:1px solid #d1d5db; border-radius:12px; padding:12px 14px; color:#9ca3af; }
+  .crumbs { color:var(--muted); font-size:14px; margin:10px 0 12px; }
+  .crumbs b { color:var(--ink); }
+  .cols { display:grid; grid-template-columns: 560px 1fr; gap:22px; }
+  .tree { border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .th { display:grid; grid-template-columns: 1fr 150px 130px; font-size:12px; letter-spacing:.06em; color:var(--muted); font-weight:700; padding:10px 14px; background:var(--soft); }
+  .row { display:grid; grid-template-columns: 1fr 150px 130px; padding:9px 14px; border-top:1px solid var(--line); align-items:center; }
+  .row.sel { background:#eef4ff; }
+  .k { font-family: Menlo, monospace; font-size:13.5px; color:var(--blue); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ind1 { padding-left:18px; } .ind2 { padding-left:36px; } .ind3 { padding-left:54px; }
+  .tw { display:inline-block; width:14px; color:var(--muted); font-family:Menlo,monospace; }
+  .v { font-family: Menlo, monospace; font-size:13px; color:#374151; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .t { color:var(--muted); font-size:12px; }
+  .src { font-size:12.5px; color:var(--muted); }
+  .pill { display:inline-block; font-size:11.5px; border-radius:999px; padding:2px 8px; font-weight:600; }
+  .p-auth { background:var(--greenbg); color:var(--green); }
+  .p-cache { background:#e0e7ff; color:#3730a3; }
+  .p-rep { background:#ede9fe; color:#5b21b6; }
+  .p-unav { background:var(--amberbg); color:var(--amber); }
+  .p-den { background:var(--redbg); color:var(--red); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .panel h2 { font-size:15px; margin:0 0 2px; font-family:Menlo,monospace; color:var(--blue); font-weight:600; }
+  .meta { display:grid; grid-template-columns: 150px 1fr; gap:4px 12px; font-size:13.5px; margin:10px 0 12px; }
+  .meta div:nth-child(odd) { color:var(--muted); }
+  .tabs { display:flex; gap:6px; margin:6px 0 10px; }
+  .tab { padding:6px 12px; border-radius:10px; background:var(--soft); font-weight:600; font-size:13px; color:#374151; }
+  .tab.on { background:var(--ink); color:#fff; }
+  .field { display:grid; grid-template-columns: 150px 1fr 90px; gap:10px; align-items:center; margin:7px 0; }
+  .field label { font-family:Menlo,monospace; font-size:13px; color:#374151; }
+  .input { border:1px solid #d1d5db; border-radius:10px; padding:8px 10px; font-size:14px; background:#fff; }
+  .input.ch { border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
+  .ty { font-size:12px; color:var(--muted); }
+  pre { margin:0; background:#0f172a; color:#e2e8f0; border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.5; }
+  .note { border-radius:12px; padding:11px 14px; font-size:14px; margin-top:12px; background:var(--soft); }
+  .note.warn { background:var(--amberbg); color:#78350f; }
+  .note.bad { background:var(--redbg); color:#7f1d1d; }
+  .btns { display:flex; gap:10px; margin-top:14px; }
+  .btn { border-radius:12px; padding:11px 18px; font-weight:700; background:var(--soft); color:var(--ink); }
+  .btn.pri { background:#1f2937; color:#fff; }
+  .btn.off { background:#e5e7eb; color:#9ca3af; }
+  .code { font-family:Menlo,monospace; font-size:13px; color:var(--blue); }
+  .cmp { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px; }
+  .cmp .box { border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; }
+  .cmp .box .h { font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.04em; margin-bottom:4px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div><h1>Entitetsdata</h1><div class="sub">Alt entiteten din holder, der det ligger. Ingenting kopieres hit.</div></div>
+    <div class="butler">Spør Butler</div>
+  </div>
+  <div class="search">Søk etter keypath eller verdi</div>
+  <div class="crumbs" id="crumbs"></div>
+  <div class="cols">
+    <div class="tree">
+      <div class="th"><div>KEYPATH</div><div>VERDI</div><div>KILDE</div></div>
+      <div id="rows"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+<script>
+const state = new URLSearchParams(location.search).get('s') || 'navigere';
+const P = {
+  auth: '<span class="pill p-auth">kilde</span>',
+  cache: (a) => `<span class="pill p-cache">kopi · ${a}</span>`,
+  rep: '<span class="pill p-rep">reservekopi</span>',
+  unav: '<span class="pill p-unav">utilgjengelig</span>',
+  den: '<span class="pill p-den">ingen tilgang</span>'
+};
+function row(k, v, src, ind, opts) {
+  opts = opts || {};
+  const tw = opts.tw === undefined ? '' : opts.tw;
+  return `<div class="row ${opts.sel?'sel':''}"><div class="k ind${ind}"><span class="tw">${tw}</span>${k}</div><div class="v">${v}</div><div class="src">${src}</div></div>`;
+}
+const baseRows = (sel, conferenceState) => [
+  row('person', '<span class="t">objekt · 6 felt</span>', P.auth + ' denne Mac', 0, {tw:'▸'}),
+  row('relations', '<span class="t">liste · 189</span>', P.auth + ' sky', 0, {tw:'▸'}),
+  row('trustedModels', '<span class="t">objekt · 2 felt</span>', P.auth + ' denne Mac', 0, {tw:'▾'}),
+  row('local-1', '<span class="t">objekt · 4 felt</span>', P.auth + ' denne Mac', 1, {tw:'▾', sel: sel==='local-1'}),
+  row('displayName', '"På enheten"', '', 2, {sel: sel==='displayName'}),
+  row('route', '"apple-on-device"', '', 2),
+  row('allowedPurposes', '<span class="t">liste · 3</span>', '', 2, {tw:'▸'}),
+  row('revokedAt', 'null', '', 2),
+  row('cloud-1', '<span class="t">objekt · 4 felt</span>', P.auth + ' denne Mac', 1, {tw:'▸'}),
+  conferenceState === 'unav'
+    ? row('conference.7f3a…agenda', '<span class="t">ikke nådd</span>', P.unav, 0, {tw:'▸', sel: sel==='conference'})
+    : row('conference.7f3a…agenda', '<span class="t">objekt · 3 felt</span>', P.cache('4 min') + ' konferanse', 0, {tw:'▸'}),
+  row('bokprosjekt.wip', '<span class="t">—</span>', P.den, 0, {tw:'▸'}),
+  row('storageContract', '<span class="t">objekt · 3 felt</span>', P.auth + ' denne Mac', 0, {tw:'▸'})
+].join('');
+
+const panels = {
+  navigere: {
+    crumbs: '<b>trustedModels</b> › <b>local-1</b>',
+    rows: baseRows('local-1'),
+    panel: `
+      <h2>trustedModels.local-1</h2>
+      <div class="meta">
+        <div>Type</div><div>objekt, 4 felt</div>
+        <div>Kilde</div><div>${P.auth} EntityAnchor på denne Mac</div>
+        <div>Tilgangsnivå</div><div>bare eierens enheter</div>
+        <div>Revisjon</div><div class="code">hode 9c41e2…</div>
+        <div>Sist endret</div><div>du, 12.12 · signert</div>
+      </div>
+      <div class="tabs"><span class="tab on">Felt</span><span class="tab">JSON</span></div>
+      <div class="field"><label>displayName</label><div class="input">På enheten</div><div class="ty">tekst</div></div>
+      <div class="field"><label>route</label><div class="input">apple-on-device</div><div class="ty">tekst</div></div>
+      <div class="field"><label>allowedPurposes</label><div class="input">3 elementer ▸</div><div class="ty">liste</div></div>
+      <div class="field"><label>revokedAt</label><div class="input">null</div><div class="ty">tom</div></div>
+      <div class="note">Velg et felt for å se det eller endre det. Lister og objekter åpnes ett nivå om gangen.</div>
+      <div class="btns"><span class="btn pri">Endre</span><span class="btn">Kopier keypath</span></div>`
+  },
+  endre: {
+    crumbs: '<b>trustedModels</b> › <b>local-1</b>',
+    rows: baseRows('local-1'),
+    panel: `
+      <h2>trustedModels.local-1</h2>
+      <div class="meta">
+        <div>Skrives til</div><div>${P.auth} EntityAnchor på denne Mac</div>
+        <div>Bygger på</div><div class="code">hode 9c41e2…</div>
+      </div>
+      <div class="tabs"><span class="tab">Felt</span><span class="tab on">JSON</span></div>
+<pre>{
+  "displayName": "På enheten",
+  "route": "apple-on-device",
+  "allowedPurposes": [
+    "purpose://self-determination.data",
+    "purpose://human-agency",
+    <span style="background:#1e3a8a">"purpose://prompt.butler"</span>
+  ],
+  "revokedAt": null
+}</pre>
+      <div class="note">Du endrer <span class="code">trustedModels.local-1.allowedPurposes</span>: ett element lagt til. Endringen skrives ikke før du signerer den, og den skrives bare der verdien eies.</div>
+      <div class="btns"><span class="btn pri">Signer endringen</span><span class="btn">Avbryt</span></div>`
+  },
+  utilgjengelig: {
+    crumbs: '<b>conference.7f3a…</b> › <b>agenda</b>',
+    rows: baseRows('conference', 'unav'),
+    panel: `
+      <h2>conference.7f3a….agenda</h2>
+      <div class="meta">
+        <div>Kilde</div><div>${P.unav} celle på konferanse-scaffoldet</div>
+        <div>Svar</div><div>scaffoldet svarte ikke (ikke «finnes ikke»)</div>
+        <div>Reservekopi</div><div>${P.rep} sky · 3 t gammel · bare lesing</div>
+      </div>
+      <div class="tabs"><span class="tab on">Felt</span><span class="tab">JSON</span></div>
+      <div class="field"><label>title</label><div class="input">Programmet fredag</div><div class="ty">tekst</div></div>
+      <div class="field"><label>sessions</label><div class="input">14 elementer ▸</div><div class="ty">liste</div></div>
+      <div class="field"><label>updatedAt</label><div class="input">2026-12-29T16:02Z</div><div class="ty">tid</div></div>
+      <div class="note warn">Kilden er ikke tilgjengelig nå. Du ser reservekopien fra skyen. Den kan være utdatert, og endringer kan ikke skrives før kilden svarer.</div>
+      <div class="btns"><span class="btn off">Endre</span><span class="btn">Åpne i konferanse-flaten</span><span class="btn">Prøv kilden igjen</span></div>`
+  },
+  konflikt: {
+    crumbs: '<b>trustedModels</b> › <b>local-1</b>',
+    rows: baseRows('local-1'),
+    panel: `
+      <h2>trustedModels.local-1</h2>
+      <div class="meta">
+        <div>Skrives til</div><div>${P.auth} EntityAnchor på denne Mac</div>
+        <div>Svar</div><div>konflikt: kilden har gått videre</div>
+      </div>
+      <div class="note bad">Endringen ble ikke skrevet. Den bygde på <span class="code">9c41e2…</span>, men kilden står nå på <span class="code">b07d55…</span>. Ingenting er overskrevet.</div>
+      <div class="cmp">
+        <div class="box"><div class="h">I KILDEN NÅ</div>allowedPurposes: 3 elementer<br><span class="t">endret av deg på iPhone, 23:41</span></div>
+        <div class="box"><div class="h">DIN ENDRING</div>allowedPurposes: 3 + <span class="code">prompt.butler</span></div>
+      </div>
+      <div class="btns"><span class="btn pri">Legg endringen oppå det nye</span><span class="btn">Forkast min endring</span></div>`
+  }
+};
+const p = panels[state];
+document.getElementById('crumbs').innerHTML = p.crumbs;
+document.getElementById('rows').innerHTML = p.rows;
+document.getElementById('panel').innerHTML = p.panel;
+</script>
+</body>
+</html>

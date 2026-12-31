@@ -4,9 +4,9 @@
 - tags: ai, autorisasjon, eierskap, entitet, tillit
 
 ## Porter
-- G1: godkjent 2026-09-15, delta godkjent 2026-09-19    (formålsspesifikasjon iterasjon 5)
-- G1-GUI: godkjent 2026-09-15    (seks rendrede tilstander godkjent av Kjetil)
-- G2: godkjent 2026-09-22    (Kjetil: «Ok - du implementerer som i PLAN §0.1.»)
+- G1: godkjent 2026-09-15, delta godkjent 2026-09-19, tillegg §2B godkjent 2026-12-31    (formålsspesifikasjon iterasjon 8)
+- G1-GUI: godkjent 2026-09-15 (seks tilstander), v2 godkjent 2026-12-31 (fire bilder i §3)
+- G2: godkjent 2026-09-22; PLAN §7 (skive 1 av §2B) godkjent 2026-12-31    (Kjetil: «Ok - du implementerer som i PLAN §0.1.»)
 - G3: venter        (akseptanse: forventning mot faktisk, alle avledede tester grønne)
 
 Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py validate <mappe>` nekter porter uten artefakter.
@@ -74,3 +74,14 @@ Sett en port til `godkjent <dato>` kun når Kjetil har sagt det. `purpose_dev.py
 - Neste: merge #50 når CI er grønn (samme port som #47), så nedstrøms-måling, så runde 3 (WP7, WP6).
 - 2026-09-26 kl. 02:50: merge av #50 er klargjort (handoff/runde2/merge50.sh, CI-port som for #47, start via handoff/runde1/start-merge50.command) men ikke kjørt — skjermen ble låst. Kjøres når maskinen er tilgjengelig. Deretter nedstrøms-måling mot main, så runde 3.
 - 2026-09-26 kl. 13:12: **#50 merget** (CI 4/4 grønne, squash → origin/main 7577d74). Runde 1+2 er på main. Neste: nedstrøms-måling (WP0 for invitasjon runde A), så runde 3.
+
+## 2026-12-31: WP7 og WP8 er neste steg, med tillegg (iterasjon 8)
+
+- 2026-12-30T23:53Z Kjetil: «Har vi en flate for å se generelle json eller ValueType data så vi kan se hvorsomhelst i entityDataene - trenger også editor.» Svaret mitt: nei, ikke mot de ekte dataene; WP7/WP8 er ikke bygget. Forslag: gjør WP8 (og WP7 under den) til neste PDD-steg med G1-GUI på bildet som finnes.
+- 2026-12-30T23:58Z Kjetil: «Forsalget er godkjent» (ja til forslaget, ikke til G1-tillegget eller bildene under).
+- Tillegg skrevet i FORMAALSSPEC.md §2B (seks kandidatblader, avhengigheter mot PDD_entitetsdata-plassering_2026-12-18 WP2/WP3/WP5), fire bilder `images/entitetsdata-*-v2.png` (HTML-mockup, se images/README.md), spørsmål 6.7–6.9.
+- Venter på Kjetil: G1-tillegg for §2B og G1-GUI for de fire v2-bildene. G1, G1-GUI og G2 fra september gjelder fortsatt for resten.
+- Kjent fra før, ikke rettet her: `purpose_dev.py validate` på main gir 3 feil for denne mappen (§1 i gammelt format, «én entydig rot; fant 24»), også før tillegget.
+
+- 2026-12-31 01:25 Oslo: Kjetil godkjente G1-tillegg §2B, G1-GUI for fire v2-bilder og 6.7–6.9 som foreslått (én flate nett+Binding, skive 1 bare lesing, Entity Studio bygges ikke videre). Neste: PLAN for skive 1, G2.
+- 2026-12-31 01:30 Oslo: Kjetil godkjente G2 for PLAN §7 (skive 1). S1.0 gjort som kodelesing samme natt, se TESTRESULT.md#editor-s1-0: dataveien endret fra entityData.query til eierens egen lesing av EntityAnchor (Explore + get).
