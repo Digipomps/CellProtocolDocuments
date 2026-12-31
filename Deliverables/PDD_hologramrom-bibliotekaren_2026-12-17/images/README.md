@@ -40,3 +40,12 @@ Dette er en 3D-scene, ikke en skjelettflate. Bildene er rendret i Blender og er 
 ## Opptaksvei ved G3
 
 Rommet kjører i Chrome på en Mac; motstykket til hvert bilde tas med Playwright fra samme kameravinkel (kameraposisjonene står i `kilde/scene.py`, `cams`).
+
+## Iterasjon 5 (G1-GUI spurt 2026-12-17)
+Tatt med Playwright (Chrome, 1600×900, skala 2) av en lokal versjon av rommet (bygg 99da233f, ikke lagt ut), skript `rom/test/bilder5.cjs`.
+- `forklaring-graf-v1.png`: tittel og kort forklaring øverst, «Mer» åpnet.
+- `forklaring-celle-v1.png`: tittelen følger cellen du peker på.
+- `flate-forhandsvisning-v1.png`: forhåndsvisning av flaten «Butler» fra celleflaten, med «Åpne i ny fane». Bildet er tatt uten pålogging; innlogget ser flaten annerledes ut. Flater uten kjent adresse (Samtaler, Studio, Palazzo /visitt) viser «Ingen forhåndsvisning ennå» og grunnen. Agentmeny finnes bare i Mac-appen.
+- `forklaring-kollapset-v1.png`: etter fem visninger er bare tittelen igjen, med «Hva er dette?».
+- `forklaring-kikkert-v1.png`: kikkerten har bare tittel og betjening, ingen tekst om slaget.
+Butler i samme vindu er ikke avbildet: panelet kan ikke vises innlogget før opprinnelsen er godkjent på prod.

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "haven.hologramrom.graf.v2",
+  "title": "Cellegrafen hologrammet viser",
+  "description": "Samme nodetyper og kanttyper som CellAccessGraphContract, pluss feltene som mangler der: tjener/kontainer/tjeneste, absorb og attach, instansiert eller persistert, rate. Ingen entitet, ingen identitets-UUID fra kilden; identiteter er anonyme merker med lokal id. Gjelder syntetiske data i skive 1 og uttrekket i skive 2.",
+  "type": "object",
+  "required": [
+    "schema",
+    "generert",
+    "grupper",
+    "noder",
+    "kanter"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "haven.hologramrom.graf.v2"
+    },
+    "generert": {
+      "type": "string",
+      "description": "ISO-tid avrundet til hel time"
+    },
+    "kilde": {
+      "enum": [
+        "syntetisk",
+        "admin-uttrekk"
+      ]
+    },
+    "grupper": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "niva",
+          "navn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "niva": {
+            "enum": [
+              "tjener",
+              "kontainer",
+              "tjeneste",
+              "tema"
+            ]
+          },
+          "navn": {
+            "type": "string"
+          },
+          "forelder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "noder": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "art"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,40}$",
+            "description": "Lokal id i uttrekket, aldri kildens UUID"
+          },
+          "art": {
+            "enum": [
+              "cell",
+              "identity",
+              "scaffold",
+              "source"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "Celletype slik cellen annonserer den åpent"
+          },
+          "tilstand": {
+            "enum": [
+              "instansiert",
+              "persistert"
+            ]
+          },
+          "gruppe": {
+            "type": "string"
+          },
+          "formaal": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^purpose://"
+            }
+          },
+          "grensesnitt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Åpent annonserte nøkkelstier"
+          },
+          "rate": {
+            "type": "object",
+            "properties": {
+              "flytInn": {
+                "type": "number"
+              },
+              "flytUt": {
+                "type": "number"
+              },
+              "get": {
+                "type": "number"
+              },
+              "set": {
+                "type": "number"
+              }
+            }
+          },
+          "persona": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Navn bare for robotpersona med samtykke"
+          },
+          "samtykke": {
+            "type": "boolean"
+          },
+          "tilgang": {
+            "type": "object",
+            "description": "Per rolle: hvilke felt rollen kan se (fasit for test.celleflate.roller)",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "ikkeTilgang": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Felt rollen får vite finnes, uten verdi"
+          },
+          "tema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kontraktmal": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flater": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "grensesnittKilde": {
+            "enum": [
+              "ekte",
+              "syntetisk"
+            ]
+          }
+        }
+      }
+    },
+    "kanter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fra",
+          "til",
+          "art"
+        ],
+        "properties": {
+          "fra": {
+            "type": "string"
+          },
+          "til": {
+            "type": "string"
+          },
+          "art": {
+            "enum": [
+              "absorb",
+              "attach",
+              "ownsCell",
+              "hasAccessToCell",
+              "runsOnScaffold",
+              "referencesCell",
+              "observedViaFlow"
+            ]
+          },
+          "rate": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "rolle": {
+      "type": "string",
+      "description": "Rollen filen er laget for; filen har bare det rollen kan se"
+    },
+    "skjulte": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Antall celler som finnes men ikke vises (så flaten kan si at noe kan være skjult)"
+    }
+  }
+}
