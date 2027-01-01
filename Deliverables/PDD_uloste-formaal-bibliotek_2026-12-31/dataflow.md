@@ -9,4 +9,4 @@
 | FeedbackInbox | UnsolvedPurposes | `feedback.mine` | egne meldinger; viser hva du alt er med på | finnes |
 | FeedbackInbox | WorkItem | `feedback.pending`, `feedback.take` | arbeidsoppgave med formålet som bevis | finnes |
 | WorkItem | FeedbackInbox | `feedback.reply`, `feedback.setStatus` | svaret ditt | finnes |
-| Butler | UnsolvedPurposes | åpne flaten på ett formål | uløst formål når ingen flate passer | nei, WP7 |
+| Butler | UnsolvedPurposes | åpne flaten på ett formål | uløst formål når ingen flate passer | i PR #675, ikke sluppet |
