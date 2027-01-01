@@ -36,9 +36,9 @@ HOVED = dict(background=RUST, foregroundColor=HVIT, fontWeight="semibold")
 FELT = dict(background=HVIT, foregroundColor=INK, borderColor="#8C897D", borderWidth=1, cornerRadius=6)
 def ledd(tittel, k): return v([tekst(text=tittel, size=14, fontWeight="semibold"), tekst(k)], 2)
 BOKS = dict(background=PAPIR, cornerRadius=6, padding=12)
-def sendt(): # det som sendes, vist før det sendes
-    return v([tekst(text="Dette sendes til dem som driver HAVEN", size=14, fontWeight="semibold"), tekst("sendes", size=14)], 4, **BOKS)
-def fritekst(ph): return el("TextArea", {**FELT, "minHeight": 72, "accessibilityLabel": ph}, sourceKeypath="egenTekst", targetKeypath="uloste.settTekst")
+def sendt(): # Det som sendes, vist før det sendes. Tekst og «sendes» ligger på toppen av tilstanden: endres en rad mens noen skriver, bygges raden på nytt og feltet mister fokus.
+    return v([tekst(text="Dette sendes til dem som driver HAVEN", size=14, fontWeight="semibold"), tekst(S + "sendes", size=14)], 4, **BOKS)
+def fritekst(ph): return el("TextArea", {**FELT, "minHeight": 72, "accessibilityLabel": ph}, sourceKeypath=S + "tekst", targetKeypath="uloste.settTekst")
 
 detalj = rader("detalj", [v([
     tekst("sammendrag"),
@@ -63,8 +63,9 @@ liste = v([
                        "paddingInsets": dict(top=2, leading=6, bottom=2, trailing=6)}, keypath="nivaa")],
           paddingInsets=dict(top=0, leading=10, bottom=10, trailing=10)),
         detalj, el("Divider")], sp=0),
-    rader(S + "lastefeil", [v([v([tekst("tittel", fontWeight="semibold"), tekst("tekst", size=14)], 4, background="#FBE9E4", borderColor=RUST, borderWidth=1, cornerRadius=6, padding=12),
-        h([knapp("provIgjen", "Prøv igjen", **HOVED)])], 10)]),
+    rader(S + "melding", [v([rader("feil", [v([tekst("tittel", fontWeight="semibold"), tekst("tekst", size=14)], 4, background="#FBE9E4", borderColor=RUST, borderWidth=1, cornerRadius=6, padding=12)]),
+        rader("ok", [v([tekst("tittel", fontWeight="semibold"), tekst("tekst", size=14)], 4, background="#E4EFE6", borderColor="#2F6B3F", borderWidth=1, cornerRadius=6, padding=12)]),
+        rader("knapp", [h([knapp("provIgjen", "Prøv igjen", **HOVED)])])], 4)]),
     rader(S + "flere", [h([knapp("visFlere", labelKey="label", background=HVIT, foregroundColor=INK, borderColor="#8C897D", borderWidth=1)])]),
     rader(S + "ingenTreff", [v([tekst("tekst"), tekst(text="Hva skulle HAVEN hjulpet deg med?", size=14, fontWeight="semibold"), fritekst("Hva skulle HAVEN hjulpet deg med?"), sendt(),
         h([knapp("foresla", "Send forslaget", payloadKey="payload", **HOVED)])], 12)]),
@@ -99,7 +100,7 @@ konf = {"name": "Dette kan HAVEN bli", "uuid": "7c1f5b1e-5d0a-4f0e-9b5e-2f6a1d3c
 NODER, TEMA = BIB["nodes"], BIB["themes"]
 antall = collections.Counter(n["realization"]["level"] for n in NODER)
 ref = {n["title"]: n["purposeRef"] for n in NODER}
-def sendes(r, roller, t=""): return "\n".join(["Ønske om mer", "Formål: " + r["title"], "Jeg vil: " + ", ".join(BIB["roles"][x].lower() for x in roller)] + (["Tillegg: " + t] if t else []))
+def sendes(r, roller, t=""): return "\n".join(["Ønske om mer", "Fra: deg, med navnet ditt", "Formål: " + r["title"], "Jeg vil: " + ", ".join(BIB["roles"][x].lower() for x in roller)] + (["Tillegg: " + t] if t else []))
 def rad(n, apen=None):
     z, a = n["realization"], n["purposeRef"]
     bg, fg = NIVAA[z["level"]]
@@ -112,7 +113,7 @@ def rad(n, apen=None):
             varsom=[{"tekst": " ".join(BIB["safeguards"][s] for s in z["safeguards"])}] if z["safeguards"] else [],
             sporsmaal=[] if kvitt else [{"tekst": "Hva vil du bidra med?"}],
             bidrag=[] if kvitt else [dict(label=("☑ " if x in valgt else "☐ ") + BIB["roles"][x], bg="#FBE9E4" if x in valgt else HVIT, fg=INK, payload={"purposeRef": a, "role": x}) for x in z["rolesWanted"]],
-            klar=[dict(egenTekst=t, sendes=sendes(n, valgt, t), payload={"purposeRef": a})] if valgt and not kvitt else [],
+            klar=[dict(payload={"purposeRef": a})] if valgt and not kvitt else [],
             feil=[dict(tittel="Meldingen ble ikke sendt", tekst="Valgene dine er tatt vare på. Kontroller nettet og trykk en gang til.")] if apen.get("feil") else [],
             kvittering=[dict(tittel="Du er med. Kvittering " + kvitt, tekst="Du finner meldingen og svaret under «Mine meldinger».")] if kvitt else [])
         r["detalj"] = [d]; r["tittel"] = "▾ " + n["title"]
@@ -128,7 +129,9 @@ def tilstand(tema="alle", apen=None, sok="", nivaa="alle", maks=8, **over):
         vegg=[dict(id=t["id"], navn=t["navn"], bg="#E2DFD2" if tema == t["id"] else PAPIR, payload={"selected": t["id"]}, ruter=[dict(tittel=n["title"], bg=NIVAA[n["realization"]["level"]][0], payload={"purposeRef": n["purposeRef"]})
             for n in NODER if n["realization"]["theme"] == t["id"]]) for t in TEMA],
         listetittel=f"{navn.get(tema, 'Alle formålene')} ({len(treff)})", rader=[rad(n, apen if apen and n["title"] == apen["tittel"] else None) for n in treff[:maks]],
-        flere=[dict(label=f"Vis flere ({len(treff) - maks} igjen)")] if len(treff) > maks else [], ingenTreff=[], lastefeil=[])
+        flere=[dict(label=f"Vis flere ({len(treff) - maks} igjen)")] if len(treff) > maks else [], ingenTreff=[], melding=[])
+    st["tekst"] = (apen or {}).get("tekst", "")
+    st["sendes"] = sendes(next(n for n in NODER if n["title"] == apen["tittel"]), apen["roller"], st["tekst"]) if apen and apen.get("roller") else ""
     st.update(over); return {"uloste": {"state": st}}
 B = "Forstå brevet fra det offentlige"
 ut = {"fylt": tilstand(),
@@ -136,10 +139,11 @@ ut = {"fylt": tilstand(),
   "bli-med": tilstand("penger", dict(tittel=B, roller=["t"])),
   "kvittering": tilstand("penger", dict(tittel=B, kvittering="MF-0001")),
   "feil-sending": tilstand("penger", dict(tittel=B, roller=["t"], feil=True)),
-  "ingen-treff": tilstand(sok="hundelufting", listetittel="Ingen treff", ingenTreff=[dict(tekst="Vi fant ingen formål med «hundelufting». Foreslå det, så kan det bli det neste vi samler folk om.",
-      egenTekst="", sendes="Ønske om mer\nNytt formål: hundelufting", payload={"query": "hundelufting"})]),
+  "ingen-treff": tilstand(sok="hundelufting", sendes="Ønske om mer\nFra: deg, med navnet ditt\nNytt formål: hundelufting", listetittel="Ingen treff", ingenTreff=[dict(tekst="Vi fant ingen formål med «hundelufting». Foreslå det, så kan det bli det neste vi samler folk om.",
+      payload={"query": "hundelufting"})]),
+  "forslag-sendt": tilstand(sok="hundelufting", listetittel="Takk for forslaget", melding=[dict(feil=[], knapp=[], ok=[dict(tittel="Sendt. Kvittering MF-0002", tekst="Du finner meldingen og svaret under «Mine meldinger».")])]),
   "feil-lasting": tilstand(ingress="Her er ting HAVEN ikke kan i dag. Finn en du bryr deg om, og bli med på å få den laget.", rader=[], flere=[], vegg=[], nivaaer=[], temaer=[dict(id="alle", navn="Alle temaer")], listetittel="Formålene",
-      lastefeil=[dict(tittel="Kunne ikke hente formålene", tekst="Det kan være nettet eller tjeneren. Ingenting av det du har sendt før, er borte.")])}
+      melding=[dict(ok=[], knapp=[{"id": "igjen"}], feil=[dict(tittel="Kunne ikke hente formålene", tekst="Det kan være nettet eller tjeneren. Ingenting av det du har sendt før, er borte.")])])}
 (HER / "dette-kan-haven-bli.cellconfiguration.json").write_text(json.dumps(konf, ensure_ascii=False, indent=1))
 for k, w in ut.items(): (HER / f"state-{k}.json").write_text(json.dumps(w, ensure_ascii=False, indent=1))
 print("ok", len(NODER), dict(antall))

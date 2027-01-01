@@ -2,6 +2,15 @@
 
 v2-bildene er godkjent av Kjetil 2027-01-01 og er fasit for `test.gui.parity`.
 
+v3 finnes bare der flaten er endret etter godkjenningen:
+
+| Tilstand | Endring |
+|---|---|
+| `bli-med`, `feil-sending`, `ingen-treff` | Linjen «Fra: deg, med navnet ditt» er lagt til over det som sendes. |
+| `forslag-sendt` | Ny tilstand: kvittering på et eget forslag. |
+
+De åtte andre bildene er like v2, piksel for piksel.
+
 ## `haven-<tilstand>-<pc|mobil>-v2.png`: rendret fra skeleton
 
 Tatt med CellScaffolds egen web-renderer i Chromium, 1180×820 og 390×844, fra `../skeleton/dette-kan-haven-bli.cellconfiguration.json` og `../skeleton/state-*.json`. Filene er fra CellScaffold `origin/main` `64f57e41`:
@@ -13,21 +22,23 @@ Tatt med CellScaffolds egen web-renderer i Chromium, 1180×820 og 390×844, fra 
 | `Public/css/porthole-webo.css` | `19cf9a06c9769515618d77785f526235` |
 | `Public/css/admin-skeleton.css` | `d9db46c40a11beb6e68b20dc7196ede6` |
 
-Tilstander: `fylt`, `apen`, `bli-med`, `kvittering`, `ingen-treff`, `feil-sending`, `feil-lasting`.
+Tilstander: `fylt`, `apen`, `bli-med`, `kvittering`, `ingen-treff`, `forslag-sendt`, `feil-sending`, `feil-lasting`.
 
-**Målt** (`render-report.json`): ingen feil i konsollen, ingen element rendereren ikke kjenner, ingen vannrett rulling og ingen knapp uten navn i de 14 bildene. 20 prøver viser hva hver knapp og hvert felt sender.
+Cellen er bygd med Swift 6.2.4 på Linux. Tilstanden den gir fra seg er lik `state-*.json` felt for felt for de seks første (`testDumpStatesForRendering`). De to feiltilstandene er dekket av egne tester, ikke sammenlignet felt for felt.
+
+**Målt** (`render-report.json`): ingen feil i konsollen, ingen element rendereren ikke kjenner, ingen vannrett rulling og ingen knapp uten navn i de 16 bildene. 20 prøver viser hva hver knapp og hvert felt sender.
 
 **Ikke vist av bildene:**
 - HAVEN-appen (SwiftUI). `mobil` er web-rendereren i mobilbredde.
-- Cellen `cell:///UnsolvedPurposes`. Den finnes ikke. Tilstandene er kontrakten den skal levere, og kvitteringen MF-0001 er et eksempel.
-- Explore-validering og `SkeletonReachabilityAudit`: ikke kjørt, fordi cellen mangler og revisjonen krever Swift-bygg.
+- Hele HAVEN. Cellen er prøvd i et lite bygg med Meld feil, ikke i en kjørende tjener.
 
-**Til G2:**
+**Funnet underveis:**
 - Web-rendereren fyller lister i høyst tre nivåer. Den fjerde blir stående tom. Flaten holder seg til tre, og en test må passe på det.
-- Skrevet tekst sendes til cellen 240 ms etter siste tastetrykk. Test at tekst kommer med når noen skriver og straks trykker «Bli med på dette».
+- Skrevet tekst sendes til cellen 240 ms etter siste tastetrykk. Verten sender ventende tekst før en knapp utføres, så teksten kommer med.
+- Skrivefeltet mister markøren hvis teksten ligger i en rad. Derfor ligger den på roten.
 - Veggen med ruter er skjult på mobil, fordi rutene blir for små å treffe. Temavelgeren og listen dekker det samme.
 - Den som trykker på en rute, får formålet øverst i listen. Det avgjør cellen.
-- Ønskekanalen kan ta med formålet i `purposeTree.nodes`. Det er lest i koden, ikke prøvd.
+- Ønskekanalen kan ta med formålet i `purposeTree.nodes`. Prøvd mot den ekte innboksen i testen.
 
 Rendre på nytt: `python3 ../skeleton/gen_skeleton.py && WEB_SRC=<mappe med de fire filene> node render.js`
 

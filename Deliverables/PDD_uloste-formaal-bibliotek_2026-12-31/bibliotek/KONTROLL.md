@@ -2,7 +2,7 @@
 
 - Formål: 130, temaer: 13
 - Nivå: Byggesteinene finnes 95, Trenger en kobling utenfra 22, Må undersøkes først 13
-- Kodegrunnlag for byggesteinene: cellscaffold 66bdb60 · digipomps/cellprotocol fc07424
+- Kodegrunnlag for byggesteinene: cellscaffold 0b47487b · digipomps/cellprotocol fc07424
 - Feil: 0
 
 ## Nær et formål som alt står i Book 23 (17)

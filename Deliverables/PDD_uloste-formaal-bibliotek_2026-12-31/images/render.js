@@ -12,9 +12,9 @@ async function side(b,vp,state,cfg,errs){const p=await b.newPage({viewport:vp,de
   window.__r.setLayoutContext({availableWidth:w-32,availableHeight:hh,capabilities:w<700?["touch"]:["pointer","hover","keyboard","drag"]});window.__r.update(state)},{s:cfg.skeleton,state,w:vp.width,hh:vp.height});
  await p.waitForTimeout(150);return p}
 (async()=>{const b=await chromium.launch(),cfg=les("dette-kan-haven-bli.cellconfiguration.json"),rep={};
- for(const s of ["fylt","apen","bli-med","kvittering","ingen-treff","feil-sending","feil-lasting"])for(const [n,vp] of [["pc",{width:1180,height:820}],["mobil",{width:390,height:844}]]){
+ for(const s of ["fylt","apen","bli-med","kvittering","ingen-treff","forslag-sendt","feil-sending","feil-lasting"])for(const [n,vp] of [["pc",{width:1180,height:820}],["mobil",{width:390,height:844}]]){
   const id=`${s}-${n}`;if(only&&!id.startsWith(only))continue;const errs=[],p=await side(b,vp,les(`state-${s}.json`),cfg,errs);
-  await p.screenshot({path:path.join(__dirname,`haven-${id}-v2.png`),fullPage:true});
+  await p.screenshot({path:path.join(__dirname,`haven-${id}-v3.png`),fullPage:true});
   rep[id]={errs,...await p.evaluate(()=>({feil:[...document.querySelectorAll("[data-skeleton-error]")].map(e=>e.textContent),overflow:document.documentElement.scrollWidth-innerWidth,
    utenNavn:[...document.querySelectorAll("button")].filter(e=>!e.hidden&&!(e.ariaLabel||e.textContent).trim()).length,knapper:document.querySelectorAll("button").length,
    lave:[...document.querySelectorAll("button,input,select")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height<36}).length,hoyde:document.body.scrollHeight}))};
