@@ -1,5 +1,7 @@
 # Bildene
 
+v2-bildene er godkjent av Kjetil 2027-01-01 og er fasit for `test.gui.parity`.
+
 ## `haven-<tilstand>-<pc|mobil>-v2.png`: rendret fra skeleton
 
 Tatt med CellScaffolds egen web-renderer i Chromium, 1180×820 og 390×844, fra `../skeleton/dette-kan-haven-bli.cellconfiguration.json` og `../skeleton/state-*.json`. Filene er fra CellScaffold `origin/main` `64f57e41`:
@@ -25,7 +27,7 @@ Tilstander: `fylt`, `apen`, `bli-med`, `kvittering`, `ingen-treff`, `feil-sendin
 - Skrevet tekst sendes til cellen 240 ms etter siste tastetrykk. Test at tekst kommer med når noen skriver og straks trykker «Bli med på dette».
 - Veggen med ruter er skjult på mobil, fordi rutene blir for små å treffe. Temavelgeren og listen dekker det samme.
 - Den som trykker på en rute, får formålet øverst i listen. Det avgjør cellen.
-- Ønskekanalen tar ikke med hvilket formål det gjelder i dag.
+- Ønskekanalen kan ta med formålet i `purposeTree.nodes`. Det er lest i koden, ikke prøvd.
 
 Rendre på nytt: `python3 ../skeleton/gen_skeleton.py && WEB_SRC=<mappe med de fire filene> node render.js`
 

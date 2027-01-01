@@ -1,0 +1,129 @@
+{
+ "schema": "haven.unsolved-purposes.contract.v0",
+ "status": "forslag til G2, ikke implementert",
+ "endpoint": "cell:///UnsolvedPurposes",
+ "label": "uloste",
+ "scope": "identityUnique",
+ "get": {
+  "state": {
+   "permission": "r---",
+   "examples": [
+    "fylt",
+    "apen",
+    "bli-med",
+    "kvittering",
+    "ingen-treff",
+    "feil-sending",
+    "feil-lasting"
+   ],
+   "exampleFiles": "../skeleton/state-<navn>.json"
+  }
+ },
+ "set": {
+  "sok": {
+   "permission": "-w--",
+   "input": "string",
+   "note": "Søketekst. Lagres ikke."
+  },
+  "velgTema": {
+   "permission": "-w--",
+   "input": {
+    "selected": "tema-id eller alle"
+   },
+   "note": "Fra velgeren kommer også selectionMode, trigger og selectedIndex. De overses."
+  },
+  "velgNivaa": {
+   "permission": "-w--",
+   "input": {
+    "level": "alle|bygg|kobling|forskning"
+   },
+   "note": "Filter."
+  },
+  "velg": {
+   "permission": "-w--",
+   "input": {
+    "purposeRef": "purpose://…"
+   },
+   "note": "Åpner formålet øverst i listen. Samme ref en gang til lukker det."
+  },
+  "visFlere": {
+   "permission": "-w--",
+   "input": "true",
+   "note": "Åtte rader til."
+  },
+  "bidrag": {
+   "permission": "-w--",
+   "input": {
+    "purposeRef": "purpose://…",
+    "role": "b|t|f|l|k|s|p|d"
+   },
+   "note": "Slår et bidrag av eller på. Bare roller formålet ber om."
+  },
+  "settTekst": {
+   "permission": "-w--",
+   "input": "string",
+   "note": "Tillegg eller beskrivelse av eget forslag."
+  },
+  "send": {
+   "permission": "-w--",
+   "input": {
+    "purposeRef": "purpose://…"
+   },
+   "note": "Krever minst ett bidrag. Gir kvittering eller feil."
+  },
+  "foresla": {
+   "permission": "-w--",
+   "input": {
+    "query": "string"
+   },
+   "note": "Sender eget forslag som ønske."
+  },
+  "provIgjen": {
+   "permission": "-w--",
+   "input": "true",
+   "note": "Henter formålene på nytt."
+  }
+ },
+ "errors": [
+  "denied",
+  "invalid_input",
+  "unknown_purpose",
+  "no_contribution",
+  "agreement_required",
+  "no_receipt",
+  "library_unavailable"
+ ],
+ "persisted": [
+  "clientId, formål, bidrag og tekst for en innsending som er startet og ikke har fått kvittering"
+ ],
+ "neverPersisted": [
+  "søk",
+  "tema",
+  "nivå",
+  "åpent formål"
+ ],
+ "submission": {
+  "to": "cell:///FeedbackInbox feedback.submit",
+  "example": {
+   "clientId": "<uuid>",
+   "kind": "wish",
+   "text": "Bli med: Forstå brevet fra det offentlige\nJeg hjelper naboen med brev",
+   "context": [
+    {
+     "key": "bidrag",
+     "label": "Jeg vil",
+     "value": "prøve en tidlig utgave"
+    }
+   ],
+   "purposeTree": {
+    "nodes": [
+     {
+      "id": "purpose://rights.letter-in-plain-language",
+      "name": "Forstå brevet fra det offentlige",
+      "ref": "purpose://rights.letter-in-plain-language"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -61,7 +61,7 @@ Dette er **ikke** et veikart, et løfte om levering eller en ordning for belønn
 
 | Avhengighet | Kilde | Avgrensning | Må virke før test? |
 |---|---|---|---|
-| Ønskekanalen | `MeldFeilCell.swift`, `FeedbackHost.swift` | Bærer ikke formålets ref i dag, og alle meldinger merkes `fra-student` | ja, for `join` |
+| Ønskekanalen | `MeldFeilCell.swift`, `FeedbackHost.swift` | Kan bære formålets ref i `purposeTree.nodes` (rettet 2027-01-01). Meld feil sender bare brukerens egne aktive formål. Alle meldinger merkes `fra-student` | ja, for `join` |
 | Formålsoppslaget i Butler | `PurposeKnowledgeBase.swift`, `ChatPurposeResourceRouter.swift` | Uløste formål må ligge i et eget lag som bare spørres når ingen løst flate passer. Ellers kan de ta treff fra det som virker. Ikke målt | ja, for `butler-answer` |
 | Book 23 | `haven_purpose_knowledge_base_v0.json` | Trenger et felt som sier om formålet er løst. Forslag: `realization.state` | ja, for `honest-state` |
 | Byggesteinene | `bibliotek/uloste_formaal_v0.json`, `buildingBlocks` | Bare filenes eksistens er kontrollert | nei |
@@ -71,10 +71,10 @@ Dette er **ikke** et veikart, et løfte om levering eller en ordning for belønn
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
 | 130 uløste formål | fil | `bibliotek/uloste_formaal_v0.json` | `bibliotek/OVERSIKT.md` | nei |
-| Flaten «Dette kan HAVEN bli», fylt | kjørende flate | HAVEN, web og app | `images/haven-fylt-pc-v2.png`, `images/haven-fylt-mobil-v2.png` | nei |
-| Bli med på et formål | kjørende flate | samme flate | `images/haven-bli-med-pc-v2.png`, `images/haven-bli-med-mobil-v2.png`, kvittering: `images/haven-kvittering-pc-v2.png` | nei |
-| Ingen treff | kjørende flate | samme flate | `images/haven-ingen-treff-pc-v2.png`, `images/haven-ingen-treff-mobil-v2.png` | nei |
-| Feil ved sending og henting | kjørende flate | samme flate | `images/haven-feil-sending-pc-v2.png`, `images/haven-feil-lasting-pc-v2.png` | nei |
+| Flaten «Dette kan HAVEN bli», fylt | kjørende flate | HAVEN, web og app | `images/haven-fylt-pc-v2.png`, `images/haven-fylt-mobil-v2.png` | bilde godkjent 2027-01-01 |
+| Bli med på et formål | kjørende flate | samme flate | `images/haven-bli-med-pc-v2.png`, `images/haven-bli-med-mobil-v2.png`, kvittering: `images/haven-kvittering-pc-v2.png` | bilde godkjent 2027-01-01 |
+| Ingen treff | kjørende flate | samme flate | `images/haven-ingen-treff-pc-v2.png`, `images/haven-ingen-treff-mobil-v2.png` | bilde godkjent 2027-01-01 |
+| Feil ved sending og henting | kjørende flate | samme flate | `images/haven-feil-sending-pc-v2.png`, `images/haven-feil-lasting-pc-v2.png` | bilde godkjent 2027-01-01 |
 | Butlers svar | kjørende flate | samtalen med Butler | nederst i `images/bibliotek-fylt-desktop-v1.png` | nei |
 
 Bildene med `-v2` er rendret fra skeleton-JSON. Butlers svar er fortsatt bare en skisse i HTML og er ikke med i G1-GUI nå. Se `images/README.md`.
@@ -237,3 +237,4 @@ Bildene med `-v2` er rendret fra skeleton-JSON. Butlers svar er fortsatt bare en
 | 0 | 2026-12-31 | Opprettet | Claude |
 | 1 | 2026-12-31 | Formålstre, 130 formål, kontroll og skisse. Venter på G1 | Claude |
 | 2 | 2027-01-01 | G1 godkjent («Godkjent, vis det i HAVEN først»). Flaten er laget som skeleton og rendret på PC og mobil | Kjetil, Claude |
+| 3 | 2027-01-01 | G1-GUI godkjent. PLAN.md, kontrakt og dataflyt lagt fram. Rettet §2: ønskekanalen kan bære formålets ref | Kjetil, Claude |
