@@ -238,3 +238,4 @@ Bildene med `-v2` er rendret fra skeleton-JSON. Butlers svar er fortsatt bare en
 | 1 | 2026-12-31 | Formålstre, 130 formål, kontroll og skisse. Venter på G1 | Claude |
 | 2 | 2027-01-01 | G1 godkjent («Godkjent, vis det i HAVEN først»). Flaten er laget som skeleton og rendret på PC og mobil | Kjetil, Claude |
 | 3 | 2027-01-01 | G1-GUI godkjent. PLAN.md, kontrakt og dataflyt lagt fram. Rettet §2: ønskekanalen kan bære formålets ref | Kjetil, Claude |
+| 4 | 2027-01-01 | G2 godkjent («Godkjent, alt ut samlet») | Kjetil |

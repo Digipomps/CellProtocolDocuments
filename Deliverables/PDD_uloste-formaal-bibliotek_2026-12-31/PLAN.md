@@ -5,7 +5,7 @@ Bygger på G1 (godkjent 2027-01-01) og G1-GUI (godkjent 2027-01-01). Kode lest p
 ## Det du avgjør
 
 1. At dette bygges, i denne rekkefølgen.
-2. Om alt skal ut samlet, eller om biblioteket skal ut før Butler. Planen sier **samlet**, fordi du 2026-11-12 sa at delleveranser med utelatte deler ikke er godkjent for deploy.
+2. Om alt skal ut samlet. Besvart av Kjetil 2027-01-01: **alt ut samlet**. Ingenting går i drift før biblioteket og Butlers svar er ferdige og han sier ja.
 3. At du er den som svarer. Ønskekanalen sender alt til din innboks i dag. Flaten lover ingen frist. En liten gruppe prøver først.
 
 ## Funnet etter G1
