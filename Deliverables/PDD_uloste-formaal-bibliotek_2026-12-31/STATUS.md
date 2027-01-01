@@ -1,11 +1,11 @@
 # STATUS: Bibliotek over uløste formål
 
-- G1: lagt fram 2026-12-31
-- G1-GUI: venter
+- G1: godkjent 2027-01-01
+- G1-GUI: lagt fram 2027-01-01
 - G2: venter
 - G3: venter
 - Tråd: https://claude.ai/code/project/chan_01K5Akgzq9KfouYPEAPn33X5?thread=cmsg_01K5Akgzq9KfouYPEAPn33X58BemB1RwwdUeTzqNXVw3yB
-- Nå: 130 forslag og en skisse av flaten er klare. Kjetil avgjør formålstreet og hvor biblioteket vises først.
-- Oppdatert: 2026-12-31
+- Nå: Flaten for HAVEN er rendret fra skeleton på PC og mobil. Kjetil ser på bildene.
+- Oppdatert: 2027-01-01
 
 Surfaces: cell, gui, porthole, skeleton, web. Tags: formaal, gui, skeleton.

@@ -71,12 +71,13 @@ Dette er **ikke** et veikart, et løfte om levering eller en ordning for belønn
 | Leveranse | Type | Hvor | Referanse | Godkjent |
 |---|---|---|---|---|
 | 130 uløste formål | fil | `bibliotek/uloste_formaal_v0.json` | `bibliotek/OVERSIKT.md` | nei |
-| Flaten «Dette kan HAVEN bli», fylt | kjørende flate | HAVEN, web og app | `images/bibliotek-fylt-desktop-v1.png`, `images/bibliotek-fylt-mobil-v1.png` | nei |
-| Bli med på et formål | kjørende flate | samme flate | `images/bibliotek-bli-med-desktop-v1.png`, `images/bibliotek-bli-med-mobil-v1.png` | nei |
-| Ingen treff | kjørende flate | samme flate | `images/bibliotek-tomt-desktop-v1.png`, `images/bibliotek-tomt-mobil-v1.png` | nei |
+| Flaten «Dette kan HAVEN bli», fylt | kjørende flate | HAVEN, web og app | `images/haven-fylt-pc-v2.png`, `images/haven-fylt-mobil-v2.png` | nei |
+| Bli med på et formål | kjørende flate | samme flate | `images/haven-bli-med-pc-v2.png`, `images/haven-bli-med-mobil-v2.png`, kvittering: `images/haven-kvittering-pc-v2.png` | nei |
+| Ingen treff | kjørende flate | samme flate | `images/haven-ingen-treff-pc-v2.png`, `images/haven-ingen-treff-mobil-v2.png` | nei |
+| Feil ved sending og henting | kjørende flate | samme flate | `images/haven-feil-sending-pc-v2.png`, `images/haven-feil-lasting-pc-v2.png` | nei |
 | Butlers svar | kjørende flate | samtalen med Butler | nederst i `images/bibliotek-fylt-desktop-v1.png` | nei |
 
-Bildene er skisser i HTML. Før G1-GUI skal flaten rendres fra skeleton-JSON, også med feiltilstanden. Se `images/README.md`.
+Bildene med `-v2` er rendret fra skeleton-JSON. Butlers svar er fortsatt bare en skisse i HTML og er ikke med i G1-GUI nå. Se `images/README.md`.
 
 ## 4. Tilknyttede formålspakker og lærdommer (auto fra purpose_dev.py lookup)
 
@@ -226,7 +227,7 @@ Bildene er skisser i HTML. Før G1-GUI skal flaten rendres fra skeleton-JSON, og
 
 ## 6. Åpne spørsmål til Kjetil
 
-1. **Hvor skal det vises først?** Anbefalt: i HAVEN, fordi ønskekanalen med kvittering finnes der. Etterpå på digipomps.org.
+1. **Hvor skal det vises først?** Besvart av Kjetil 2027-01-01: i HAVEN. Etterpå på digipomps.org.
 2. **Hvem svarer dem som melder seg, og hvor fort?** Uten et svar her bør vi ikke invitere bredt. Forslag: Kjetil, innen en uke, med én liten gruppe først.
 
 ## 7. Revisjonslogg
@@ -235,3 +236,4 @@ Bildene er skisser i HTML. Før G1-GUI skal flaten rendres fra skeleton-JSON, og
 |---|---|---|---|
 | 0 | 2026-12-31 | Opprettet | Claude |
 | 1 | 2026-12-31 | Formålstre, 130 formål, kontroll og skisse. Venter på G1 | Claude |
+| 2 | 2027-01-01 | G1 godkjent («Godkjent, vis det i HAVEN først»). Flaten er laget som skeleton og rendret på PC og mobil | Kjetil, Claude |
