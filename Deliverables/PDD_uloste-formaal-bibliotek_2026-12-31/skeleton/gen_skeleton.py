@@ -85,9 +85,9 @@ skjelett = el("ScrollView", elements=[v([
     v([tekst(text="Hva skulle du ønske at HAVEN kunne?", size=14, fontWeight="semibold"),
        el("TextField", {**FELT, "accessibilityLabel": "Hva skulle du ønske at HAVEN kunne?"}, sourceKeypath=S + "sok", targetKeypath="uloste.sok")], 4),
     v([tekst(text="Tema", size=14, fontWeight="semibold"), el("Picker", {**FELT, "accessibilityLabel": "Tema"}, keypath=S + "temaer", elements=[], optionLabelKeypath="navn", selectionValueKeypath="id",
-       selectionStateKeypath=S + "valgtTema", selectionActionKeypath="uloste.velgTema", selectionPayloadMode="item_id", allowsEmptySelection=False)], 4),
-    # Rutenettet ligger i en liste med én rad: appen gir ikke radens data til knapper i et rutenett på roten.
-    rader(S + "nivaaer", [el("Grid", {}, columns=[{"type": "adaptive", "min": 150}], spacing=8, keypath="knapper", elements=[],
+       selectionStateKeypath=S + "valgtTema", selectionActionKeypath="uloste.velgTema", selectionPayloadMode="item_id", allowsEmptySelection=False, placeholder=" ")], 4),
+    # Rutenettet ligger i en liste med én rad: appen gir ikke radens data til knapper i et rutenett på roten. Uten minHeight får raden høyde 0 i appen.
+    rader(S + "nivaaer", [el("Grid", {"minHeight": 36}, columns=[{"type": "adaptive", "min": 150}], spacing=8, keypath="knapper", elements=[],
        itemSkeleton=knapp("velgNivaa", labelKey="label", payloadKey="payload", background=HVIT, backgroundKeypath="bg", foregroundColorKeypath="fg", borderWidth=1, borderColor="#8C897D", fontSize=14, maxWidthInfinity=True))]),
     h([vegg, liste], 20, vAlignment="top", layoutVariants=[{"maxAvailableWidth": 820, "axis": "vertical"}]),
 ], 14, background=PAPIR, padding=20)])
