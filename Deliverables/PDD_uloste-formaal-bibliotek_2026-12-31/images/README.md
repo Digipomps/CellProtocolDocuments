@@ -16,8 +16,9 @@ v4 (2027-01-02) finnes der flaten er synlig endret etter prøven i HAVEN-appen:
 | Tilstand | Endring |
 |---|---|
 | `bli-med`, `feil-sending`, `ingen-treff` | Det som sendes, har alltid linjen «Tillegg: det du eventuelt skriver over». Teksten gjentas ikke mens noen skriver. |
+| `feil-lasting` | Bare avstand: boksen ligger litt høyere eller lavere, fordi den tomme plassen til nivåknappene er en liste og ikke et rutenett. |
 
-De andre tilstandene er rendret på nytt fra det endrede skjelettet. Forskjellen er høyst én piksel i kanter.
+De åtte andre bildene er rendret på nytt fra det endrede skjelettet. Forskjellen fra de godkjente er høyst én piksel i kanter.
 
 ## `haven-<tilstand>-<pc|mobil>-v2.png`: rendret fra skeleton
 
