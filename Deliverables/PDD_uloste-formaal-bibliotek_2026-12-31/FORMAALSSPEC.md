@@ -200,18 +200,18 @@ Bildene med `-v2` er rendret fra skeleton-JSON. Butlers svar er fortsatt bare en
 | testRef | Formål | Hvordan | Evidens | Status |
 |---|---|---|---|---|
 | test.unsolved.library-valid | purpose://unsolved-purposes.library | `python3 bibliotek/bygg.py --kode <rot>` gir 0 feil | bibliotek/KONTROLL.md | grønn 2026-12-31 |
-| test.unsolved.honest-state | purpose://unsolved-purposes.honest-state | Alle noder har `realization.state = unsolved`; ingen har en flate å åpne; fem lesere spørres | TESTRESULT.md#honest | venter |
-| test.unsolved.solved-leaves | purpose://unsolved-purposes.solved-leaves | Sett én node til løst i en fixture; den forsvinner fra biblioteket | TESTRESULT.md#solved | venter |
+| test.unsolved.honest-state | purpose://unsolved-purposes.honest-state | Alle noder har `realization.state = unsolved`; ingen har en flate å åpne; fem lesere spørres | TESTRESULT.md#honest | koden grønn 2027-01-02, fem lesere gjenstår |
+| test.unsolved.solved-leaves | purpose://unsolved-purposes.solved-leaves | Sett én node til løst i en fixture; den forsvinner fra biblioteket | TESTRESULT.md#solved | grønn 2027-01-02 |
 | test.unsolved.browse | purpose://unsolved-purposes.browse | Fem brukere, tid til første relevante formål | TESTRESULT.md#browse | venter |
-| test.unsolved.butler-no-theft | purpose://unsolved-purposes.butler-answer | Nytt meldingssett: treff på løste formål før og etter | TESTRESULT.md#butler | venter |
-| test.unsolved.join-ref | purpose://unsolved-purposes.join | Send et bidrag; ref-en i arbeidsoppgaven er lik formålets | TESTRESULT.md#join | venter |
+| test.unsolved.butler-no-theft | purpose://unsolved-purposes.butler-answer | Nytt meldingssett: treff på løste formål før og etter | TESTRESULT.md#butler | grønn 2027-01-02 |
+| test.unsolved.join-ref | purpose://unsolved-purposes.join | Send et bidrag; ref-en i arbeidsoppgaven er lik formålets | TESTRESULT.md#join | grønn 2027-01-02 |
 | test.unsolved.human-reply | purpose://unsolved-purposes.human-reply | Tell besvarte meldinger innen fristen etter fire uker | ACCEPT.md#reply | venter |
-| test.unsolved.own-proposal | purpose://unsolved-purposes.own-proposal | Forslag uten treff havner i `purpose://open.` | TESTRESULT.md#own | venter |
+| test.unsolved.own-proposal | purpose://unsolved-purposes.own-proposal | Forslag uten treff havner i `purpose://open.` | TESTRESULT.md#own | grønn 2027-01-02 |
 | test.unsolved.to-work | purpose://unsolved-purposes.to-work | Ett formål får egen PDD med godkjent G1 | ACCEPT.md#work | venter |
 | test.unsolved.no-overpromise | purpose://unsolved-purposes.not-overpromise | Les alle tekster mot `haven-claim-review` | ACCEPT.md#claims | venter |
-| test.unsolved.no-profile | purpose://unsolved-purposes.not-profile | Bla og søk uten å sende; lagret tilstand er uendret | TESTRESULT.md#profile | venter |
-| test.build | purpose://quality.build-and-regression | Prosjektets byggkommando (xcodebuild / swift build / pytest) — angis i PLAN.md. | TESTRESULT.md#build | venter |
-| test.regression | purpose://quality.build-and-regression | Prosjektets testkommando; sammenlign antall tester før/etter. | TESTRESULT.md#regression | venter |
+| test.unsolved.no-profile | purpose://unsolved-purposes.not-profile | Bla og søk uten å sende; lagret tilstand er uendret | TESTRESULT.md#profile | grønn 2027-01-02 |
+| test.build | purpose://quality.build-and-regression | Prosjektets byggkommando (xcodebuild / swift build / pytest) — angis i PLAN.md. | TESTRESULT.md#build | grønn i CI 2027-01-02, Macen gjenstår |
+| test.regression | purpose://quality.build-and-regression | Prosjektets testkommando; sammenlign antall tester før/etter. | TESTRESULT.md#regression | grønn i CI 2027-01-02 |
 | test.docs-updated | purpose://quality.docs-in-same-change | Les diff; kryss av i ACCEPT.md. | ACCEPT.md#docs | venter |
 | test.status-current | purpose://quality.work-is-visible | Sammenlign STATUS.md med filene i mappen. | ACCEPT.md#status | venter |
 | test.gui.reference-image-exists | purpose://gui.expectation-agreed-before-build | purpose_dev.py validate sjekker images/ mot FORMAALSSPEC.md §3. | images/ | venter |
@@ -220,7 +220,7 @@ Bildene med `-v2` er rendret fra skeleton-JSON. Butlers svar er fortsatt bare en
 | test.skeleton.no-unreachable-elements | purpose://gui.ways-in-are-reachable | xcodebuild -only-testing:BindingTests/CellConfigurationVerifierXCTest/testNoLocalSurfaceHidesItsOwnWaysIn | TESTRESULT.md#reachability | venter |
 | test.skeleton.purpose-actions-reachable | purpose://gui.ways-in-are-reachable | Sammenlign §3-radene mot SkeletonReachabilityAudit.reachableActionKeypaths(skeleton). | ACCEPT.md#ways-in | venter |
 | test.cell.contract-fixtures | purpose://cell.contract-explicit | python3 checks/validate_contract.py | TESTRESULT.md#contract | venter |
-| test.cell.auth-negative | purpose://cell.authorization-honours-keypath | Tre enhetstester navngitt etter tilfellet. | TESTRESULT.md#auth | venter |
+| test.cell.auth-negative | purpose://cell.authorization-honours-keypath | Tre enhetstester navngitt etter tilfellet. | TESTRESULT.md#auth | grønn 2027-01-02 |
 | test.cell.stub-scan | purpose://cell.no-empty-stubs | Søk i berørte filer; skriv listen i ACCEPT.md. | ACCEPT.md#stubs | venter |
 | test.cells.dataflow-matches-contracts | purpose://cells.dataflow-declared | Tabell kant→kontrakt i PLAN.md. | PLAN.md#dataflow | venter |
 | test.cells.capability-audit | purpose://cells.capabilities-declared-with-boundary | Tabell i FORMAALSSPEC.md §0. | FORMAALSSPEC.md#audit | venter |
