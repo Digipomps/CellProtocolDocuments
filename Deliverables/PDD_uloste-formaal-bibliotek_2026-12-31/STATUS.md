@@ -7,7 +7,7 @@
 - PR: #674, #675
 - PR-er igjen: 0
 - Tråd: https://claude.ai/code/project/chan_01K5Akgzq9KfouYPEAPn33X5?thread=cmsg_01K5Akgzq9KfouYPEAPn33X58BemB1RwwdUeTzqNXVw3yB
-- Nå: Flaten er prøvd og rettet i HAVEN-appen på Mac. Hele HAVEN bygges på nytt i #675, som inneholder #674. Ingenting er sluppet. Akseptdokumentet gjenstår.
+- Nå: Alt er bygget, prøvd og grønt i #675, som inneholder #674. Akseptdokumentet er klart. Venter på Kjetils ja til å slå sammen og legge på staging.
 - Oppdatert: 2027-01-02
 
 Surfaces: cell, gui, porthole, skeleton, web. Tags: formaal, gui, skeleton.
