@@ -4,10 +4,10 @@
 - G1-GUI: godkjent 2027-01-01
 - G2: godkjent 2027-01-01
 - G3: venter
-- PR: #674, #675
-- PR-er igjen: 0
+- PR: #674, #675, #676
+- PR-er igjen: 1
 - Tråd: https://claude.ai/code/project/chan_01K5Akgzq9KfouYPEAPn33X5?thread=cmsg_01K5Akgzq9KfouYPEAPn33X58BemB1RwwdUeTzqNXVw3yB
-- Nå: Alt er bygget, prøvd og grønt i #675, som inneholder #674. Akseptdokumentet er klart. Venter på Kjetils ja til å slå sammen og legge på staging.
+- Nå: #674 og #675 er på staging. Prøven der fant tom nettflate etter første klikk; #676 retter det. Innboksen for bidrag mangler på staging. Drift er ikke rørt.
 - Oppdatert: 2027-01-02
 
 Surfaces: cell, gui, porthole, skeleton, web. Tags: formaal, gui, skeleton.

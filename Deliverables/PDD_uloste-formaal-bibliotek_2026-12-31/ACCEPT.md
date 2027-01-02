@@ -27,6 +27,6 @@ Alle tekster er lest mot reglene i `haven-claim-review`. Sju begrunnelser ble de
 
 ## Gjenstår før dette er helt ferdig
 - Den ekte cellen i appen mot staging, særlig å skrive og trykke straks.
-- Lastetid på staging.
+- At rettelsene i #676 virker på staging, og at et bidrag kommer fram der. Første prøve på staging fant fire feil, se TESTRESULT.md, «staging».
 - Prøvegruppe: fem lesere, tid til første relevante formål og om folk får svar.
 - Ett formål som blir til en egen oppgave.
