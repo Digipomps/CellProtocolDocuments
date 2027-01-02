@@ -7,7 +7,7 @@
 - PR: #674, #675
 - PR-er igjen: 0
 - Tråd: https://claude.ai/code/project/chan_01K5Akgzq9KfouYPEAPn33X5?thread=cmsg_01K5Akgzq9KfouYPEAPn33X58BemB1RwwdUeTzqNXVw3yB
-- Nå: Hele HAVEN er bygget og testet grønt med biblioteket og Butlers svar. Gjenstår: prøve i HAVEN-appen på Macen og akseptdokument. Ingenting er sluppet.
+- Nå: Flaten er prøvd og rettet i HAVEN-appen på Mac. Hele HAVEN bygges på nytt i #675, som inneholder #674. Ingenting er sluppet. Akseptdokumentet gjenstår.
 - Oppdatert: 2027-01-02
 
 Surfaces: cell, gui, porthole, skeleton, web. Tags: formaal, gui, skeleton.
