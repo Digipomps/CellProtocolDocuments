@@ -29,16 +29,17 @@ Testen er `evidence/OriginWireTests.swift`, utdata er `evidence/maaling-20270102
 
 Forelder i Book 23: `purpose://access.audit.privacy`. Nye noder er kandidater.
 
-| purposeRef | Tittel | Forelder | Mål | Verifier | Status |
-|---|---|---|---|---|---|
-| purpose://candidate.signert-opprinnelse.root | Jeg vet hvilken celle noe kom fra, og hvem som eier den | purpose://access.audit.privacy | Som innlogget bruker ser jeg «bekreftet» på en opplysning bare når riktig celle har signert den og eieren er en entitet hos meg | test.opprinnelse.bruker | kandidat |
-| purpose://candidate.signert-opprinnelse.cellen-signerer | Cellen går god for det den sender | purpose://candidate.signert-opprinnelse.root | Elementet bærer cellens uuid, eierens identitet og eierens signatur. En celle kan ikke signere for en annen celle | test.opprinnelse.signering | kandidat |
-| purpose://candidate.signert-opprinnelse.taaler-broen | Beviset overlever turen | purpose://candidate.signert-opprinnelse.root | Alle innholdsformer som kommer fram uendret over broen, verifiserer. Former som mister innhold, signeres ikke, og det logges | test.opprinnelse.bro | kandidat |
-| purpose://candidate.signert-opprinnelse.eier-er-kjent | Eieren er en entitet jeg har | purpose://candidate.signert-opprinnelse.root | «Bekreftet» krever gyldig signatur, ventet celle og at eierens nøkkel står på en entitet hos meg. En nøkkel som bare følger med meldingen, er ikke nok | test.opprinnelse.eier | kandidat |
-| purpose://candidate.signert-opprinnelse.videresending | Videresending endrer ikke opphavet | purpose://candidate.signert-opprinnelse.root | Et uendret element beholder beviset gjennom andre celler. Endres innholdet, blir cellen som endret det, den nye opprinnelsen | test.opprinnelse.videre | kandidat |
-| purpose://candidate.signert-opprinnelse.synlig | Jeg ser forskjell på bekreftet og ubekreftet | purpose://candidate.signert-opprinnelse.root | Relasjonen fra en konferanse viser «bekreftet», «ubekreftet» eller «stemmer ikke», med hvilken celle og eier | test.opprinnelse.flate | kandidat |
-| purpose://candidate.signert-opprinnelse.ikke-stille-godkjent | Skal ikke: usignert vist som bekreftet | purpose://candidate.signert-opprinnelse.root | Usignerte og eldre elementer virker som før, men vises alltid som ubekreftet | test.opprinnelse.usignert | kandidat |
-| purpose://candidate.signert-opprinnelse.kotlin | Swift og Kotlin er enige | purpose://candidate.signert-opprinnelse.root | Begge verifiserer de samme eksempelfilene, gyldige og forfalskede, med samme svar | test.opprinnelse.kotlin | kandidat |
+| purposeRef | Tittel | Forelder | Mål | Verifier | Status | scope |
+|---|---|---|---|---|---|---|
+| purpose://candidate.signert-opprinnelse.root | Jeg vet hvilken celle noe kom fra, og hvem som eier den | purpose://access.audit.privacy | Som innlogget bruker ser jeg «bekreftet» på en opplysning bare når riktig celle har signert den og eieren er en entitet hos meg | test.opprinnelse.bruker | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.cellen-signerer | Cellen går god for det den sender | purpose://candidate.signert-opprinnelse.root | Elementet bærer cellens uuid, eierens identitet og eierens signatur. En celle kan ikke signere for en annen celle | test.opprinnelse.signering | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.taaler-broen | Beviset overlever turen | purpose://candidate.signert-opprinnelse.root | Alle innholdsformer som kommer fram uendret over broen, verifiserer. Former som mister innhold, signeres ikke, og det logges | test.opprinnelse.bro | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.eier-er-kjent | Eieren er en entitet jeg har | purpose://candidate.signert-opprinnelse.root | «Bekreftet» krever gyldig signatur, ventet celle og at eierens nøkkel står på en entitet hos meg. En nøkkel som bare følger med meldingen, er ikke nok | test.opprinnelse.eier | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.videresending | Videresending endrer ikke opphavet | purpose://candidate.signert-opprinnelse.root | Et uendret element beholder beviset gjennom andre celler. Endres innholdet, blir cellen som endret det, den nye opprinnelsen | test.opprinnelse.videre | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.synlig | Jeg ser forskjell på bekreftet og ubekreftet | purpose://candidate.signert-opprinnelse.root | Relasjonen fra en konferanse viser «bekreftet», «ubekreftet» eller «stemmer ikke», med hvilken celle og eier | test.opprinnelse.flate | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.ikke-stille-godkjent | Skal ikke: usignert vist som bekreftet | purpose://candidate.signert-opprinnelse.root | Usignerte og eldre elementer virker som før, men vises alltid som ubekreftet | test.opprinnelse.usignert | kandidat | protocol |
+| purpose://candidate.signert-opprinnelse.kotlin | Swift og Kotlin er enige | purpose://candidate.signert-opprinnelse.root | Begge verifiserer de samme eksempelfilene, gyldige og forfalskede, med samme svar | test.opprinnelse.kotlin | kandidat | protocol |
+
 
 ## 2. Avgrensning og avhengigheter
 
