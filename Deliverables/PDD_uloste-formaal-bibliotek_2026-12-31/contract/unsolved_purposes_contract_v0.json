@@ -20,8 +20,12 @@
    "exampleFiles": "../skeleton/state-<navn>.json",
    "rootFields": {
     "tekst": "det personen skriver; på roten fordi en rad bygges på nytt når dataene endres, og feltet da mister markøren",
-    "sendes": "det som blir sendt, til forhåndsvisningen",
-    "melding": "kvittering, feil ved sending av eget forslag eller feil ved lasting"
+    "melding": "kvittering, feil ved sending av eget forslag eller feil ved lasting",
+    "valgtTema": "{\"selected\": tema-id}; objektform fordi appens velger krever den",
+    "nivaaer": "én rad med «knapper»; appen gir ikke radens data til knapper i et rutenett på roten"
+   },
+   "rowFields": {
+    "sendes": "i «klar» og «ingenTreff»: det som blir sendt. Gjentar ikke teksten i feltet, men sier at den blir med"
    }
   }
  },
@@ -75,14 +79,14 @@
    "input": {
     "purposeRef": "purpose://…"
    },
-   "note": "Krever minst ett bidrag. Gir kvittering eller feil."
+   "note": "Krever minst ett bidrag. Gir kvittering eller feil. Venter 400 ms på tekst som er på vei, fordi appen sender siste tekst etter knappen."
   },
   "foresla": {
    "permission": "-w--",
    "input": {
     "query": "string"
    },
-   "note": "Sender eget forslag som ønske."
+   "note": "Sender eget forslag som ønske. Venter 400 ms på tekst som er på vei, fordi appen sender siste tekst etter knappen."
   },
   "provIgjen": {
    "permission": "-w--",
@@ -95,6 +99,13 @@
     "purposeRef": "purpose://…"
    },
    "note": "Åpner formålet øverst og holder det åpent. Brukt av Butlers knapp."
+  },
+  "state.valgtTema": {
+   "permission": "-w--",
+   "input": {
+    "selected": "tema-id eller alle"
+   },
+   "note": "Samme som velgTema. Appens velger skriver først til stedet den leser valget fra."
   }
  },
  "errors": [

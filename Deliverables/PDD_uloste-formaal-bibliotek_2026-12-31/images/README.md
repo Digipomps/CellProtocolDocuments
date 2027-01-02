@@ -11,6 +11,14 @@ v3 finnes bare der flaten er endret etter godkjenningen:
 
 De åtte andre bildene er like v2, piksel for piksel.
 
+v4 (2027-01-02) finnes der flaten er synlig endret etter prøven i HAVEN-appen:
+
+| Tilstand | Endring |
+|---|---|
+| `bli-med`, `feil-sending`, `ingen-treff` | Det som sendes, har alltid linjen «Tillegg: det du eventuelt skriver over». Teksten gjentas ikke mens noen skriver. |
+
+De andre tilstandene er rendret på nytt fra det endrede skjelettet. Forskjellen er høyst én piksel i kanter.
+
 ## `haven-<tilstand>-<pc|mobil>-v2.png`: rendret fra skeleton
 
 Tatt med CellScaffolds egen web-renderer i Chromium, 1180×820 og 390×844, fra `../skeleton/dette-kan-haven-bli.cellconfiguration.json` og `../skeleton/state-*.json`. Filene er fra CellScaffold `origin/main` `64f57e41`:
